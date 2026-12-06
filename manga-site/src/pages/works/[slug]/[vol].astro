@@ -1,0 +1,83 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cover from '../../../components/Cover.astro';
+import FreeBox from '../../../components/FreeBox.astro';
+import OfferTable from '../../../components/OfferTable.astro';
+import { dateLabel } from '../../../lib/offers';
+import jk from '../../../data/jujutsu-kaisen.json';
+import jkOffers from '../../../data/jujutsu-kaisen.offers.json';
+import jkVols from '../../../data/jujutsu-kaisen.volumes.json';
+
+export function getStaticPaths() {
+  return jkVols.map((v) => ({
+    params: { slug: jk.slug, vol: String(v.no) },
+    props: { work: jk, offers: jkOffers, volume: v, total: jkVols.length },
+  }));
+}
+const { work, offers, volume, total } = Astro.props as any;
+const ed = (work.volumeEditorial as any)[String(volume.no)];
+const first = volume.chapters[0]?.no;
+const last = volume.chapters[volume.chapters.length - 1]?.no;
+---
+<Base
+  title={`${work.title} ${volume.no}巻を無料で読む方法｜収録話と見どころ`}
+  description={`${work.title} ${volume.no}巻（第${first}話〜第${last}話）を正規版で無料・お得に読めるサービスと、この巻の見どころを紹介します。`}
+  noindex={!ed}
+>
+  <div class="container">
+    <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href={`/works/${work.slug}/`}>{work.title}</a> ＞ {volume.no}巻</p>
+
+    <section class="section card">
+      <div class="vol-head">
+        <Cover title={work.title} vol={volume.no} />
+        <div class="head-title">
+          <h1>{work.title} {volume.no}巻</h1>
+          <p class="muted">{work.author}／{work.publisher}（{work.label}）</p>
+        </div>
+          <dl class="facts">
+            <dt>収録話</dt><dd>第{first}話〜第{last}話（{volume.chapters.length}話）{volume.extras.length > 0 && '＋おまけ'}</dd>
+            {volume.releaseDate && (<><dt>発売日</dt><dd>{dateLabel(volume.releaseDate)}</dd></>)}
+            <dt>シリーズ</dt><dd>全{total}巻（{work.status}）</dd>
+          </dl>
+      </div>
+    </section>
+
+    <FreeBox offers={offers} vol={volume.no} title={work.title} />
+
+    {ed ? (
+      <section class="section">
+        <h2 class="section-title">{volume.no}巻の見どころ {ed.draft && <span class="badge badge-draft">下書き・監修前</span>}</h2>
+        <div class="card stack">
+          <p>{ed.lead}</p>
+          <ul class="highlights">{ed.highlights.map((h: string) => <li>{h}</li>)}</ul>
+          {ed.newCharacters.length > 0 && <p class="muted">この巻で登場する主なキャラクター：{ed.newCharacters.join('、')}</p>}
+        </div>
+      </section>
+    ) : (
+      <section class="section">
+        <h2 class="section-title">{volume.no}巻の見どころ</h2>
+        <div class="empty-box"><p class="muted">この巻の解説は準備中です。（解説が入るまでは検索エンジンに表示しない設定にしています）</p></div>
+      </section>
+    )}
+
+    <section class="section">
+      <h2 class="section-title">{volume.no}巻の収録話</h2>
+      <div class="card">
+        <ul class="chapter-list">
+          {volume.chapters.map((c: any) => (<li><span class="no">第{c.no}話</span>{c.title}</li>))}
+          {volume.extras.map((x: string) => (<li><span class="no">おまけ</span>{x}</li>))}
+        </ul>
+      </div>
+      <p class="muted" style="margin-top:12px">出典：<a href="https://mechacomic.jp/books/115940" target="_blank" rel="noopener">めちゃコミック 作品ページの話一覧</a>（{dateLabel('2026-12-06')}確認）</p>
+    </section>
+
+    <OfferTable offers={offers} vol={volume.no} heading={`${volume.no}巻が読めるサービス比較`} />
+
+    <section class="section">
+      <nav class="pager" aria-label="前後の巻">
+        {volume.no > 1 ? <a href={`/works/${work.slug}/${volume.no - 1}/`}>← {volume.no - 1}巻</a> : <span>―</span>}
+        {volume.no < total ? <a href={`/works/${work.slug}/${volume.no + 1}/`}>{volume.no + 1}巻 →</a> : <span>最終巻</span>}
+      </nav>
+    </section>
+  </div>
+</Base>

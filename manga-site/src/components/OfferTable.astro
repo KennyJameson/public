@@ -1,0 +1,45 @@
+---
+import { isActive, storeInfo, dateLabel, type Offer } from '../lib/offers';
+interface Props { offers: Offer[]; vol?: number; heading: string }
+const { offers, vol, heading } = Astro.props;
+const freeFor = (o: Offer) => o.freeVolumes.length > 0 && isActive(o) && (vol === undefined || o.freeVolumes.includes(vol));
+// 無料 → クーポンあり → その他 の順に並べる
+const sorted = [...offers].sort((a, b) => Number(freeFor(b)) - Number(freeFor(a)) || Number(!!b.coupon) - Number(!!a.coupon));
+---
+<section class="section">
+  <h2 class="section-title">{heading}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>サービス</th><th>無料で読める範囲</th><th>価格</th><th>特典</th><th></th></tr>
+      </thead>
+      <tbody>
+        {sorted.map((o) => {
+          const info = storeInfo(o.store);
+          return (
+            <tr>
+              <td class="store">{info.name}<small>{info.kind}</small></td>
+              <td>
+                {freeFor(o) ? (
+                  <>
+                    <div data-valid-until={o.validUntil ?? undefined}>
+                      <span class="badge badge-free">無料</span> {o.freeLabel}
+                      {o.trial && <div class="muted">ほかの巻は試し読みあり</div>}
+                    </div>
+                    {o.validUntil && <div data-show-after={o.validUntil} hidden>{o.trial ? '試し読みのみ' : '―'}</div>}
+                  </>
+                ) : o.trial ? '試し読みのみ' : '―'}
+              </td>
+              <td>{o.priceLabel}</td>
+              <td class={o.coupon ? '' : 'dash'}>{o.coupon ?? '―'}</td>
+              <td class="cta"><a class="btn btn-outline" href={o.url} rel="sponsored nofollow noopener" target="_blank">公式ページ</a></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">
+    {dateLabel(offers[0].checkedAt)}に各サービスの公式ページで確認した情報です。キャンペーンは予告なく変わるため、最新の内容は公式ページでご確認ください。
+  </p>
+</section>
