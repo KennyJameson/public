@@ -3,20 +3,23 @@ import Base from '../../../layouts/Base.astro';
 import Cover from '../../../components/Cover.astro';
 import FreeBox from '../../../components/FreeBox.astro';
 import OfferTable from '../../../components/OfferTable.astro';
+import AnimeWhere from '../../../components/AnimeWhere.astro';
+import AnimeMap from '../../../components/AnimeMap.astro';
 import { activeFree } from '../../../lib/offers';
 import jk from '../../../data/jujutsu-kaisen.json';
 import jkOffers from '../../../data/jujutsu-kaisen.offers.json';
 import jkVols from '../../../data/jujutsu-kaisen.volumes.json';
+import jkAnime from '../../../data/jujutsu-kaisen.anime.json';
 
 export function getStaticPaths() {
-  return [{ params: { slug: jk.slug }, props: { work: jk, offers: jkOffers, volumes: jkVols } }];
+  return [{ params: { slug: jk.slug }, props: { work: jk, offers: jkOffers, volumes: jkVols, anime: jkAnime } }];
 }
-const { work, offers, volumes } = Astro.props as any;
+const { work, offers, volumes, anime } = Astro.props as any;
 const freeVols = new Set(activeFree(offers).flatMap((o: any) => o.freeVolumes));
 ---
 <Base
-  title={`${work.title}を無料で読む方法｜全${work.totalVolumes}巻の配信状況まとめ`}
-  description={`${work.title}（${work.author}）を正規版で無料・お得に読める電子書籍ストアを、公式ページで確認した最新情報で比較します。`}
+  title={`アニメ『${work.title}』はどこで見れる？配信サービスと漫画の対応表`}
+  description={`アニメ『${work.title}』を見放題で配信しているサービスと、漫画の何巻がアニメの何話にあたるかの対応表。原作漫画を無料・お得に読む方法もまとめています。`}
 >
   <div class="container">
     <p class="breadcrumb"><a href="/">トップ</a> ＞ {work.title}</p>
@@ -35,8 +38,11 @@ const freeVols = new Set(activeFree(offers).flatMap((o: any) => o.freeVolumes));
       </div>
     </section>
 
-    <FreeBox offers={offers} title={work.title} />
-    <OfferTable offers={offers} heading={`${work.title}が読めるサービス比較`} />
+    <AnimeWhere anime={anime} title={work.title} />
+    <AnimeMap anime={anime} volumes={volumes} title={work.title} slug={work.slug} />
+
+    <FreeBox offers={offers} title={`漫画『${work.title}』`} />
+    <OfferTable offers={offers} heading={`漫画『${work.title}』が読めるサービス比較`} />
 
     <section class="section">
       <h2 class="section-title">どんな作品？</h2>

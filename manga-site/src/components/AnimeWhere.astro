@@ -1,0 +1,45 @@
+---
+import { vodInfo, vodOrder } from '../lib/anime';
+import { dateLabel } from '../lib/offers';
+interface Props { anime: any; title: string }
+const { anime, title } = Astro.props;
+const seasons = anime.seasons;
+---
+<section class="section" id="anime">
+  <h2 class="section-title">アニメ『{title}』はどこで見れる？</h2>
+  <div class="table-wrap vod-table">
+    <table>
+      <thead>
+        <tr>
+          <th>配信サービス</th>
+          {seasons.map((s: any) => <th class="c">{s.short}</th>)}
+          <th>料金・無料体験</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {vodOrder.map((key) => {
+          const v = vodInfo[key];
+          return (
+            <tr>
+              <td class="store">{v.name}</td>
+              {seasons.map((s: any) => {
+                const a = s.availability[key];
+                return <td class="c" data-label={s.short}>{a ? <span class="mark-ok">◯</span> : <span class="mark-unk">要確認</span>}</td>;
+              })}
+              <td class="price">
+                {v.trial && <span class="badge badge-free">{v.trial}</span>}
+                {v.price && <span class="muted">{v.price}</span>}
+                {!v.trial && !v.price && <span class="muted">公式で確認</span>}
+              </td>
+              <td class="cta"><a class={`btn ${v.trial ? 'btn-free' : 'btn-outline'}`} href={v.url} rel="sponsored nofollow noopener" target="_blank">{v.trial ? '無料で見る' : '公式ページ'}</a></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+  <p class="muted" style="margin-top:12px">◯＝見放題で配信中。{anime.sourceNote}（{dateLabel(anime.checkedAt)}確認）<br />
+    出典：{anime.sources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+  </p>
+</section>

@@ -3,24 +3,26 @@ import Base from '../../../layouts/Base.astro';
 import Cover from '../../../components/Cover.astro';
 import FreeBox from '../../../components/FreeBox.astro';
 import OfferTable from '../../../components/OfferTable.astro';
+import VolumeAnime from '../../../components/VolumeAnime.astro';
 import { dateLabel } from '../../../lib/offers';
 import jk from '../../../data/jujutsu-kaisen.json';
 import jkOffers from '../../../data/jujutsu-kaisen.offers.json';
 import jkVols from '../../../data/jujutsu-kaisen.volumes.json';
+import jkAnime from '../../../data/jujutsu-kaisen.anime.json';
 
 export function getStaticPaths() {
   return jkVols.map((v) => ({
     params: { slug: jk.slug, vol: String(v.no) },
-    props: { work: jk, offers: jkOffers, volume: v, total: jkVols.length },
+    props: { work: jk, offers: jkOffers, volume: v, total: jkVols.length, anime: jkAnime },
   }));
 }
-const { work, offers, volume, total } = Astro.props as any;
+const { work, offers, volume, total, anime } = Astro.props as any;
 const ed = (work.volumeEditorial as any)[String(volume.no)];
 const first = volume.chapters[0]?.no;
 const last = volume.chapters[volume.chapters.length - 1]?.no;
 ---
 <Base
-  title={`${work.title} ${volume.no}巻を無料で読む方法｜収録話と見どころ`}
+  title={`${work.title} ${volume.no}巻はアニメの何話？配信サービスと無料で読む方法`}
   description={`${work.title} ${volume.no}巻（第${first}話〜第${last}話）を正規版で無料・お得に読めるサービスと、この巻の見どころを紹介します。`}
   noindex={!ed}
 >
@@ -42,6 +44,7 @@ const last = volume.chapters[volume.chapters.length - 1]?.no;
       </div>
     </section>
 
+    <VolumeAnime anime={anime} volume={volume} />
     <FreeBox offers={offers} vol={volume.no} title={work.title} />
 
     {ed ? (

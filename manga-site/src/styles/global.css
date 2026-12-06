@@ -171,3 +171,34 @@ td.cta { width: 1%; }
   td:not(.store):not(.cta) { grid-column: 1; margin-top: 6px; font-size: 13px; }
   td:not(.store):not(.cta):empty, td.dash { display: none; }
 }
+
+/* アニメ配信 */
+.vod-table th.c, .vod-table td.c { text-align: center; width: 72px; }
+.mark-ok { color: var(--free); font-weight: 700; font-size: 18px; }
+.mark-unk { color: var(--sub); font-size: 12px; }
+td.price { white-space: nowrap; }
+td.price .badge { margin-right: 8px; }
+.row-next td { background: #fafafc; }
+.next-box { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 16px; padding: 16px 20px; background: var(--accent-soft); border-radius: var(--radius); }
+.anime-box { border: 2px solid var(--accent); background: var(--card); border-radius: var(--radius); padding: 24px; }
+.anime-box h2 { font-size: 20px; color: var(--accent); margin-bottom: 12px; }
+.anime-box > * + * { margin-top: 12px; }
+.anime-main { font-size: 18px; font-weight: 700; }
+.anime-arcs { margin: 0; padding-left: 20px; }
+.anime-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 720px) {
+  .next-box { flex-direction: column; align-items: stretch; }
+  .anime-cta { flex-direction: column; }
+  /* 配信表：スマホでは期ごとの◯を横並びに */
+  .vod-table tr { grid-template-columns: repeat(4, 1fr) auto; row-gap: 6px; }
+  .vod-table td.store { grid-column: 1 / 5; }
+  .vod-table td.cta { grid-column: 5; grid-row: 1 / span 3; }
+  .vod-table td.c { grid-column: auto; margin-top: 0; width: auto; text-align: center; font-size: 12px; }
+  .vod-table td.c::before { content: attr(data-label); display: block; color: var(--sub); font-size: 11px; }
+  .vod-table td.price { grid-column: 1 / 5; margin-top: 0; }
+}
+
+/* 表のボタンは幅をそろえる */
+td.cta .btn { width: 112px; padding: 0; }
+@media (max-width: 720px) { td.cta .btn { width: 104px; } }

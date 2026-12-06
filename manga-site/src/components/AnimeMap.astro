@@ -1,0 +1,39 @@
+---
+import { volumesForArc, lastAnimatedChapter } from '../lib/anime';
+interface Props { anime: any; volumes: any[]; title: string; slug: string }
+const { anime, volumes, title, slug } = Astro.props;
+const last = lastAnimatedChapter(anime.arcs);
+const nextVol = volumes.find((v: any) => v.chapters.some((c: any) => c.no === last + 1));
+---
+<section class="section">
+  <h2 class="section-title">漫画の何巻がアニメの何話？</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>アニメ</th><th>話数</th><th>漫画</th><th>原作の話</th></tr></thead>
+      <tbody>
+        <tr><td class="store">劇場版 {title} 0</td><td>映画</td><td>0巻</td><td>前日譚</td></tr>
+        {anime.arcs.map((a: any) => (
+          <tr>
+            <td class="store">{a.name}</td>
+            <td>{a.episodes}</td>
+            <td><strong>{volumesForArc(a, volumes)}</strong></td>
+            <td>第{a.chapterFrom}〜{a.chapterTo}話付近</td>
+          </tr>
+        ))}
+        <tr class="row-next">
+          <td class="store">まだアニメ化されていない部分</td>
+          <td>―</td>
+          <td><strong>{nextVol ? `${nextVol.no}〜${volumes.length}巻` : '―'}</strong></td>
+          <td>第{last + 1}話〜最終話</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  {nextVol && (
+    <div class="next-box">
+      <p><strong>アニメの続きは漫画{nextVol.no}巻から。</strong>結末まで知りたい人は漫画で読むのが一番の近道です。</p>
+      <a class="btn" href={`/works/${slug}/${nextVol.no}/`}>{nextVol.no}巻のページへ</a>
+    </div>
+  )}
+  <p class="muted" style="margin-top:12px">{anime.arcNote} 出典：{anime.arcSources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
+</section>

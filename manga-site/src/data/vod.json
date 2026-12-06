@@ -1,0 +1,50 @@
+{
+ "dmmtv": {
+  "name": "DMM TV",
+  "url": "https://tv.dmm.com/vod/",
+  "price": "月額550円",
+  "trial": "14日間無料"
+ },
+ "unext": {
+  "name": "U-NEXT",
+  "url": "https://video.unext.jp/",
+  "price": "月額2,189円",
+  "trial": "無料体験あり"
+ },
+ "danime": {
+  "name": "dアニメストア",
+  "url": "https://animestore.docomo.ne.jp/animestore/",
+  "price": "月額660円",
+  "trial": "無料体験あり"
+ },
+ "netflix": {
+  "name": "Netflix",
+  "url": "https://www.netflix.com/jp/",
+  "price": null,
+  "trial": null
+ },
+ "prime": {
+  "name": "Amazonプライム・ビデオ",
+  "url": "https://www.amazon.co.jp/primevideo",
+  "price": null,
+  "trial": null
+ },
+ "hulu": {
+  "name": "Hulu",
+  "url": "https://www.hulu.jp/",
+  "price": null,
+  "trial": null
+ },
+ "abema": {
+  "name": "ABEMAプレミアム",
+  "url": "https://abema.tv/",
+  "price": null,
+  "trial": null
+ },
+ "lemino": {
+  "name": "Lemino",
+  "url": "https://lemino.docomo.ne.jp/",
+  "price": null,
+  "trial": null
+ }
+}

@@ -8,11 +8,11 @@ import jkOffers from '../data/jujutsu-kaisen.offers.json';
 // 作品を追加するときは、ここに足すだけで一覧に並ぶ
 const works = [{ work: jk, offers: jkOffers as any }];
 ---
-<Base title="マンガを正規版でお得に・安全に読む方法" description="人気マンガを無料・お得に読める正規サービスを、公式ページで確認した最新情報で紹介します。">
+<Base title="アニメとマンガを正規版でお得に・安全に楽しむ方法" description="人気作品のアニメがどこで見れるか、原作マンガを無料・お得に読める正規サービスを、確認日つきの最新情報で紹介します。">
   <div class="container">
     <section class="section hero">
-      <h1>マンガを、正規版でお得に。</h1>
-      <p>「無料で読みたい」をかなえる正規サービスの情報を、公式ページで確認してまとめています。<br />確認した日付つきなので、古い情報にまどわされません。</p>
+      <h1>アニメもマンガも、正規版でお得に。</h1>
+      <p>「どこで見れる？」「何巻がアニメの何話？」「無料で読める？」をまとめて解決。<br />確認した日付つきなので、古い情報にまどわされません。</p>
     </section>
 
     <section class="section">
@@ -26,6 +26,7 @@ const works = [{ work: jk, offers: jkOffers as any }];
               <div class="stack">
                 <h3>{work.title}</h3>
                 <p class="muted">{work.author}／全{work.totalVolumes}巻（{work.status}）</p>
+                <p>アニメ：Netflix、U-NEXT、DMM TVほかで見放題</p>
                 {free.map((o) => (
                   <p data-valid-until={o.validUntil ?? undefined}><span class="badge badge-free">無料</span> {storeName(o.store)}で{o.freeLabel}</p>
                 ))}

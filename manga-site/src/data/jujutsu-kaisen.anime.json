@@ -1,0 +1,59 @@
+{
+  "checkedAt": "2026-12-06",
+  "sourceNote": "配信状況は配信情報まとめ記事（2026年）で複数一致した内容です。第3期のNetflix配信はNetflix公式Xで確認。各サービスの公式ページで最終確認が必要です。",
+  "sources": [
+    { "name": "Netflix Japan 公式X（第3期 配信開始）", "url": "https://x.com/NetflixJP/status/2007044200655733237" },
+    { "name": "どこミル（第3期の配信先比較）", "url": "https://dokomiru.jp/jujutsu-kaisen/" },
+    { "name": "呪術廻戦0 配信比較（2026年11月更新）", "url": "https://zero-vod.jp/basics/jujutsu-kaisen-0-doko-de-mireru/" },
+    { "name": "TVアニメ「呪術廻戦」公式サイト", "url": "https://jujutsukaisen.jp/news/20241004_01.php" }
+  ],
+  "seasons": [
+    {
+      "id": "movie0",
+      "title": "劇場版 呪術廻戦 0",
+      "short": "劇場版0",
+      "episodes": "映画",
+      "manga": "0巻",
+      "availability": { "unext": "見放題", "hulu": "見放題" }
+    },
+    {
+      "id": "s1",
+      "title": "第1期",
+      "short": "1期",
+      "episodes": "全24話",
+      "manga": "1〜8巻",
+      "availability": { "dmmtv": "見放題", "unext": "見放題", "danime": "見放題", "netflix": "見放題", "prime": "見放題", "hulu": "見放題", "abema": "見放題", "lemino": "見放題" }
+    },
+    {
+      "id": "s2",
+      "title": "第2期「懐玉・玉折／渋谷事変」",
+      "short": "2期",
+      "episodes": "全23話",
+      "manga": "8〜16巻",
+      "availability": { "dmmtv": "見放題", "unext": "見放題", "danime": "見放題", "netflix": "見放題", "prime": "見放題", "hulu": "見放題", "abema": "見放題", "lemino": "見放題" }
+    },
+    {
+      "id": "s3",
+      "title": "第3期「死滅回游 前編」",
+      "short": "3期",
+      "episodes": "全12話",
+      "manga": "16〜21巻",
+      "availability": { "dmmtv": "見放題", "unext": "見放題", "danime": "見放題", "netflix": "見放題", "prime": "見放題", "hulu": "見放題", "abema": "見放題", "lemino": "見放題" }
+    }
+  ],
+  "arcs": [
+    { "season": "s1", "name": "第1期", "episodes": "第1〜24話", "chapterFrom": 1, "chapterTo": 63 },
+    { "season": "s2", "name": "第2期「懐玉・玉折」", "episodes": "通算第25〜29話（2期の第1〜5話）", "chapterFrom": 65, "chapterTo": 79 },
+    { "season": "s2", "name": "第2期「渋谷事変」", "episodes": "通算第30〜47話（2期の第6〜23話）", "chapterFrom": 80, "chapterTo": 137 },
+    { "season": "s3", "name": "第3期「死滅回游 前編」", "episodes": "通算第48〜59話（3期の第1〜12話）", "chapterFrom": 138, "chapterTo": 181 }
+  ],
+  "arcNote": "原作とアニメの区切りは、解説記事ごとに1〜3話ほどの差があります（公式発表ではありません）。",
+  "arcSources": [
+    { "name": "ABEMA TIMES（アニメは原作のどこまで？）", "url": "https://times.abema.tv/en/articles/-/10250066" },
+    { "name": "コミックラッシュ！（アニメと原作の対応表）", "url": "https://comic-rush.jp/jujutsukaisen-anime-manga-guide-comicrush/" },
+    { "name": "アニメと漫画の対応表（各話）", "url": "https://programming-cafe.com/amazon/primevideo/anime/anicomi-jujutsu-list/" }
+  ],
+  "volumeEpisodes": {
+    "1": "アニメ第1期の第1〜4話（第4話の途中から2巻の内容に入ります）"
+  }
+}
