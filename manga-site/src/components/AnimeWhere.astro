@@ -29,8 +29,7 @@ const seasons = anime.seasons;
               })}
               <td class="price">
                 {v.trial && <span class="badge badge-free">{v.trial}</span>}
-                {v.price && <span class="muted">{v.price}</span>}
-                {!v.trial && !v.price && <span class="muted">公式で確認</span>}
+                <span class="muted">{[!v.trial && v.trialNote, v.price].filter(Boolean).join('／') || '公式で確認'}</span>
               </td>
               <td class="cta"><a class={`btn ${v.trial ? 'btn-free' : 'btn-outline'}`} href={v.url} rel="sponsored nofollow noopener" target="_blank">{v.trial ? '無料で見る' : '公式ページ'}</a></td>
             </tr>

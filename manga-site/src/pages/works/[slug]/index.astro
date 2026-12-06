@@ -5,6 +5,7 @@ import FreeBox from '../../../components/FreeBox.astro';
 import OfferTable from '../../../components/OfferTable.astro';
 import AnimeWhere from '../../../components/AnimeWhere.astro';
 import AnimeMap from '../../../components/AnimeMap.astro';
+import VodCampaigns from '../../../components/VodCampaigns.astro';
 import { activeFree } from '../../../lib/offers';
 import jk from '../../../data/jujutsu-kaisen.json';
 import jkOffers from '../../../data/jujutsu-kaisen.offers.json';
@@ -39,6 +40,7 @@ const freeVols = new Set(activeFree(offers).flatMap((o: any) => o.freeVolumes));
     </section>
 
     <AnimeWhere anime={anime} title={work.title} />
+    <VodCampaigns />
     <AnimeMap anime={anime} volumes={volumes} title={work.title} slug={work.slug} />
 
     <FreeBox offers={offers} title={`漫画『${work.title}』`} />

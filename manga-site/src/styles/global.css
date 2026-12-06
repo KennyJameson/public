@@ -202,3 +202,11 @@ td.price .badge { margin-right: 8px; }
 /* 表のボタンは幅をそろえる */
 td.cta .btn { width: 112px; padding: 0; }
 @media (max-width: 720px) { td.cta .btn { width: 104px; } }
+
+/* 配信キャンペーン */
+.camp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.camp { display: flex; flex-direction: column; gap: 8px; }
+.camp-store { font-size: 13px; font-weight: 700; color: var(--accent); }
+.camp h3 { font-size: 17px; }
+.camp-detail { font-size: 14px; flex: 1; }
+.camp .btn { margin-top: 8px; width: 100%; }
