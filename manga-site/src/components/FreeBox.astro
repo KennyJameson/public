@@ -1,0 +1,28 @@
+---
+import { activeFree, storeName, untilLabel, dateLabel, type Offer } from '../lib/offers';
+interface Props { offers: Offer[]; vol?: number; title: string }
+const { offers, vol, title } = Astro.props;
+const free = activeFree(offers, vol);
+const heading = vol ? `${title} ${vol}巻を無料で読む方法` : `${title}を無料で読む方法`;
+---
+<section class="section">
+  {free.length > 0 && (
+    <div class="free-box" data-free-box>
+      <h2>{heading}</h2>
+      {free.map((o) => (
+        <div class="free-row" data-valid-until={o.validUntil ?? undefined} data-free-row>
+          <div>
+            <span class="badge badge-free">期間限定無料</span>
+            <p><strong>{storeName(o.store)}で{o.freeLabel}</strong></p>
+            {o.validUntil && <p class="muted">{untilLabel(o.validUntil)}／{dateLabel(o.checkedAt)}に公式ページで確認</p>}
+          </div>
+          <a class="btn btn-free" href={o.url} rel="sponsored nofollow noopener" target="_blank">無料で読む</a>
+        </div>
+      ))}
+    </div>
+  )}
+  <div class="empty-box" data-show-when-empty="[data-free-row]" hidden={free.length > 0}>
+    <h2 class="section-title">{heading}</h2>
+    <p>現在、{vol ? `${vol}巻を` : ''}丸ごと無料で読めるキャンペーンは確認できていません。各ストアの無料試し読みや、初回クーポンを使うとお得に読めます。</p>
+  </div>
+</section>

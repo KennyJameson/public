@@ -1,0 +1,27 @@
+---
+import { vodInfo, vodOrder, campaignSources, campaignsCheckedAt, type Campaign } from '../lib/anime';
+import { dateLabel, untilLabel } from '../lib/offers';
+const now = new Date();
+const live = (c: Campaign) => !c.validUntil || now < new Date(c.validUntil);
+const rows = vodOrder
+  .map((k) => ({ key: k, v: vodInfo[k], list: vodInfo[k].campaigns.filter(live) }))
+  .filter((r) => r.list.length > 0);
+---
+<section class="section" id="campaign">
+  <h2 class="section-title">動画配信サービスの最新キャンペーン</h2>
+  <div class="camp-grid">
+    {rows.map(({ v, list }) => list.map((c) => (
+      <div class="card camp" data-valid-until={c.validUntil ?? undefined}>
+        <p class="camp-store">{v.name}</p>
+        <h3>{c.title}</h3>
+        <p class="camp-detail">{c.detail}</p>
+        <p class="muted">{c.validUntil ? untilLabel(c.validUntil) : '終了日未定'}{c.source && <>／<a href={c.source} target="_blank" rel="noopener">出典</a></>}</p>
+        <a class={`btn ${v.trial ? 'btn-free' : 'btn-outline'}`} href={v.url} rel="sponsored nofollow noopener" target="_blank">{v.trial ? '無料体験を始める' : '公式ページを見る'}</a>
+      </div>
+    )))}
+  </div>
+  <p class="muted" style="margin-top:12px">
+    {dateLabel(campaignsCheckedAt)}時点で、各サービスの公式ページで確認したキャンペーン情報です（Amazonプライム・ビデオは公式ページ未確認）。無料体験は初めて登録する人だけが対象です。Hulu・ABEMAは現在、無料体験を実施していません。<br />
+    公式ページ：{campaignSources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+  </p>
+</section>

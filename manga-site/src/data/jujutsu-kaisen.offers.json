@@ -1,0 +1,62 @@
+[
+  {
+    "store": "mechacomic",
+    "url": "https://mechacomic.jp/books/115940",
+    "freeVolumes": [1, 2],
+    "freeLabel": "1〜2巻が無料",
+    "validUntil": "2026-12-20T00:00:00+09:00",
+    "trial": true,
+    "priceLabel": "1冊 520pt",
+    "coupon": null,
+    "checkedAt": "2026-12-06",
+    "sourceUrl": "https://mechacomic.jp/books/115940/volumes"
+  },
+  {
+    "store": "ebookjapan",
+    "url": "https://ebookjapan.yahoo.co.jp/books/464912/",
+    "freeVolumes": [],
+    "freeLabel": null,
+    "validUntil": null,
+    "trial": true,
+    "priceLabel": "1巻 572円（税込）",
+    "coupon": "初回ログインで70%OFFクーポン",
+    "checkedAt": "2026-12-06",
+    "sourceUrl": "https://ebookjapan.yahoo.co.jp/books/464912/"
+  },
+  {
+    "store": "mangaoukoku",
+    "url": "https://comic.k-manga.jp/title/109519/pv",
+    "freeVolumes": [],
+    "freeLabel": null,
+    "validUntil": null,
+    "trial": true,
+    "priceLabel": "1冊 520pt",
+    "coupon": null,
+    "checkedAt": "2026-12-06",
+    "sourceUrl": "https://comic.k-manga.jp/title/109519/pv"
+  },
+  {
+    "store": "rakutenkobo",
+    "url": "https://books.rakuten.co.jp/search?sitem=%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6&g=101",
+    "freeVolumes": [],
+    "freeLabel": null,
+    "validUntil": null,
+    "trial": false,
+    "priceLabel": "1巻 572円（税込）",
+    "coupon": null,
+    "checkedAt": "2026-12-06",
+    "sourceUrl": "https://books.rakuten.co.jp/search?sitem=%E5%91%AA%E8%A1%93%E5%BB%BB%E6%88%A6+1&g=101"
+  },
+  {
+    "store": "jumpplus",
+    "url": "https://shonenjumpplus.com/volume/4856001361007377299",
+    "freeVolumes": [],
+    "freeLabel": null,
+    "validUntil": null,
+    "trial": false,
+    "priceLabel": "有料（購入ポイントのみ）",
+    "coupon": null,
+    "checkedAt": "2026-12-06",
+    "sourceUrl": "https://shonenjumpplus.com/volume/4856001361007377299"
+  }
+]

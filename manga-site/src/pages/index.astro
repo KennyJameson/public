@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import Cover from '../components/Cover.astro';
+import { activeFree, storeName } from '../lib/offers';
+import jk from '../data/jujutsu-kaisen.json';
+import jkOffers from '../data/jujutsu-kaisen.offers.json';
+
+// 作品を追加するときは、ここに足すだけで一覧に並ぶ
+const works = [{ work: jk, offers: jkOffers as any }];
+---
+<Base title="アニメとマンガを正規版でお得に・安全に楽しむ方法" description="人気作品のアニメがどこで見れるか、原作マンガを無料・お得に読める正規サービスを、確認日つきの最新情報で紹介します。">
+  <div class="container">
+    <section class="section hero">
+      <h1>アニメもマンガも、正規版でお得に。</h1>
+      <p>「どこで見れる？」「何巻がアニメの何話？」「無料で読める？」をまとめて解決。<br />確認した日付つきなので、古い情報にまどわされません。</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">作品から探す</h2>
+      <div class="work-list">
+        {works.map(({ work, offers }) => {
+          const free = activeFree(offers);
+          return (
+            <a class="card work-card" href={`/works/${work.slug}/`}>
+              <Cover title={work.title} />
+              <div class="stack">
+                <h3>{work.title}</h3>
+                <p class="muted">{work.author}／全{work.totalVolumes}巻（{work.status}）</p>
+                <p>アニメ：Netflix、U-NEXT、DMM TVほかで見放題</p>
+                {free.map((o) => (
+                  <p data-valid-until={o.validUntil ?? undefined}><span class="badge badge-free">無料</span> {storeName(o.store)}で{o.freeLabel}</p>
+                ))}
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="section" id="safety">
+      <h2 class="section-title">安全にマンガを読むために</h2>
+      <div class="abj">
+        <div class="card">
+          <h3>海賊版サイトのリスク</h3>
+          <p>無断でマンガを公開しているサイトには、ウイルス感染や個人情報が抜き取られる危険があります。また、海賊版と知りながらダウンロードすることは法律で禁止されています。</p>
+        </div>
+        <div class="card">
+          <h3>正規版の目印「ABJマーク」</h3>
+          <p>ABJマークは、出版社などから許可を得て配信している正規版サービスであることを示す目印です。サービスを選ぶときの参考にしてください。</p>
+        </div>
+        <div class="card">
+          <h3>正規版でも無料で読める</h3>
+          <p>電子書籍ストアやマンガアプリでは、期間限定の無料公開や試し読みがよく行われています。当サイトでは最新の無料情報をまとめています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2 class="section-title">運営者情報・広告について</h2>
+      <div class="card stack">
+        <p>当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用によって運営者が報酬を受け取ることがあります。掲載順位や内容は、報酬額ではなく「無料で読める範囲」「お得さ」を基準に決めています。</p>
+        <p class="muted">運営者名・お問い合わせ先：準備中</p>
+      </div>
+    </section>
+  </div>
+</Base>

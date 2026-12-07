@@ -1,0 +1,14 @@
+---
+// 表紙のダミー（SVG）。本番は Amazon / 楽天 のアフィリエイトAPIの画像に差し替える
+interface Props { title: string; vol?: number }
+const { title, vol } = Astro.props;
+---
+<div class="cover" role="img" aria-label={`${title}${vol ? ` ${vol}巻` : ''}（表紙画像は準備中）`}>
+  <svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+    <rect width="200" height="300" fill="#2a2440" />
+    <rect x="12" y="12" width="176" height="276" fill="none" stroke="#6d62b8" stroke-width="2" />
+    <text x="100" y="120" text-anchor="middle" fill="#fff" font-size="22" font-weight="700">{title}</text>
+    {vol && <text x="100" y="180" text-anchor="middle" fill="#cfc9f5" font-size="40" font-weight="700">{vol}</text>}
+    <text x="100" y="270" text-anchor="middle" fill="#8f88c4" font-size="11">表紙画像は準備中</text>
+  </svg>
+</div>

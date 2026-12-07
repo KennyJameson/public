@@ -1,0 +1,62 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const siteName = '正規版マンガナビ（仮）';
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}｜{siteName}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <p class="pr-bar">本ページはプロモーション（広告）を含みます</p>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/">{siteName}</a>
+        <nav class="header-nav">
+          <a href="/#safety">安全に読むには</a>
+          <a href="/#about">運営者情報</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <p>当サイトは、マンガを正規のサービスで読むための情報をまとめたサイトです。掲載している価格・無料キャンペーンは、各ページに記載した確認日時点の情報です。最新の内容は必ず各サービスの公式ページでご確認ください。</p>
+        <p class="copy">© {new Date().getFullYear()} {siteName}</p>
+      </div>
+    </footer>
+    <script is:inline>
+      // 期限切れのキャンペーンは、ページを再ビルドしなくても閲覧時に自動で隠す
+      (function () {
+        var now = Date.now();
+        document.querySelectorAll('[data-valid-until]').forEach(function (el) {
+          if (now >= Date.parse(el.getAttribute('data-valid-until'))) el.remove();
+        });
+        document.querySelectorAll('[data-show-after]').forEach(function (el) {
+          if (now >= Date.parse(el.getAttribute('data-show-after'))) el.hidden = false;
+        });
+        document.querySelectorAll('[data-free-box]').forEach(function (el) {
+          if (!el.querySelector('[data-free-row]')) el.remove();
+        });
+        document.querySelectorAll('[data-show-when-empty]').forEach(function (el) {
+          var sel = el.getAttribute('data-show-when-empty');
+          if (!document.querySelector(sel)) el.hidden = false;
+        });
+      })();
+    </script>
+  </body>
+</html>
