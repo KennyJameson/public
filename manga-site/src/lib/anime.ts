@@ -8,11 +8,15 @@ export const vodInfo = vod as Record<
   string,
   { name: string; url: string; price: string | null; trial: string | null; trialNote?: string; campaigns: Campaign[] }
 >;
-export const campaignsCheckedAt = '2026-12-06';
+export const campaignsCheckedAt = '2026-12-07';
 export const campaignSources = [
-  { name: 'ショーケース プラス（VOD比較・2026年12月）', url: 'https://www.showcase-tv.com/entertainment/vod/' },
-  { name: '動画配信サービスの無料キャンペーンまとめ', url: 'https://academy-vod.com/vod-campaign/' },
-  { name: 'ABEMA無料体験は終了（2026年11月）', url: 'https://www.saku-info.net/entry/abema-free-trial' },
+  { name: 'DMM TV', url: 'https://premium.dmm.com/welcome/' },
+  { name: 'U-NEXT', url: 'https://www.video.unext.jp/lp/welcome' },
+  { name: 'dアニメストア', url: 'https://www.docomo.ne.jp/service/dmarket/anime_store/index.html' },
+  { name: 'Lemino', url: 'https://www.docomo.ne.jp/service/lemino/index.html' },
+  { name: 'ドコモ×Netflixキャンペーン', url: 'https://www.docomo.ne.jp/binary/pdf/info/news_release/topics_261130_s1.pdf' },
+  { name: 'Hulu', url: 'https://www.hulu.jp/' },
+  { name: 'ABEMAプレミアム', url: 'https://abema.tv/about/premium' },
 ];
 
 /** 無料体験があるサービスを先頭にした表示順 */

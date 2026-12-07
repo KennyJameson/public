@@ -21,7 +21,7 @@ const rows = vodOrder
     )))}
   </div>
   <p class="muted" style="margin-top:12px">
-    {dateLabel(campaignsCheckedAt)}時点で、各種まとめ記事で確認したキャンペーン情報です（公式ページでの最終確認前）。無料体験は初めて登録する人だけが対象です。Hulu・ABEMAは現在、無料体験を実施していません。<br />
-    参考：{campaignSources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+    {dateLabel(campaignsCheckedAt)}時点で、各サービスの公式ページで確認したキャンペーン情報です（Amazonプライム・ビデオは公式ページ未確認）。無料体験は初めて登録する人だけが対象です。Hulu・ABEMAは現在、無料体験を実施していません。<br />
+    公式ページ：{campaignSources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
   </p>
 </section>
