@@ -1,0 +1,99 @@
+---
+import Base from '../../layouts/Base.astro';
+import VodCampaigns from '../../components/VodCampaigns.astro';
+import { catalog, availability, manga, isIndexable, type CatalogWork } from '../../lib/catalog';
+import { vodInfo, vodOrder } from '../../lib/anime';
+import { dateLabel } from '../../lib/offers';
+
+export function getStaticPaths() {
+  return catalog.map((w) => ({ params: { slug: w.slug }, props: { work: w } }));
+}
+const { work } = Astro.props as { work: CatalogWork };
+const av = availability[work.id];
+const originals = work.basedOn.map((b) => ({ ...b, info: manga[b.id] }));
+const startLabel = work.start ? `${Number(work.start.slice(0, 4))}年${Number(work.start.slice(5, 7))}月` : null;
+const facts = [
+  ['種類', work.type],
+  ['開始', startLabel],
+  ['話数', work.episodes ? `全${work.episodes}話` : null],
+  ['制作', work.studios.join('、') || null],
+  ['原作', work.basedOn.map((b) => b.title).join('、') || null],
+].filter(([, v]) => v);
+---
+<Base
+  title={`アニメ『${work.title}』はどこで見れる？配信サービスまとめ`}
+  description={`アニメ『${work.title}』を見放題で配信しているサービスと無料体験の情報。${work.basedOn.length ? '原作漫画の最新刊情報もまとめています。' : ''}`}
+  noindex={!isIndexable(work)}
+>
+  <div class="container">
+    <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/anime/">アニメ一覧</a> ＞ {work.title}</p>
+
+    <section class="section card">
+      {work.kana && <p class="muted">{work.kana}</p>}
+      <h1>{work.title}</h1>
+      <dl class="facts" style="margin-top:12px">
+        {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+      </dl>
+      {work.officialSite && <p style="margin-top:8px"><a href={work.officialSite} target="_blank" rel="noopener">公式サイト</a></p>}
+    </section>
+
+    <section class="section" id="anime">
+      <h2 class="section-title">アニメ『{work.title}』はどこで見れる？</h2>
+      {av ? (
+        <>
+          <div class="table-wrap vod-table">
+            <table>
+              <thead><tr><th>配信サービス</th><th class="c">配信</th><th>料金・無料体験</th><th></th></tr></thead>
+              <tbody>
+                {vodOrder.filter((k) => av.services[k]).map((k) => {
+                  const v = vodInfo[k];
+                  return (
+                    <tr>
+                      <td class="store">{v.name}</td>
+                      <td class="c"><span class="mark-ok">{av.services[k]}</span></td>
+                      <td class="price">{v.trial && <span class="badge badge-free">{v.trial}</span>}<span class="muted">{[!v.trial && v.trialNote, v.price].filter(Boolean).join('／')}</span></td>
+                      <td class="cta"><a class={`btn ${v.trial ? 'btn-free' : 'btn-outline'}`} href={v.url} rel="sponsored nofollow noopener" target="_blank">{v.trial ? '無料で見る' : '公式ページ'}</a></td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+          <p class="muted" style="margin-top:12px">{dateLabel(av.checkedAt)}に公式ページで確認。{av.note}<br />
+            出典：{av.sources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
+        </>
+      ) : (
+        <div class="card"><p>配信状況は現在確認中です。確認でき次第、このページに掲載します。最新の配信状況は各サービスの公式ページでご確認ください。</p></div>
+      )}
+    </section>
+
+    <VodCampaigns />
+
+    {originals.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">原作漫画</h2>
+        <div class="stack">
+          {originals.map((o) => (
+            <div class="card stack">
+              <h3>{o.title}</h3>
+              {o.info?.latest ? (
+                <>
+                  <p>最新刊：{o.info.latest.title}（{o.info.latest.salesDate}発売／{o.info.latest.publisher}）</p>
+                  <p class="muted">U-NEXTの無料体験でもらえるポイントは電子書籍の購入にも使えます（対象作品・条件は公式ページでご確認ください）。</p>
+                  <a class="btn btn-outline" href={o.info.latest.url} rel="sponsored nofollow noopener" target="_blank">楽天ブックスで見る</a>
+                  <p class="muted">{dateLabel(o.info.checkedAt)}時点の楽天ブックスの情報</p>
+                </>
+              ) : (
+                <p class="muted">最新刊の情報は準備中です。</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section">
+      <p class="note">作品情報の出典：<a href={`https://www.wikidata.org/wiki/${work.id}`} target="_blank" rel="noopener">Wikidata</a>（CC0）</p>
+    </section>
+  </div>
+</Base>

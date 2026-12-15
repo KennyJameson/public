@@ -1,0 +1,18 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { catalog, years, yearOf, isIndexable } from '../../../lib/catalog';
+export function getStaticPaths() {
+  return years.map((y) => ({ params: { year: String(y) }, props: { year: y } }));
+}
+const { year } = Astro.props as { year: number };
+const list = catalog.filter((w) => yearOf(w) === year);
+---
+<Base title={`${year}年のアニメ一覧｜どこで見れるかまとめ`} description={`${year}年に放送・配信が始まったアニメ${list.length}作品の一覧です。`} noindex={!list.some(isIndexable)}>
+  <div class="container">
+    <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href="/anime/">アニメ一覧</a> ＞ {year}年</p>
+    <h1>{year}年のアニメ（{list.length}作品）</h1>
+    <ul class="section">
+      {list.map((w) => <li><a href={`/anime/${w.slug}/`}>{w.title}</a><span class="muted">（{w.type}）</span></li>)}
+    </ul>
+  </div>
+</Base>
