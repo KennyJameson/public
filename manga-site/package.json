@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "fetch": "node scripts/fetch-anime.mjs && node scripts/fetch-manga-works.mjs && node scripts/fetch-manga.mjs && node scripts/build-franchises.mjs",
+    "fetch": "node scripts/fetch-anime.mjs && node scripts/fetch-manga-works.mjs && node scripts/fetch-manga.mjs && node scripts/build-franchises.mjs && node scripts/build-intro-queue.mjs",
     "build:cf": "npm run fetch && astro build",
     "queue": "node scripts/build-review-queue.mjs"
   },

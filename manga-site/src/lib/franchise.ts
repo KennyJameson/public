@@ -1,5 +1,6 @@
 import franchiseData from '../data/catalog/franchises.json';
 import mangaWorksData from '../data/catalog/manga-works.json';
+import introData from '../data/intros.json';
 import { catalog, availability, manga, type CatalogWork, type MangaInfo } from './catalog';
 import { vodInfo } from './anime';
 import jk from '../data/jujutsu-kaisen.json';
@@ -48,6 +49,11 @@ export const richData: Record<string, { work: any; offers: any[]; volumes: any[]
 };
 export const richOf = (f: Franchise) => richData[f.slug]?.work ?? null;
 
+/** 紹介文（オリジナル文章、定期実行で追加） */
+export type Intro = { text: string; sources: { name: string; url: string }[]; updatedAt: string };
+const intros = (introData as { works: Record<string, Intro> }).works ?? {};
+export const introOf = (f: Franchise): Intro | null => intros[f.key] ?? null;
+
 export const animeOf = (f: Franchise) => f.anime.map((id) => byId.get(id)).filter((w): w is CatalogWork => !!w);
 export const kanaOf = (f: Franchise) =>
   richOf(f)?.titleKana ?? animeOf(f).find((w) => w.kana)?.kana ?? mangaWorkOf(f)?.kana ?? null;
@@ -83,7 +89,7 @@ export const hasTrial = (f: Franchise) =>
 /** 検索エンジンに出すか（確認済みの情報があるページだけ） */
 // 漫画だけの作品は、楽天で最新刊が確認できたら出す
 export const indexableParent = (f: Franchise) =>
-  !!richOf(f) || verifiedAnime(f).length > 0 || (!!f.mangaOnly && !!mangaOf(f));
+  !!richOf(f) || !!introOf(f) || verifiedAnime(f).length > 0 || (!!f.mangaOnly && !!mangaOf(f));
 export const indexableAnime = (f: Franchise) => !!richOf(f) || verifiedAnime(f).length > 0;
 export const indexableManga = (f: Franchise) => !!richOf(f);
 

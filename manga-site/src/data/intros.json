@@ -1,0 +1,4 @@
+{
+ "_note": "作品の紹介文（オリジナル文章）。キーは franchises.json の key（WikidataのID）。text は段落ごとに改行2つで区切る。定期実行のClaudeが毎日追加する。",
+ "works": {}
+}
