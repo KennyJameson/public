@@ -8,7 +8,9 @@ const anime = JSON.parse(await readFile('src/data/catalog/anime.json', 'utf8')).
 const overrides = JSON.parse(await readFile('src/data/slug-overrides.json', 'utf8')).slugs;
 const mangaWorks = JSON.parse(await readFile('src/data/catalog/manga-works.json', 'utf8').catch(() => '{"works":[]}')).works;
 const prev = await loadState('franchises.json', { groups: [] });
-const prevSlug = new Map(prev.groups.map((g) => [g.key, g.slug]));
+// slugの決め方を変えたら SLUG_VERSION を上げる（前回のslugを引き継がずに作り直す）
+const SLUG_VERSION = 2;
+const prevSlug = new Map(prev.slugVersion === SLUG_VERSION ? prev.groups.map((g) => [g.key, g.slug]) : []);
 
 // サイト内で使っているパスとぶつかるslugは使わない
 const RESERVED = new Set(['anime', 'manga', 'about', 'privacy', 'data', 'works', 'year', 'sitemap', 'robots', 'favicon', 'search', 'og']);
@@ -70,6 +72,20 @@ for (const m of mangaWorks) {
   mangaOnly++;
 }
 
+// 2.8) 原作の名前がどのアニメの題名にも出てこない（紅の豚←飛行艇時代、ハウルの動く城←魔法使いハウルと火の悪魔など）
+//      なら、ページの名前は一番人気のアニメの題名にする
+const tn = (t) => (t ?? '').normalize('NFKC').replace(/[\s　・!！?？「」『』]/g, '');
+const topAnime = (g) => g.anime.map((id) => byId.get(id)).filter(Boolean).sort((a, b) => (b.links ?? 0) - (a.links ?? 0))[0];
+for (const g of groups.values()) {
+  if (g.mangaOnly || !g.anime.length) continue;
+  const top = topAnime(g);
+  g.originalInTitles = g.anime.some((id) => tn(byId.get(id)?.title).includes(tn(g.title)));
+  if (!g.originalInTitles && top) {
+    g.title = top.title;
+    g.en = top.en ?? g.en;
+  }
+}
+
 // 3) slug を決める（固定指定 → 前回 → 英語名 → ID）
 const slugify = (s) =>
   (s ?? '')
@@ -77,6 +93,7 @@ const slugify = (s) =>
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/&/g, ' and ')
+    .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 60)
@@ -87,7 +104,13 @@ for (const g of ordered) {
   // 前回がIDのままのslugなら、英語名が取れたときに英字のslugへ切り替える
   const before = prevSlug.get(g.key);
   const idLike = (x) => !x || /^q\d+/.test(x);
-  const candidates = [overrides[g.key], idLike(before) ? null : before, slugify(g.en), before].filter((s) => s && !RESERVED.has(s) && !/^\d+$/.test(s));
+  // 英語名の候補: アニメの英語名（全部）＋原作の英語名（原作名がアニメの題名に出てくるときだけ）。一番短いものを使う
+  //   例: ポケモン → Pokémon（ゲームシリーズ名より短い）、風立ちぬ → The Wind Rises（小説の英訳名より短い）
+  const ens = [...g.anime.map((id) => byId.get(id)?.en), g.originalInTitles !== false ? g.en : null, g.mangaOnly ? g.en : null]
+    .map(slugify)
+    .filter((x) => x && x.length >= 3)
+    .sort((a, b) => a.length - b.length);
+  const candidates = [overrides[g.key], idLike(before) ? null : before, ...ens, before].filter((s) => s && !RESERVED.has(s) && !/^\d+$/.test(s));
   let slug = candidates.find((s) => !used.has(s));
   if (!slug) slug = candidates[0] ? `${candidates[0]}-${g.key.toLowerCase()}` : g.key.toLowerCase();
   used.add(slug);
@@ -104,5 +127,6 @@ const list = [...groups.values()].sort(
   (a, b) => (a.mangaOnly ? 1 : 0) - (b.mangaOnly ? 1 : 0) || latest(b).localeCompare(latest(a)) || a.key.localeCompare(b.key),
 );
 
-await saveState('franchises.json', { builtAt: new Date().toISOString(), groups: list });
+for (const g of list) delete g.originalInTitles;
+await saveState('franchises.json', { builtAt: new Date().toISOString(), slugVersion: SLUG_VERSION, groups: list });
 console.log(`作品まとめ ${list.length}件（アニメ ${anime.length}件、漫画だけ ${mangaOnly}件）`);
