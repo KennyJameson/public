@@ -3,16 +3,16 @@
 import data from '../data/x-posts.json';
 interface Props { id?: string; ids?: string[]; title: string; max?: number }
 const { id, ids = [], title, max = 6 } = Astro.props;
-const posts = [id, ...ids]
-  .filter(Boolean)
-  .flatMap((k) => ((data as any).works[k as string] ?? []) as { url: string }[])
-  .slice(0, max);
+// 作品キーとアニメIDが同じ場合があるので、キーもURLも重複を除く
+const keys = [...new Set([id, ...ids].filter(Boolean))];
+const posts = keys
+  .flatMap((k) => ((data as any).works[k as string] ?? []) as { url: string }[]);
 // 公式の埋め込みコードと同じ形（twitter.com/…/status/ID）にそろえる
 const toEmbed = (u: string) => {
   const m = u.match(/(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/);
   return m ? `https://twitter.com/${m[1]}/status/${m[2]}` : null;
 };
-const urls = posts.map((p) => toEmbed(p.url)).filter(Boolean) as string[];
+const urls = [...new Set(posts.map((p) => toEmbed(p.url)).filter(Boolean) as string[])].slice(0, max);
 ---
 {urls.length > 0 && (
   <section class="section" id="voices">
