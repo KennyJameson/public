@@ -39,6 +39,9 @@ const mangaCount = mangaFranchises.length;
 const recentYears = years.slice(0, 8);
 const kanaCount = (k: string) => mangaFranchises.filter((f) => rowOf(f) === k).length;
 const kanaLinks = kanaRows.filter((r) => r.chars && kanaCount(r.key));
+// 「安全に楽しむ」の説明画像。public/images/safety/piracy.webp を置くと、海賊版のタイルに自動で表示される
+const safetyImages = Object.keys(import.meta.glob('/public/images/safety/*.webp')).map((p) => p.replace('/public', ''));
+const piracyImage = safetyImages.find((p) => p.endsWith('/piracy.webp'));
 ---
 <Base
   ogType="website"
@@ -131,14 +134,19 @@ const kanaLinks = kanaRows.filter((r) => r.chars && kanaCount(r.key));
       <h2 class="ttl">安全に楽しむために</h2>
       <div class="tiles">
         <div class="tile">
-          <div class="ph"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#303841" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg></div>
+          {piracyImage ? (
+            <div class="ph ph-img"><img src={piracyImage} alt="海賊版サイトは使わない" loading="lazy" /></div>
+          ) : (
+            <div class="ph"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#303841" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg></div>
+          )}
           <h3>海賊版サイトは使わない</h3>
           <p>無断で公開しているサイトには、ウイルス感染や個人情報が抜き取られる危険があります。</p>
         </div>
         <div class="tile">
-          <div class="ph"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#303841" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="14" /><path d="M8 10h8M8 14h5" /></svg></div>
+          <div class="ph ph-mark"><img src="/images/safety/abj-mark.webp" width="400" height="90" alt="ABJマークの見本（ABJ = Authorized Books of Japan）" loading="lazy" /></div>
           <h3>正規版の目印「ABJマーク」</h3>
-          <p>出版社などから許可を得て配信しているサービスの目印です。</p>
+          <p>出版社などから許可を得て配信している電子書店・配信サービスに付いている目印です。</p>
+          <p class="mark-note">画像はマークの見本です。当サイトは配信サービスではなく、ABJマークの使用許諾を受けたサービスではありません。<a href="https://aebs.or.jp/ABJ_mark.html" target="_blank" rel="noopener">ABJマークについて（公式）</a></p>
         </div>
       </div>
       <p class="box-note">当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用で運営者が報酬を受け取ることがあります。掲載順は報酬額ではなく、無料で見られる範囲とお得さで決めています。運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
