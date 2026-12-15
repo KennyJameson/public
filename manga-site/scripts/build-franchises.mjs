@@ -6,6 +6,7 @@ import { loadState, saveState } from './persist.mjs';
 
 const anime = JSON.parse(await readFile('src/data/catalog/anime.json', 'utf8')).works;
 const overrides = JSON.parse(await readFile('src/data/slug-overrides.json', 'utf8')).slugs;
+const mangaWorks = JSON.parse(await readFile('src/data/catalog/manga-works.json', 'utf8').catch(() => '{"works":[]}')).works;
 const prev = await loadState('franchises.json', { groups: [] });
 const prevSlug = new Map(prev.groups.map((g) => [g.key, g.slug]));
 
@@ -59,6 +60,16 @@ for (const g of [...groups.values()]) {
   if (h) merge(h, g);
 }
 
+// 2.5) アニメ化されていない漫画（manga-works.json）も1作品1まとめで加える。アニメのまとめと重なるものは除く
+const animeOriginal = new Set([...groups.values()].flatMap((g) => [g.key, ...g.originals.map((o) => o.id)]));
+const animeTitle = new Set([...groups.values()].map((g) => g.title));
+let mangaOnly = 0;
+for (const m of mangaWorks) {
+  if (animeOriginal.has(m.id) || animeTitle.has(m.title) || groups.has(m.id)) continue;
+  groups.set(m.id, { key: m.id, title: m.title, en: m.en ?? null, originals: [{ id: m.id, title: m.title }], anime: [], mangaOnly: true });
+  mangaOnly++;
+}
+
 // 3) slug を決める（固定指定 → 前回 → 英語名 → ID）
 const slugify = (s) =>
   (s ?? '')
@@ -87,9 +98,11 @@ for (const g of ordered) {
 const start = (id) => byId.get(id)?.start ?? '9999';
 for (const g of groups.values()) g.anime.sort((a, b) => start(a).localeCompare(start(b)));
 
-// 新しいアニメがある作品を先に
+// 新しいアニメがある作品を先に（漫画だけの作品は最後）
 const latest = (g) => g.anime.map(start).filter((s) => s !== '9999').sort().pop() ?? '';
-const list = [...groups.values()].sort((a, b) => latest(b).localeCompare(latest(a)) || a.key.localeCompare(b.key));
+const list = [...groups.values()].sort(
+  (a, b) => (a.mangaOnly ? 1 : 0) - (b.mangaOnly ? 1 : 0) || latest(b).localeCompare(latest(a)) || a.key.localeCompare(b.key),
+);
 
 await saveState('franchises.json', { builtAt: new Date().toISOString(), groups: list });
-console.log(`作品まとめ ${list.length}件（アニメ ${anime.length}件）`);
+console.log(`作品まとめ ${list.length}件（アニメ ${anime.length}件、漫画だけ ${mangaOnly}件）`);

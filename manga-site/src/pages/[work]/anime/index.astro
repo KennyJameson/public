@@ -10,11 +10,11 @@ import { availability } from '../../../lib/catalog';
 import { vodInfo, vodOrder } from '../../../lib/anime';
 import { dateLabel } from '../../../lib/offers';
 import {
-  franchises, animeOf, kanaOf, richData, hasMangaPage, hasTrial, indexableAnime, startLabel, type Franchise,
+  animeFranchises, animeOf, kanaOf, richData, hasMangaPage, hasTrial, indexableAnime, startLabel, type Franchise,
 } from '../../../lib/franchise';
 
 export function getStaticPaths() {
-  return franchises.map((f) => ({ params: { work: f.slug }, props: { f } }));
+  return animeFranchises.map((f) => ({ params: { work: f.slug }, props: { f } }));
 }
 const { f } = Astro.props as { f: Franchise };
 const T = f.title;

@@ -1,14 +1,16 @@
 // 検索エンジンに出すページだけを並べたサイトマップ（noindexのページは入れない）
 import type { APIRoute } from 'astro';
 import { catalog, isIndexable, years, yearOf } from '../lib/catalog';
-import { franchises, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData } from '../lib/franchise';
+import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData } from '../lib/franchise';
 
 export const GET: APIRoute = ({ site }) => {
   const paths = ['/', '/anime/', '/about/', '/privacy/'];
   for (const y of years) if (catalog.some((w) => yearOf(w) === y && isIndexable(w))) paths.push(`/anime/year/${y}/`);
+  paths.push('/manga/');
+  for (const r of kanaRows) if (mangaFranchises.some((f) => rowOf(f) === r.key)) paths.push(`/manga/list/${r.key}/`);
   for (const f of franchises) {
     if (indexableParent(f)) paths.push(`/${f.slug}/`);
-    if (indexableAnime(f)) paths.push(`/${f.slug}/anime/`);
+    if (!f.mangaOnly && indexableAnime(f)) paths.push(`/${f.slug}/anime/`);
     if (hasMangaPage(f) && indexableManga(f)) paths.push(`/${f.slug}/manga/`);
     const rich = richData[f.slug];
     if (rich) for (const v of rich.volumes) if ((rich.work.volumeEditorial as any)?.[String(v.no)]) paths.push(`/${f.slug}/manga/${v.no}/`);

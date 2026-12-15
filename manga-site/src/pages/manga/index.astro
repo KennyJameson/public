@@ -1,0 +1,43 @@
+---
+// 漫画の一覧（トップ）：最新刊・人気の作品・五十音から探す
+import Base from '../../layouts/Base.astro';
+import { mangaFranchises, mangaHref, mangaOf, mangaWorkOf, kanaRows, rowOf } from '../../lib/franchise';
+
+const withLatest = mangaFranchises
+  .map((f) => ({ f, m: mangaOf(f) }))
+  .filter((x) => x.m?.latest)
+  .sort((a, b) => (b.m!.latest!.salesDate ?? '').localeCompare(a.m!.latest!.salesDate ?? ''))
+  .slice(0, 30);
+const popular = mangaFranchises
+  .filter((f) => f.mangaOnly)
+  .sort((a, b) => (mangaWorkOf(b)?.links ?? 0) - (mangaWorkOf(a)?.links ?? 0))
+  .slice(0, 50);
+const count = (k: string) => mangaFranchises.filter((f) => rowOf(f) === k).length;
+---
+<Base title="漫画作品一覧｜最新刊・五十音から探す" description={`漫画${mangaFranchises.length.toLocaleString()}作品を五十音順に一覧にしました。最新刊の情報と、正規版で読む方法を確認できます。`} breadcrumbs={[{ name: '漫画一覧' }]} ogType="website">
+  <div class="container">
+    <h1>漫画作品一覧</h1>
+    <p class="muted">{mangaFranchises.length.toLocaleString()}作品</p>
+
+    <section class="section">
+      <h2 class="section-title">五十音から探す</h2>
+      <ul class="kana-nav">
+        {kanaRows.filter((r) => count(r.key)).map((r) => <li><a href={`/manga/list/${r.key}/`}>{r.label}<small>{count(r.key)}</small></a></li>)}
+      </ul>
+    </section>
+
+    {withLatest.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">最新刊が出た漫画</h2>
+        <ul>{withLatest.map(({ f, m }) => <li><a href={mangaHref(f)}>{f.title}</a><span class="muted">（{m!.latest!.salesDate}）</span></li>)}</ul>
+      </section>
+    )}
+
+    {popular.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">まだアニメ化されていない人気漫画</h2>
+        <ul>{popular.map((f) => <li><a href={mangaHref(f)}>{f.title}</a>{mangaWorkOf(f)?.authors[0] && <span class="muted">（{mangaWorkOf(f)!.authors[0]}）</span>}</li>)}</ul>
+      </section>
+    )}
+  </div>
+</Base>
