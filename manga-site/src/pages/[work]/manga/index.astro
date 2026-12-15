@@ -4,6 +4,7 @@ import Base from '../../../layouts/Base.astro';
 import Toc from '../../../components/Toc.astro';
 import Cover from '../../../components/Cover.astro';
 import FreeBox from '../../../components/FreeBox.astro';
+import RawNotice from '../../../components/RawNotice.astro';
 import OfferTable from '../../../components/OfferTable.astro';
 import { activeFree, dateLabel } from '../../../lib/offers';
 import {
@@ -136,6 +137,8 @@ const toc = [
         <a class="btn" href={`/${f.slug}/anime/`}>アニメ『{T}』はどこで見れる？</a>
       </div>
     </section>
+
+    <RawNotice title={T} />
 
     <section class="section">
       <p class="note">出典：{rich ? work.factSources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)) : '楽天ブックス'}</p>

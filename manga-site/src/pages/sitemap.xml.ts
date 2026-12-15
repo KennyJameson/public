@@ -4,7 +4,7 @@ import { catalog, isIndexable, years, yearOf } from '../lib/catalog';
 import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData } from '../lib/franchise';
 
 export const GET: APIRoute = ({ site }) => {
-  const paths = ['/', '/anime/', '/about/', '/privacy/'];
+  const paths = ['/', '/anime/', '/about/', '/privacy/', '/kaizokuban/'];
   for (const y of years) if (catalog.some((w) => yearOf(w) === y && isIndexable(w))) paths.push(`/anime/year/${y}/`);
   paths.push('/manga/');
   for (const r of kanaRows) if (mangaFranchises.some((f) => rowOf(f) === r.key)) paths.push(`/manga/list/${r.key}/`);

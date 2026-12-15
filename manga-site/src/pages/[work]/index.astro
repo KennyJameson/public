@@ -1,6 +1,7 @@
 ---
 // 作品の親ページ：/<slug>/ → アニメ /<slug>/anime/ ・漫画 /<slug>/manga/
 import Base from '../../layouts/Base.astro';
+import RawNotice from '../../components/RawNotice.astro';
 import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
 import { availability } from '../../lib/catalog';
@@ -134,6 +135,8 @@ const toc = mw ? [
     )}
 
     <XPosts ids={mw ? [f.key] : [f.key, ...f.anime]} title={T} max={3} />
+
+    <RawNotice title={T} />
 
     <section class="section" id="source">
       <h2 class="section-title">情報の出典</h2>
