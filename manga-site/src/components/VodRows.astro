@@ -1,0 +1,83 @@
+---
+// 配信サービスの行（サービス｜配信状況｜無料期間＋ボタン）。シリーズが複数あるときはタブで切り替える
+import { vodInfo, vodOrder } from '../lib/anime';
+interface Props {
+  /** シリーズ（期・映画など）ごとの配信状況。status は vod.json のキー → 「見放題」など */
+  groups: { label: string; status: Record<string, string | undefined> }[];
+  /** 確認できていないサービスも行として出すか */
+  showUnknown?: boolean;
+}
+const { groups, showUnknown = true } = Astro.props;
+type Level = 3 | 2 | 1 | 0; // 3=見放題 2=一部見放題 1=レンタルなど 0=確認できず
+const levelOf = (ss: (string | undefined)[]): { level: Level; label: string } => {
+  const subs = ss.filter((s) => s && s.includes('見放題')).length;
+  if (subs === ss.length && subs > 0) return { level: 3, label: ss.find((s) => s!.includes('独占')) ? '独占見放題' : '見放題' };
+  if (subs > 0) return { level: 2, label: '一部見放題' };
+  const other = ss.find(Boolean);
+  if (other) return { level: 1, label: other };
+  return { level: 0, label: '要確認' };
+};
+const tabs = [
+  ...(groups.length > 1 ? [{ label: '全シリーズ', idx: groups.map((_, i) => i) }] : []),
+  ...groups.map((g, i) => ({ label: g.label, idx: [i] })),
+];
+const rowsFor = (idx: number[]) =>
+  vodOrder
+    .map((k) => ({ k, v: vodInfo[k], ...levelOf(idx.map((i) => groups[i].status[k])) }))
+    .filter((r) => showUnknown || r.level > 0)
+    .sort((a, b) => b.level - a.level || Number(!!b.v.trial) - Number(!!a.v.trial));
+const uid = `vod${Math.random().toString(36).slice(2, 8)}`;
+---
+<div class="vod-block" data-vod-block>
+  {tabs.length > 1 && (
+    <div class="vod-tabs" role="tablist" aria-label="シリーズを選ぶ">
+      {tabs.map((t, i) => (
+        <button type="button" role="tab" id={`${uid}-t${i}`} aria-controls={`${uid}-p${i}`} aria-selected={i === 0 ? 'true' : 'false'}>{t.label}</button>
+      ))}
+    </div>
+  )}
+  {tabs.map((t, i) => {
+    const rows = rowsFor(t.idx);
+    const topKey = rows.find((r) => r.level >= 2 && r.v.trial)?.k;
+    return (
+      <div class="vod-rows" role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${uid}-p${i}`} aria-labelledby={tabs.length > 1 ? `${uid}-t${i}` : undefined} hidden={i > 0}>
+        {rows.map((r) => (
+          <div class={`vod-row${r.k === topKey ? ' is-top' : ''}`}>
+            <div>
+              {r.k === topKey && <span class="tag tag-ink">おすすめ</span>}
+              <p class="name">{r.v.name}</p>
+            </div>
+            <div>
+              {r.level === 3 && <svg class="mark" viewBox="0 0 28 28" fill="none" stroke="#ff5722" stroke-width="2.5" aria-hidden="true"><circle cx="14" cy="14" r="11" /><circle cx="14" cy="14" r="5.5" /></svg>}
+              {r.level === 2 && <svg class="mark" viewBox="0 0 28 28" fill="none" stroke="#ff5722" stroke-width="2.5" aria-hidden="true"><circle cx="14" cy="14" r="11" /></svg>}
+              {r.level === 1 && <svg class="mark" viewBox="0 0 28 28" fill="none" stroke="#303841" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="M14 4 25 23H3Z" /></svg>}
+              {r.level === 0 && <svg class="mark" viewBox="0 0 28 28" fill="none" stroke="#a3a8ad" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M7 14h14" /></svg>}
+              <p class={`status${r.level === 0 ? ' is-none' : ''}`}>{r.label}</p>
+            </div>
+            <div>
+              <p class="trial">{r.v.trial ?? r.v.trialNote ?? '公式で確認'}</p>
+              {r.v.price && <p class="price">{r.v.price}</p>}
+              <a class={`btn ${r.v.trial && r.level >= 2 ? 'btn-free' : 'btn-outline'}`} href={r.v.url} rel="sponsored nofollow noopener" target="_blank">{r.v.trial && r.level >= 2 ? '無料で見る' : '公式ページ'}</a>
+            </div>
+          </div>
+        ))}
+      </div>
+    );
+  })}
+</div>
+<script is:inline>
+  // タブの切り替え（同じページに複数あっても動くよう、ブロックごとに処理する）
+  document.querySelectorAll('[data-vod-block]').forEach(function (b) {
+    if (b.dataset.ready) return; b.dataset.ready = '1';
+    var tabs = b.querySelectorAll('[role="tab"]');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) {
+          var on = x === t;
+          x.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+        });
+      });
+    });
+  });
+</script>
