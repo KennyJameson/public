@@ -16,8 +16,13 @@ const uniq = <T,>(a: T[]) => [...new Set(a.filter(Boolean))] as T[];
 const origOf = (f: Franchise) => [...f.originals.map((o) => extra.originals[o.id]), extra.originals[f.key]].filter(Boolean) as OrigExtra[];
 
 // ジャンル名のゆれを少しそろえる
-const normGenre = (g: string) => g.replace(/(漫画|アニメ|作品)$/, '').replace(/^(青年|少年|少女|女性)漫画$/, '$1').trim();
-const IGNORE_GENRE = new Set(['アニメ', '漫画', 'テレビアニメ', '日本のアニメ', 'アニメ映画', '']);
+const normGenre = (g: string) =>
+  g
+    .replace(/(アニメ|漫画)?および(アニメ|漫画)$/, '')
+    .replace(/^(青年|少年|少女|女性)漫画$/, '$1')
+    .replace(/(漫画|アニメ|作品|映画)$/, '')
+    .trim();
+const IGNORE_GENRE = new Set(['アニメ', '漫画', 'テレビアニメ', 'テレビ', '日本の', '長編', '短編', '日本のアニメ', 'アニメ映画', '']);
 
 export const genresOf = (f: Franchise): string[] =>
   uniq([
