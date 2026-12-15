@@ -183,7 +183,7 @@ export const awardsOf = (f: Franchise): Award[] => {
       const k = `${award}|${year}|${detail}`;
       if (seen.has(k)) continue;
       seen.add(k);
-      out.push({ award, url: aw.awards?.[award]?.url ?? '', year, detail });
+      out.push({ award, url: aw.awards?.[award]?.url ?? '', year, detail: /^(受賞作?|受賞者)$/.test(detail) ? '' : detail });
     }
   }
   return out.sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.award.localeCompare(b.award, 'ja'));
