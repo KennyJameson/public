@@ -1,5 +1,5 @@
 // Wikidata（構造化データはCC0）からアニメ作品の一覧を取得して
-// src/data/catalog/anime.json に保存する。GitHub Actionsで毎日実行する想定。
+// src/data/catalog/anime.json に保存する。Cloudflare Pagesのビルド時に毎回実行する。
 import { loadState, saveState } from './persist.mjs';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
@@ -14,15 +14,17 @@ const TYPES = {
 };
 
 const query = (qid) => `
-SELECT ?item ?ja ?kana ?start ?pub ?eps ?site ?based ?basedJa ?studioJa WHERE {
+SELECT ?item ?ja ?en ?kana ?start ?pub ?eps ?site ?based ?basedJa ?basedEn ?studioJa WHERE {
   ?item wdt:P31 wd:${qid} .
   ?item rdfs:label ?ja . FILTER(LANG(?ja) = "ja")
+  OPTIONAL { ?item rdfs:label ?en . FILTER(LANG(?en) = "en") }
   OPTIONAL { ?item wdt:P1814 ?kana }
   OPTIONAL { ?item wdt:P580 ?start }
   OPTIONAL { ?item wdt:P577 ?pub }
   OPTIONAL { ?item wdt:P1113 ?eps }
   OPTIONAL { ?item wdt:P856 ?site }
-  OPTIONAL { ?item wdt:P144 ?based . ?based rdfs:label ?basedJa . FILTER(LANG(?basedJa) = "ja") }
+  OPTIONAL { ?item wdt:P144 ?based . ?based rdfs:label ?basedJa . FILTER(LANG(?basedJa) = "ja")
+    OPTIONAL { ?based rdfs:label ?basedEn . FILTER(LANG(?basedEn) = "en") } }
   OPTIONAL { ?item wdt:P272 ?studio . ?studio rdfs:label ?studioJa . FILTER(LANG(?studioJa) = "ja") }
 }`;
 
@@ -60,6 +62,7 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
       id,
       slug: id.toLowerCase(),
       title: r.ja.value,
+      en: null,
       kana: null,
       type: typeLabel,
       start: null,
@@ -69,12 +72,13 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
       studios: [],
     });
     w.kana ??= r.kana?.value ?? null;
+    w.en ??= r.en?.value ?? null;
     const d = day(r.start?.value) ?? day(r.pub?.value);
     if (d && (!w.start || d < w.start)) w.start = d;
     if (r.eps) w.episodes = Number(r.eps.value);
     w.officialSite ??= r.site?.value ?? null;
     if (r.based && r.basedJa && !w.basedOn.some((b) => b.id === qidOf(r.based.value)))
-      w.basedOn.push({ id: qidOf(r.based.value), title: r.basedJa.value });
+      w.basedOn.push({ id: qidOf(r.based.value), title: r.basedJa.value, en: r.basedEn?.value ?? null });
     if (r.studioJa && !w.studios.includes(r.studioJa.value)) w.studios.push(r.studioJa.value);
   }
   console.log(`${typeLabel}: ${rows.length}行`);

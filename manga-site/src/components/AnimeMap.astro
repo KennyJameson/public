@@ -32,7 +32,7 @@ const nextVol = volumes.find((v: any) => v.chapters.some((c: any) => c.no === la
   {nextVol && (
     <div class="next-box">
       <p><strong>アニメの続きは漫画{nextVol.no}巻から。</strong>結末まで知りたい人は漫画で読むのが一番の近道です。</p>
-      <a class="btn" href={`/works/${slug}/${nextVol.no}/`}>{nextVol.no}巻のページへ</a>
+      <a class="btn" href={`/${slug}/manga/${nextVol.no}/`}>{nextVol.no}巻のページへ</a>
     </div>
   )}
   <p class="muted" style="margin-top:12px">{anime.arcNote} 出典：{anime.arcSources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>

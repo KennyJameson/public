@@ -12,7 +12,7 @@ import jkAnime from '../../../data/jujutsu-kaisen.anime.json';
 
 export function getStaticPaths() {
   return jkVols.map((v) => ({
-    params: { slug: jk.slug, vol: String(v.no) },
+    params: { work: jk.slug, vol: String(v.no) },
     props: { work: jk, offers: jkOffers, volume: v, total: jkVols.length, anime: jkAnime },
   }));
 }
@@ -25,11 +25,10 @@ const last = volume.chapters[volume.chapters.length - 1]?.no;
   title={`${work.title} ${volume.no}巻はアニメの何話？配信サービスと無料で読む方法`}
   description={`${work.title} ${volume.no}巻（第${first}話〜第${last}話）を正規版で無料・お得に読めるサービスと、この巻の見どころを紹介します。`}
   noindex={!ed}
+  breadcrumbs={[{ name: work.title, href: `/${work.slug}/` }, { name: '漫画', href: `/${work.slug}/manga/` }, { name: `${volume.no}巻` }]}
 >
   <div class="container">
-    <p class="breadcrumb"><a href="/">トップ</a> ＞ <a href={`/works/${work.slug}/`}>{work.title}</a> ＞ {volume.no}巻</p>
-
-    <section class="section card">
+    <section class="section card page-head">
       <div class="vol-head">
         <Cover title={work.title} vol={volume.no} />
         <div class="head-title">
@@ -78,8 +77,8 @@ const last = volume.chapters[volume.chapters.length - 1]?.no;
 
     <section class="section">
       <nav class="pager" aria-label="前後の巻">
-        {volume.no > 1 ? <a href={`/works/${work.slug}/${volume.no - 1}/`}>← {volume.no - 1}巻</a> : <span>―</span>}
-        {volume.no < total ? <a href={`/works/${work.slug}/${volume.no + 1}/`}>{volume.no + 1}巻 →</a> : <span>最終巻</span>}
+        {volume.no > 1 ? <a href={`/${work.slug}/manga/${volume.no - 1}/`}>← {volume.no - 1}巻</a> : <span>―</span>}
+        {volume.no < total ? <a href={`/${work.slug}/manga/${volume.no + 1}/`}>{volume.no + 1}巻 →</a> : <span>最終巻</span>}
       </nav>
     </section>
   </div>
