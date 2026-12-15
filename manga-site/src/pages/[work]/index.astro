@@ -10,7 +10,9 @@ import AuthorWorks from '../../components/AuthorWorks.astro';
 import Popularity from '../../components/Popularity.astro';
 import WatchTime from '../../components/WatchTime.astro';
 import BuyRoute from '../../components/BuyRoute.astro';
-import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf } from '../../lib/extras';
+import MangaValue from '../../components/MangaValue.astro';
+import Awards from '../../components/Awards.astro';
+import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
 import { availability } from '../../lib/catalog';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
@@ -73,7 +75,9 @@ const description = paragraphs[0]
 const extras = [
   watchTimeOf(f).total > 0 && { id: 'watchtime', label: 'アニメ全話の視聴時間' },
   buyRouteOf(f) && { id: 'buy', label: '全巻そろえるといくら？' },
+  valueOf(f) && { id: 'value', label: '1時間あたりいくら？' },
   timelineOf(f).length >= 2 && { id: 'history', label: '作品の歴史・年表' },
+  awardsOf(f).length > 0 && { id: 'awards', label: '受賞歴・ランキング' },
   pageviewsOf(f) && { id: 'popularity', label: '人気の推移' },
   authorWorksOf(f).length > 0 && { id: 'author', label: '作者の作品を年代順に' },
   similarOf(f).length > 0 && { id: 'similar', label: '次に見る・読むならこれ' },
@@ -154,7 +158,9 @@ const toc = (mw ? [
 
     <WatchTime f={f} />
     <BuyRoute f={f} />
+    <MangaValue f={f} />
     <Timeline f={f} />
+    <Awards f={f} />
     <Popularity f={f} />
     <AuthorWorks f={f} />
     <Similar f={f} />
