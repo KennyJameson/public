@@ -1,0 +1,20 @@
+---
+// 漫画の投資対効果：1時間楽しむのに必要な金額（全巻の価格 ÷ 推定読了時間）
+import { valueOf, watchTimeOf, hm, MIN_PER_VOLUME } from '../lib/extras';
+import type { Franchise } from '../lib/franchise';
+const { f } = Astro.props as { f: Franchise };
+const v = valueOf(f);
+const wt = watchTimeOf(f);
+const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`;
+---
+{v && (
+  <section class="section" id="value">
+    <h2 class="section-title">『{f.title}』は1時間あたりいくらで楽しめる？</h2>
+    <div class="card stack">
+      <p class="big-number">1時間あたり 約{yen(v.perHour)}</p>
+      <p>全{v.vol}巻を読むのに約{hm(Math.round(v.hours * 60))}（1冊{MIN_PER_VOLUME}分の目安）。全巻そろえて約{yen(v.total)}なので、1時間あたり約{yen(v.perHour)}で楽しめる計算です。</p>
+      {wt.total > 0 && <p>アニメは全部で約{hm(wt.total)}。漫画とアニメの両方で、合計約{hm(Math.round(v.hours * 60) + wt.total)}楽しめます。</p>}
+      <p class="note">計算方法：全巻の価格（楽天ブックスの最新刊の価格×巻数）÷ 読む時間（巻数×{MIN_PER_VOLUME}分）。1冊を読む時間は人や作品によって大きく変わるため、あくまで目安です。</p>
+    </div>
+  </section>
+)}

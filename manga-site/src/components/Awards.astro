@@ -1,0 +1,27 @@
+---
+// 受賞歴・ランキング（日本語版Wikipediaの各賞の記事から自動で集計）
+import { awardsOf } from '../lib/extras';
+import type { Franchise } from '../lib/franchise';
+const { f } = Astro.props as { f: Franchise };
+const list = awardsOf(f);
+const awardNames = [...new Set(list.map((a) => a.award))];
+---
+{list.length > 0 && (
+  <section class="section" id="awards">
+    <h2 class="section-title">『{f.title}』の受賞歴・ランキング</h2>
+    <div class="card stack">
+      <p>{awardNames.length}つの漫画賞・ランキングで、のべ{list.length}回選ばれています。</p>
+      <ul class="award-list">
+        {list.map((a) => (
+          <li>
+            <span class="tl-date">{a.year ? `${a.year}年` : '—'}</span>
+            <span>{a.award}{a.detail && <span class="muted">（{a.detail}）</span>}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="note">
+        日本語版Wikipediaの各賞の記事（{awardNames.map((n, i) => (<>{i > 0 && '・'}<a href={list.find((a) => a.award === n)?.url} target="_blank" rel="noopener">{n}</a></>))}）をもとに自動でまとめています。候補・ノミネートは含めていません。年は記事に書かれた回・年度の年で、抜けや表記の違いがある場合があります。
+      </p>
+    </div>
+  </section>
+)}

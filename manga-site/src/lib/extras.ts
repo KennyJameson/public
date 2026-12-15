@@ -2,6 +2,7 @@
 //   似ている作品・年表・作者の作品（年代順）・人気の推移・アニメ全話の視聴時間・全巻購入の目安
 import extraData from '../data/catalog/extra.json';
 import pvData from '../data/catalog/pageviews.json';
+import awardsData from '../data/catalog/awards.json';
 import {
   franchises, animeOf, mangaWorkOf, mangaOf, latestVolumeNo, richOf, mangaHref, type Franchise,
 } from './franchise';
@@ -169,3 +170,30 @@ export const recommendPool = (n = 600) =>
     .sort((a, b) => b.pop - a.pop)
     .slice(0, n)
     .map((x) => ({ t: x.f.title, h: hrefOf(x.f), g: x.genres, a: x.f.anime.length > 0, m: !!x.f.mangaOnly || x.f.originals.length > 0 }));
+
+// ---- 受賞歴・ランキング（日本語版Wikipediaの各賞の記事から） ----
+const aw = awardsData as { awards: Record<string, { url: string }>; byTitle: Record<string, [string, number | null, string][]> };
+export type Award = { award: string; url: string; year: number | null; detail: string };
+export const awardsOf = (f: Franchise): Award[] => {
+  const titles = uniq([...origOf(f).map((o) => o.wiki), ...animeOf(f).map((w) => extra.anime[w.id]?.wiki)]) as string[];
+  const seen = new Set<string>();
+  const out: Award[] = [];
+  for (const t of titles) {
+    for (const [award, year, detail] of aw.byTitle?.[t] ?? []) {
+      const k = `${award}|${year}|${detail}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      out.push({ award, url: aw.awards?.[award]?.url ?? '', year, detail: /^(受賞作?|受賞者)$/.test(detail) ? '' : detail });
+    }
+  }
+  return out.sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.award.localeCompare(b.award, 'ja'));
+};
+
+// ---- 漫画の投資対効果（1時間楽しむのにいくら？） ----
+export const MIN_PER_VOLUME = 30; // 1冊を読むのにかかる時間の目安（分）
+export const valueOf = (f: Franchise) => {
+  const b = buyRouteOf(f);
+  if (!b) return null;
+  const hours = (b.vol * MIN_PER_VOLUME) / 60;
+  return { ...b, hours, perHour: Math.round(b.total / hours) };
+};
