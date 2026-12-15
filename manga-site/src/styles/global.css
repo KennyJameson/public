@@ -212,3 +212,18 @@ td.cta .btn { width: 112px; padding: 0; }
 .camp .btn { margin-top: 8px; width: 100%; }
 .year-list { columns: 4 160px; }
 .x-posts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
+
+/* 目次（スマホで押しやすい行の高さ） */
+.toc { margin-top: 24px; padding: 16px 20px; }
+.toc-title { font-weight: 700; margin-bottom: 8px; }
+.toc ol { margin: 0; padding-left: 1.4em; }
+.toc li { padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.toc li:last-child { border-bottom: 0; }
+.toc a { display: block; text-decoration: none; }
+[id] { scroll-margin-top: 16px; }
+.page-head { margin-top: 0; }
+.anime-order { margin: 0; padding-left: 1.4em; }
+.anime-order li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.anime-order li:last-child { border-bottom: 0; }
+.franchise-list { columns: 2; column-gap: 24px; padding-left: 1.2em; }
+@media (max-width: 720px) { .franchise-list { columns: 1; } }

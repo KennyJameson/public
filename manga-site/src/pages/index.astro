@@ -8,7 +8,7 @@ import jkOffers from '../data/jujutsu-kaisen.offers.json';
 // 作品を追加するときは、ここに足すだけで一覧に並ぶ
 const works = [{ work: jk, offers: jkOffers as any }];
 ---
-<Base title="アニメとマンガを正規版でお得に・安全に楽しむ方法" description="人気作品のアニメがどこで見れるか、原作マンガを無料・お得に読める正規サービスを、確認日つきの最新情報で紹介します。">
+<Base ogType="website" title="アニメとマンガを正規版でお得に・安全に楽しむ方法" description="人気作品のアニメがどこで見れるか、原作マンガを無料・お得に読める正規サービスを、確認日つきの最新情報で紹介します。">
   <div class="container">
     <section class="section hero">
       <h1>アニメもマンガも、正規版でお得に。</h1>
@@ -21,7 +21,7 @@ const works = [{ work: jk, offers: jkOffers as any }];
         {works.map(({ work, offers }) => {
           const free = activeFree(offers);
           return (
-            <a class="card work-card" href={`/works/${work.slug}/`}>
+            <a class="card work-card" href={`/${work.slug}/`}>
               <Cover title={work.title} />
               <div class="stack">
                 <h3>{work.title}</h3>

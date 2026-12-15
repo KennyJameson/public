@@ -2,20 +2,21 @@
 import Base from '../../layouts/Base.astro';
 import { catalog, years, yearOf, isIndexable, exclusiveService } from '../../lib/catalog';
 import { vodInfo } from '../../lib/anime';
+import { franchiseOfAnime } from '../../lib/franchise';
+const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/anime/#${w.id}` : '/anime/'; };
 const checked = catalog.filter(isIndexable);
 const exclusives = checked.filter((w) => exclusiveService(w));
 const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length;
 ---
-<Base title="アニメ作品一覧｜どこで見れるかまとめ" description="アニメ作品を放送・配信開始の年ごとに一覧にしました。各作品の配信サービスと無料体験の情報を確認できます。">
+<Base title="アニメ作品一覧｜どこで見れるかまとめ" description="アニメ作品を放送・配信開始の年ごとに一覧にしました。各作品の配信サービスと無料体験の情報を確認できます。" breadcrumbs={[{ name: 'アニメ一覧' }]} ogType="website">
   <div class="container">
-    <p class="breadcrumb"><a href="/">トップ</a> ＞ アニメ一覧</p>
     <h1>アニメ作品一覧</h1>
 
     {exclusives.length > 0 && (
       <section class="section">
         <h2 class="section-title">独占配信の作品</h2>
         <div class="stack">
-          {exclusives.map((w) => (<a class="card" href={`/anime/${w.slug}/`}>{w.title}<span class="muted">（{vodInfo[exclusiveService(w)!]?.name}で独占配信）</span></a>))}
+          {exclusives.map((w) => (<a class="card" href={href(w)}>{w.title}<span class="muted">（{vodInfo[exclusiveService(w)!]?.name}で独占配信）</span></a>))}
         </div>
       </section>
     )}
@@ -23,7 +24,7 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
     {checked.length > 0 && (
       <section class="section">
         <h2 class="section-title">配信状況を確認済みの作品</h2>
-        <ul>{checked.map((w) => <li><a href={`/anime/${w.slug}/`}>{w.title}</a></li>)}</ul>
+        <ul>{checked.map((w) => <li><a href={href(w)}>{w.title}</a></li>)}</ul>
       </section>
     )}
 
