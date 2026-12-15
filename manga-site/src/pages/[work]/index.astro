@@ -8,7 +8,7 @@ import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import {
   franchises, animeOf, kanaOf, richOf, mangaOf, hasMangaPage, latestVolumeNo,
-  indexableParent, ym, startLabel, type Franchise,
+  indexableParent, mangaWorkOf, ym, startLabel, type Franchise,
 } from '../../lib/franchise';
 
 export function getStaticPaths() {
@@ -29,7 +29,19 @@ const kinds = ['TVアニメ', 'アニメ映画', 'OVA', 'Webアニメ'].filter(c
 // 確認済みの配信先（どれか1作品でも見られるサービス）
 const services = vodOrder.filter((k) => works.some((w) => availability[w.id]?.services[k]));
 
-const facts = [
+// アニメ化されていない漫画
+const mw = mangaWorkOf(f);
+const ymd = (d: string | null) => (d ? `${Number(d.slice(0, 4))}年${Number(d.slice(5, 7))}月` : null);
+
+const facts = mw ? [
+  ['作者', mw.authors.join('、') || null],
+  ['出版社', mw.publishers.join('、') || null],
+  ['掲載誌', mw.magazines.join('、') || null],
+  ['ジャンル', mw.genres.join('・') || null],
+  ['連載', mw.start ? `${ymd(mw.start)}〜${mw.end ? ymd(mw.end) : ''}` : null],
+  ['漫画', vol ? `既刊${vol}巻` : null],
+  ['アニメ', 'まだアニメ化されていません'],
+].filter(([, v]) => v) : [
   ['原作', rich ? `${rich.author}（${rich.publisher}）` : f.originals.map((o) => o.title).join('、') || 'オリジナルアニメ'],
   ['アニメ', kinds],
   ['初めてのアニメ化', works[0] ? startLabel(works[0]) : null],
@@ -37,10 +49,17 @@ const facts = [
   ['漫画', rich ? `全${rich.totalVolumes}巻（${rich.status}）` : vol ? `既刊${vol}巻` : null],
 ].filter(([, v]) => v);
 
-const title = withManga ? `${T}｜アニメ配信と漫画最新刊まとめ【${ym()}】` : `${T}｜アニメはどこで見れる？配信まとめ【${ym()}】`;
-const description = `『${T}』のアニメ${works.length}作品の配信サービスと見る順番${withManga ? '、原作漫画の最新刊情報' : ''}をまとめました。確認した日付つきで紹介します。`;
+const title = mw
+  ? `${T}の漫画を読むには？${vol ? `最新刊${vol}巻・` : ''}作品情報まとめ【${ym()}】`
+  : withManga ? `${T}｜アニメ配信と漫画最新刊まとめ【${ym()}】` : `${T}｜アニメはどこで見れる？配信まとめ【${ym()}】`;
+const description = mw
+  ? `漫画『${T}』${mw.authors[0] ? `（${mw.authors[0]}）` : ''}の作品情報${mg?.latest ? 'と最新刊の発売日' : ''}をまとめました。正規版で読む方法も紹介します。`
+  : `『${T}』のアニメ${works.length}作品の配信サービスと見る順番${withManga ? '、原作漫画の最新刊情報' : ''}をまとめました。確認した日付つきで紹介します。`;
 
-const toc = [
+const toc = mw ? [
+  { id: 'manga', label: `${T}の漫画を読む` },
+  { id: 'source', label: '情報の出典' },
+] : [
   { id: 'anime', label: `${T}のアニメ` },
   withManga && { id: 'manga', label: `${T}の漫画` },
   { id: 'source', label: '情報の出典' },
@@ -60,7 +79,24 @@ const toc = [
 
     <Toc items={toc} />
 
-    <section class="section" id="anime">
+    {mw && (
+      <section class="section" id="manga">
+        <h2 class="section-title">{T}の漫画を読む</h2>
+        <div class="card stack">
+          {mg?.latest ? (
+            <>
+              <p>最新刊：{mg.latest.title}（{mg.latest.salesDate}発売／{mg.latest.publisher}）<span class="muted">　{dateLabel(mg.checkedAt)}時点</span></p>
+              <a class="btn" href={mg.latest.url} target="_blank" rel="sponsored nofollow noopener">楽天ブックスで見る</a>
+            </>
+          ) : (
+            <p class="muted">最新刊・配信ストアの情報は現在確認中です。</p>
+          )}
+          <p class="note">漫画は出版社や公式ストアの正規版で読みましょう。アニメ化が発表されたら、このページに配信情報を追加します。</p>
+        </div>
+      </section>
+    )}
+
+    {!mw && <section class="section" id="anime">
       <h2 class="section-title">{T}のアニメ</h2>
       <div class="card stack">
         <ol class="anime-order">
@@ -75,7 +111,7 @@ const toc = [
         )}
         <a class="btn" href={`/${f.slug}/anime/`}>アニメの配信サービスと見る順番を見る</a>
       </div>
-    </section>
+    </section>}
 
     {withManga && (
       <section class="section" id="manga">
@@ -91,11 +127,11 @@ const toc = [
       </section>
     )}
 
-    <XPosts ids={f.anime} title={T} max={3} />
+    <XPosts ids={mw ? [f.key] : f.anime} title={T} max={3} />
 
     <section class="section" id="source">
       <h2 class="section-title">情報の出典</h2>
-      <p class="note">作品情報：{works.map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
+      <p class="note">作品情報：{mw && <a href={`https://www.wikidata.org/wiki/${mw.id}`} target="_blank" rel="noopener">Wikidata（{mw.title}）</a>}{works.map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
         {rich && rich.factSources.map((s: any) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
     </section>
   </div>

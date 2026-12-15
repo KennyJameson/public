@@ -1,4 +1,5 @@
 import franchiseData from '../data/catalog/franchises.json';
+import mangaWorksData from '../data/catalog/manga-works.json';
 import { catalog, availability, manga, type CatalogWork, type MangaInfo } from './catalog';
 import { vodInfo } from './anime';
 import jk from '../data/jujutsu-kaisen.json';
@@ -13,12 +14,33 @@ export type Franchise = {
   en: string | null;
   originals: { id: string; title: string }[];
   anime: string[];
+  /** アニメ化されていない漫画（親ページだけ作る） */
+  mangaOnly?: boolean;
 };
+
+/** アニメ化されていない漫画の情報（Wikidata） */
+export type MangaWork = {
+  id: string;
+  title: string;
+  en: string | null;
+  kana: string | null;
+  authors: string[];
+  publishers: string[];
+  magazines: string[];
+  genres: string[];
+  start: string | null;
+  end: string | null;
+  links: number;
+};
+const mangaWorkById = new Map(((mangaWorksData as { works: MangaWork[] }).works ?? []).map((m) => [m.id, m]));
+export const mangaWorkOf = (f: Franchise) => (f.mangaOnly ? mangaWorkById.get(f.key) ?? null : null);
 
 const byId = new Map(catalog.map((w) => [w.id, w]));
 export const franchises = ((franchiseData as { groups: Franchise[] }).groups ?? []).filter((f) =>
-  f.anime.some((id) => byId.has(id)),
+  f.mangaOnly ? mangaWorkById.has(f.key) : f.anime.some((id) => byId.has(id)),
 );
+/** アニメのある作品（/<slug>/anime/ を作る） */
+export const animeFranchises = franchises.filter((f) => !f.mangaOnly);
 
 /** 手作業でくわしく作った作品（巻ごとの対応表など） */
 export const richData: Record<string, { work: any; offers: any[]; volumes: any[]; anime: any }> = {
@@ -27,7 +49,8 @@ export const richData: Record<string, { work: any; offers: any[]; volumes: any[]
 export const richOf = (f: Franchise) => richData[f.slug]?.work ?? null;
 
 export const animeOf = (f: Franchise) => f.anime.map((id) => byId.get(id)).filter((w): w is CatalogWork => !!w);
-export const kanaOf = (f: Franchise) => richOf(f)?.titleKana ?? animeOf(f).find((w) => w.kana)?.kana ?? null;
+export const kanaOf = (f: Franchise) =>
+  richOf(f)?.titleKana ?? animeOf(f).find((w) => w.kana)?.kana ?? mangaWorkOf(f)?.kana ?? null;
 
 /** 原作漫画の最新刊情報（楽天ブックス）。最初に見つかったもの */
 export const mangaOf = (f: Franchise): (MangaInfo & { id: string }) | null => {
@@ -39,7 +62,8 @@ export const mangaOf = (f: Franchise): (MangaInfo & { id: string }) | null => {
 };
 
 /** 漫画ページを作るか（データが無いのに作ると中身の薄いページになる） */
-export const hasMangaPage = (f: Franchise) => !!richOf(f) || !!mangaOf(f);
+// 漫画だけの作品は親ページに漫画の情報を載せるので、/manga/ は作らない（ファイル数の節約）
+export const hasMangaPage = (f: Franchise) => !f.mangaOnly && (!!richOf(f) || !!mangaOf(f));
 
 /** 最新刊の巻数（「呪術廻戦 30」→ 30） */
 export const latestVolumeNo = (f: Franchise): number | null => {
@@ -57,7 +81,9 @@ export const hasTrial = (f: Franchise) =>
   verifiedAnime(f).some((w) => Object.keys(availability[w.id].services).some((k) => vodInfo[k]?.trial));
 
 /** 検索エンジンに出すか（確認済みの情報があるページだけ） */
-export const indexableParent = (f: Franchise) => !!richOf(f) || verifiedAnime(f).length > 0;
+// 漫画だけの作品は、楽天で最新刊が確認できたら出す
+export const indexableParent = (f: Franchise) =>
+  !!richOf(f) || verifiedAnime(f).length > 0 || (!!f.mangaOnly && !!mangaOf(f));
 export const indexableAnime = (f: Franchise) => !!richOf(f) || verifiedAnime(f).length > 0;
 export const indexableManga = (f: Franchise) => !!richOf(f);
 
@@ -71,3 +97,30 @@ export const ym = (d: Date = new Date()) => {
 
 export const startLabel = (w: CatalogWork) =>
   w.start ? `${Number(w.start.slice(0, 4))}年${Number(w.start.slice(5, 7))}月` : '時期不明';
+
+/** 漫画の一覧に出す作品（原作が漫画のアニメ作品＋アニメ化されていない漫画） */
+export const mangaFranchises = franchises.filter((f) => f.mangaOnly || hasMangaPage(f));
+export const mangaHref = (f: Franchise) => (hasMangaPage(f) ? `/${f.slug}/manga/` : `/${f.slug}/`);
+
+/** 五十音の行（読みがわからない漢字の作品は「その他」） */
+export const kanaRows = [
+  { key: 'a', label: 'あ行', chars: 'あいうえおぁぃぅぇぉゔ' },
+  { key: 'ka', label: 'か行', chars: 'かきくけこがぎぐげご' },
+  { key: 'sa', label: 'さ行', chars: 'さしすせそざじずぜぞ' },
+  { key: 'ta', label: 'た行', chars: 'たちつてとだぢづでどっ' },
+  { key: 'na', label: 'な行', chars: 'なにぬねの' },
+  { key: 'ha', label: 'は行', chars: 'はひふへほばびぶべぼぱぴぷぺぽ' },
+  { key: 'ma', label: 'ま行', chars: 'まみむめも' },
+  { key: 'ya', label: 'や行', chars: 'やゆよゃゅょ' },
+  { key: 'ra', label: 'ら行', chars: 'らりるれろ' },
+  { key: 'wa', label: 'わ行', chars: 'わをん' },
+  { key: 'en', label: '英数字', chars: '' },
+  { key: 'other', label: '漢字ほか', chars: '' },
+];
+const toHira = (s: string) => s.replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+export const readingOf = (f: Franchise) => toHira((kanaOf(f) ?? f.title).normalize('NFKC').replace(/^[\s「『【（(]+/, ''));
+export const rowOf = (f: Franchise) => {
+  const c = readingOf(f).charAt(0);
+  if (/[0-9a-z]/i.test(c)) return 'en';
+  return kanaRows.find((r) => r.chars && r.chars.includes(c))?.key ?? 'other';
+};

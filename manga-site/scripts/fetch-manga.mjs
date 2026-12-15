@@ -25,7 +25,9 @@ const prev = await loadState('manga.json', { items: {} });
 // （anime.json は新しい順に並んでいる）
 const works = [...anime.works.filter((w) => avail[w.id]), ...anime.works.filter((w) => !avail[w.id])];
 // 一度も調べていないもの → 調べたのが古いもの の順
-const titles = [...new Map(works.flatMap((w) => w.basedOn).map((b) => [b.id, b])).values()]
+// アニメ化されていない漫画（manga-works.json）はアニメ原作のあとに
+const mangaWorks = JSON.parse(await readFile('src/data/catalog/manga-works.json', 'utf8').catch(() => '{"works":[]}')).works;
+const titles = [...new Map([...works.flatMap((w) => w.basedOn), ...mangaWorks.map((m) => ({ id: m.id, title: m.title }))].map((b) => [b.id, b])).values()]
   .map((b, i) => ({ b, i, at: prev.items[b.id]?.checkedAt ?? '' }))
   .sort((x, y) => x.at.localeCompare(y.at) || x.i - y.i)
   .map((x) => x.b);

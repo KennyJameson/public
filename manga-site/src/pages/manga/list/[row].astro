@@ -1,0 +1,28 @@
+---
+// 漫画の一覧（五十音の行ごと）
+import Base from '../../../layouts/Base.astro';
+import { mangaFranchises, mangaHref, mangaWorkOf, kanaRows, rowOf, readingOf } from '../../../lib/franchise';
+
+export function getStaticPaths() {
+  return kanaRows
+    .map((r) => ({ r, list: mangaFranchises.filter((f) => rowOf(f) === r.key) }))
+    .filter((x) => x.list.length)
+    .map(({ r, list }) => ({ params: { row: r.key }, props: { r, list: list.sort((a, b) => readingOf(a).localeCompare(readingOf(b), 'ja')) } }));
+}
+const { r, list } = Astro.props as any;
+const label = `${r.label}の作品`;
+---
+<Base title={`漫画作品一覧（${r.label}）`} description={`${label}の漫画${list.length}作品の一覧です。`} breadcrumbs={[{ name: '漫画一覧', href: '/manga/' }, { name: r.label }]}>
+  <div class="container">
+    <h1>漫画作品一覧（{r.label}）</h1>
+    <p class="muted">{list.length.toLocaleString()}作品</p>
+    <nav class="section">
+      <ul class="kana-nav">
+        {kanaRows.filter((x) => mangaFranchises.some((f) => rowOf(f) === x.key)).map((x) => <li>{x.key === r.key ? <strong>{x.label}</strong> : <a href={`/manga/list/${x.key}/`}>{x.label}</a>}</li>)}
+      </ul>
+    </nav>
+    <ul class="franchise-list section">
+      {list.map((f: any) => <li><a href={mangaHref(f)}>{f.title}</a>{mangaWorkOf(f)?.authors[0] && <span class="muted">（{mangaWorkOf(f)!.authors[0]}）</span>}</li>)}
+    </ul>
+  </div>
+</Base>
