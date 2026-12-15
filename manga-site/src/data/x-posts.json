@@ -1,4 +1,179 @@
 {
  "_note": "作品ごとのXの感想ポスト。キーはWikidataのID（例: Q123）。urlはポストのURL（x.com でも twitter.com でも可）。後でAPIで自動追加する場合も同じ形で書き込む。",
- "works": {}
+ "works": {
+  "Q155653": [
+   {
+    "url": "https://x.com/skyk_u2/status/2008008345341604142"
+   },
+   {
+    "url": "https://x.com/masahide_YSD/status/1946722221222936675"
+   }
+  ],
+  "Q15051307": [
+   {
+    "url": "https://x.com/eninaranaiotoko/status/2040057349159944227"
+   },
+   {
+    "url": "https://x.com/kane_hisa/status/2038856858946150702"
+   },
+   {
+    "url": "https://x.com/kappe_ta/status/1806868369125327188"
+   }
+  ],
+  "Q662": [
+   {
+    "url": "https://x.com/Ashunaro50/status/2019032064054681610"
+   }
+  ],
+  "Q186572": [
+   {
+    "url": "https://x.com/uff_fff/status/1987837261485093244"
+   },
+   {
+    "url": "https://x.com/ikegaki/status/1961444432961831034"
+   },
+   {
+    "url": "https://x.com/az92389258/status/1985329983641002063"
+   }
+  ],
+  "Q21697406": [
+   {
+    "url": "https://x.com/yuumi1102/status/1951983318469329396"
+   }
+  ],
+  "Q39571": [
+   {
+    "url": "https://x.com/Hiroo_Otaka/status/2090806264163115312"
+   }
+  ],
+  "Q132269": [
+   {
+    "url": "https://x.com/kokochan11023/status/1362804878779682816"
+   },
+   {
+    "url": "https://x.com/3MshXcteuuT241U/status/1611357528608370691"
+   }
+  ],
+  "Q498577": [
+   {
+    "url": "https://x.com/numagasa/status/1699428650016272637"
+   },
+   {
+    "url": "https://x.com/ryufenrir/status/1308751948787535873"
+   },
+   {
+    "url": "https://x.com/_neginuki/status/1559556288350396417"
+   }
+  ],
+  "Q5372512": [
+   {
+    "url": "https://x.com/SEAMOjyukucho/status/1956356653919482336"
+   }
+  ],
+  "Q232246": [
+   {
+    "url": "https://x.com/YU_UY_b/status/1915007010283601979"
+   },
+   {
+    "url": "https://x.com/spikenokakurega/status/1440214550087823365"
+   }
+  ],
+  "Q236728": [
+   {
+    "url": "https://x.com/moebius1005/status/1164869319072702465"
+   },
+   {
+    "url": "https://x.com/5jpvg/status/1959052215265763550"
+   }
+  ],
+  "Q95047": [
+   {
+    "url": "https://x.com/toconoman/status/1282214617981358080"
+   },
+   {
+    "url": "https://x.com/mmww/status/1277202216659546112"
+   }
+  ],
+  "Q1079748": [
+   {
+    "url": "https://x.com/Gecko_Bushido/status/2058085075112333748"
+   }
+  ],
+  "Q3135518": [
+   {
+    "url": "https://x.com/roy_or2/status/1773721923299795067"
+   },
+   {
+    "url": "https://x.com/Juneyyyni/status/1920832434163118198"
+   },
+   {
+    "url": "https://x.com/MiyaHakuyo/status/2039295415279874373"
+   }
+  ],
+  "Q1768944": [
+   {
+    "url": "https://x.com/zubat720/status/2034141882561994975"
+   },
+   {
+    "url": "https://x.com/5vVbQ5oMwtTXfpm/status/1255862464610095105"
+   }
+  ],
+  "Q235311": [
+   {
+    "url": "https://x.com/syope/status/1898276763253583925"
+   },
+   {
+    "url": "https://x.com/namikishida/status/1297175183770304512"
+   }
+  ],
+  "Q92582": [
+   {
+    "url": "https://x.com/hisablo_x/status/2013106992601247811"
+   }
+  ],
+  "Q3045043": [
+   {
+    "url": "https://x.com/yoookd/status/1287203981891076096"
+   }
+  ],
+  "Q51543": [
+   {
+    "url": "https://x.com/mizuzirou1/status/1032974662827835392"
+   },
+   {
+    "url": "https://x.com/martin_gg_piano/status/1967005083175977061"
+   }
+  ],
+  "Q876182": [
+   {
+    "url": "https://x.com/hitasuraeiga/status/1938596663016534334"
+   }
+  ],
+  "Q47482560": [
+   {
+    "url": "https://x.com/omitsu_02564/status/1679731406409453569"
+   }
+  ],
+  "Q59692464": [
+   {
+    "url": "https://x.com/SayakaNeon/status/1156855457928998912"
+   },
+   {
+    "url": "https://x.com/si2_s3/status/1163765487798378496"
+   }
+  ],
+  "Q19839121": [
+   {
+    "url": "https://x.com/ikezaki_YEAH/status/1077527029904334853"
+   }
+  ],
+  "Q91486": [
+   {
+    "url": "https://x.com/Ueffn/status/2007469925909033115"
+   },
+   {
+    "url": "https://x.com/san_niconico/status/2039910631198102005"
+   }
+  ]
+ }
 }
