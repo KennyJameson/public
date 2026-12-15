@@ -13,7 +13,7 @@ import { availability } from '../../../lib/catalog';
 import { dateLabel } from '../../../lib/offers';
 import { vodInfo, vodOrder } from '../../../lib/anime';
 import {
-  animeFranchises, animeOf, kanaOf, richData, hasMangaPage, hasTrial, indexableAnime, startLabel, type Franchise,
+  animeFranchises, animeOf, vodGroupsOf, bestVodOf, kanaOf, richData, hasMangaPage, hasTrial, indexableAnime, startLabel, type Franchise,
 } from '../../../lib/franchise';
 
 export function getStaticPaths() {
@@ -30,12 +30,8 @@ const title = `${T}アニメはどこで見れる？${free ? '無料配信・' :
 const description = `アニメ『${T}』（全${works.length}作品）を配信しているサービスと${free ? '無料体験、' : ''}見る順番をまとめました。${rich ? 'アニメが原作漫画の何巻までかもわかります。' : ''}`;
 
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
-const groups: Record<string, string | undefined>[] = rich
-  ? rich.anime.seasons.map((s: any) => s.availability)
-  : works.filter((w) => availability[w.id]).map((w) => availability[w.id].services);
-const best = groups.length
-  ? vodOrder.filter((k) => vodInfo[k].trial && groups.every((g) => g[k]?.includes('見放題'))).slice(0, 2)
-  : [];
+const groups = vodGroupsOf(f);
+const best = bestVodOf(f, vodOrder);
 
 const toc = [
   { id: 'order', label: `${T}のアニメを見る順番` },

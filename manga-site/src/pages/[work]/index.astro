@@ -12,13 +12,13 @@ import WatchTime from '../../components/WatchTime.astro';
 import BuyRoute from '../../components/BuyRoute.astro';
 import MangaValue from '../../components/MangaValue.astro';
 import Awards from '../../components/Awards.astro';
+import WhereBox from '../../components/WhereBox.astro';
 import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
-import { availability } from '../../lib/catalog';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import {
   franchises, animeOf, kanaOf, richOf, mangaOf, hasMangaPage, latestVolumeNo,
-  indexableParent, introOf, mangaWorkOf, ym, startLabel, type Franchise,
+  indexableParent, introOf, vodGroupsOf, mangaWorkOf, ym, startLabel, type Franchise,
 } from '../../lib/franchise';
 
 export function getStaticPaths() {
@@ -37,7 +37,8 @@ const count = (t: string) => works.filter((w) => w.type === t).length;
 const kinds = ['TVアニメ', 'アニメ映画', 'OVA', 'Webアニメ'].filter(count).map((t) => `${t} ${count(t)}作品`).join('・');
 
 // 確認済みの配信先（どれか1作品でも見られるサービス）
-const services = vodOrder.filter((k) => works.some((w) => availability[w.id]?.services[k]));
+const vodGroups = vodGroupsOf(f);
+const services = vodOrder.filter((k) => vodGroups.some((g) => g[k]));
 
 // アニメ化されていない漫画
 const mw = mangaWorkOf(f);
@@ -105,6 +106,8 @@ const toc = (mw ? [
       </dl>
       {official && <p style="margin-top:8px"><a href={official} target="_blank" rel="noopener">アニメ公式サイト</a></p>}
     </section>
+
+    {!mw && works.length > 0 && <WhereBox f={f} />}
 
     <Toc items={toc} />
 

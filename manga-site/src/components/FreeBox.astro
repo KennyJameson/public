@@ -22,7 +22,8 @@ const heading = vol ? `${title} ${vol}巻を無料で読む方法` : `${title}�
     </div>
   )}
   <div class="empty-box" data-show-when-empty="[data-free-row]" hidden={free.length > 0}>
-    <h2 class="section-title">{heading}</h2>
+    {/* 無料の行がある間は隠れているので、見出しが重複しないよう h2 にしない */}
+    {free.length > 0 ? <p class="section-title">{heading}</p> : <h2 class="section-title">{heading}</h2>}
     <p>現在、{vol ? `${vol}巻を` : ''}丸ごと無料で読めるキャンペーンは確認できていません。各ストアの無料試し読みや、初回クーポンを使うとお得に読めます。</p>
   </div>
 </section>
