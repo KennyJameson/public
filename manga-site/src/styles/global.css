@@ -210,9 +210,10 @@ td.cta { width: 1%; }
 
 /* 結論ボックス */
 .answer { background: var(--cream); padding: var(--pad); border-radius: var(--radius); }
-.answer .q { font-size: 12px; font-weight: 700; color: var(--accent-text); }
+.answer .q { font-size: 14px; font-weight: 700; color: var(--accent-text); }
 .answer .a { font-size: 16px; font-weight: 700; margin-top: 4px; line-height: 1.6; }
 .answer .btn { width: 100%; margin-top: 12px; }
+.answer-more { display: block; margin-top: 16px; text-align: center; font-size: 14px; }
 
 .note { font-size: 12px; line-height: 1.7; color: var(--sub); background: var(--gray); border-radius: 0; padding: 12px var(--pad); }
 .note a { color: var(--ink); }
@@ -232,6 +233,9 @@ td.cta { width: 1%; }
 .vod-row.is-top { background: #fff; outline: 2px solid var(--accent); outline-offset: -2px; }
 .vod-row > div { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 12px 8px; text-align: center; }
 .vod-row > div + div { border-left: 1px solid var(--line); }
+/* サービス名の列は左右の余白を詰めて「dアニメストア」がスマホ幅でも1行に収まるようにする */
+.vod-row > div:first-child { padding-left: 4px; padding-right: 4px; }
+.vod-row .name { word-break: keep-all; }
 .vod-row .name { font-size: 14px; font-weight: 700; line-height: 1.4; }
 .vod-row .name .tag { margin-bottom: 4px; }
 .vod-row .status { font-size: 12px; font-weight: 700; line-height: 1.4; margin-top: 4px; }

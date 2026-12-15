@@ -6,7 +6,7 @@ const { anime, title } = Astro.props;
 const groups = anime.seasons.map((s: any) => ({ label: s.short, status: s.availability }));
 ---
 <section class="section" id="anime">
-  <h2 class="section-title">アニメ『{title}』はどこで見れる？</h2>
+  <h2 class="section-title">『{title}』のアニメ配信サービス比較</h2>
   <VodRows groups={groups} />
   <p class="muted">◎＝見放題、○＝一部の作品だけ見放題、－＝確認できていません。{anime.sourceNote}（{dateLabel(anime.checkedAt)}確認）<br />
     出典：{anime.sources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}

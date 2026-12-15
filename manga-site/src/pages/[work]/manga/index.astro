@@ -99,7 +99,7 @@ const toc = [
         </section>
 
         <section class="section">
-          <h2 class="section-title">{T}の見どころ {work.editorial.draft && <span class="badge badge-draft">下書き・監修前</span>}</h2>
+          <h2 class="section-title">{T}の見どころ {import.meta.env.DEV && work.editorial.draft && <span class="badge badge-draft">下書き・監修前</span>}</h2>
           <div class="stack">
             {work.editorial.sections.map((s: any) => (<div class="card stack"><h3>{s.heading}</h3><p>{s.body}</p></div>))}
           </div>

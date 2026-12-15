@@ -134,6 +134,13 @@ export const pageviewsOf = (f: Franchise) => {
   return p && p.months.length >= 6 ? p : null;
 };
 
+/** 日本での今の人気（日本語版Wikipediaの直近3か月の月間閲覧数の平均）。データが無ければ 0 */
+export const recentViewsOf = (f: Franchise) => {
+  const m = pv[f.key]?.months ?? [];
+  const last = m.slice(-3);
+  return last.length ? last.reduce((sum: number, x: [string, number]) => sum + x[1], 0) / last.length : 0;
+};
+
 // ---- アニメ全話の視聴時間 ----
 export type WatchRow = { w: CatalogWork; minutes: number | null; note: string };
 export const watchTimeOf = (f: Franchise) => {

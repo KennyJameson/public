@@ -86,6 +86,21 @@ export const verifiedAnime = (f: Franchise) => animeOf(f).filter((w) => availabi
 export const hasTrial = (f: Franchise) =>
   verifiedAnime(f).some((w) => Object.keys(availability[w.id].services).some((k) => vodInfo[k]?.trial));
 
+/** 配信状況（期・作品ごと）。手作り作品は期ごと、それ以外は確認済みの作品ごと */
+export const vodGroupsOf = (f: Franchise): Record<string, string | undefined>[] => {
+  const rich = richData[f.slug];
+  return rich
+    ? rich.anime.seasons.map((s: any) => s.availability)
+    : verifiedAnime(f).map((w) => availability[w.id].services);
+};
+/** 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ） */
+export const bestVodOf = (f: Franchise, order: string[]) => {
+  const groups = vodGroupsOf(f);
+  return groups.length
+    ? order.filter((k) => vodInfo[k]?.trial && groups.every((g) => g[k]?.includes('見放題'))).slice(0, 2)
+    : [];
+};
+
 /** 検索エンジンに出すか（確認済みの情報があるページだけ） */
 // 漫画だけの作品は、楽天で最新刊が確認できたら出す
 export const indexableParent = (f: Franchise) =>
