@@ -6,7 +6,7 @@ import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexabl
 export const GET: APIRoute = ({ site }) => {
   const paths = ['/', '/anime/', '/about/', '/privacy/', '/kaizokuban/'];
   for (const y of years) if (catalog.some((w) => yearOf(w) === y && isIndexable(w))) paths.push(`/anime/year/${y}/`);
-  paths.push('/manga/');
+  paths.push('/manga/', '/anime/upcoming/', '/recommend/');
   for (const r of kanaRows) if (mangaFranchises.some((f) => rowOf(f) === r.key)) paths.push(`/manga/list/${r.key}/`);
   for (const f of franchises) {
     if (indexableParent(f)) paths.push(`/${f.slug}/`);

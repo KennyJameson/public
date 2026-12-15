@@ -1,0 +1,28 @@
+---
+// これから放送・公開されるアニメ（2027年以降を含む）
+import Base from '../../layouts/Base.astro';
+import { catalog } from '../../lib/catalog';
+import { franchiseOfAnime, isUpcoming, startLabel } from '../../lib/franchise';
+const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/` : '/anime/'; };
+const list = catalog.filter(isUpcoming).sort((a, b) => (a.start ?? '').localeCompare(b.start ?? ''));
+const years = [...new Set(list.map((w) => Number(w.start!.slice(0, 4))))];
+const now = new Date(Date.now() + 9 * 3600 * 1000);
+const ymNow = `${now.getUTCFullYear()}年${now.getUTCMonth() + 1}月`;
+---
+<Base title={`放送・公開予定のアニメ一覧【${ymNow}更新】${years.map((y) => `${y}年`).slice(0, 2).join('・')}`} description={`これから放送・公開されるアニメ${list.length}作品を時期順にまとめました。原作や前作の情報もチェックできます。`} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '放送・公開予定' }]}>
+  <div class="container">
+    <h1>放送・公開予定のアニメ</h1>
+    <p class="muted">{list.length}作品（{ymNow}時点・Wikidataに登録されている作品）</p>
+    {years.map((y) => (
+      <section class="section">
+        <h2 class="section-title">{y}年</h2>
+        <ul class="franchise-list">
+          {list.filter((w) => w.start!.startsWith(String(y))).map((w) => (
+            <li><a href={href(w)}>{w.title}</a><span class="muted">（{w.type}・{startLabel(w)}）</span></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="note">放送時期は発表時点の情報です。正式な日程は各作品の公式サイトでご確認ください。</p>
+  </div>
+</Base>

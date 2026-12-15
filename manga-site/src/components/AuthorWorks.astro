@@ -1,0 +1,22 @@
+---
+// 作者の作品を年代順に
+import { authorWorksOf, dateLabel } from '../lib/extras';
+import type { Franchise } from '../lib/franchise';
+const { f } = Astro.props as { f: Franchise };
+const list = authorWorksOf(f);
+---
+{list.length > 0 && (
+  <section class="section" id="author">
+    <h2 class="section-title">作者の作品を年代順に</h2>
+    {list.map(({ author, works }) => (
+      <div class="card stack">
+        <h3>{author}</h3>
+        <ol class="timeline">
+          {works.map((w) => (
+            <li><span class="tl-date">{w.start ? dateLabel(w.start) : '時期不明'}</span><span class="tl-label">{w.self ? <strong>{w.f.title}（このページ）</strong> : <a href={w.href}>{w.f.title}</a>}</span></li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </section>
+)}
