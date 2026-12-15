@@ -1,0 +1,4 @@
+{
+ "_note": "作品ごとのXの感想ポスト。キーはWikidataのID（例: Q123）。urlはポストのURL（x.com でも twitter.com でも可）。後でAPIで自動追加する場合も同じ形で書き込む。",
+ "works": {}
+}

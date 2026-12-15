@@ -1,0 +1,24 @@
+---
+// Xの公式埋め込みで感想ポストを表示する（APIもお金も不要）
+import data from '../data/x-posts.json';
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+const posts = ((data as any).works[id] ?? []) as { url: string }[];
+// 公式の埋め込みコードと同じ形（twitter.com/…/status/ID）にそろえる
+const toEmbed = (u: string) => {
+  const m = u.match(/(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/);
+  return m ? `https://twitter.com/${m[1]}/status/${m[2]}` : null;
+};
+const urls = posts.map((p) => toEmbed(p.url)).filter(Boolean) as string[];
+---
+{urls.length > 0 && (
+  <section class="section" id="voices">
+    <h2 class="section-title">『{title}』を見た人の感想（X）</h2>
+    <div class="x-posts">
+      {urls.map((u) => (
+        <blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={u}>Xのポストを読み込み中…</a></blockquote>
+      ))}
+    </div>
+    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+  </section>
+)}

@@ -1,0 +1,4 @@
+{
+ "_note": "公式ページで確認した配信状況だけを書く。キーはWikidataのID（例: Q123）。services の値は「見放題」「レンタル」「独占見放題」など。checkedAt と sources は必須。",
+ "works": {}
+}

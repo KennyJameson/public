@@ -49,3 +49,18 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # dist/ に出力
 ```
+
+## 作品データの自動更新（Cloudflare Pages）
+
+ビルドのたびに Wikidata・楽天ブックスから最新データを取ってから、サイトを作り直します。
+
+1. Pages の「ビルド設定」
+   - ルートディレクトリ: `manga-site`
+   - ビルドコマンド: `npm run build:cf`
+   - 出力ディレクトリ: `dist`
+2. Pages の「環境変数」に `RAKUTEN_APP_ID`・`RAKUTEN_ACCESS_KEY`（任意で `RAKUTEN_AFFILIATE_ID`）を登録（暗号化）
+3. Pages の「デプロイフック」を作成し、URLを控える
+4. Workers を1つ作り、`cloudflare/daily-rebuild-worker.js` を貼り付け、シークレット `DEPLOY_HOOK_URL` に3のURLを登録、Cron `0 18 * * *`（日本時間 3:00）を追加
+
+配信状況の確認待ちリストは手元で `npm run fetch && npm run queue` を実行すると `review-queue.csv` に出ます。
+公式ページで確認した作品は `src/data/availability.json` に追記してください。
