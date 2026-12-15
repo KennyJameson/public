@@ -6,6 +6,7 @@ import Cover from '../../../components/Cover.astro';
 import FreeBox from '../../../components/FreeBox.astro';
 import RawNotice from '../../../components/RawNotice.astro';
 import OfferTable from '../../../components/OfferTable.astro';
+import BuyRoute from '../../../components/BuyRoute.astro';
 import { activeFree, dateLabel } from '../../../lib/offers';
 import {
   franchises, kanaOf, richData, mangaOf, hasMangaPage, latestVolumeNo, indexableManga, type Franchise,
@@ -129,6 +130,8 @@ const toc = [
         </section>
       </>
     )}
+
+    <BuyRoute f={f} />
 
     <section class="section" id="anime">
       <h2 class="section-title">アニメもチェック</h2>

@@ -1,0 +1,17 @@
+---
+// 作品の歴史・年表（原作・アニメ・最新刊の日付から自動で作る）
+import { timelineOf, dateLabel } from '../lib/extras';
+import type { Franchise } from '../lib/franchise';
+const { f } = Astro.props as { f: Franchise };
+const ev = timelineOf(f);
+---
+{ev.length >= 2 && (
+  <section class="section" id="history">
+    <h2 class="section-title">『{f.title}』の歴史・年表</h2>
+    <ol class="timeline card">
+      {ev.map((e) => (
+        <li><span class="tl-date">{dateLabel(e.date)}</span><span class="tl-label">{e.href ? <a href={e.href}>{e.label}</a> : e.label}</span></li>
+      ))}
+    </ol>
+  </section>
+)}

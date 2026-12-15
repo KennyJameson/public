@@ -382,3 +382,25 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .raw-notice { border: 1px solid var(--line); border-left: 4px solid var(--ink); background: var(--gray); border-radius: var(--radius); padding: 12px var(--pad); font-size: 14px; }
 .raw-notice strong { display: block; font-size: 14px; }
 .raw-notice a { font-weight: 700; color: var(--accent-text); }
+/* 独自コンテンツ：年表・似ている作品・人気の推移・視聴時間・診断 */
+.timeline { list-style: none; padding: 0; margin: 0; }
+.timeline li { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.timeline li:last-child { border-bottom: 0; }
+.tl-date { color: var(--sub); font-size: .9em; }
+.similar-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.similar-list li { display: flex; flex-direction: column; gap: 6px; }
+.tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.tag { font-size: .8em; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+.tag.on { background: var(--accent); color: #fff; }
+.pv-chart { width: 100%; height: auto; display: block; }
+.pv-axis { stroke: var(--line); stroke-width: 1; }
+.pv-line { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
+.pv-peak { fill: var(--free); }
+.pv-text { font-size: 12px; fill: var(--sub); }
+.big-number { font-size: 1.5em; font-weight: 700; }
+.watch-table { width: 100%; border-collapse: collapse; font-size: .9em; }
+.watch-table td { padding: 6px 4px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.watch-table td:last-child { white-space: nowrap; text-align: right; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }

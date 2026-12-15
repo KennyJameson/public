@@ -1,0 +1,24 @@
+---
+// 全巻購入の目安（楽天ブックスの最新刊の価格×巻数）
+import { buyRouteOf } from '../lib/extras';
+import { dateLabel } from '../lib/offers';
+import type { Franchise } from '../lib/franchise';
+const { f } = Astro.props as { f: Franchise };
+const b = buyRouteOf(f);
+const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`;
+---
+{b && (
+  <section class="section" id="buy">
+    <h2 class="section-title">『{f.title}』を全巻そろえるといくら？</h2>
+    <div class="card stack">
+      <p class="big-number">全{b.vol}巻で約{yen(b.total)}</p>
+      <p class="muted">1冊{yen(b.price)}（最新刊の価格）×{b.vol}巻で計算した目安です。巻によって価格が違うことがあります。{dateLabel(b.checkedAt)}時点。</p>
+      <ol>
+        <li>まず電子書籍ストアの初回クーポン・無料試し読みで1〜数巻を読んで、続けるか決める</li>
+        <li>紙で集めるなら全巻セット、電子なら「まとめ買い」のポイント還元があるストアを選ぶ</li>
+        <li>アニメ化された作品は、動画配信サービスの付与ポイントで漫画を買える場合もあります（各サービスの公式ページで確認）</li>
+      </ol>
+      <a class="btn" href={b.url} target="_blank" rel="sponsored nofollow noopener">楽天ブックスで最新刊を見る</a>
+    </div>
+  </section>
+)}

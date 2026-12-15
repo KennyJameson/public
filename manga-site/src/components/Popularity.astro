@@ -1,0 +1,32 @@
+---
+// 人気の推移（日本語版Wikipediaの月間閲覧数）をSVGの折れ線グラフで
+import { pageviewsOf } from '../lib/extras';
+import type { Franchise } from '../lib/franchise';
+const { f } = Astro.props as { f: Franchise };
+const p = pageviewsOf(f);
+const W = 640, H = 200, PAD = 32;
+const months = p?.months ?? [];
+const max = Math.max(1, ...months.map(([, v]) => v));
+const x = (i: number) => PAD + (i * (W - PAD * 2)) / Math.max(1, months.length - 1);
+const y = (v: number) => H - PAD - (v / max) * (H - PAD * 2);
+const path = months.map(([, v], i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+const peak = months.reduce((b, m, i) => (m[1] > months[b][1] ? i : b), 0);
+const ymLabel = (s: string) => `${s.slice(0, 4)}年${Number(s.slice(4, 6))}月`;
+const fmt = (n: number) => n.toLocaleString('ja-JP');
+---
+{p && (
+  <section class="section" id="popularity">
+    <h2 class="section-title">『{f.title}』の人気の推移</h2>
+    <div class="card">
+      <svg viewBox={`0 0 ${W} ${H}`} class="pv-chart" role="img" aria-label={`${f.title}のWikipedia閲覧数の推移`}>
+        <line x1={PAD} y1={H - PAD} x2={W - PAD} y2={H - PAD} class="pv-axis" />
+        <path d={path} class="pv-line" />
+        <circle cx={x(peak)} cy={y(months[peak][1])} r="4" class="pv-peak" />
+        <text x={PAD} y={H - 8} class="pv-text">{ymLabel(months[0][0])}</text>
+        <text x={W - PAD} y={H - 8} text-anchor="end" class="pv-text">{ymLabel(months[months.length - 1][0])}</text>
+      </svg>
+      <p>いちばん注目されたのは<strong>{ymLabel(months[peak][0])}</strong>（月{fmt(months[peak][1])}回閲覧）。</p>
+      <p class="note">日本語版Wikipedia「{p.wiki.replace(/_/g, ' ')}」の月間閲覧数（Wikimedia Pageviews API）をもとにしています。</p>
+    </div>
+  </section>
+)}

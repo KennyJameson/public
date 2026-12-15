@@ -1,0 +1,71 @@
+---
+// 次に読む・見る作品の診断（好きなジャンルを選ぶと、人気作品の中から近いものを出す）
+import Base from '../layouts/Base.astro';
+import { recommendPool } from '../lib/extras';
+const pool = recommendPool(600);
+const count = new Map<string, number>();
+pool.forEach((p) => p.g.forEach((g) => count.set(g, (count.get(g) ?? 0) + 1)));
+const genres = [...count.entries()].filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).slice(0, 24).map(([g]) => g);
+---
+<Base title="次に読む・見る作品診断｜好きなジャンルからおすすめのアニメ・漫画" description="好きなジャンルを選ぶだけで、人気のアニメ・漫画からあなたに合う作品を診断します。" breadcrumbs={[{ name: '作品診断' }]} ogType="website">
+  <div class="container">
+    <h1>次に読む・見る作品診断</h1>
+    <p>好きなジャンルを選んでください（いくつでもOK）。人気の{pool.length}作品から、近い作品を探します。</p>
+    <section class="section card stack">
+      <h2 class="section-title">1. 好きなジャンル</h2>
+      <div class="chips" id="genres">
+        {genres.map((g) => <button type="button" class="chip" data-g={g}>{g}</button>)}
+      </div>
+      <h2 class="section-title">2. アニメと漫画、どっち？</h2>
+      <div class="chips" id="format">
+        <button type="button" class="chip on" data-f="any">どちらでも</button>
+        <button type="button" class="chip" data-f="anime">アニメで見たい</button>
+        <button type="button" class="chip" data-f="manga">漫画で読みたい</button>
+      </div>
+      <button type="button" class="btn" id="go">診断する</button>
+    </section>
+    <section class="section" id="result" hidden>
+      <h2 class="section-title">あなたにおすすめの作品</h2>
+      <ol class="similar-list" id="list"></ol>
+    </section>
+  </div>
+  <script type="application/json" id="pool" set:html={JSON.stringify(pool)}></script>
+  <script is:inline>
+    const pool = JSON.parse(document.getElementById('pool').textContent);
+    const sel = new Set();
+    let fmt = 'any';
+    document.querySelectorAll('#genres .chip').forEach((b) => b.addEventListener('click', () => {
+      b.classList.toggle('on');
+      sel.has(b.dataset.g) ? sel.delete(b.dataset.g) : sel.add(b.dataset.g);
+    }));
+    document.querySelectorAll('#format .chip').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('#format .chip').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      fmt = b.dataset.f;
+    }));
+    document.getElementById('go').addEventListener('click', () => {
+      const list = document.getElementById('list');
+      const res = pool
+        .filter((p) => fmt === 'any' || (fmt === 'anime' ? p.a : p.m))
+        .map((p, i) => ({ p, s: p.g.filter((g) => sel.has(g)).length * 1000 - i }))
+        .filter((x) => sel.size === 0 || x.s > 0)
+        .sort((a, b) => b.s - a.s)
+        .slice(0, 10);
+      list.innerHTML = '';
+      for (const { p } of res) {
+        const li = document.createElement('li');
+        li.className = 'card';
+        const a = document.createElement('a');
+        a.href = p.h; a.textContent = p.t;
+        const tags = document.createElement('span');
+        tags.className = 'tags';
+        p.g.slice(0, 3).forEach((g) => { const t = document.createElement('span'); t.className = 'tag' + (sel.has(g) ? ' on' : ''); t.textContent = g; tags.appendChild(t); });
+        li.append(a, tags);
+        list.appendChild(li);
+      }
+      if (!res.length) list.innerHTML = '<li class="card">条件に合う作品が見つかりませんでした。ジャンルを減らしてみてください。</li>';
+      document.getElementById('result').hidden = false;
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</Base>

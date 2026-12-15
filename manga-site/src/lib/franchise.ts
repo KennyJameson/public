@@ -101,8 +101,16 @@ export const ym = (d: Date = new Date()) => {
   return `${j.getUTCFullYear()}年${j.getUTCMonth() + 1}月`;
 };
 
-export const startLabel = (w: CatalogWork) =>
-  w.start ? `${Number(w.start.slice(0, 4))}年${Number(w.start.slice(5, 7))}月` : '時期不明';
+const todayStr = () => new Date().toISOString().slice(0, 10);
+/** これから放送・公開されるアニメか */
+export const isUpcoming = (w: CatalogWork) => !!w.start && w.start > todayStr();
+/** 「2027年4月」。1月1日だけの日付は年しかわかっていないことが多いので「2027年」。未来は「（予定）」をつける */
+export const startLabel = (w: CatalogWork) => {
+  if (!w.start) return '時期不明';
+  const y = Number(w.start.slice(0, 4));
+  const base = w.start.endsWith('-01-01') ? `${y}年` : `${y}年${Number(w.start.slice(5, 7))}月`;
+  return isUpcoming(w) ? `${base}（予定）` : base;
+};
 
 /** 漫画の一覧に出す作品（原作が漫画のアニメ作品＋アニメ化されていない漫画） */
 export const mangaFranchises = franchises.filter((f) => f.mangaOnly || hasMangaPage(f));

@@ -4,6 +4,13 @@ import Base from '../../layouts/Base.astro';
 import RawNotice from '../../components/RawNotice.astro';
 import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
+import Timeline from '../../components/Timeline.astro';
+import Similar from '../../components/Similar.astro';
+import AuthorWorks from '../../components/AuthorWorks.astro';
+import Popularity from '../../components/Popularity.astro';
+import WatchTime from '../../components/WatchTime.astro';
+import BuyRoute from '../../components/BuyRoute.astro';
+import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf } from '../../lib/extras';
 import { availability } from '../../lib/catalog';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
@@ -62,14 +69,25 @@ const description = paragraphs[0]
   ? `漫画『${T}』${mw.authors[0] ? `（${mw.authors[0]}）` : ''}の作品情報${mg?.latest ? 'と最新刊の発売日' : ''}をまとめました。正規版で読む方法も紹介します。`
   : `『${T}』のアニメ${works.length}作品の配信サービスと見る順番${withManga ? '、原作漫画の最新刊情報' : ''}をまとめました。確認した日付つきで紹介します。`;
 
-const toc = mw ? [
+// 自動で作る独自コンテンツ（データがあるものだけ目次に出す）
+const extras = [
+  watchTimeOf(f).total > 0 && { id: 'watchtime', label: 'アニメ全話の視聴時間' },
+  buyRouteOf(f) && { id: 'buy', label: '全巻そろえるといくら？' },
+  timelineOf(f).length >= 2 && { id: 'history', label: '作品の歴史・年表' },
+  pageviewsOf(f) && { id: 'popularity', label: '人気の推移' },
+  authorWorksOf(f).length > 0 && { id: 'author', label: '作者の作品を年代順に' },
+  similarOf(f).length > 0 && { id: 'similar', label: '次に見る・読むならこれ' },
+];
+const toc = (mw ? [
   { id: 'manga', label: `${T}の漫画を読む` },
+  ...extras,
   { id: 'source', label: '情報の出典' },
 ] : [
   { id: 'anime', label: `${T}のアニメ` },
   withManga && { id: 'manga', label: `${T}の漫画` },
+  ...extras,
   { id: 'source', label: '情報の出典' },
-].filter(Boolean) as { id: string; label: string }[];
+]).filter(Boolean) as { id: string; label: string }[];
 ---
 <Base title={title} description={description} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]}>
   <div class="container">
@@ -133,6 +151,13 @@ const toc = mw ? [
         </div>
       </section>
     )}
+
+    <WatchTime f={f} />
+    <BuyRoute f={f} />
+    <Timeline f={f} />
+    <Popularity f={f} />
+    <AuthorWorks f={f} />
+    <Similar f={f} />
 
     <XPosts ids={mw ? [f.key] : [f.key, ...f.anime]} title={T} max={3} />
 

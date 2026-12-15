@@ -1,0 +1,23 @@
+---
+// アニメ全話の視聴時間
+import { watchTimeOf, hm } from '../lib/extras';
+import type { Franchise } from '../lib/franchise';
+const { f } = Astro.props as { f: Franchise };
+const { rows, total, complete } = watchTimeOf(f);
+const days = (min: number) => Math.ceil(min / 60);
+---
+{total > 0 && (
+  <section class="section" id="watchtime">
+    <h2 class="section-title">『{f.title}』のアニメを全部見ると何時間？</h2>
+    <div class="card stack">
+      <p class="big-number">合計 約{hm(total)}{!complete && <span class="muted">（長さがわかる作品だけ）</span>}</p>
+      <p>1日1時間ずつ見ると約{days(total)}日で見終わります。</p>
+      <table class="watch-table">
+        <tbody>
+          {rows.map((r) => (<tr><td><a href={`/${f.slug}/anime/#${r.w.id}`}>{r.w.title}</a></td><td>{r.note}</td><td>{r.minutes ? hm(r.minutes) : '—'}</td></tr>))}
+        </tbody>
+      </table>
+      <p class="note">話数・上映時間はWikidataの情報から計算。1話の長さがわからないTVアニメは24分として計算しています。</p>
+    </div>
+  </section>
+)}
