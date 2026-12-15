@@ -1,0 +1,97 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cover from '../../../components/Cover.astro';
+import FreeBox from '../../../components/FreeBox.astro';
+import OfferTable from '../../../components/OfferTable.astro';
+import AnimeWhere from '../../../components/AnimeWhere.astro';
+import AnimeMap from '../../../components/AnimeMap.astro';
+import VodCampaigns from '../../../components/VodCampaigns.astro';
+import { activeFree } from '../../../lib/offers';
+import jk from '../../../data/jujutsu-kaisen.json';
+import jkOffers from '../../../data/jujutsu-kaisen.offers.json';
+import jkVols from '../../../data/jujutsu-kaisen.volumes.json';
+import jkAnime from '../../../data/jujutsu-kaisen.anime.json';
+
+export function getStaticPaths() {
+  return [{ params: { slug: jk.slug }, props: { work: jk, offers: jkOffers, volumes: jkVols, anime: jkAnime } }];
+}
+const { work, offers, volumes, anime } = Astro.props as any;
+const freeVols = new Set(activeFree(offers).flatMap((o: any) => o.freeVolumes));
+---
+<Base
+  title={`アニメ『${work.title}』はどこで見れる？配信サービスと漫画の対応表`}
+  description={`アニメ『${work.title}』を見放題で配信しているサービスと、漫画の何巻がアニメの何話にあたるかの対応表。原作漫画を無料・お得に読む方法もまとめています。`}
+>
+  <div class="container">
+    <p class="breadcrumb"><a href="/">トップ</a> ＞ {work.title}</p>
+
+    <section class="section card">
+      <div class="work-head">
+        <Cover title={work.title} />
+        <div class="head-title">
+          <p class="muted">{work.titleKana}</p>
+          <h1>{work.title}</h1>
+          <p class="muted">{work.author}／{work.publisher}（{work.label}）</p>
+        </div>
+          <dl class="facts">
+            {work.facts.map((f: any) => (<><dt>{f.label}</dt><dd>{f.value}</dd></>))}
+          </dl>
+      </div>
+    </section>
+
+    <AnimeWhere anime={anime} title={work.title} />
+    <VodCampaigns />
+    <AnimeMap anime={anime} volumes={volumes} title={work.title} slug={work.slug} />
+
+    <FreeBox offers={offers} title={`漫画『${work.title}』`} />
+    <OfferTable offers={offers} heading={`漫画『${work.title}』が読めるサービス比較`} />
+
+    <section class="section">
+      <h2 class="section-title">どんな作品？</h2>
+      <div class="card stack">
+        <p>{work.intro}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">{work.title}の見どころ {work.editorial.draft && <span class="badge badge-draft">下書き・監修前</span>}</h2>
+      <div class="stack">
+        {work.editorial.sections.map((s: any) => (
+          <div class="card stack"><h3>{s.heading}</h3><p>{s.body}</p></div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">主な登場人物</h2>
+      <div class="chara-grid">
+        {work.characters.map((c: any) => (
+          <div class="card chara"><p class="kana">{c.kana}</p><h3>{c.name}</h3><p>{c.desc}</p></div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">巻の一覧（全{work.totalVolumes}巻）</h2>
+      <div class="vol-grid">
+        {volumes.map((v: any) => (
+          <a class="vol-card" href={`/works/${work.slug}/${v.no}/`}>
+            <Cover title={work.title} vol={v.no} />
+            <span class="label">{v.no}巻 {freeVols.has(v.no) && <span class="badge badge-free" data-valid-until={offers.find((o: any) => o.freeVolumes.includes(v.no))?.validUntil}>無料</span>}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">あわせて読みたい関連作品</h2>
+      <div class="stack">
+        {work.related.map((r: any) => (<div class="card"><h3>{r.title}</h3><p class="muted">{r.note}</p></div>))}
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="note">作品情報の出典：{work.factSources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
+    </section>
+  </div>
+</Base>

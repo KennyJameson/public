@@ -1,0 +1,36 @@
+---
+import { arcsForVolume, vodInfo, vodOrder } from '../lib/anime';
+interface Props { anime: any; volume: any }
+const { anime, volume } = Astro.props;
+const arcs = arcsForVolume(volume, anime.arcs);
+const detail = anime.volumeEpisodes?.[String(volume.no)];
+const seasonIds = [...new Set(arcs.map((a: any) => a.season))];
+// この巻の範囲を見放題で配信しているサービス（無料体験あり優先で3つ）
+const picks = vodOrder.filter((k) => seasonIds.length > 0 && seasonIds.every((id) => anime.seasons.find((s: any) => s.id === id)?.availability[k])).slice(0, 3);
+---
+<section class="section">
+  <div class="anime-box">
+    <h2>{volume.no}巻はアニメだと何話？</h2>
+    {arcs.length > 0 ? (
+      <>
+        {detail && <p class="anime-main">{detail}</p>}
+        <ul class="anime-arcs">
+          {arcs.map((a: any) => <li><strong>{a.name}</strong>　{a.episodes}</li>)}
+        </ul>
+        <div class="anime-cta">
+          {picks.map((k) => (
+            <a class={`btn ${vodInfo[k].trial ? 'btn-free' : 'btn-outline'}`} href={vodInfo[k].url} rel="sponsored nofollow noopener" target="_blank">
+              {vodInfo[k].name}{vodInfo[k].trial ? `（${vodInfo[k].trial}）` : ''}
+            </a>
+          ))}
+        </div>
+        <p class="muted">配信状況の詳細は<a href="../#anime">作品トップの比較表</a>をご覧ください。{anime.arcNote}</p>
+      </>
+    ) : (
+      <>
+        <p class="anime-main">{volume.no}巻の内容は、まだアニメ化されていません。</p>
+        <p>この先の物語を知るには、漫画で読むのが唯一の方法です。</p>
+      </>
+    )}
+  </div>
+</section>

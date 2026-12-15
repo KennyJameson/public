@@ -1,0 +1,109 @@
+{
+ "dmmtv": {
+  "name": "DMM TV",
+  "url": "https://tv.dmm.com/vod/",
+  "price": "月額550円",
+  "trial": "14日間無料",
+  "campaigns": [
+   {
+    "title": "初回14日間無料＋550ポイント",
+    "detail": "DMMプレミアムに初めて登録すると、14日間の無料体験と550円分のDMMポイントがもらえます。※支払い方法に「DMMポイント払い」を選ぶと無料体験の対象外。※App Store／Google Playからの登録は月額650円",
+    "validUntil": null,
+    "source": "https://premium.dmm.com/welcome/"
+   }
+  ]
+ },
+ "unext": {
+  "name": "U-NEXT",
+  "url": "https://video.unext.jp/",
+  "price": "月額2,189円",
+  "trial": "31日間無料",
+  "campaigns": [
+   {
+    "title": "31日間無料＋500ポイント",
+    "detail": "初めての登録で31日間無料。特典として500円分のポイントがもらえます（有効期限30日）。ポイントはレンタル作品や電子書籍に使えます。※月額2,189円はWebから登録した場合の料金で、アプリ内課金より安くなります",
+    "validUntil": null,
+    "source": "https://www.video.unext.jp/lp/welcome"
+   }
+  ]
+ },
+ "danime": {
+  "name": "dアニメストア",
+  "url": "https://animestore.docomo.ne.jp/animestore/",
+  "price": "月額660円",
+  "trial": "初回31日間無料",
+  "campaigns": [
+   {
+    "title": "初回31日間無料",
+    "detail": "Webから初めて申し込むと31日間無料（通常7日間の無料期間をキャンペーンで延長、終了日未定）。※App Store／Google Play経由は月額760円で、無料期間は14日間",
+    "validUntil": null,
+    "source": "https://www.docomo.ne.jp/service/dmarket/anime_store/index.html"
+   },
+   {
+    "title": "アニメ化コミック・ノベルのセットが50%OFF",
+    "detail": "dアニメストアの電子書籍で、アニメ化されたコミック・ノベルのセットが50%OFF（2026年12月1日〜14日）",
+    "validUntil": "2026-12-15T00:00:00+09:00",
+    "source": "https://www.zaikei.co.jp/releases/3744172/"
+   }
+  ]
+ },
+ "prime": {
+  "name": "Amazonプライム・ビデオ",
+  "url": "https://www.amazon.co.jp/primevideo",
+  "price": "月額600円",
+  "trial": "30日間無料",
+  "campaigns": [
+   {
+    "title": "30日間無料体験",
+    "detail": "Amazonプライムの30日間無料体験。プライム・ビデオのほか、配送特典なども使えます。",
+    "validUntil": null,
+    "source": null
+   }
+  ]
+ },
+ "lemino": {
+  "name": "Lemino",
+  "url": "https://lemino.docomo.ne.jp/",
+  "price": "月額1,540円",
+  "trial": "31日間無料",
+  "campaigns": [
+   {
+    "title": "31日間無料（Web登録のみ）",
+    "detail": "Webから登録すると31日間無料。※アプリ内課金（月額1,650円）は無料体験の対象外",
+    "validUntil": null,
+    "source": "https://www.docomo.ne.jp/service/lemino/index.html"
+   }
+  ]
+ },
+ "netflix": {
+  "name": "Netflix",
+  "url": "https://www.netflix.com/jp/",
+  "price": null,
+  "trial": null,
+  "trialNote": "無料体験なし",
+  "campaigns": [
+   {
+    "title": "ドコモ契約者はdポイント還元",
+    "detail": "ドコモの料金プランを契約中の人が、ドコモ経由でNetflixを新規契約すると、dポイント（期間・用途限定）がもらえます。890ポイント×最大2か月分（最大1,780ポイント、料金プランにより1か月分）。ポイントの進呈は2027年5月末の予定。キャンペーン期間は2027年2月28日まで。無料体験はありません。",
+    "validUntil": "2027-03-01T00:00:00+09:00",
+    "source": "https://www.docomo.ne.jp/binary/pdf/info/news_release/topics_261130_s1.pdf"
+   }
+  ]
+ },
+ "hulu": {
+  "name": "Hulu",
+  "url": "https://www.hulu.jp/",
+  "price": "月額1,320円",
+  "trial": null,
+  "trialNote": "無料体験は終了",
+  "campaigns": []
+ },
+ "abema": {
+  "name": "ABEMAプレミアム",
+  "url": "https://abema.tv/",
+  "price": "月額1,180円（広告つき680円）",
+  "trial": null,
+  "trialNote": "無料体験は終了",
+  "campaigns": []
+ }
+}

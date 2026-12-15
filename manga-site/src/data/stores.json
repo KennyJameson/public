@@ -1,0 +1,27 @@
+{
+  "mechacomic": {
+    "name": "めちゃコミック",
+    "kind": "電子書籍ストア",
+    "note": "話単位でも巻単位でも買える"
+  },
+  "mangaoukoku": {
+    "name": "まんが王国",
+    "kind": "電子書籍ストア",
+    "note": "ポイント還元キャンペーンが多い"
+  },
+  "ebookjapan": {
+    "name": "ebookjapan",
+    "kind": "電子書籍ストア",
+    "note": "LINEヤフー運営。PayPayが使える"
+  },
+  "rakutenkobo": {
+    "name": "楽天Kobo",
+    "kind": "電子書籍ストア",
+    "note": "楽天ポイントが使える・貯まる"
+  },
+  "jumpplus": {
+    "name": "少年ジャンプ＋",
+    "kind": "集英社公式アプリ",
+    "note": "集英社の公式マンガアプリ"
+  }
+}
