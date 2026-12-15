@@ -8,7 +8,7 @@ import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import {
   franchises, animeOf, kanaOf, richOf, mangaOf, hasMangaPage, latestVolumeNo,
-  indexableParent, mangaWorkOf, ym, startLabel, type Franchise,
+  indexableParent, introOf, mangaWorkOf, ym, startLabel, type Franchise,
 } from '../../lib/franchise';
 
 export function getStaticPaths() {
@@ -31,6 +31,9 @@ const services = vodOrder.filter((k) => works.some((w) => availability[w.id]?.se
 
 // アニメ化されていない漫画
 const mw = mangaWorkOf(f);
+// 紹介文（オリジナル文章）
+const intro = introOf(f);
+const paragraphs = intro ? intro.text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean) : [];
 const ymd = (d: string | null) => (d ? `${Number(d.slice(0, 4))}年${Number(d.slice(5, 7))}月` : null);
 
 const facts = mw ? [
@@ -52,7 +55,9 @@ const facts = mw ? [
 const title = mw
   ? `${T}の漫画を読むには？${vol ? `最新刊${vol}巻・` : ''}作品情報まとめ【${ym()}】`
   : withManga ? `${T}｜アニメ配信と漫画最新刊まとめ【${ym()}】` : `${T}｜アニメはどこで見れる？配信まとめ【${ym()}】`;
-const description = mw
+const description = paragraphs[0]
+  ? paragraphs[0].slice(0, 110) + (paragraphs[0].length > 110 ? '…' : '')
+  : mw
   ? `漫画『${T}』${mw.authors[0] ? `（${mw.authors[0]}）` : ''}の作品情報${mg?.latest ? 'と最新刊の発売日' : ''}をまとめました。正規版で読む方法も紹介します。`
   : `『${T}』のアニメ${works.length}作品の配信サービスと見る順番${withManga ? '、原作漫画の最新刊情報' : ''}をまとめました。確認した日付つきで紹介します。`;
 
@@ -71,6 +76,7 @@ const toc = mw ? [
       {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
       <h1>{T}</h1>
       {rich?.intro && <p style="margin-top:12px">{rich.intro}</p>}
+      {!rich?.intro && paragraphs.map((p) => <p style="margin-top:12px">{p}</p>)}
       <dl class="facts">
         {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
       </dl>
@@ -127,12 +133,14 @@ const toc = mw ? [
       </section>
     )}
 
-    <XPosts ids={mw ? [f.key] : f.anime} title={T} max={3} />
+    <XPosts ids={mw ? [f.key] : [f.key, ...f.anime]} title={T} max={3} />
 
     <section class="section" id="source">
       <h2 class="section-title">情報の出典</h2>
       <p class="note">作品情報：{mw && <a href={`https://www.wikidata.org/wiki/${mw.id}`} target="_blank" rel="noopener">Wikidata（{mw.title}）</a>}{works.map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
-        {rich && rich.factSources.map((s: any) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
+        {rich && rich.factSources.map((s: any) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+        {intro && intro.sources.map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
+      {intro && <p class="note">紹介文は上記の情報をもとに当サイトが作成しました（{intro.updatedAt}更新）。</p>}
     </section>
   </div>
 </Base>

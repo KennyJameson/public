@@ -14,10 +14,11 @@ const TYPES = {
 };
 
 const query = (qid) => `
-SELECT ?item ?ja ?en ?kana ?start ?pub ?eps ?site ?based ?basedJa ?basedEn ?studioJa WHERE {
+SELECT ?item ?ja ?en ?links ?kana ?start ?pub ?eps ?site ?based ?basedJa ?basedEn ?studioJa WHERE {
   ?item wdt:P31 wd:${qid} .
   ?item rdfs:label ?ja . FILTER(LANG(?ja) = "ja")
   OPTIONAL { ?item rdfs:label ?en . FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?item wikibase:sitelinks ?links }
   OPTIONAL { ?item wdt:P1814 ?kana }
   OPTIONAL { ?item wdt:P580 ?start }
   OPTIONAL { ?item wdt:P577 ?pub }
@@ -63,6 +64,7 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
       slug: id.toLowerCase(),
       title: r.ja.value,
       en: null,
+      links: 0,
       kana: null,
       type: typeLabel,
       start: null,
@@ -73,6 +75,7 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
     });
     w.kana ??= r.kana?.value ?? null;
     w.en ??= r.en?.value ?? null;
+    if (r.links) w.links = Math.max(w.links, Number(r.links.value));
     const d = day(r.start?.value) ?? day(r.pub?.value);
     if (d && (!w.start || d < w.start)) w.start = d;
     if (r.eps) w.episodes = Number(r.eps.value);
