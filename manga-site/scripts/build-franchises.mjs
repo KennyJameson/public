@@ -79,7 +79,8 @@ const topAnime = (g) => g.anime.map((id) => byId.get(id)).filter(Boolean).sort((
 for (const g of groups.values()) {
   if (g.mangaOnly || !g.anime.length) continue;
   const top = topAnime(g);
-  g.originalInTitles = g.anime.some((id) => tn(byId.get(id)?.title).includes(tn(g.title)));
+  // アニメが1作品だけのとき（映画1本など）に限る。シリーズ物は原作名のまま
+  g.originalInTitles = g.anime.length > 1 || g.anime.some((id) => tn(byId.get(id)?.title).includes(tn(g.title)));
   if (!g.originalInTitles && top) {
     g.title = top.title;
     g.en = top.en ?? g.en;
