@@ -10,20 +10,26 @@ if (!RAKUTEN_APP_ID || !RAKUTEN_ACCESS_KEY) {
 }
 
 const ENDPOINT = 'https://openapi.rakuten.co.jp/services/api/BooksBook/Search/20170404';
-const MAX_PER_RUN = Number(process.env.MANGA_MAX_PER_RUN ?? 300); // 1回の実行で調べる原作の数
+// Cloudflare Pagesのビルドは20分まで。取得にかける時間の上限（分）
+const TIME_LIMIT_MIN = Number(process.env.MANGA_TIME_LIMIT_MIN ?? 8);
+const deadline = Date.now() + TIME_LIMIT_MIN * 60_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const anime = JSON.parse(await readFile('src/data/catalog/anime.json', 'utf8'));
+const avail = JSON.parse(await readFile('src/data/availability.json', 'utf8')).works;
 let prev = { items: {} };
 try { prev = JSON.parse(await readFile('src/data/catalog/manga.json', 'utf8')); } catch {}
 
-// 原作タイトルの一覧（重複なし）。調べたのが古いものから順に更新する
-const titles = [...new Map(anime.works.flatMap((w) => w.basedOn).map((b) => [b.id, b])).values()]
-  .sort((a, b) => (prev.items[a.id]?.checkedAt ?? '').localeCompare(prev.items[b.id]?.checkedAt ?? ''))
-  .slice(0, MAX_PER_RUN);
+// 原作タイトルの一覧（重複なし）。配信確認済みの作品 → 新しい作品 の順に調べる
+// （anime.json は新しい順に並んでいる）
+const works = [...anime.works.filter((w) => avail[w.id]), ...anime.works.filter((w) => !avail[w.id])];
+const titles = [...new Map(works.flatMap((w) => w.basedOn).map((b) => [b.id, b])).values()];
 
 const items = { ...prev.items };
+let done = 0;
 for (const b of titles) {
+  if (Date.now() > deadline) break;
+  done++;
   const params = new URLSearchParams({
     applicationId: RAKUTEN_APP_ID,
     accessKey: RAKUTEN_ACCESS_KEY,
@@ -64,4 +70,4 @@ await writeFile(
   'src/data/catalog/manga.json',
   JSON.stringify({ fetchedAt: new Date().toISOString(), source: '楽天ブックス', items }, null, 1) + '\n',
 );
-console.log(`原作漫画 ${titles.length}件を更新しました（累計 ${Object.keys(items).length}件）`);
+console.log(`原作漫画 ${done}/${titles.length}件を更新しました（累計 ${Object.keys(items).length}件）`);

@@ -6,7 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "fetch": "node scripts/fetch-anime.mjs && node scripts/fetch-manga.mjs",
+    "build:cf": "npm run fetch && astro build",
+    "queue": "node scripts/build-review-queue.mjs"
   },
   "dependencies": {
     "astro": "^7.4.14"

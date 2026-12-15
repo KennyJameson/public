@@ -45,7 +45,14 @@ const day = (v) => (v ? v.slice(0, 10) : null);
 
 const works = {};
 for (const [qid, typeLabel] of Object.entries(TYPES)) {
-  const rows = await run(qid);
+  let rows;
+  try {
+    rows = await run(qid);
+  } catch (e) {
+    // 取得に失敗しても、前回のデータのままビルドを続ける
+    console.warn(`${e.message}。前回のデータを使います`);
+    process.exit(0);
+  }
   for (const r of rows) {
     const id = qidOf(r.item.value);
     const w = (works[id] ??= {
