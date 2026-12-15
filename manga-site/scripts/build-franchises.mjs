@@ -104,12 +104,13 @@ for (const g of ordered) {
   // 前回がIDのままのslugなら、英語名が取れたときに英字のslugへ切り替える
   const before = prevSlug.get(g.key);
   const idLike = (x) => !x || /^q\d+/.test(x);
-  // 英語名の候補: アニメの英語名（全部）＋原作の英語名（原作名がアニメの題名に出てくるときだけ）。一番短いものを使う
-  //   例: ポケモン → Pokémon（ゲームシリーズ名より短い）、風立ちぬ → The Wind Rises（小説の英訳名より短い）
-  const ens = [...g.anime.map((id) => byId.get(id)?.en), g.originalInTitles !== false ? g.en : null, g.mangaOnly ? g.en : null]
-    .map(slugify)
-    .filter((x) => x && x.length >= 3)
-    .sort((a, b) => a.length - b.length);
+  // 英語名: 原作名と一番人気のアニメの題名が同じなら短いほう（ポケモン→Pokémon、風立ちぬ→The Wind Rises）、
+  //   原作名がアニメの題名に出てくるなら原作の英語名、出てこなければ一番人気のアニメの英語名（紅の豚→Porco Rosso）
+  const top = g.mangaOnly ? null : topAnime(g);
+  let en = g.en;
+  if (top && tn(top.title) === tn(g.title)) en = [g.en, top.en].filter(Boolean).sort((a, b) => a.length - b.length)[0];
+  else if (top && g.originalInTitles === false) en = top.en ?? g.en;
+  const ens = [slugify(en)].filter((x) => x && x.length >= 2);
   const candidates = [overrides[g.key], idLike(before) ? null : before, ...ens, before].filter((s) => s && !RESERVED.has(s) && !/^\d+$/.test(s));
   let slug = candidates.find((s) => !used.has(s));
   if (!slug) slug = candidates[0] ? `${candidates[0]}-${g.key.toLowerCase()}` : g.key.toLowerCase();
