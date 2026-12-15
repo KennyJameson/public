@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import VodCampaigns from '../../components/VodCampaigns.astro';
+import XPosts from '../../components/XPosts.astro';
 import { catalog, availability, manga, isIndexable, type CatalogWork } from '../../lib/catalog';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
@@ -66,6 +67,8 @@ const facts = [
         <div class="card"><p>配信状況は現在確認中です。確認でき次第、このページに掲載します。最新の配信状況は各サービスの公式ページでご確認ください。</p></div>
       )}
     </section>
+
+    <XPosts id={work.id} title={work.title} />
 
     <VodCampaigns />
 

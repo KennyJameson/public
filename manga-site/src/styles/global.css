@@ -211,3 +211,4 @@ td.cta .btn { width: 112px; padding: 0; }
 .camp-detail { font-size: 14px; flex: 1; }
 .camp .btn { margin-top: 8px; width: 100%; }
 .year-list { columns: 4 160px; }
+.x-posts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); align-items: start; }
