@@ -370,3 +370,15 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
 }
+
+/* 記事ページ（/kaizokuban/ など） */
+.article .list { margin: 0; padding-left: 1.4em; }
+.article .list li + li { margin-top: 4px; }
+.article .card h3, .article .faq-q { font-size: 16px; }
+.article .mark-figure { background: #fff; border: 1px solid var(--line); padding: 16px; display: grid; place-items: center; }
+.article .mark-figure img { width: 100%; max-width: 400px; height: auto; }
+.article .source-list { margin: 0; padding: 12px var(--pad) 12px calc(var(--pad) + 1.2em); }
+.article .source-list li + li { margin-top: 4px; }
+.raw-notice { border: 1px solid var(--line); border-left: 4px solid var(--ink); background: var(--gray); border-radius: var(--radius); padding: 12px var(--pad); font-size: 14px; }
+.raw-notice strong { display: block; font-size: 14px; }
+.raw-notice a { font-weight: 700; color: var(--accent-text); }

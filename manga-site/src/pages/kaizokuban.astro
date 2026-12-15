@@ -1,0 +1,229 @@
+---
+// 海賊版（raw）の危険性を伝える記事。「作品名 raw」で探している人の受け皿として、各作品ページから案内する
+// 事実はすべて公的機関・報道の出典つき。現在稼働中の海賊版サイトの名前やURLは書かない
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import { vodInfo } from '../lib/anime';
+
+const checked = '2026年12月15日';
+const title = '漫画・アニメの「raw」サイトは危険？違法になるケース・刑罰・実際の摘発例';
+const description = '「raw」で探せる漫画・アニメは違法な海賊版です。ダウンロードやアップロードの刑罰、漫画村事件の判決、偽ウイルス警告などの被害、安全に無料で見る方法を出典つきで解説します。';
+
+// ABJマークの説明画像。public/images/safety/abj-guide.webp を置くと自動でそちらに切り替わる（なければマークの見本）
+const safetyImages = Object.keys(import.meta.glob('/public/images/safety/*.webp')).map((p) => p.replace('/public', ''));
+const abjGuide = safetyImages.find((p) => p.endsWith('/abj-guide.webp'));
+
+// 安全に見る方法で紹介するサービス
+const picks = ['unext', 'dmmtv'].filter((k) => vodInfo[k]).map((k) => ({ key: k, ...vodInfo[k] }));
+
+const src = {
+  bunka: { name: '文化庁「令和2年通常国会 著作権法改正について」', url: 'https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/r02_hokaisei/' },
+  bunkaDl: { name: '文化庁「侵害コンテンツのダウンロード違法化について」', url: 'https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/92735201.html' },
+  soumu: { name: '総務省「インターネットトラブル事例集 海賊版対策」', url: 'https://www.soumu.go.jp/use_the_internet_wisely/special/kaizokuban/' },
+  moj: { name: '法務省「拘禁刑創設の趣旨」', url: 'https://www.moj.go.jp/content/001453796.pdf' },
+  leech: { name: 'BUSINESS LAWYERS「令和2年著作権法改正のポイントと実務への影響」', url: 'https://www.businesslawyers.jp/articles/815' },
+  upload: { name: 'モノリス法律事務所「著作権法の改正」', url: 'https://monolith.law/corporate/r6-copyright-law' },
+  criminal: { name: '弁護士ドットコムニュース（2021年6月2日 福岡地裁判決）', url: 'https://www.bengo4.com/c_23/n_13129/' },
+  civil: { name: 'ScanNetSecurity（2024年 民事判決の確定）', url: 'https://scan.netsecurity.ne.jp/article/2024/08/05/51423.html' },
+  ipa: { name: 'IPA 情報処理推進機構「偽のセキュリティ警告に表示された番号に電話をかけないで」', url: 'https://www.ipa.go.jp/security/anshin/attention/2024/mgdayori20241119.html' },
+  abj: { name: '秋田魁新報（ABJ調べ 2024年の被害額）', url: 'https://www.sakigake.jp/news/article/20250913CO0117/' },
+  abjMark: { name: 'ABJマークについて（電子出版制作・流通協議会）', url: 'https://aebs.or.jp/ABJ_mark.html' },
+};
+
+const toc = [
+  { id: 'what', label: '「raw」ってなに？' },
+  { id: 'penalty', label: '刑罰はどれくらい？（利用者・アップロード・運営者）' },
+  { id: 'case', label: '実際の摘発例：漫画村事件' },
+  { id: 'danger', label: '見るだけでも危ない理由' },
+  { id: 'damage', label: '作品と作者が受けている被害' },
+  { id: 'mark', label: '正規版の見分け方' },
+  { id: 'safe', label: '安全に無料で見る方法' },
+  { id: 'faq', label: 'よくある質問' },
+  { id: 'sources', label: '出典' },
+];
+
+const faq = [
+  {
+    q: 'ダウンロードせずに見るだけなら大丈夫？',
+    a: '2021年に違法になったのは「ダウンロード（保存）」で、画面で見るだけの行為とは区別されています。ただし、保存すれば対象になり得ますし、偽のウイルス警告や詐欺広告の危険は見るだけでも変わりません。安全とは言えないので、正規のサービスを使いましょう。',
+  },
+  {
+    q: '1回だけダウンロードしても捕まる？',
+    a: '刑罰の対象になるのは、違法なものと知りながら、有料の正規版がある作品を「くり返し・継続して」ダウンロードした場合です。ただし、1回でも違法なことに変わりはなく、損害賠償を求められる可能性もあります。',
+  },
+  {
+    q: '海賊版だと知らずに見てしまったら？',
+    a: '違法にアップロードされたものと知らずにダウンロードした場合は、違法にはなりません（文化庁）。気づいた時点で利用をやめ、保存したファイルは削除しましょう。',
+  },
+  {
+    q: 'rawで探していた作品は、どこで見られる？',
+    a: '当サイトの各作品ページで、配信しているサービスと無料体験の情報をまとめています。上の検索窓から作品名で探してみてください。',
+  },
+];
+
+const faqLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+});
+---
+<Base title={title} description={description} breadcrumbs={[{ name: '海賊版（raw）の危険性' }]}>
+  <script type="application/ld+json" set:html={faqLd} />
+  <div class="container article">
+    <section class="section card stack page-head">
+      <h1>{title}</h1>
+      <p>「作品名 raw」で検索すると出てくるサイトは、漫画やアニメを無断で公開している<strong>違法な海賊版</strong>です。この記事では、利用するとどんな罪になるのか、実際にどんな事件が起きたのかを、公的機関や報道の情報をもとにまとめました。</p>
+      <p class="checked">{checked}時点の情報／運営：BBQ株式会社</p>
+    </section>
+
+    <div class="answer">
+      <p class="q">結論</p>
+      <p class="a">rawサイトは違法な海賊版です。ダウンロードは犯罪になることがあり、見るだけでもウイルスや詐欺の入口になります。見たい作品は、U-NEXTやDMM TVの無料体験なら安全に見られます。</p>
+      <a class="btn" href="#safe">安全に無料で見る方法へ</a>
+    </div>
+
+    <Toc items={toc} />
+
+    <section class="section" id="what">
+      <h2 class="section-title">「raw」ってなに？</h2>
+      <div class="stack">
+        <p>「raw（ロウ）」は英語で「生の、加工していない」という意味です。漫画を勝手にスキャンしたり、アニメを録画したりして、作者や出版社に無断でネットに公開したものを指す言葉として使われています。</p>
+        <p>たとえば「呪術廻戦 raw」は、Googleで月に約7万4千回も検索されています（2026年12月、Googleキーワードプランナーで当サイト調べ）。それだけ多くの人が、知らずに危ないサイトにたどり着いているということです。</p>
+        <p class="note">当サイトでは、現在公開されている海賊版サイトの名前やURLは掲載しません。</p>
+      </div>
+    </section>
+
+    <section class="section" id="penalty">
+      <h2 class="section-title">刑罰はどれくらい？（利用者・アップロード・運営者）</h2>
+      <div class="stack">
+        <p>2021年1月1日から、音楽や映像だけでなく、<strong>漫画・雑誌・小説などすべての著作物</strong>で、海賊版のダウンロードが違法になりました（<a href={src.bunkaDl.url} target="_blank" rel="noopener">文化庁</a>）。立場ごとの刑罰は次のとおりです。</p>
+        <div class="table-wrap">
+          <table class="penalty">
+            <thead><tr><th>立場</th><th>どんな行為？</th><th>刑罰（上限）</th></tr></thead>
+            <tbody>
+              <tr><td class="store">利用者<small>ダウンロードした人</small></td><td>違法と知りながら、有料の正規版がある作品をくり返しダウンロード</td><td><strong>2年以下の拘禁刑</strong>または<strong>200万円以下の罰金</strong>（両方もあり）</td></tr>
+              <tr><td class="store">アップロードした人<small>ネットに無断で公開</small></td><td>漫画やアニメを無断でネットに公開する</td><td><strong>10年以下の拘禁刑</strong>または<strong>1,000万円以下の罰金</strong>（両方もあり）。会社などの法人は<strong>3億円以下の罰金</strong></td></tr>
+              <tr><td class="store">サイト運営者<small>海賊版へのリンク集など</small></td><td>海賊版へ誘導するサイト（リーチサイト）やアプリを運営する</td><td><strong>5年以下の拘禁刑</strong>または<strong>500万円以下の罰金</strong>（両方もあり）</td></tr>
+              <tr><td class="store">リンクを貼った人<small>SNSや掲示板など</small></td><td>海賊版だと知りながら、リーチサイトなどにリンクを掲載する</td><td><strong>3年以下の拘禁刑</strong>または<strong>300万円以下の罰金</strong>（両方もあり）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">
+          ※「懲役」は2025年6月1日から「拘禁刑」に変わりました（<a href={src.moj.url} target="_blank" rel="noopener">法務省</a>）。<br />
+          ※利用者のダウンロードとリーチサイト関係は、権利者が告訴した場合に罪に問われます（<a href={src.soumu.url} target="_blank" rel="noopener">総務省</a>・<a href={src.leech.url} target="_blank" rel="noopener">BUSINESS LAWYERS</a>）。<br />
+          ※アップロードと法人の刑罰：<a href={src.upload.url} target="_blank" rel="noopener">モノリス法律事務所</a>。<br />
+          ※刑罰とは別に、権利者から<strong>損害賠償</strong>を求められることがあります。
+        </p>
+        <div class="card stack">
+          <h3>ダウンロードが対象外になるもの</h3>
+          <ul class="list">
+            <li>海賊版と知らずに（正規版と思って）ダウンロードした場合</li>
+            <li>漫画の1コマ〜数コマなど、ごく一部だけの「軽微なもの」</li>
+            <li>スクリーンショットにたまたま写り込んだもの</li>
+            <li>二次創作・パロディ</li>
+          </ul>
+          <p class="muted">出典：<a href={src.bunka.url} target="_blank" rel="noopener">文化庁</a>。「1話の半分程度」は軽微なものに当たらないとされています。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="case">
+      <h2 class="section-title">実際の摘発例：漫画村事件</h2>
+      <div class="stack">
+        <p>海賊版サイト「漫画村」の元運営者は、刑事と民事の両方で重い判決を受けています。</p>
+        <dl class="facts">
+          <dt>刑事</dt><dd>2021年6月2日、福岡地裁が<strong>懲役3年・罰金1,000万円・追徴金約6,257万円</strong>の実刑判決（<a href={src.criminal.url} target="_blank" rel="noopener">弁護士ドットコムニュース</a>）</dd>
+          <dt>民事</dt><dd>2024年4月18日、東京地裁が集英社・小学館・KADOKAWAの3社への<strong>約17億3,664万円</strong>の損害賠償を命じ、同年7月に確定（<a href={src.civil.url} target="_blank" rel="noopener">ScanNetSecurity</a>）</dd>
+        </dl>
+        <p>「海外のサーバーだから大丈夫」ということはありません。元運営者は2019年にフィリピンから強制退去となり、帰国後に逮捕されています（<a href={src.civil.url} target="_blank" rel="noopener">ScanNetSecurity</a>）。運営者だけでなく、アップロードした人やリンクを貼った人も摘発の対象です。</p>
+      </div>
+    </section>
+
+    <section class="section" id="danger">
+      <h2 class="section-title">見るだけでも危ない理由</h2>
+      <div class="stack">
+        <p>怪しい広告をタップすると、<strong>偽のセキュリティ警告</strong>が表示されることがあります（IPA）。運営者の身元が分からない海賊版サイトでは、こうした広告に出会う危険が高くなります。</p>
+        <div class="card stack">
+          <h3>偽のウイルス警告の手口</h3>
+          <ul class="list">
+            <li>「ウイルスに感染しました」と画面いっぱいに警告が出て、警告音で不安をあおる</li>
+            <li>表示された番号に電話させ、遠隔操作ソフトを入れさせる</li>
+            <li>サポート料として数万〜10万円ほどを請求。コンビニでプリペイドカードを買わせる手口も</li>
+            <li>ネットバンキングから<strong>198万円</strong>を不正送金された例も報告されています</li>
+          </ul>
+          <p class="muted">出典：<a href={src.ipa.url} target="_blank" rel="noopener">IPA（情報処理推進機構）</a>。2023年度の相談件数は過去最多でした。</p>
+        </div>
+        <div class="answer">
+          <p class="q">もし偽の警告が出てしまったら</p>
+          <p class="a">表示された番号には絶対に電話しないでください。</p>
+          <p style="margin-top:8px">パソコンは、Escキーを3秒ほど長押しすると出る「×」で閉じるか、再起動します。スマホはブラウザのタブを閉じてください。お金を払ってしまったときは、すぐに銀行と警察に連絡しましょう（IPA）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="damage">
+      <h2 class="section-title">作品と作者が受けている被害</h2>
+      <div class="stack">
+        <p>出版社などでつくる一般社団法人ABJによると、2024年に海賊版で「タダ読み」された金額は<strong>約6,031億円</strong>。前の年（約3,818億円）の1.5倍以上に増えています（<a href={src.abj.url} target="_blank" rel="noopener">秋田魁新報</a>）。</p>
+        <p>このお金は、本来なら作者や制作スタッフに届くはずだったものです。好きな作品の続きやアニメの次のシーズンを見るためにも、正規のサービスで楽しむことがいちばんの応援になります。</p>
+      </div>
+    </section>
+
+    <section class="section" id="mark">
+      <h2 class="section-title">正規版の見分け方</h2>
+      <div class="card stack">
+        <div class="mark-figure">
+          {abjGuide
+            ? <img src={abjGuide} alt="正規版の目印ABJマークの説明" loading="lazy" />
+            : <img src="/images/safety/abj-mark.webp" width="400" height="90" alt="ABJマークの見本（ABJ = Authorized Books of Japan）" loading="lazy" />}
+        </div>
+        <p>漫画の電子書籍なら、出版社などから許可を得て配信しているストアに付く<strong>「ABJマーク」</strong>が目印です。アニメは、公式サイトの「配信情報」に載っているサービスを使えば安心です。</p>
+        <p class="muted">画像はマークの見本です。当サイトは配信サービスではなく、ABJマークの使用許諾を受けたサービスではありません。<a href={src.abjMark.url} target="_blank" rel="noopener">ABJマークについて（公式）</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="safe">
+      <h2 class="section-title">安全に無料で見る方法</h2>
+      <div class="stack">
+        <p>正規の動画配信サービスには、初めての人向けの無料体験があります。期間内に解約すれば料金はかかりません。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>サービス</th><th>無料体験</th><th>月額</th><th></th></tr></thead>
+            <tbody>
+              {picks.map((v) => (
+                <tr>
+                  <td class="store">{v.name}<small>{v.campaigns[0]?.title}</small></td>
+                  <td>{v.trial}</td>
+                  <td>{v.price}</td>
+                  <td class="cta"><a class="btn btn-free" href={v.url} rel="sponsored nofollow noopener" target="_blank">無料体験</a></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">無料体験は初めて登録する人だけが対象です。最新の内容は各サービスの公式ページでご確認ください。見たい作品がどのサービスで配信されているかは、各作品ページで確認できます。</p>
+        <a class="btn btn-outline" href="/anime/">アニメ一覧から作品を探す</a>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2 class="section-title">よくある質問</h2>
+      <div class="stack">
+        {faq.map((f) => (
+          <div class="card">
+            <h3 class="faq-q">Q. {f.q}</h3>
+            <p style="margin-top:8px">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="sources">
+      <h2 class="section-title">出典</h2>
+      <ul class="note source-list">
+        {Object.values(src).map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+      </ul>
+      <p class="box-note">この記事は{checked}時点で上記の情報を確認して作成しました。法律の解釈について個別の相談が必要な場合は、弁護士などの専門家にご相談ください。当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用で運営者が報酬を受け取ることがあります。運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
+    </section>
+  </div>
+</Base>
