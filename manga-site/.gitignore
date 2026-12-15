@@ -2,3 +2,4 @@ node_modules/
 dist/
 .astro/
 review-queue.csv
+public/data/

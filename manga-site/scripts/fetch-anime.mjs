@@ -1,6 +1,6 @@
 // Wikidata（構造化データはCC0）からアニメ作品の一覧を取得して
 // src/data/catalog/anime.json に保存する。GitHub Actionsで毎日実行する想定。
-import { writeFile, mkdir } from 'node:fs/promises';
+import { loadState, saveState } from './persist.mjs';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
 const UA = 'anime-net-catalog/0.1 (https://anime-net.com/)';
@@ -49,8 +49,9 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
   try {
     rows = await run(qid);
   } catch (e) {
-    // 取得に失敗しても、前回のデータのままビルドを続ける
+    // 取得に失敗しても、前回公開したデータのままビルドを続ける
     console.warn(`${e.message}。前回のデータを使います`);
+    await saveState('anime.json', await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] }));
     process.exit(0);
   }
   for (const r of rows) {
@@ -85,9 +86,6 @@ const list = Object.values(works)
   .filter((w) => !/^Q\d+$/.test(w.title))
   .sort((a, b) => (b.start ?? '').localeCompare(a.start ?? '') || a.id.localeCompare(b.id));
 
-await mkdir('src/data/catalog', { recursive: true });
-await writeFile(
-  'src/data/catalog/anime.json',
-  JSON.stringify({ fetchedAt: new Date().toISOString(), source: 'Wikidata (CC0)', works: list }, null, 1) + '\n',
-);
+// /data/anime.json としても公開する（次回ビルドの予備、Xの感想を探す定期タスクの作品リスト）
+await saveState('anime.json', { fetchedAt: new Date().toISOString(), source: 'Wikidata (CC0)', works: list });
 console.log(`アニメ作品 ${list.length}件を保存しました`);
