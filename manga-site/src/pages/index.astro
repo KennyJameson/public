@@ -1,66 +1,147 @@
 ---
+// トップページ（デザイン v3）：配信サービス → 注目のアニメ → 探す → 安全に楽しむ
+// 作品やキャンペーンはデータから自動で並ぶ（手で書き換える場所はない）
 import Base from '../layouts/Base.astro';
-import Cover from '../components/Cover.astro';
-import { activeFree, storeName } from '../lib/offers';
-import jk from '../data/jujutsu-kaisen.json';
-import jkOffers from '../data/jujutsu-kaisen.offers.json';
+import { vodInfo } from '../lib/anime';
+import { catalog, years, yearOf, availability } from '../lib/catalog';
+import { dateLabel } from '../lib/offers';
+import { campaignsCheckedAt } from '../lib/anime';
+import {
+  franchises, animeOf, richData, richOf, introOf, verifiedAnime, mangaFranchises, kanaRows, rowOf,
+  type Franchise,
+} from '../lib/franchise';
 
-// 作品を追加するときは、ここに足すだけで一覧に並ぶ
-const works = [{ work: jk, offers: jkOffers as any }];
+// 無料体験の行：U-NEXT → DMM TV → dアニメストア（どれも無料体験ありで公式確認済み）
+const trialKeys = ['unext', 'dmmtv', 'danime'].filter((k) => vodInfo[k]?.trial);
+// 特典（ポイントなど）はキャンペーン名の「＋」以降を使う
+const bonusOf = (k: string) => vodInfo[k].campaigns.find((c) => !c.validUntil)?.title.split('＋')[1] ?? null;
+
+// 注目のアニメ：手作りの作品 → 紹介文がある作品（人気順に追加される）→ 配信を確認した作品
+const seen = new Set<string>();
+const picks: Franchise[] = [];
+const push = (f: Franchise | undefined) => { if (f && !f.mangaOnly && !seen.has(f.key)) { seen.add(f.key); picks.push(f); } };
+franchises.filter((f) => richOf(f)).forEach(push);
+franchises.filter((f) => introOf(f)).forEach(push);
+franchises.filter((f) => verifiedAnime(f).length > 0).forEach(push);
+const featured = picks.slice(0, 8).map((f) => {
+  // 見放題のサービス数（手作りの作品は期ごとの表、ほかは公式確認済みの配信状況から）
+  const rich = richData[f.slug]?.anime;
+  const keys = new Set<string>();
+  if (rich) rich.seasons.forEach((s: any) => Object.entries(s.availability).forEach(([k, v]) => String(v).includes('見放題') && keys.add(k)));
+  verifiedAnime(f).forEach((w) => Object.entries(availability[w.id].services).forEach(([k, v]) => v.includes('見放題') && keys.add(k)));
+  const works = animeOf(f);
+  const first = works.map(yearOf).filter(Boolean).sort()[0];
+  return { f, subs: keys.size, meta: `アニメ${works.length}作品${first ? `・${first}年〜` : ''}` };
+});
+
+const animeCount = catalog.length;
+const mangaCount = mangaFranchises.length;
+const recentYears = years.slice(0, 8);
+const kanaCount = (k: string) => mangaFranchises.filter((f) => rowOf(f) === k).length;
+const kanaLinks = kanaRows.filter((r) => r.chars && kanaCount(r.key));
 ---
-<Base ogType="website" title="アニメとマンガを正規版でお得に・安全に楽しむ方法" description="人気作品のアニメがどこで見れるか、原作マンガを無料・お得に読める正規サービスを、確認日つきの最新情報で紹介します。">
-  <div class="container">
-    <section class="section hero">
-      <h1>アニメもマンガも、正規版でお得に。</h1>
-      <p>「どこで見れる？」「何巻がアニメの何話？」「無料で読める？」をまとめて解決。<br />確認した日付つきなので、古い情報にまどわされません。</p>
-    </section>
+<Base
+  ogType="website"
+  bodyClass="home"
+  title="アニメはどこで見れる？配信サービスと無料体験まとめ"
+  description="アニメがどの動画配信サービスで見れるか、無料体験はあるかを、確認した日付つきでまとめています。原作漫画の最新刊も調べられます。"
+>
+  <section class="home-hero">
+    <div class="container">
+      {animeCount > 0 && <p class="count">アニメ {animeCount.toLocaleString()}作品{mangaCount > 0 && `・漫画 ${mangaCount.toLocaleString()}作品`}を掲載</p>}
+      <h1>見たいアニメが、<br />どこで見れるか。</h1>
+    </div>
+  </section>
 
-    <section class="section">
-      <h2 class="section-title">作品から探す</h2>
-      <div class="work-list">
-        {works.map(({ work, offers }) => {
-          const free = activeFree(offers);
+  <section class="band band-warm" id="trial">
+    <div class="container">
+      <h2 class="ttl">無料で始められる配信サービス<small>{dateLabel(campaignsCheckedAt)} 公式ページで確認</small></h2>
+      <div class="vod-rows">
+        {trialKeys.map((k, i) => {
+          const v = vodInfo[k];
+          const bonus = bonusOf(k);
           return (
-            <a class="card work-card" href={`/${work.slug}/`}>
-              <Cover title={work.title} />
-              <div class="stack">
-                <h3>{work.title}</h3>
-                <p class="muted">{work.author}／全{work.totalVolumes}巻（{work.status}）</p>
-                <p>アニメ：Netflix、U-NEXT、DMM TVほかで見放題</p>
-                {free.map((o) => (
-                  <p data-valid-until={o.validUntil ?? undefined}><span class="badge badge-free">無料</span> {storeName(o.store)}で{o.freeLabel}</p>
-                ))}
+            <div class={`vod-row${i === 0 ? ' is-top' : ''}`}>
+              <div>
+                {i === 0 && <span class="tag tag-ink">おすすめ</span>}
+                <p class="name">{v.name}</p>
               </div>
-            </a>
+              <div>
+                <p class="trial">{v.trial!.replace(/^初回/, '')}</p>
+                {v.price && <p class="price">{v.price}</p>}
+              </div>
+              <div>
+                <p class="price">{bonus ? `${bonus}付き` : '初回のみ'}</p>
+                <a class="btn" href={v.url} rel="sponsored nofollow noopener" target="_blank">無料で試す</a>
+              </div>
+            </div>
           );
         })}
       </div>
-    </section>
+      <p class="note-line">無料体験は初めて登録する人が対象です。条件はサービスごとに違うので、公式ページで確認してください。</p>
+    </div>
+  </section>
 
-    <section class="section" id="safety">
-      <h2 class="section-title">安全にマンガを読むために</h2>
-      <div class="abj">
-        <div class="card">
-          <h3>海賊版サイトのリスク</h3>
-          <p>無断でマンガを公開しているサイトには、ウイルス感染や個人情報が抜き取られる危険があります。また、海賊版と知りながらダウンロードすることは法律で禁止されています。</p>
+  {featured.length > 0 && (
+    <section class="band" id="featured">
+      <div class="container">
+        <h2 class="ttl">いま注目のアニメ</h2>
+        <div class="rank-scroll">
+          {featured.map(({ f, subs, meta }, i) => (
+            <a class="rank-card" href={`/${f.slug}/anime/`}>
+              <span class="rank-no">{i + 1}</span>
+              <div>
+                <h3>{f.title}</h3>
+                <p>{subs > 0 && <><span class="tag">見放題 {subs}サービス</span> </>}{meta}</p>
+              </div>
+            </a>
+          ))}
         </div>
-        <div class="card">
+        <p class="more-wrap"><a class="more" href="/anime/">アニメ一覧を見る ›</a></p>
+      </div>
+    </section>
+  )}
+
+  {(recentYears.length > 0 || kanaLinks.length > 0) && <section class="band band-warm" id="find">
+    <div class="container">
+      <h2 class="ttl">アニメ・漫画を探す</h2>
+      {recentYears.length > 0 && (
+        <div class="panel">
+          <h3>放送年から</h3>
+          <ul class="panel-grid">
+            {recentYears.map((y) => <li><a href={`/anime/year/${y}/`}>{y}年</a></li>)}
+          </ul>
+          <p class="more-wrap"><a class="more" href="/anime/">もっと見る ›</a></p>
+        </div>
+      )}
+      {kanaLinks.length > 0 && (
+        <div class="panel">
+          <h3>漫画を50音から</h3>
+          <ul class="panel-grid kana">
+            {kanaLinks.map((r) => <li><a href={`/manga/list/${r.key}/`}>{r.label.replace('行', '')}</a></li>)}
+          </ul>
+          <p class="more-wrap"><a class="more" href="/manga/">漫画一覧を見る ›</a></p>
+        </div>
+      )}
+    </div>
+  </section>}
+
+  <section class="band" id="safety">
+    <div class="container">
+      <h2 class="ttl">安全に楽しむために</h2>
+      <div class="tiles">
+        <div class="tile">
+          <div class="ph"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#303841" stroke-width="1.5" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z" /><path d="m9 12 2 2 4-4" /></svg></div>
+          <h3>海賊版サイトは使わない</h3>
+          <p>無断で公開しているサイトには、ウイルス感染や個人情報が抜き取られる危険があります。</p>
+        </div>
+        <div class="tile">
+          <div class="ph"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#303841" stroke-width="1.5" aria-hidden="true"><rect x="4" y="5" width="16" height="14" /><path d="M8 10h8M8 14h5" /></svg></div>
           <h3>正規版の目印「ABJマーク」</h3>
-          <p>ABJマークは、出版社などから許可を得て配信している正規版サービスであることを示す目印です。サービスを選ぶときの参考にしてください。</p>
-        </div>
-        <div class="card">
-          <h3>正規版でも無料で読める</h3>
-          <p>電子書籍ストアやマンガアプリでは、期間限定の無料公開や試し読みがよく行われています。当サイトでは最新の無料情報をまとめています。</p>
+          <p>出版社などから許可を得て配信しているサービスの目印です。</p>
         </div>
       </div>
-    </section>
-
-    <section class="section" id="about">
-      <h2 class="section-title">運営者情報・広告について</h2>
-      <div class="card stack">
-        <p>当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用によって運営者が報酬を受け取ることがあります。掲載順位や内容は、報酬額ではなく「無料で読める範囲」「お得さ」を基準に決めています。</p>
-        <p class="muted">運営者：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
-      </div>
-    </section>
-  </div>
+      <p class="box-note">当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用で運営者が報酬を受け取ることがあります。掲載順は報酬額ではなく、無料で見られる範囲とお得さで決めています。運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
+    </div>
+  </section>
 </Base>

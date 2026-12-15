@@ -5,10 +5,11 @@ import Toc from '../../../components/Toc.astro';
 import XPosts from '../../../components/XPosts.astro';
 import VodCampaigns from '../../../components/VodCampaigns.astro';
 import AnimeWhere from '../../../components/AnimeWhere.astro';
+import VodRows from '../../../components/VodRows.astro';
 import AnimeMap from '../../../components/AnimeMap.astro';
 import { availability } from '../../../lib/catalog';
-import { vodInfo, vodOrder } from '../../../lib/anime';
 import { dateLabel } from '../../../lib/offers';
+import { vodInfo, vodOrder } from '../../../lib/anime';
 import {
   animeFranchises, animeOf, kanaOf, richData, hasMangaPage, hasTrial, indexableAnime, startLabel, type Franchise,
 } from '../../../lib/franchise';
@@ -25,6 +26,14 @@ const free = hasTrial(f) || !!rich;
 
 const title = `${T}アニメはどこで見れる？${free ? '無料配信・' : '配信サービス・'}見る順番${rich ? '・原作何巻まで' : ''}`;
 const description = `アニメ『${T}』（全${works.length}作品）を配信しているサービスと${free ? '無料体験、' : ''}見る順番をまとめました。${rich ? 'アニメが原作漫画の何巻までかもわかります。' : ''}`;
+
+// 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
+const groups: Record<string, string | undefined>[] = rich
+  ? rich.anime.seasons.map((s: any) => s.availability)
+  : works.filter((w) => availability[w.id]).map((w) => availability[w.id].services);
+const best = groups.length
+  ? vodOrder.filter((k) => vodInfo[k].trial && groups.every((g) => g[k]?.includes('見放題'))).slice(0, 2)
+  : [];
 
 const toc = [
   { id: 'order', label: `${T}のアニメを見る順番` },
@@ -46,6 +55,16 @@ const toc = [
       <h1>アニメ『{T}』はどこで見れる？</h1>
       <p style="margin-top:12px">『{T}』のアニメは全{works.length}作品。配信しているサービスと、放送・公開された順番をまとめました。{free && '無料体験を使えば、お金をかけずに見られるサービスもあります。'}</p>
     </section>
+
+    {best.length > 0 && (
+      <div class="answer section">
+        <p class="q">結論</p>
+        <p class="a">{groups.length > 1 ? '全シリーズ' : 'このアニメ'}を見るなら、{best.map((k) => vodInfo[k].name).join('か')}の無料体験がおすすめです。</p>
+        {best.map((k, i) => (
+          <a class={`btn ${i === 0 ? 'btn-free' : 'btn-outline'}`} href={vodInfo[k].url} rel="sponsored nofollow noopener" target="_blank">{vodInfo[k].name}で無料で見る（{vodInfo[k].trial}）</a>
+        ))}
+      </div>
+    )}
 
     <Toc items={toc} />
 
@@ -78,24 +97,7 @@ const toc = [
                   <h3>{w.title}</h3>
                   {av ? (
                     <>
-                      <div class="table-wrap vod-table">
-                        <table>
-                          <thead><tr><th>配信サービス</th><th class="c">配信</th><th>料金・無料体験</th><th></th></tr></thead>
-                          <tbody>
-                            {vodOrder.filter((k) => av.services[k]).map((k) => {
-                              const v = vodInfo[k];
-                              return (
-                                <tr>
-                                  <td class="store">{v.name}</td>
-                                  <td class="c"><span class="mark-ok">{av.services[k]}</span></td>
-                                  <td class="price">{v.trial && <span class="badge badge-free">{v.trial}</span>}<span class="muted">{[!v.trial && v.trialNote, v.price].filter(Boolean).join('／')}</span></td>
-                                  <td class="cta"><a class={`btn ${v.trial ? 'btn-free' : 'btn-outline'}`} href={v.url} rel="sponsored nofollow noopener" target="_blank">{v.trial ? '無料で見る' : '公式ページ'}</a></td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                      </div>
+                      <VodRows groups={[{ label: w.title, status: av.services }]} showUnknown={false} />
                       <p class="muted">{dateLabel(av.checkedAt)}に公式ページで確認。{av.note}<br />
                         出典：{av.sources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
                     </>

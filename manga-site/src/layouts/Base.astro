@@ -8,8 +8,13 @@ interface Props {
   /** パンくず（トップは自動で先頭に入る）。最後の要素が今のページ */
   breadcrumbs?: { name: string; href?: string }[];
   ogType?: 'website' | 'article';
+  /** body に付けるクラス（トップは home） */
+  bodyClass?: string;
 }
-const { title, description, noindex = false, breadcrumbs = [], ogType = 'article' } = Astro.props;
+const { title, description, noindex = false, breadcrumbs = [], ogType = 'article', bodyClass } = Astro.props;
+// ヘッダーのタブ：漫画のページなら「漫画」、それ以外は「アニメ」を選択中にする
+const path = Astro.url.pathname;
+const section = /^\/manga\/|\/manga\//.test(path) ? 'manga' : 'anime';
 const siteName = 'アニメネット';
 // Googleアナリティクス（GA4）の測定ID。Cloudflare Pagesの環境変数 PUBLIC_GA_ID に入れると有効になる
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
@@ -90,19 +95,25 @@ const breadcrumbLd = breadcrumbs.length
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#303841" />
   </head>
-  <body>
+  <body class={bodyClass}>
     <p class="pr-bar">本ページはプロモーション（広告）を含みます</p>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="logo" href="/"><img src="/logo.svg" width="147" height="24" alt={siteName} /></a>
-        <nav class="header-nav">
-          <a href="/anime/">アニメ一覧</a>
-          <a href="/manga/">漫画一覧</a>
-          <a href="/#safety">安全に読むには</a>
-          <a href="/about/">運営者情報</a>
+        <a class="logo" href="/"><img src="/logo-white.svg" width="147" height="24" alt={siteName} /></a>
+        <nav class="header-nav" aria-label="カテゴリー">
+          <a href="/anime/" aria-current={section === 'anime' ? 'page' : undefined}>アニメ</a>
+          <a href="/manga/" aria-current={section === 'manga' ? 'page' : undefined}>漫画</a>
+          <a class="pc" href="/about/">運営者情報</a>
         </nav>
       </div>
     </header>
+    <div class="search-bar">
+      <form class="container search-form" action="/anime/" role="search" data-search>
+        <input type="search" name="q" placeholder="アニメ・漫画を検索" aria-label="作品名で検索" autocomplete="off" enterkeyhint="search" />
+        <button type="submit">検索</button>
+        <ul class="search-results" hidden></ul>
+      </form>
+    </div>
     <main>
       {breadcrumbs.length > 0 && (
         <nav class="container breadcrumb" aria-label="パンくずリスト">
@@ -113,9 +124,15 @@ const breadcrumbLd = breadcrumbs.length
     </main>
     <footer class="site-footer">
       <div class="container">
-        <p>当サイトは、マンガを正規のサービスで読むための情報をまとめたサイトです。掲載している価格・無料キャンペーンは、各ページに記載した確認日時点の情報です。最新の内容は必ず各サービスの公式ページでご確認ください。</p>
-        <p class="copy"><a href="/about/">運営者情報</a>（BBQ株式会社）／<a href="/privacy/">プライバシーポリシー・免責事項</a></p>
-        <p class="copy">© {new Date().getFullYear()} {siteName}</p>
+        <a class="footer-logo" href="/"><img src="/logo-white.svg" width="147" height="24" alt={siteName} /></a>
+        <nav class="footer-nav" aria-label="サイト案内">
+          <a href="/anime/">アニメ一覧</a>
+          <a href="/manga/">漫画一覧</a>
+          <a href="/about/">運営者情報</a>
+          <a href="/privacy/">プライバシーポリシー・免責事項</a>
+        </nav>
+        <p class="footer-note">当サイトは、アニメと漫画を正規のサービスで楽しむための情報をまとめたサイトです。掲載している価格・無料キャンペーンは、各ページに記載した確認日時点の情報です。最新の内容は必ず各サービスの公式ページでご確認ください。</p>
+        <p class="copy">運営：BBQ株式会社　© {new Date().getFullYear()} {siteName}</p>
       </div>
     </footer>
     <script is:inline>
@@ -135,6 +152,46 @@ const breadcrumbLd = breadcrumbs.length
           var sel = el.getAttribute('data-show-when-empty');
           if (!document.querySelector(sel)) el.hidden = false;
         });
+      })();
+    </script>
+    <script is:inline>
+      // 作品名の検索：入力したときに一覧（/search-index.json）を読み込み、候補を出す
+      (function () {
+        var form = document.querySelector('[data-search]');
+        if (!form) return;
+        var input = form.querySelector('input');
+        var list = form.querySelector('.search-results');
+        var data = null, loading = null;
+        var norm = function (s) {
+          return (s || '').normalize('NFKC').toLowerCase()
+            .replace(/[\u30a1-\u30f6]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0x60); })
+            .replace(/[\s・\-ー〜~!！?？:：『』「」（）()]/g, '');
+        };
+        var load = function () {
+          if (!loading) loading = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) {
+            data = d.map(function (w) { return { t: w[0], k: w[1], h: w[2], m: w[3], n: norm(w[0]) + ' ' + norm(w[1]) }; });
+          });
+          return loading;
+        };
+        var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        var hits = [];
+        var render = function () {
+          var q = norm(input.value);
+          if (!q || !data) { list.hidden = true; return; }
+          hits = data.filter(function (w) { return w.n.indexOf(q) !== -1; })
+            .sort(function (a, b) { return a.n.indexOf(q) - b.n.indexOf(q) || a.t.length - b.t.length; }).slice(0, 8);
+          list.innerHTML = hits.length
+            ? hits.map(function (w) { return '<li><a href="' + w.h + '">' + esc(w.t) + '<small>' + w.m + '</small></a></li>'; }).join('')
+            : '<li class="empty">見つかりませんでした</li>';
+          list.hidden = false;
+        };
+        input.addEventListener('focus', load, { once: true });
+        input.addEventListener('input', function () { load().then(render); });
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          load().then(function () { render(); if (hits[0]) location.href = hits[0].h; });
+        });
+        document.addEventListener('click', function (e) { if (!form.contains(e.target)) list.hidden = true; });
       })();
     </script>
   </body>
