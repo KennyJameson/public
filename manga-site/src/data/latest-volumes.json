@@ -1,0 +1,98 @@
+{
+ "_note": "最新刊ページ /<slug>/saishinkan/ のデータ。キーは作品まとめのキー（原作のWikidata ID）。公式（出版社）で確認して手で入れる。rakuten を書いたシリーズは、楽天APIキー設定後のビルドで新しい巻が見つかれば自動で上書きされる（fetch-manga.mjs → catalog/manga.json の series）",
+ "works": {
+  "Q48751907": {
+   "titleSuffix": "漫画2種類と小説",
+   "lead": "『薬屋のひとりごと』は、同じ原作小説から2種類の漫画が出ています。スクウェア・エニックス版（作画：ねこクラゲ）と、小学館版『猫猫の後宮謎解き手帳』（作画：倉田三ノ路）です。それぞれの最新刊と、原作小説の最新刊をまとめました。",
+   "checkedAt": "2026-12-16",
+   "series": [
+    {
+     "id": "bg",
+     "name": "漫画（スクウェア・エニックス版）",
+     "bookTitle": "薬屋のひとりごと",
+     "creator": "作画：ねこクラゲ／構成：七緒一綺",
+     "publisher": "スクウェア・エニックス",
+     "label": "ビッグガンガンコミックス",
+     "magazine": "月刊ビッグガンガン",
+     "kind": "漫画",
+     "latest": { "vol": 17, "date": "2026-07-24" },
+     "next": { "vol": 18, "date": "2027-02-25", "price": 792 },
+     "officialUrl": "https://magazine.jp.square-enix.com/biggangan/introduction/kusuriya/",
+     "rakuten": { "title": "薬屋のひとりごと", "publisher": "スクウェア・エニックス", "exclude": ["特装版", "外伝", "小蘭", "公式", "画集", "ガイド"] }
+    },
+    {
+     "id": "gx",
+     "name": "漫画（小学館版）",
+     "bookTitle": "薬屋のひとりごと～猫猫の後宮謎解き手帳～",
+     "creator": "作画：倉田三ノ路",
+     "publisher": "小学館",
+     "label": "サンデーGXコミックス",
+     "magazine": "月刊サンデーGX",
+     "kind": "漫画",
+     "latest": { "vol": 23, "date": "2026-12-09", "price": 770, "edition": "ポストカードブック付き特装版（2,200円）も同時発売" },
+     "next": null,
+     "officialUrl": "https://sundaygx.com/9983/",
+     "rakuten": { "title": "薬屋のひとりごと～猫猫の後宮謎解き手帳～", "publisher": "小学館", "exclude": ["特装版"] }
+    },
+    {
+     "id": "novel",
+     "name": "原作小説",
+     "bookTitle": "薬屋のひとりごと",
+     "creator": "著：日向夏／イラスト：しのとうこ",
+     "publisher": "主婦の友社（イマジカインフォス）",
+     "label": "ヒーロー文庫",
+     "kind": "小説",
+     "latest": { "vol": 16, "date": "2025-06-10", "price": 836 },
+     "next": null,
+     "extra": "2026年12月9日に、劇場版と同じ物語を描いた『小説 薬屋のひとりごと 亡妃の秘宝』（946円）も発売されました。",
+     "officialUrl": "https://prtimes.jp/main/html/rd/p/000001809.000007785.html"
+    }
+   ],
+   "notes": [
+    "TVアニメ第3期は2026年10月2日から放送。劇場版『薬屋のひとりごと 亡妃の秘宝』は2026年12月11日に公開されました。"
+   ],
+   "sources": [
+    { "name": "月刊ビッグガンガン公式『薬屋のひとりごと』", "url": "https://magazine.jp.square-enix.com/biggangan/introduction/kusuriya/" },
+    { "name": "電撃オンライン（ビッグガンガン版18巻の予約開始）", "url": "https://dengekionline.com/article/202612/96647" },
+    { "name": "月刊サンデーGX公式『薬屋のひとりごと 猫猫の後宮謎解き手帳』", "url": "https://sundaygx.com/9983/" },
+    { "name": "小学館『薬屋のひとりごと～猫猫の後宮謎解き手帳～ 23』", "url": "https://www.shogakukan.co.jp/books/09158254" },
+    { "name": "公募ガイド（PR TIMES：12月9日発売の3冊のお知らせ）", "url": "https://koubo.jp/press-release/prtimes/c7785_r1861" },
+    { "name": "版元ドットコム『薬屋のひとりごと 16』", "url": "https://www.hanmoto.com/bd/isbn/9784074618767" },
+    { "name": "PR TIMES（イマジカインフォス『小説 薬屋のひとりごと 亡妃の秘宝』）", "url": "https://prtimes.jp/main/html/rd/p/000001809.000007785.html" },
+    { "name": "スクウェア・エニックス アニメ・実写情報『薬屋のひとりごと』", "url": "https://magazine.jp.square-enix.com/top/anime/detail/kusuriya/" }
+   ]
+  },
+  "Q98642652": {
+   "titleSuffix": "",
+   "lead": "『葬送のフリーレン』（原作：山田鐘人／作画：アベツカサ）の漫画最新刊と、次の巻の予定をまとめました。",
+   "checkedAt": "2026-12-16",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "葬送のフリーレン",
+     "creator": "原作：山田鐘人／作画：アベツカサ",
+     "publisher": "小学館",
+     "label": "少年サンデーコミックス",
+     "magazine": "週刊少年サンデー",
+     "kind": "漫画",
+     "latest": { "vol": 15, "date": "2025-12-18", "edition": "特別短編小説「僧侶の取り引き」付きの特装版も同時発売" },
+     "next": null,
+     "officialUrl": "https://websunday.net/frieren_alllist/",
+     "rakuten": { "title": "葬送のフリーレン", "publisher": "小学館", "exclude": ["特装版", "小説", "ファンブック", "画集", "前奏", "ガイド"] }
+    }
+   ],
+   "notes": [
+    "16巻の発売日は、2026年12月16日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメ第3期【黄金郷編】は、2027年10月から日本テレビ系で放送予定です。"
+   ],
+   "sources": [
+    { "name": "小学館『葬送のフリーレン 15』", "url": "https://www.shogakukan.co.jp/books/09854346" },
+    { "name": "小学館『葬送のフリーレン 15 特別短編小説付き特装版』", "url": "https://www.shogakukan.co.jp/books/09943220" },
+    { "name": "サンデー公式『葬送のフリーレン』関連書籍オールリスト", "url": "https://websunday.net/frieren_alllist/" },
+    { "name": "サンデー公式『葬送のフリーレン』作品ページ", "url": "https://websunday.net/work/708/" },
+    { "name": "電撃オンライン（15巻の発売日）", "url": "https://dengekionline.com/article/202512/61149" }
+   ]
+  }
+ }
+}
