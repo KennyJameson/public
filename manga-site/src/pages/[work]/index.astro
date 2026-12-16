@@ -16,6 +16,7 @@ import WhereBox from '../../components/WhereBox.astro';
 import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
+import { latestOf, latestHref, jpDate } from '../../lib/latest';
 import {
   franchises, animeOf, kanaOf, richOf, mangaOf, hasMangaPage, latestVolumeNo,
   indexableParent, introOf, vodGroupsOf, mangaWorkOf, ym, startLabel, type Franchise,
@@ -39,6 +40,9 @@ const kinds = ['TVアニメ', 'アニメ映画', 'OVA', 'Webアニメ'].filter(c
 // 確認済みの配信先（どれか1作品でも見られるサービス）
 const vodGroups = vodGroupsOf(f);
 const services = vodOrder.filter((k) => vodGroups.some((g) => g[k]));
+
+// 最新刊ページ（あれば1画面目と目次からつなぐ）
+const latest = latestOf(f);
 
 // アニメ化されていない漫画
 const mw = mangaWorkOf(f);
@@ -85,11 +89,13 @@ const extras = [
 ];
 const toc = (mw ? [
   { id: 'manga', label: `${T}の漫画を読む` },
+  latest && { id: 'latest', label: `${T}の最新刊` },
   ...extras,
   { id: 'source', label: '情報の出典' },
 ] : [
   { id: 'anime', label: `${T}のアニメ` },
   withManga && { id: 'manga', label: `${T}の漫画` },
+  latest && { id: 'latest', label: `${T}の最新刊` },
   ...extras,
   { id: 'source', label: '情報の出典' },
 ]).filter(Boolean) as { id: string; label: string }[];
@@ -156,6 +162,18 @@ const toc = (mw ? [
           )}
           <a class="btn" href={`/${f.slug}/manga/`}>漫画をお得に読む方法を見る</a>
         </div>
+      </section>
+    )}
+
+    {latest && (
+      <section class="section" id="latest">
+        <h2 class="section-title">{T}の最新刊</h2>
+        <a class="card latest-link" href={latestHref(f)}>
+          {latest.series.map((s) => (
+            <span class="latest-link-row">{latest.series.length > 1 && <span class="muted">{s.name}</span>}<strong>{s.latest.vol}巻</strong>（{jpDate(s.latest.date)}発売）</span>
+          ))}
+          <span class="latest-link-more">発売日と次の巻の予定を見る ›</span>
+        </a>
       </section>
     )}
 

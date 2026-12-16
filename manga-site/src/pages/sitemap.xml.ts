@@ -1,6 +1,7 @@
 // 検索エンジンに出すページだけを並べたサイトマップ（noindexのページは入れない）
 import type { APIRoute } from 'astro';
 import { catalog, isIndexable, years, yearOf } from '../lib/catalog';
+import { hasLatestPage } from '../lib/latest';
 import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData } from '../lib/franchise';
 
 export const GET: APIRoute = ({ site }) => {
@@ -12,6 +13,7 @@ export const GET: APIRoute = ({ site }) => {
     if (indexableParent(f)) paths.push(`/${f.slug}/`);
     if (!f.mangaOnly && indexableAnime(f)) paths.push(`/${f.slug}/anime/`);
     if (hasMangaPage(f) && indexableManga(f)) paths.push(`/${f.slug}/manga/`);
+    if (hasLatestPage(f)) paths.push(`/${f.slug}/saishinkan/`);
     const rich = richData[f.slug];
     if (rich) for (const v of rich.volumes) if ((rich.work.volumeEditorial as any)?.[String(v.no)]) paths.push(`/${f.slug}/manga/${v.no}/`);
   }

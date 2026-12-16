@@ -73,5 +73,49 @@ for (const b of titles) {
   await sleep(1100); // 1秒1回まで
 }
 
-await saveState('manga.json', { fetchedAt: new Date().toISOString(), source: '楽天ブックス', items });
+// 最新刊ページ（latest-volumes.json）のシリーズごとに、発売済みの最新巻と予約受付中の次巻を取る
+const series = { ...(prev.series ?? {}) };
+const latestWorks = JSON.parse(await readFile('src/data/latest-volumes.json', 'utf8')).works;
+const volNo = (t) => {
+  const m = t.normalize('NFKC').replace(/[(（][^)）]*[)）]/g, ' ').match(/(\d{1,3})\s*巻?\s*$/);
+  return m ? Number(m[1]) : null;
+};
+// 楽天の発売日「2027年02月25日頃」「2027年02月下旬」→「2027-02-25」「2027-02」
+const isoDate = (s) => {
+  const m = (s ?? '').match(/(\d{4})年(\d{1,2})月(?:(\d{1,2})日)?/);
+  return m ? [m[1], m[2].padStart(2, '0'), m[3]?.padStart(2, '0')].filter(Boolean).join('-') : null;
+};
+const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+for (const [key, w] of Object.entries(latestWorks)) {
+  for (const s of w.series) {
+    if (!s.rakuten) continue;
+    const params = new URLSearchParams({
+      applicationId: RAKUTEN_APP_ID,
+      accessKey: RAKUTEN_ACCESS_KEY,
+      title: s.rakuten.title,
+      sort: '-releaseDate',
+      hits: '30',
+      formatVersion: '2',
+    });
+    if (RAKUTEN_AFFILIATE_ID) params.set('affiliateId', RAKUTEN_AFFILIATE_ID);
+    const res = await fetch(`${ENDPOINT}?${params}`);
+    await sleep(1100);
+    if (!res.ok) { console.warn(`${s.rakuten.title}: HTTP ${res.status}`); continue; }
+    const data = await res.json();
+    const vols = (data.Items ?? [])
+      .filter((i) => i.title?.startsWith(s.rakuten.title))
+      .filter((i) => !s.rakuten.publisher || i.publisherName?.includes(s.rakuten.publisher))
+      .filter((i) => !(s.rakuten.exclude ?? []).some((x) => i.title.includes(x)))
+      .map((i) => ({ vol: volNo(i.title), date: isoDate(i.salesDate), price: i.itemPrice, url: i.affiliateUrl || i.itemUrl }))
+      .filter((v) => v.vol && v.date)
+      .sort((a, b) => b.vol - a.vol);
+    series[`${key}:${s.id}`] = {
+      checkedAt: todayJst,
+      released: vols.find((v) => v.date.length === 10 && v.date <= todayJst) ?? null,
+      upcoming: vols.find((v) => !(v.date.length === 10 && v.date <= todayJst)) ?? null,
+    };
+  }
+}
+
+await saveState('manga.json', { fetchedAt: new Date().toISOString(), source: '楽天ブックス', items, series });
 console.log(`原作漫画 ${done}/${titles.length}件を更新しました（累計 ${Object.keys(items).length}件）`);

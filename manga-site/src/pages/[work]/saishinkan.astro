@@ -1,0 +1,154 @@
+---
+// 作品の最新刊ページ：/<slug>/saishinkan/
+// 「〇〇 最新刊」で探している人向けに、最新刊の巻数・発売日と次巻の予定を1画面目で答える。
+// データは latest-volumes.json（公式で確認して手で入れる）。楽天APIで新しい巻が見つかれば自動で上書き。
+import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
+import RawNotice from '../../components/RawNotice.astro';
+import XPosts from '../../components/XPosts.astro';
+import { franchises, hasMangaPage, ym, type Franchise } from '../../lib/franchise';
+import { hasLatestPage, latestOf, jpDate, jpDateW, type Series } from '../../lib/latest';
+import { dateLabel } from '../../lib/offers';
+
+export function getStaticPaths() {
+  return franchises.filter(hasLatestPage).map((f) => ({ params: { work: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: Franchise };
+const T = f.title;
+const d = latestOf(f)!;
+const series = d.series;
+const main = series[0];
+const yen = (n?: number) => (n ? `${n.toLocaleString('ja-JP')}円（税込）` : null);
+const nextLabel = (s: Series) => (s.next ? `${s.next.vol}巻は${jpDateW(s.next.date)}発売予定` : `${s.latest.vol + 1}巻の発売日は未発表`);
+
+const title = `${T}の最新刊は何巻？${d.titleSuffix ? `${d.titleSuffix}の` : ''}発売日と次巻の予定【${ym()}】`;
+const description = series.length > 1
+  ? `『${T}』の最新刊は、${series.map((s) => `${s.name}が${s.latest.vol}巻（${jpDate(s.latest.date)}発売）`).join('、')}です。次の巻の発売予定もまとめました。`
+  : `『${T}』の最新刊は${main.latest.vol}巻（${jpDate(main.latest.date)}発売）です。${nextLabel(main)}。正規版で読む方法もまとめました。`;
+
+const toc = [
+  ...series.map((s) => ({ id: `s-${s.id}`, label: `${s.name}の最新刊` })),
+  { id: 'faq', label: 'よくある質問' },
+  { id: 'source', label: '情報の出典' },
+];
+const faq = [
+  ...series.map((s) => ({
+    q: `${series.length > 1 ? `${s.name}の` : ''}最新刊は何巻？`,
+    a: `${s.latest.vol}巻です。${jpDate(s.latest.date)}に発売されました。`,
+  })),
+  ...series.map((s) => ({
+    q: `${series.length > 1 ? `${s.name}の` : ''}次の巻（${s.next?.vol ?? s.latest.vol + 1}巻）はいつ発売？`,
+    a: s.next ? `${jpDateW(s.next.date)}に発売予定です。` : `まだ公式に発表されていません（${dateLabel(d.checkedAt)}時点）。発表されしだい、このページを更新します。`,
+  })),
+  { q: '無料で読めるサイトはある？', a: '出版社の公式アプリや電子書籍ストアで、試し読みや無料キャンペーンが行われることがあります。無断で公開している海賊版サイトは違法で、ウイルスや詐欺の危険もあるので使わないようにしましょう。' },
+];
+const faqLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+});
+---
+<Base title={title} description={description} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: '最新刊' }]}>
+  <div class="container">
+    <section class="section card page-head" id="intro">
+      <h1>{T}の最新刊は何巻？発売日と次巻の予定</h1>
+      <p style="margin-top:12px">{d.lead}</p>
+      <p class="checked">{dateLabel(d.checkedAt)}に出版社の公式情報で確認</p>
+    </section>
+
+    <div class="answer section latest-answer" id="answer">
+      <p class="q">{T}の最新刊は？</p>
+      <ul class="latest-list">
+        {series.map((s) => (
+          <li>
+            {series.length > 1 && <span class="latest-kind">{s.name}</span>}
+            <span class="latest-vol">{s.latest.vol}巻</span>
+            <span class="latest-date">{jpDateW(s.latest.date)}発売</span>
+            <span class="latest-next">{nextLabel(s)}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <Toc items={toc} />
+
+    {series.map((s) => (
+      <section class="section" id={`s-${s.id}`}>
+        <h2 class="section-title">{s.name}の最新刊</h2>
+        <div class="card stack">
+          <p class="latest-book">『{s.bookTitle}』{s.latest.vol}巻</p>
+          <dl class="facts">
+            <dt>発売日</dt><dd>{jpDateW(s.latest.date)}</dd>
+            {yen(s.latest.price) && <><dt>価格</dt><dd>{yen(s.latest.price)}</dd></>}
+            {s.latest.edition && <><dt>特装版</dt><dd>{s.latest.edition}</dd></>}
+            <dt>次の巻</dt><dd>{s.next ? `${s.next.vol}巻：${jpDateW(s.next.date)}発売予定${s.next.price ? `・${yen(s.next.price)}` : ''}` : `${s.latest.vol + 1}巻：未発表`}</dd>
+            <dt>著者</dt><dd>{s.creator}</dd>
+            <dt>出版社</dt><dd>{s.publisher}（{s.label}）</dd>
+            {s.magazine && <><dt>連載</dt><dd>{s.magazine}</dd></>}
+          </dl>
+          {s.extra && <p>{s.extra}</p>}
+          {s.latest.url ? (
+            <a class="btn" href={s.latest.url} target="_blank" rel="sponsored nofollow noopener">楽天ブックスで{s.latest.vol}巻を見る</a>
+          ) : (
+            <a class="btn btn-outline" href={s.officialUrl} target="_blank" rel="noopener">公式ページで見る</a>
+          )}
+        </div>
+      </section>
+    ))}
+
+    {d.notes.length > 0 && (
+      <section class="section">
+        <div class="note">{d.notes.map((n) => <p>{n}</p>)}</div>
+      </section>
+    )}
+
+    <section class="section">
+      <div class="card stack">
+        <p><strong>アニメもチェック</strong></p>
+        <a class="btn" href={`/${f.slug}/anime/`}>{T}のアニメはどこで見れる？</a>
+        {hasMangaPage(f) && <a class="btn btn-outline" href={`/${f.slug}/manga/`}>漫画をお得に読む方法</a>}
+        <a class="answer-more" href={`/${f.slug}/`}>{T}の作品情報まとめへ</a>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2 class="section-title">よくある質問</h2>
+      <div class="card faq">
+        {faq.map((x) => (
+          <details>
+            <summary>{x.q}</summary>
+            <p>{x.a}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <XPosts ids={[f.key, ...f.anime]} title={T} max={3} />
+
+    <RawNotice title={T} />
+
+    <section class="section" id="source">
+      <h2 class="section-title">情報の出典</h2>
+      <p class="note">
+        {d.sources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+        <br />{dateLabel(d.checkedAt)}に確認しました。発売日は変わることがあるので、購入前に公式ページもご確認ください。
+      </p>
+    </section>
+  </div>
+  <script is:inline type="application/ld+json" set:html={faqLd} />
+</Base>
+
+<style>
+  .latest-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .latest-list li { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; padding: 12px 0; border-top: 1px solid rgba(0, 0, 0, .08); }
+  .latest-list li:first-child { border-top: 0; padding-top: 4px; }
+  .latest-kind { grid-column: 1 / -1; font-size: 12px; font-weight: 700; color: var(--sub); }
+  .latest-vol { font-size: 28px; font-weight: 800; line-height: 1.2; }
+  .latest-date { font-size: 16px; font-weight: 700; }
+  .latest-next { grid-column: 1 / -1; font-size: 14px; color: var(--sub); margin-top: 2px; }
+  .latest-book { font-weight: 700; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .faq details:last-child { border-bottom: 0; }
+  .faq summary { font-weight: 700; cursor: pointer; }
+  .faq details p { margin-top: 8px; font-size: 14px; }
+</style>
