@@ -4,16 +4,18 @@
 // 収益の柱は動画配信なので、最近のアニメほど高く（配信されていることが多い）、
 // 国内の定額配信にほぼ無いスタジオジブリ作品や、アニメ化されていない漫画は低くする。
 // 閲覧数がまだ取れていない作品は、Wikidata の sitelinks（言語版の数）で並べる。
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 
 const read = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
 const fr = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
 const anime = new Map((await read('src/data/catalog/anime.json', { works: [] })).works.map((w) => [w.id, w]));
 const mangaWorks = new Map((await read('src/data/catalog/manga-works.json', { works: [] })).works.map((w) => [w.id, w]));
-const intros = (await read('src/data/intros.json', { works: {} })).works;
+const intros = { ...(await read('src/data/intros.json', { works: {} })).works };
+// 1作品1ファイルの紹介文（src/data/intros/<key>.json）も「紹介文あり」に数える
+for (const f of await readdir('src/data/intros').catch(() => [])) if (f.endsWith('.json')) intros[f.slice(0, -5)] = true;
 const avail = (await read('src/data/availability.json', { works: {} })).works;
 const pageviews = (await read('src/data/catalog/pageviews.json', { items: {} })).items ?? {};
-const N = Number(process.env.INTRO_QUEUE_SIZE ?? 200);
+const N = Number(process.env.INTRO_QUEUE_SIZE ?? 600);
 
 const thisYear = new Date().getFullYear();
 const recentViews = (key) => {
