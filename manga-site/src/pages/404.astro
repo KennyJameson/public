@@ -1,12 +1,48 @@
 ---
+// 404：迷い込んだ人を作品ページへ戻す（上の検索窓・注目のアニメ・探し方）。どのURLで404になったかは GA4 の page_not_found に送る
 import Base from '../layouts/Base.astro';
+import { featuredFranchises } from '../lib/featured';
+
+const picks = featuredFranchises.slice(0, 8);
 ---
 <Base title="ページが見つかりません" description="お探しのページは見つかりませんでした。" noindex>
   <div class="container">
     <section class="section card stack page-head">
       <h1>ページが見つかりません</h1>
-      <p>お探しのページは移動または削除された可能性があります。</p>
-      <p><a href="/">トップページへ</a>／<a href="/anime/">アニメ一覧へ</a></p>
+      <p>お探しのページは移動または削除された可能性があります。上の検索窓に作品名を入れると、作品のページが見つかります。</p>
+    </section>
+
+    {picks.length > 0 && (
+      <section class="section stack">
+        <h2>いま注目のアニメ</h2>
+        <div class="rank-scroll nf-picks">
+          {picks.map((f, i) => (
+            <a class="rank-card" href={`/${f.slug}/anime/`}>
+              <span class="rank-no">{i + 1}</span>
+              <div><h3>{f.title}</h3></div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="section stack">
+      <h2>アニメ・漫画を探す</h2>
+      <ul class="panel-grid nf-links">
+        <li><a href="/anime/">アニメ一覧</a></li>
+        <li><a href="/anime/upcoming/">放送予定</a></li>
+        <li><a href="/manga/">漫画一覧</a></li>
+        <li><a href="/">トップ</a></li>
+      </ul>
     </section>
   </div>
+  <style>
+    /* 見出しの左端とピッタリ揃える（パネルの内側余白を消す）・見出しとの間は8px */
+    .nf-links { grid-template-columns: repeat(2, 1fr); padding: 0; margin-top: 8px; }
+    .nf-picks { margin-top: 8px; }
+  </style>
+  <script is:inline>
+    // 404になったURLを記録（リンク切れを見つけて直すため）
+    if (window.gtag) window.gtag('event', 'page_not_found', { page_path: location.pathname, page_referrer: document.referrer });
+  </script>
 </Base>
