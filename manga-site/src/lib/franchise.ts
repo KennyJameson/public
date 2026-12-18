@@ -1,6 +1,7 @@
 import franchiseData from '../data/catalog/franchises.json';
 import mangaWorksData from '../data/catalog/manga-works.json';
-import introData from '../data/intros.json';
+import { intros, type Intro } from './intros';
+import latestVolumesData from '../data/latest-volumes.json';
 import { catalog, availability, manga, type CatalogWork, type MangaInfo } from './catalog';
 import { vodInfo } from './anime';
 import { officialOf } from './official';
@@ -8,6 +9,7 @@ import jk from '../data/jujutsu-kaisen.json';
 import jkOffers from '../data/jujutsu-kaisen.offers.json';
 import jkVols from '../data/jujutsu-kaisen.volumes.json';
 import jkAnime from '../data/jujutsu-kaisen.anime.json';
+const latestWorks = (latestVolumesData as { works: Record<string, unknown> }).works;
 
 export type Franchise = {
   key: string;
@@ -51,8 +53,7 @@ export const richData: Record<string, { work: any; offers: any[]; volumes: any[]
 export const richOf = (f: Franchise) => richData[f.slug]?.work ?? null;
 
 /** 紹介文（オリジナル文章、定期実行で追加） */
-export type Intro = { text: string; sources: { name: string; url: string }[]; updatedAt: string };
-const intros = (introData as { works: Record<string, Intro> }).works ?? {};
+export type { Intro };
 export const introOf = (f: Franchise): Intro | null => intros[f.key] ?? null;
 
 export const animeOf = (f: Franchise) => f.anime.map((id) => byId.get(id)).filter((w): w is CatalogWork => !!w);
@@ -103,14 +104,20 @@ export const bestVodOf = (f: Franchise, order: string[]) => {
 };
 
 /** 検索エンジンに出すか（確認済みの情報があるページだけ） */
-// 漫画だけの作品は、楽天で最新刊が確認できたら出す
+// 漫画だけの作品は、楽天で最新刊が確認できたら出す。最新刊ページ（公式で確認済み）がある作品も出す
 export const indexableParent = (f: Franchise) =>
-  !!richOf(f) || !!introOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) || (!!f.mangaOnly && !!mangaOf(f));
-export const indexableAnime = (f: Franchise) => !!richOf(f) || verifiedAnime(f).length > 0;
+  !!latestWorks[f.key] || !!richOf(f) || !!introOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) || (!!f.mangaOnly && !!mangaOf(f));
+export const indexableAnime = (f: Franchise) =>
+  !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w));
 export const indexableManga = (f: Franchise) => !!richOf(f);
 
 export const franchiseOfAnime = new Map<string, Franchise>();
 for (const f of franchises) for (const id of f.anime) franchiseOfAnime.set(id, f);
+
+/** 年別アニメ一覧を検索エンジンに出すか：確認済みの作品があるか、紹介文のある作品が10作品以上 */
+export const indexableYearList = (list: CatalogWork[]) =>
+  list.some((w) => availability[w.id]) ||
+  new Set(list.map((w) => franchiseOfAnime.get(w.id)).filter((f) => f && introOf(f))).size >= 10;
 
 export const ym = (d: Date = new Date()) => {
   const j = new Date(d.getTime() + 9 * 3600 * 1000);

@@ -1,12 +1,12 @@
 # 紹介文とXの感想を追加する手順（毎日の定期実行用）
 
 anime-net.com（アニメネット）の作品ページに、オリジナルの紹介文とXの感想ポストを追加する。
-1回の実行で **25作品**（1日2回で50作品）。
+1回の実行で **25作品**（12本×25作品＝1日300作品。10:17／16:17／22:17に4本ずつ）。
 
 ## 1. 作業する作品を選ぶ
 1. WebFetch で `https://anime-net.com/data/intro-queue.txt` を読む（「本文をそのまま返して」と頼む）。
    - 1行1作品、タブ区切り: `key  slug  title  score  info`。上から人気順。
-2. `manga-site/src/data/intros.json` の `works` にすでにある key、まだマージされていない `auto/intros-*` のプルリクエストに入っている key は飛ばす。
+2. 最新の main で、`manga-site/src/data/intros/<key>.json` があるか、古い `manga-site/src/data/intros.json` の `works` にある key は飛ばす。
 3. 上から25作品を選ぶ。
 
 ## 2. 1作品ずつ調べる（WebSearch）
@@ -32,26 +32,31 @@ anime-net.com（アニメネット）の作品ページに、オリジナルの�
 - 除外: ネタバレ、悪口・否定的な感想、公式アカウント、ニュース・宣伝、AI（Grok）の投稿、センシティブな内容。
 - 最大3件。見つからなければ0件でよい。同じポストを2回入れない（URLの重複を確認する）。URLは `https://x.com/<ユーザー>/status/<数字>` の形。
 
-## 5. ファイルに書く
-- `manga-site/src/data/intros.json` の `works` に追加:
+## 5. ファイルに書く（1作品1ファイル）
+- `manga-site/src/data/intros/<key>.json` を新しく作る（key はキューの1列目、例 `Q12345.json`）。**intros.json と x-posts.json はもう編集しない**。
   ```json
-  "Q12345": { "text": "段落1\n\n段落2", "sources": [{ "name": "TVアニメ公式サイト", "url": "https://..." }], "updatedAt": "YYYY-MM-DD" }
+  {
+   "title": "作品名（確認用）",
+   "text": "段落1\n\n段落2",
+   "sources": [{ "name": "TVアニメ公式サイト", "url": "https://..." }],
+   "xPosts": [{ "url": "https://x.com/<ユーザー>/status/<数字>" }],
+   "updatedAt": "YYYY-MM-DD"
+  }
   ```
-- `manga-site/src/data/x-posts.json` の `works` に追加（key は同じ）:
-  ```json
-  "Q12345": [{ "url": "https://x.com/..../status/...." }]
-  ```
-- 既存の作品の内容は消さない・書き換えない。JSONが壊れていないか `node -e "JSON.parse(require('fs').readFileSync('manga-site/src/data/intros.json','utf8'))"` で確認（x-posts.json も）。
+  - Pythonで書く（indent=1・ensure_ascii=False・末尾改行）。Xの感想が0件なら `"xPosts": []`。
+- 書き終わったら `cd manga-site && node scripts/check-intros.mjs` を実行し、OK になるまで直す。NG のまま push しない。
 
 ### 公式サイトの事実もわかったとき（できれば）
 アニメ公式サイトを開いて、放送日・配信サービス・キャスト・スタッフが確認できた作品は、`official.json` と `availability.json` にも書く（書き方は `OFFICIAL_GUIDE.md` の3節）。
 - **key が紹介文と違う**ので注意: こちらはアニメ作品の key（`https://anime-net.com/<slug>/anime/` のリンクの `#Q数字`）。紹介文の key（作品まとめ）と同じとは限らない。
 - 時間がかかりそうなら飛ばしてよい（新作は7時・19時の定期実行が確認する）。
 
-## 6. プルリクエストを作る
-1. ブランチ `auto/intros-YYYYMMDD-HHMM` を作ってコミット（メッセージ例: `紹介文を25作品追加（2026-12-16）`）。
-2. push して、main へのプルリクエストを作る。本文に追加した作品の一覧（作品名とslug）を書く。
-3. マージは人が確認してから行う（このタスクではマージしない）。
+## 6. 追加して main に入れる（ビルドを使わない）
+Cloudflare Pages の無料枠（月500ビルド）を守るため、紹介文ではビルドを走らせない。公開は毎朝3時の自動ビルドでまとめて行う（反映は翌朝）。
+1. ブランチ `auto/intros-YYYYMMDD-HHMM-<担当番号>` を作り、コミットメッセージの**先頭に必ず `[Skip CI]`** を付けてコミット（例: `[Skip CI] 紹介文を25作品追加（2026-12-18・担当5）`）。付け忘れるとビルドが走るので、push 前に `git log -1 --format=%s` で確認する。
+2. push して main へのプルリクエストを作る（本文に作品名とslugの一覧）。作成者はユーザー本人なのでレビュー依頼は不要、アサインだけ。
+3. Cloudflare のチェックは走らない（待たない）。`check-intros.mjs` が OK なら、すぐにマージする: `gh api -X PUT repos/KennyJameson/public/pulls/<番号>/merge -f merge_method=squash -f commit_title="[Skip CI] 紹介文を25作品追加（YYYY-MM-DD・担当N） (#<番号>)"`。**commit_title の先頭の `[Skip CI]` を必ず付ける**（無いと本番ビルドが走る）。
+4. ファイルが別々なのでコンフリクトはまず起きない。もし起きたら `git merge origin/main` で取り込み、`check-intros.mjs` を通してから push。
 
 ## 7. 報告
-最後に、追加した作品数・作品名・Xの感想が付いた数・飛ばした作品と理由・プルリクエストのURLを短くまとめる。
+最後に、追加した作品数・作品名・Xの感想が付いた数・飛ばした作品と理由・プルリクエストのURL・マージしたかを短くまとめる。

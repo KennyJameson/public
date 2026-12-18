@@ -1,10 +1,10 @@
 // 検索エンジンに出すページだけを並べたサイトマップ（noindexのページは入れない）
 import type { APIRoute } from 'astro';
-import { catalog, isIndexable, years, yearOf } from '../lib/catalog';
+import { catalog, years, yearOf } from '../lib/catalog';
 import { seasonPages } from '../lib/season';
 import { hasLatestPage } from '../lib/latest';
 import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
-import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData } from '../lib/franchise';
+import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
 export const GET: APIRoute = ({ site }) => {
   // lastmod: データに書いた確認日・更新日があるページだけに付ける（無いページは付けない）
@@ -14,7 +14,7 @@ export const GET: APIRoute = ({ site }) => {
   };
   add('/', siteLastmod);
   for (const p of ['/anime/', '/about/', '/privacy/', '/kaizokuban/', '/manga/', '/recommend/']) add(p);
-  for (const y of years) if (catalog.some((w) => yearOf(w) === y && isIndexable(w))) add(`/anime/year/${y}/`);
+  for (const y of years) if (indexableYearList(catalog.filter((w) => yearOf(w) === y))) add(`/anime/year/${y}/`);
   add('/anime/upcoming/', siteLastmod);
   add('/anime/schedule/', siteLastmod);
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
