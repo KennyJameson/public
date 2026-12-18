@@ -1,12 +1,12 @@
 ---
 // Xの公式埋め込みで感想ポストを表示する（APIもお金も不要）
-import data from '../data/x-posts.json';
+import { xPosts } from '../lib/intros';
 interface Props { id?: string; ids?: string[]; title: string; max?: number }
 const { id, ids = [], title, max = 6 } = Astro.props;
 // 作品キーとアニメIDが同じ場合があるので、キーもURLも重複を除く
 const keys = [...new Set([id, ...ids].filter(Boolean))];
 const posts = keys
-  .flatMap((k) => ((data as any).works[k as string] ?? []) as { url: string }[]);
+  .flatMap((k) => (xPosts[k as string] ?? []) as { url: string }[]);
 // 公式の埋め込みコードと同じ形（twitter.com/…/status/ID）にそろえる
 const toEmbed = (u: string) => {
   const m = u.match(/(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/);
