@@ -17,8 +17,11 @@ const { upcoming, onAir } = schedule();
 // 日付まで分かっている作品だけ（月だけ・年だけは「明日から」と言えないので使わない）
 const rows = [...onAir, ...upcoming]
   .filter((r) => r.start && r.start.length >= 10)
-  .map((r) => ({ title: r.title, start: r.start!, services: svcNames(r.services), url: href(r.work) }));
-const data = JSON.stringify({ rows, upcomingUrl: `${site}/anime/upcoming/` }).replace(/</g, '\\u003c');
+  .map((r) => {
+    const m = r.broadcast?.match(/毎週([日月火水木金土])曜/);
+    return { title: r.title, start: r.start!, wd: m ? '日月火水木金土'.indexOf(m[1]) : -1, services: svcNames(r.services), url: href(r.work) };
+  });
+const data = JSON.stringify({ rows, upcomingUrl: `${site}/anime/today/` }).replace(/</g, '\\u003c');
 ---
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
   <div class="container">
@@ -100,25 +103,33 @@ const data = JSON.stringify({ rows, upcomingUrl: `${site}/anime/upcoming/` }).re
           lines.push('・' + (withDate ? md(r.start) + ' ' : '') + r.title + svc(r));
         });
         if (items.length > k) lines.push('ほか' + (items.length - k) + '作品');
-        lines.push('', 'どこで見れる？配信先まとめ👇', url, '#アニメ');
+        lines.push('', 'どの配信で見れる？今日のアニメまとめ👇', url, '#アニメ');
         var t = lines.join('\n');
         if (weight(t) <= 280) return t;
       }
       return t;
     };
-    var starts = data.rows.filter(function (r) { return r.start === tomorrow; });
+    var tp = tomorrow.split('-').map(Number);
+    var tWd = new Date(Date.UTC(tp[0], tp[1] - 1, tp[2])).getUTCDay();
+    // 明日から始まる作品＋明日の曜日に毎週放送している作品
+    var starts = data.rows.filter(function (r) { return r.start === tomorrow; }).concat(
+      data.rows.filter(function (r) { return r.wd === tWd && r.start < tomorrow; }));
     var week = data.rows.filter(function (r) { return r.start > tomorrow && r.start <= weekEnd; });
     var later = data.rows.filter(function (r) { return r.start > tomorrow; });
     var text, label;
     if (starts.length) {
-      label = '明日 ' + md(tomorrow) + ' から配信・放送が始まる作品：' + starts.length + '件';
-      text = build('📺 ' + md(tomorrow) + ' 今日から配信スタート', starts, false, starts.length === 1 ? starts[0].url : data.upcomingUrl);
+      var nNew = starts.filter(function (r) { return r.start === tomorrow; }).length;
+      label = '明日 ' + md(tomorrow) + ' の作品：' + starts.length + '件（うち明日スタート' + nNew + '件）';
+      text = build('📺 ' + md(tomorrow) + (nNew ? ' 今日スタート＆放送のアニメ' : ' 今日放送のアニメ'), starts, false, data.upcomingUrl);
     } else if (week.length) {
       label = '明日始まる作品は無し → 1週間以内に始まる作品：' + week.length + '件';
       text = build('📺 ' + md(tomorrow) + ' 今週スタートの新作アニメ', week, true, data.upcomingUrl);
-    } else {
+    } else if (later.length) {
       label = '1週間以内に始まる作品は無し → これから始まる作品';
       text = build('📅 ' + md(tomorrow) + ' これから始まる新作アニメ', later, true, data.upcomingUrl);
+    } else {
+      label = '載せられる作品がありません（文面は手で直してください）';
+      text = '📺 ' + md(tomorrow) + ' 今日のアニメ\nどの配信で見れる？今日のアニメまとめ👇\n' + data.upcomingUrl + '\n#アニメ';
     }
     document.getElementById('xp-target').textContent = label;
     document.getElementById('xp-date').textContent = '明日 ' + md(tomorrow);
