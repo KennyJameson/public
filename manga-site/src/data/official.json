@@ -9,7 +9,12 @@
      "start": "2026-10-02",
      "broadcast": "日本テレビ系「フラアニ」毎週金曜23時ほか",
      "streamStart": "2026年10月3日（土）0時から毎週配信",
-     "free": ["ABEMA", "Lemino", "TVer", "ニコニコ生放送"]
+     "free": [
+      "ABEMA",
+      "Lemino",
+      "TVer",
+      "ニコニコ生放送"
+     ]
     },
     {
      "label": "第3期 第2クール",
@@ -17,28 +22,1062 @@
     }
    ],
    "cast": [
-    { "role": "猫猫", "name": "悠木碧" },
-    { "role": "壬氏", "name": "大塚剛央" },
-    { "role": "高順", "name": "小西克幸" },
-    { "role": "馬閃", "name": "橘 龍丸" },
-    { "role": "羅半", "name": "豊永利行" },
-    { "role": "陸孫", "name": "内山昂輝" }
+    {
+     "role": "猫猫",
+     "name": "悠木碧"
+    },
+    {
+     "role": "壬氏",
+     "name": "大塚剛央"
+    },
+    {
+     "role": "高順",
+     "name": "小西克幸"
+    },
+    {
+     "role": "馬閃",
+     "name": "橘 龍丸"
+    },
+    {
+     "role": "羅半",
+     "name": "豊永利行"
+    },
+    {
+     "role": "陸孫",
+     "name": "内山昂輝"
+    }
    ],
    "staff": [
-    { "role": "原作", "name": "日向夏" },
-    { "role": "監督", "name": "筆坂明規" },
-    { "role": "シリーズ構成", "name": "長沼範裕" },
-    { "role": "キャラクターデザイン", "name": "中谷友紀子" },
-    { "role": "音楽", "name": "神前 暁、Kevin Penkin、桶狭間ありさ" },
-    { "role": "アニメーション制作", "name": "OLM" }
+    {
+     "role": "原作",
+     "name": "日向夏"
+    },
+    {
+     "role": "監督",
+     "name": "筆坂明規"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "長沼範裕"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中谷友紀子"
+    },
+    {
+     "role": "音楽",
+     "name": "神前 暁、Kevin Penkin、桶狭間ありさ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "OLM"
+    }
    ],
    "updates": [
-    { "date": "2026-12-17", "text": "第3期の放送・配信情報とキャスト・スタッフを公式サイトで確認" }
+    {
+     "date": "2026-12-17",
+     "text": "第3期の放送・配信情報とキャスト・スタッフを公式サイトで確認"
+    }
    ],
    "checkedAt": "2026-12-17",
    "sources": [
-    { "name": "アニメ「薬屋のひとりごと」公式サイト On Air", "url": "https://kusuriyanohitorigoto.jp/season3/onair/" },
-    { "name": "アニメ「薬屋のひとりごと」公式サイト Staff/Cast", "url": "https://kusuriyanohitorigoto.jp/season3/staffcast/" }
+    {
+     "name": "アニメ「薬屋のひとりごと」公式サイト On Air",
+     "url": "https://kusuriyanohitorigoto.jp/season3/onair/"
+    },
+    {
+     "name": "アニメ「薬屋のひとりごと」公式サイト Staff/Cast",
+     "url": "https://kusuriyanohitorigoto.jp/season3/staffcast/"
+    }
+   ]
+  },
+  "Q126127689": {
+   "officialSite": "https://sakamotodays.jp/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-01-18",
+     "broadcast": "テレ東系列ほか 毎週月曜24時",
+     "streamStart": "第1話はNetflixでTV放送と同時に先行配信。ほかのサービスはTV放送後に順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "坂本太郎",
+     "name": "杉田智和"
+    },
+    {
+     "role": "朝倉シン",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "陸少糖",
+     "name": "佐倉綾音"
+    },
+    {
+     "role": "坂本葵",
+     "name": "東山奈央"
+    },
+    {
+     "role": "坂本花",
+     "name": "木野日菜"
+    },
+    {
+     "role": "眞霜平助",
+     "name": "鈴木崚汰"
+    },
+    {
+     "role": "南雲",
+     "name": "花江夏樹"
+    },
+    {
+     "role": "神々廻",
+     "name": "八代拓"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "鈴木祐斗"
+    },
+    {
+     "role": "総監督",
+     "name": "渡辺正樹"
+    },
+    {
+     "role": "監督",
+     "name": "中島大輔"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "岸本卓"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "森山洋"
+    },
+    {
+     "role": "音楽",
+     "name": "林ゆうき"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "トムス・エンタテインメント"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "第2期の放送日・放送局が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "アニメ「SAKAMOTO DAYS」公式サイト ON AIR",
+     "url": "https://sakamotodays.jp/onair/"
+    },
+    {
+     "name": "アニメ映画.com SAKAMOTO DAYS（第2期）",
+     "url": "https://anime.eiga.com/program/113016/"
+    }
+   ]
+  },
+  "Q113110865": {
+   "officialSite": "https://anime.shangrilafrontier.com/",
+   "seasons": [
+    {
+     "label": "3rd season",
+     "start": "2027-01-10",
+     "broadcast": "MBS/TBS系全国28局ネット 毎週日曜17時（連続2クール）、AT-X 1月13日から毎週水曜21時",
+     "streamStart": "2027年1月10日（日）17時30分から毎週順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "サンラク／陽務楽郎",
+     "name": "内田雄馬"
+    },
+    {
+     "role": "サイガ-0／斎賀玲",
+     "name": "和氣あず未"
+    },
+    {
+     "role": "アーサー・ペンシルゴン／天音永遠",
+     "name": "日笠陽子"
+    },
+    {
+     "role": "オイカッツォ／魚臣慧",
+     "name": "小市眞琴"
+    },
+    {
+     "role": "エムル",
+     "name": "日高里菜"
+    },
+    {
+     "role": "秋津茜",
+     "name": "寺崎裕香"
+    },
+    {
+     "role": "ヴァイスアッシュ",
+     "name": "大塚明夫"
+    },
+    {
+     "role": "サイガ-100／斎賀百",
+     "name": "花守ゆみり"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "硬梨菜・不二涼介"
+    },
+    {
+     "role": "総監督",
+     "name": "窪岡俊之"
+    },
+    {
+     "role": "監督",
+     "name": "大木比呂"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "筆安一幸"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "倉島亜由美"
+    },
+    {
+     "role": "音楽",
+     "name": "高田龍一、広川恵一、高橋邦幸（MONACA）"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "C2C"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "3rd seasonの放送・配信日が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "アニメ「シャングリラ・フロンティア」公式サイト ON AIR",
+     "url": "https://anime.shangrilafrontier.com/onair/"
+    },
+    {
+     "name": "クランクイン! シャングリラ・フロンティア 3rd season",
+     "url": "https://www.crank-in.net/animation/winter2027/2348"
+    }
+   ]
+  },
+  "Q120490939": {
+   "officialSite": "https://www.vap.co.jp/the-fable-anime/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-01-09",
+     "broadcast": "日本テレビ系 毎週土曜24時55分から順次全国放送",
+     "streamStart": "ディズニープラスで2027年1月10日（日）から独占見放題配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "怪人・山岡",
+     "name": "山寺宏一"
+    },
+    {
+     "role": "アザミ",
+     "name": "星野貴紀"
+    },
+    {
+     "role": "ユーカリ",
+     "name": "吉野裕行"
+    },
+    {
+     "role": "二郎",
+     "name": "楠大典"
+    },
+    {
+     "role": "水野浩二",
+     "name": "三上哲"
+    },
+    {
+     "role": "スズムシ",
+     "name": "藤原聖侑"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "南勝久"
+    },
+    {
+     "role": "監督",
+     "name": "高橋良輔"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "高島雄哉"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "大下久馬、長谷川早紀、中村路之将"
+    },
+    {
+     "role": "音楽",
+     "name": "辻陽"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "手塚プロダクション"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "第2期がディズニープラスで独占配信決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "アニメ「ザ・ファブル」公式サイト",
+     "url": "https://www.vap.co.jp/the-fable-anime/"
+    },
+    {
+     "name": "ファミ通.com 2026年12月10日",
+     "url": "https://www.famitsu.com/article/202612/96731"
+    }
+   ]
+  },
+  "Q137651830": {
+   "officialSite": "https://www.historie.info/",
+   "seasons": [
+    {
+     "start": "2027-01-08",
+     "broadcast": "MBS/TBS系「アニメイズム」枠 毎週金曜深夜1時23分ほか（初回2話連続）、CBC・BS-TBS・AT-X",
+     "streamStart": "Prime Videoで1月8日（金）深夜1時53分から最速配信。ほかのサービスは1月13日（水）から順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "エウメネス",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "兄ヒエロニュモス",
+     "name": "鈴木崚汰"
+    },
+    {
+     "role": "父ヒエロニュモス",
+     "name": "一条和矢"
+    },
+    {
+     "role": "カロン",
+     "name": "高木渉"
+    },
+    {
+     "role": "アリストテレス",
+     "name": "最上嗣生"
+    },
+    {
+     "role": "アンティゴノス",
+     "name": "立木文彦"
+    },
+    {
+     "role": "サテュラ",
+     "name": "関根明良"
+    },
+    {
+     "role": "ナレーション",
+     "name": "森山未來"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "岩明均"
+    },
+    {
+     "role": "監督",
+     "name": "カマナカノブハル"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大野敏哉"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "古賀五十六"
+    },
+    {
+     "role": "音楽",
+     "name": "羽柴吟"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ライデンフィルム"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "放送日が決定、初回は2話連続"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「ヒストリエ」公式サイト On Air",
+     "url": "https://www.historie.info/"
+    },
+    {
+     "name": "ファミ通.com 2026年11月25日",
+     "url": "https://www.famitsu.com/article/202611/95015"
+    }
+   ]
+  },
+  "Q120076961": {
+   "officialSite": "https://spice-and-wolf.com/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-01-13",
+     "broadcast": "テレビ東京 毎週水曜24時ほか、テレビ大阪・テレビ愛知・BSテレ東"
+    }
+   ],
+   "cast": [
+    {
+     "role": "クラフト・ロレンス",
+     "name": "福山潤"
+    },
+    {
+     "role": "ホロ",
+     "name": "小清水亜美"
+    },
+    {
+     "role": "エーブ・ボラン",
+     "name": "朴璐美"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "支倉凍砂"
+    },
+    {
+     "role": "総監督",
+     "name": "高橋丈夫・さんぺい聖"
+    },
+    {
+     "role": "監督",
+     "name": "長山延好・間島崇寛"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "杉本里菜・羽田浩二"
+    },
+    {
+     "role": "音楽",
+     "name": "Kevin Penkin"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "パッショーネ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "第2期の放送日が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「狼と香辛料」公式サイト",
+     "url": "https://spice-and-wolf.com/"
+    },
+    {
+     "name": "アニメ！アニメ！ 2026年11月18日",
+     "url": "https://animeanime.jp/article/2026/11/18/104904.html"
+    }
+   ]
+  },
+  "Q135641513": {
+   "officialSite": "https://akane-banashi.com/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-01-09",
+     "broadcast": "テレビ朝日系全国24局ネット「IMAnimation」枠 毎週土曜23時30分ほか、BS朝日・テレ朝チャンネル1・AT-X・アニマックス",
+     "streamStart": "ABEMA・Netflixで1月10日（日）0時から先行配信、ほかのサービスで順次配信",
+     "free": [
+      "ABEMA"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "桜咲朱音",
+     "name": "永瀬アンナ"
+    },
+    {
+     "role": "練磨家からし",
+     "name": "江口拓也"
+    },
+    {
+     "role": "高良木ひかる",
+     "name": "高橋李依"
+    },
+    {
+     "role": "阿良川志ん太",
+     "name": "福山潤"
+    },
+    {
+     "role": "阿良川まいける",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "阿良川こぐま",
+     "name": "小林千晃"
+    },
+    {
+     "role": "阿良川一剣",
+     "name": "平田広明"
+    },
+    {
+     "role": "阿良川全生",
+     "name": "立木文彦"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "末永裕樹・馬上鷹将"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ゼクシズ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "第2期の放送・配信日が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「あかね噺」公式サイト ON AIR",
+     "url": "https://akane-banashi.com/onair/"
+    },
+    {
+     "name": "アニメ映画.com あかね噺（第2期）",
+     "url": "https://anime.eiga.com/program/113220/"
+    }
+   ]
+  },
+  "Q125914887": {
+   "officialSite": "https://monaxmedaka.com/",
+   "seasons": [
+    {
+     "label": "Season2",
+     "start": "2027-01-05",
+     "broadcast": "テレ東系列 毎週火曜24時",
+     "streamStart": "dアニメストア・U-NEXT・アニメ放題で1月5日（火）24時30分から先行配信。1月10日（日）からほかのサービスで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "黒岩メダカ",
+     "name": "岩崎諒太"
+    },
+    {
+     "role": "川井モナ",
+     "name": "芹澤優"
+    },
+    {
+     "role": "湘南旭",
+     "name": "雨宮天"
+    },
+    {
+     "role": "春野つぼみ",
+     "name": "花澤香菜"
+    },
+    {
+     "role": "難波朋",
+     "name": "矢野妃菜喜"
+    },
+    {
+     "role": "白浜美波",
+     "name": "前田佳織里"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "久世蘭"
+    },
+    {
+     "role": "監督",
+     "name": "奥村よしあき"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "冨田頼子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "渡辺まゆみ"
+    },
+    {
+     "role": "音楽",
+     "name": "立山秋航"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "SynergySP"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "Season2の放送・配信日が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「黒岩メダカに私の可愛いが通じない」公式サイト ON AIR",
+     "url": "https://monaxmedaka.com/onair/"
+    },
+    {
+     "name": "アニメ映画.com 黒岩メダカに私の可愛いが通じない Season2",
+     "url": "https://anime.eiga.com/program/112699/"
+    }
+   ]
+  },
+  "Q115754239": {
+   "officialSite": "https://mashle.pw/",
+   "seasons": [
+    {
+     "label": "第3期 三魔対争神覚者最終試験編",
+     "start": "2027-01-09",
+     "broadcast": "TOKYO MX・BS11 毎週土曜24時ほか、毎日放送・中京テレビなど",
+     "streamStart": "ABEMA・dアニメストア・Huluほかで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "マッシュ・バーンデッド",
+     "name": "小林千晃"
+    },
+    {
+     "role": "フィン・エイムズ",
+     "name": "川島零士"
+    },
+    {
+     "role": "ランス・クラウン",
+     "name": "石川界人"
+    },
+    {
+     "role": "ドット・バレット",
+     "name": "江口拓也"
+    },
+    {
+     "role": "レモン・アーヴィン",
+     "name": "上田麗奈"
+    },
+    {
+     "role": "ドミナ・ブローライブ",
+     "name": "斉藤壮馬"
+    },
+    {
+     "role": "レヴィ・ローズクォーツ",
+     "name": "鈴木崚汰"
+    },
+    {
+     "role": "ナレーション",
+     "name": "平田広明"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "甲本一"
+    },
+    {
+     "role": "監督",
+     "name": "田中智也"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "黒田洋介"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "古住千秋"
+    },
+    {
+     "role": "音楽",
+     "name": "横山克"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "A-1 Pictures"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "第3期の放送日・放送局が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「マッシュル-MASHLE-」公式サイト ON AIR",
+     "url": "https://mashle.pw/onair/"
+    },
+    {
+     "name": "電撃オンライン 2026年11月",
+     "url": "https://dengekionline.com/article/202611/93838"
+    }
+   ]
+  },
+  "Q123555905": {
+   "officialSite": "https://ramenakaneko.com/",
+   "seasons": [
+    {
+     "label": "其の二",
+     "start": "2027-01-10",
+     "broadcast": "テレ東系列ほか 毎週日曜17時30分",
+     "streamStart": "Amazonプライム・ビデオで先行配信、ほかのサービスで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "文蔵",
+     "name": "津田健次郎"
+    },
+    {
+     "role": "佐々木",
+     "name": "杉山紀彰"
+    },
+    {
+     "role": "サブ",
+     "name": "村瀬迪与"
+    },
+    {
+     "role": "ハナ",
+     "name": "釘宮理恵"
+    },
+    {
+     "role": "クリシュナ",
+     "name": "早見沙織"
+    },
+    {
+     "role": "社珠子",
+     "name": "折原くるみ"
+    },
+    {
+     "role": "ジュエル",
+     "name": "畠中祐"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "アンギャマン"
+    },
+    {
+     "role": "監督",
+     "name": "清水久敏"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "村越繁"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "千葉道徳"
+    },
+    {
+     "role": "音楽",
+     "name": "マツオカヒロタカ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "E&H production"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "其の二の放送日が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「ラーメン赤猫」公式サイト",
+     "url": "https://ramenakaneko.com/"
+    },
+    {
+     "name": "テレビ東京 お知らせ 2026年12月13日",
+     "url": "https://www.tv-tokyo.co.jp/information/202612/5980.html"
+    }
+   ]
+  },
+  "Q135437619": {
+   "officialSite": "https://hirayasumi-anime.jp/",
+   "seasons": [
+    {
+     "start": "2027-01-09",
+     "broadcast": "NHK総合 毎週土曜23時45分",
+     "streamStart": "放送後、深夜1時15分からNetflix・U-NEXTで配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "生田ヒロト",
+     "name": "内田雄馬"
+    },
+    {
+     "role": "小林なつみ",
+     "name": "髙橋茉優"
+    },
+    {
+     "role": "和田はなえ",
+     "name": "愛河里花子"
+    },
+    {
+     "role": "野口ヒデキ",
+     "name": "浪川大輔"
+    },
+    {
+     "role": "立花よもぎ",
+     "name": "日笠陽子"
+    },
+    {
+     "role": "横山あかり",
+     "name": "宮本侑芽"
+    },
+    {
+     "role": "石川リョウ",
+     "name": "梅原裕一郎"
+    },
+    {
+     "role": "ナレーション",
+     "name": "内藤裕子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "真造圭伍"
+    },
+    {
+     "role": "監督",
+     "name": "末澤慧"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "末澤慧"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "浅野直之"
+    },
+    {
+     "role": "音楽",
+     "name": "澤田かおり"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Production +h."
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「ひらやすみ」公式サイト",
+     "url": "https://hirayasumi-anime.jp/"
+    },
+    {
+     "name": "アニメ！アニメ！ 2026年12月8日",
+     "url": "https://animeanime.jp/article/2026/12/08/105433.html"
+    }
+   ]
+  },
+  "Q137582771": {
+   "officialSite": "https://chiharasan-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-07",
+     "broadcast": "MBS/TBS系28局「スーパーアニメイズム TURBO」枠 毎週木曜深夜0時26分、AT-X 1月10日から毎週日曜21時",
+     "streamStart": "dアニメストア・アニメタイムズで1月7日（木）深夜1時から最速配信。1月10日（日）深夜1時からほかのサービスで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "地原舞",
+     "name": "鈴代紗弓"
+    },
+    {
+     "role": "黒木",
+     "name": "浦和希"
+    },
+    {
+     "role": "岩倉千夏",
+     "name": "内田真礼"
+    },
+    {
+     "role": "日比谷",
+     "name": "杉田智和"
+    },
+    {
+     "role": "風見",
+     "name": "小野大輔"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "りょん"
+    },
+    {
+     "role": "監督",
+     "name": "藤井康晶"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大知慶一郎"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "まじろ"
+    },
+    {
+     "role": "音楽",
+     "name": "桶狭間ありさ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "SynergySP"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "放送日・配信日が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「地雷なんですか？地原さん」公式サイト ON AIR",
+     "url": "https://chiharasan-anime.com/"
+    },
+    {
+     "name": "アニメ映画.com 地雷なんですか？地原さん",
+     "url": "https://anime.eiga.com/program/113027/"
+    }
+   ]
+  },
+  "Q132544635": {
+   "officialSite": "https://kinioto-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-08",
+     "broadcast": "日本テレビ系「FRIDAY ANIME NIGHT（フラアニ）」枠 毎週金曜23時（第1話は23時45分）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "古賀美月",
+     "name": "伊瀬茉莉也"
+    },
+    {
+     "role": "大沢綾",
+     "name": "鬼頭明里"
+    },
+    {
+     "role": "譲（ジョー）",
+     "name": "津田健次郎"
+    },
+    {
+     "role": "成田",
+     "name": "畠中祐"
+    },
+    {
+     "role": "ちづる",
+     "name": "天海由梨奈"
+    },
+    {
+     "role": "まお",
+     "name": "ファイルーズあい"
+    },
+    {
+     "role": "カンナ",
+     "name": "野村麻衣子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "新井すみこ"
+    },
+    {
+     "role": "監督",
+     "name": "石浜真史"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "山崎莉乃"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "平山寛菜"
+    },
+    {
+     "role": "音楽",
+     "name": "野間康介、佐々木“コジロー”貴之"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "CloverWorks"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "放送日・放送枠が決定"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "TVアニメ「気になってる人が男じゃなかった」公式サイト ON AIR",
+     "url": "https://kinioto-anime.com/onair/"
+    },
+    {
+     "name": "アニメ映画.com 気になってる人が男じゃなかった",
+     "url": "https://anime.eiga.com/program/112639/"
+    }
    ]
   }
  }
