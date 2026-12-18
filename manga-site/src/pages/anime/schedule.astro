@@ -41,7 +41,7 @@ const label = seasonLabel(cur.y, cur.q);
                 {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
               </div>
             ) : (
-              <p class="muted">配信サービスは未発表です。</p>
+              <p class="muted">{r.others.length ? `配信：${r.others.join('・')}` : '配信サービスは未発表です。'}</p>
             )}
           </article>
         ))}
@@ -94,8 +94,8 @@ const label = seasonLabel(cur.y, cur.q);
   .sc-ex { display: inline-block; font-size: 12px; color: var(--accent-text); border: 1px solid var(--accent); border-radius: 2px; padding: 1px 6px; margin-left: 4px; }
   .sc-title { margin: 0; font-size: 16px; line-height: 1.5; }
   .sc-bc { margin: 0; font-size: 14px; }
-  .sc-svc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
-  .sc-svc .btn { display: grid; place-items: center; text-align: center; min-height: 48px; height: auto; padding: 4px 8px; line-height: 1.3; font-size: 14px; }
+  .sc-svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 4px; }
+  .sc-svc .btn { display: grid; place-items: center; text-align: center; white-space: normal; word-break: break-all; min-height: 48px; height: auto; padding: 4px 8px; line-height: 1.3; font-size: 14px; }
   .sc-svc small { font-size: 12px; font-weight: 400; }
   .sc-tabs { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
   .sc-tabs button { height: 40px; border: 0; border-right: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }

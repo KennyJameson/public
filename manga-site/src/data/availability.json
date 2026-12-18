@@ -38,16 +38,272 @@
   "Q120490939": {
    "checkedAt": "2026-12-18",
    "services": {},
-   "others": [
-    "Disney+"
-   ],
    "sources": [
     {
-     "name": "アニメ「ザ・ファブル」公式サイト",
+     "name": "TVアニメ「ザ・ファブル」公式サイト",
      "url": "https://www.vap.co.jp/the-fable-anime/"
     }
    ],
-   "note": "第2期の配信先です（ディズニープラス独占見放題）。"
+   "others": [
+    "Disney+（見放題）"
+   ],
+   "note": "第2期の配信先です。"
+  },
+  "Q126127689": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "netflix": "配信（第1話先行）",
+    "abema": "配信",
+    "danime": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "prime": "配信",
+    "unext": "配信",
+    "lemino": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「SAKAMOTO DAYS」公式サイト ON AIR",
+     "url": "https://sakamotodays.jp/onair/"
+    }
+   ],
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "J:COM STREAM",
+    "Disney+",
+    "TELASA",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "WOWOWオンデマンド",
+    "milplus",
+    "HAPPY！動画",
+    "ビデックス",
+    "ふらっと動画"
+   ],
+   "note": "第2期の配信先です。"
+  },
+  "Q113110865": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "abema": "配信",
+    "prime": "配信",
+    "dmmtv": "配信",
+    "danime": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "netflix": "配信",
+    "unext": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「シャングリラ・フロンティア」公式サイト ON AIR",
+     "url": "https://anime.shangrilafrontier.com/onair/"
+    }
+   ],
+   "others": [
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "music.jp",
+    "TELASA",
+    "TVer",
+    "アニメタイムズ",
+    "アニメ放題",
+    "カンテレドーガ",
+    "Disney+",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "ビデオマーケット",
+    "ふらっと動画"
+   ],
+   "note": "3rd seasonの配信先です。"
+  },
+  "Q135641513": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "abema": "配信（先行）",
+    "netflix": "配信（先行）",
+    "prime": "配信",
+    "unext": "配信",
+    "dmmtv": "配信",
+    "danime": "配信",
+    "hulu": "配信",
+    "lemino": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「あかね噺」公式サイト ON AIR",
+     "url": "https://akane-banashi.com/onair/"
+    }
+   ],
+   "others": [
+    "Disney+",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "アニメタイムズ",
+    "WOWOWオンデマンド",
+    "FOD",
+    "バンダイチャンネル",
+    "アニメ放題",
+    "TVer"
+   ],
+   "note": "第2期の配信先です。"
+  },
+  "Q125914887": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "danime": "配信（先行）",
+    "unext": "配信（先行）",
+    "dmmtv": "配信",
+    "abema": "配信",
+    "lemino": "配信",
+    "prime": "配信",
+    "hulu": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「黒岩メダカに私の可愛いが通じない」公式サイト ON AIR",
+     "url": "https://monaxmedaka.com/onair/"
+    }
+   ],
+   "others": [
+    "アニメ放題",
+    "バンダイチャンネル",
+    "FOD",
+    "Disney+",
+    "AnimeFesta",
+    "ニコニコチャンネル",
+    "ネットもテレ東",
+    "TVer",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "ビデオマーケット",
+    "カンテレドーガ",
+    "music.jp"
+   ],
+   "note": "Season2の配信先です。"
+  },
+  "Q115754239": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "abema": "配信",
+    "danime": "配信",
+    "hulu": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「マッシュル-MASHLE-」公式サイト ON AIR",
+     "url": "https://mashle.pw/onair/"
+    }
+   ],
+   "note": "第3期の配信先です（公式に「ほか各配信プラットフォーム」とあり、ほかのサービスでも配信予定）。"
+  },
+  "Q137651830": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "prime": "配信（最速）"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「ヒストリエ」公式サイト",
+     "url": "https://www.historie.info/"
+    }
+   ],
+   "note": "ほかの配信サービスでも1月13日から順次配信。"
+  },
+  "Q123555905": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "prime": "配信（先行）",
+    "unext": "配信",
+    "danime": "配信",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "lemino": "配信",
+    "hulu": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「ラーメン赤猫」公式サイト",
+     "url": "https://ramenakaneko.com/"
+    }
+   ],
+   "others": [
+    "アニメ放題",
+    "TVer",
+    "Disney+",
+    "バンダイチャンネル",
+    "milplus",
+    "TELASA",
+    "J:COM STREAM",
+    "FOD",
+    "ニコニコ動画",
+    "ふらっと動画",
+    "ネットもテレ東"
+   ],
+   "note": "其の二の配信先です。"
+  },
+  "Q135437619": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "netflix": "配信",
+    "unext": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「ひらやすみ」公式サイト",
+     "url": "https://hirayasumi-anime.jp/"
+    }
+   ],
+   "note": "2027年1月から配信予定。"
+  },
+  "Q137582771": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "danime": "配信（最速）",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "netflix": "配信",
+    "unext": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「地雷なんですか？地原さん」公式サイト",
+     "url": "https://chiharasan-anime.com/"
+    }
+   ],
+   "others": [
+    "アニメタイムズ",
+    "AnimeFesta",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "ニコニコチャンネル",
+    "ニコニコ生放送",
+    "Rチャンネル",
+    "TELASA",
+    "TVer",
+    "ふらっと動画"
+   ]
+  },
+  "Q123893209": {
+   "checkedAt": "2026-12-18",
+   "services": {
+    "netflix": "独占配信"
+   },
+   "sources": [
+    {
+     "name": "Netflix 公式ニュース",
+     "url": "https://about.netflix.com/ja/news/the-one-piece-coming-february-2027"
+    }
+   ]
   }
  }
 }
