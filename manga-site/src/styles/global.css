@@ -69,8 +69,13 @@ p { margin: 0; }
 /* ヘッダー：濃い帯＋今いるカテゴリーを白く反転（Filmarks型） */
 .site-header { background: var(--ink); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 48px; }
-.logo { display: block; line-height: 0; }
+.logo { display: flex; align-items: center; line-height: 0; text-decoration: none; }
 .logo img { display: block; width: auto; height: 18px; }
+/* ロゴ横のPRサイト表記（ステマ規制対応） */
+.logo-tagline {
+  margin-left: 8px; padding-left: 8px; border-left: 1px solid var(--sub);
+  font-size: 12px; line-height: 1; color: #d7dadd; white-space: nowrap;
+}
 .header-nav { display: flex; align-self: stretch; margin-right: calc(var(--pad) * -1); }
 .header-nav a {
   display: flex; align-items: center; padding: 0 12px;
@@ -112,6 +117,7 @@ main { padding: 24px 0 64px; }
 .site-footer .footer-logo { display: inline-block; line-height: 0; }
 .site-footer .footer-logo img { display: block; width: auto; height: 18px; }
 .site-footer .footer-nav { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 16px 0; }
+.site-footer .footer-pr { margin-bottom: 8px; font-size: 12px; line-height: 1.7; font-weight: 700; color: #fff; }
 .site-footer .footer-note { font-size: 12px; line-height: 1.7; color: #b9bec3; }
 .site-footer .copy { margin-top: 12px; font-size: 12px; color: #a9afb5; }
 
