@@ -34,6 +34,20 @@
     }
    ],
    "note": "第3期の配信先です。"
+  },
+  "Q120490939": {
+   "checkedAt": "2026-12-18",
+   "services": {},
+   "others": [
+    "Disney+"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「ザ・ファブル」公式サイト",
+     "url": "https://www.vap.co.jp/the-fable-anime/"
+    }
+   ],
+   "note": "第2期の配信先です（ディズニープラス独占見放題）。"
   }
  }
 }

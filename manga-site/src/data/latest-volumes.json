@@ -15,10 +15,28 @@
      "label": "ビッグガンガンコミックス",
      "magazine": "月刊ビッグガンガン",
      "kind": "漫画",
-     "latest": { "vol": 17, "date": "2026-07-24" },
-     "next": { "vol": 18, "date": "2027-02-25", "price": 792 },
+     "latest": {
+      "vol": 17,
+      "date": "2026-07-24"
+     },
+     "next": {
+      "vol": 18,
+      "date": "2027-02-25",
+      "price": 792
+     },
      "officialUrl": "https://magazine.jp.square-enix.com/biggangan/introduction/kusuriya/",
-     "rakuten": { "title": "薬屋のひとりごと", "publisher": "スクウェア・エニックス", "exclude": ["特装版", "外伝", "小蘭", "公式", "画集", "ガイド"] }
+     "rakuten": {
+      "title": "薬屋のひとりごと",
+      "publisher": "スクウェア・エニックス",
+      "exclude": [
+       "特装版",
+       "外伝",
+       "小蘭",
+       "公式",
+       "画集",
+       "ガイド"
+      ]
+     }
     },
     {
      "id": "gx",
@@ -29,10 +47,21 @@
      "label": "サンデーGXコミックス",
      "magazine": "月刊サンデーGX",
      "kind": "漫画",
-     "latest": { "vol": 23, "date": "2026-12-09", "price": 770, "edition": "ポストカードブック付き特装版（2,200円）も同時発売" },
+     "latest": {
+      "vol": 23,
+      "date": "2026-12-09",
+      "price": 770,
+      "edition": "ポストカードブック付き特装版（2,200円）も同時発売"
+     },
      "next": null,
      "officialUrl": "https://sundaygx.com/9983/",
-     "rakuten": { "title": "薬屋のひとりごと～猫猫の後宮謎解き手帳～", "publisher": "小学館", "exclude": ["特装版"] }
+     "rakuten": {
+      "title": "薬屋のひとりごと～猫猫の後宮謎解き手帳～",
+      "publisher": "小学館",
+      "exclude": [
+       "特装版"
+      ]
+     }
     },
     {
      "id": "novel",
@@ -42,7 +71,11 @@
      "publisher": "主婦の友社（イマジカインフォス）",
      "label": "ヒーロー文庫",
      "kind": "小説",
-     "latest": { "vol": 16, "date": "2025-06-10", "price": 836 },
+     "latest": {
+      "vol": 16,
+      "date": "2025-06-10",
+      "price": 836
+     },
      "next": null,
      "extra": "2026年12月9日に、劇場版と同じ物語を描いた『小説 薬屋のひとりごと 亡妃の秘宝』（946円）も発売されました。",
      "officialUrl": "https://prtimes.jp/main/html/rd/p/000001809.000007785.html"
@@ -52,14 +85,38 @@
     "TVアニメ第3期は2026年10月2日から放送。劇場版『薬屋のひとりごと 亡妃の秘宝』は2026年12月11日に公開されました。"
    ],
    "sources": [
-    { "name": "月刊ビッグガンガン公式『薬屋のひとりごと』", "url": "https://magazine.jp.square-enix.com/biggangan/introduction/kusuriya/" },
-    { "name": "電撃オンライン（ビッグガンガン版18巻の予約開始）", "url": "https://dengekionline.com/article/202612/96647" },
-    { "name": "月刊サンデーGX公式『薬屋のひとりごと 猫猫の後宮謎解き手帳』", "url": "https://sundaygx.com/9983/" },
-    { "name": "小学館『薬屋のひとりごと～猫猫の後宮謎解き手帳～ 23』", "url": "https://www.shogakukan.co.jp/books/09158254" },
-    { "name": "公募ガイド（PR TIMES：12月9日発売の3冊のお知らせ）", "url": "https://koubo.jp/press-release/prtimes/c7785_r1861" },
-    { "name": "版元ドットコム『薬屋のひとりごと 16』", "url": "https://www.hanmoto.com/bd/isbn/9784074618767" },
-    { "name": "PR TIMES（イマジカインフォス『小説 薬屋のひとりごと 亡妃の秘宝』）", "url": "https://prtimes.jp/main/html/rd/p/000001809.000007785.html" },
-    { "name": "スクウェア・エニックス アニメ・実写情報『薬屋のひとりごと』", "url": "https://magazine.jp.square-enix.com/top/anime/detail/kusuriya/" }
+    {
+     "name": "月刊ビッグガンガン公式『薬屋のひとりごと』",
+     "url": "https://magazine.jp.square-enix.com/biggangan/introduction/kusuriya/"
+    },
+    {
+     "name": "電撃オンライン（ビッグガンガン版18巻の予約開始）",
+     "url": "https://dengekionline.com/article/202612/96647"
+    },
+    {
+     "name": "月刊サンデーGX公式『薬屋のひとりごと 猫猫の後宮謎解き手帳』",
+     "url": "https://sundaygx.com/9983/"
+    },
+    {
+     "name": "小学館『薬屋のひとりごと～猫猫の後宮謎解き手帳～ 23』",
+     "url": "https://www.shogakukan.co.jp/books/09158254"
+    },
+    {
+     "name": "公募ガイド（PR TIMES：12月9日発売の3冊のお知らせ）",
+     "url": "https://koubo.jp/press-release/prtimes/c7785_r1861"
+    },
+    {
+     "name": "版元ドットコム『薬屋のひとりごと 16』",
+     "url": "https://www.hanmoto.com/bd/isbn/9784074618767"
+    },
+    {
+     "name": "PR TIMES（イマジカインフォス『小説 薬屋のひとりごと 亡妃の秘宝』）",
+     "url": "https://prtimes.jp/main/html/rd/p/000001809.000007785.html"
+    },
+    {
+     "name": "スクウェア・エニックス アニメ・実写情報『薬屋のひとりごと』",
+     "url": "https://magazine.jp.square-enix.com/top/anime/detail/kusuriya/"
+    }
    ]
   },
   "Q98642652": {
@@ -76,10 +133,25 @@
      "label": "少年サンデーコミックス",
      "magazine": "週刊少年サンデー",
      "kind": "漫画",
-     "latest": { "vol": 15, "date": "2025-12-18", "edition": "特別短編小説「僧侶の取り引き」付きの特装版も同時発売" },
+     "latest": {
+      "vol": 15,
+      "date": "2025-12-18",
+      "edition": "特別短編小説「僧侶の取り引き」付きの特装版も同時発売"
+     },
      "next": null,
      "officialUrl": "https://websunday.net/frieren_alllist/",
-     "rakuten": { "title": "葬送のフリーレン", "publisher": "小学館", "exclude": ["特装版", "小説", "ファンブック", "画集", "前奏", "ガイド"] }
+     "rakuten": {
+      "title": "葬送のフリーレン",
+      "publisher": "小学館",
+      "exclude": [
+       "特装版",
+       "小説",
+       "ファンブック",
+       "画集",
+       "前奏",
+       "ガイド"
+      ]
+     }
     }
    ],
    "notes": [
@@ -87,11 +159,346 @@
     "TVアニメ第3期【黄金郷編】は、2027年10月から日本テレビ系で放送予定です。"
    ],
    "sources": [
-    { "name": "小学館『葬送のフリーレン 15』", "url": "https://www.shogakukan.co.jp/books/09854346" },
-    { "name": "小学館『葬送のフリーレン 15 特別短編小説付き特装版』", "url": "https://www.shogakukan.co.jp/books/09943220" },
-    { "name": "サンデー公式『葬送のフリーレン』関連書籍オールリスト", "url": "https://websunday.net/frieren_alllist/" },
-    { "name": "サンデー公式『葬送のフリーレン』作品ページ", "url": "https://websunday.net/work/708/" },
-    { "name": "電撃オンライン（15巻の発売日）", "url": "https://dengekionline.com/article/202512/61149" }
+    {
+     "name": "小学館『葬送のフリーレン 15』",
+     "url": "https://www.shogakukan.co.jp/books/09854346"
+    },
+    {
+     "name": "小学館『葬送のフリーレン 15 特別短編小説付き特装版』",
+     "url": "https://www.shogakukan.co.jp/books/09943220"
+    },
+    {
+     "name": "サンデー公式『葬送のフリーレン』関連書籍オールリスト",
+     "url": "https://websunday.net/frieren_alllist/"
+    },
+    {
+     "name": "サンデー公式『葬送のフリーレン』作品ページ",
+     "url": "https://websunday.net/work/708/"
+    },
+    {
+     "name": "電撃オンライン（15巻の発売日）",
+     "url": "https://dengekionline.com/article/202512/61149"
+    }
+   ]
+  },
+  "Q28667972": {
+   "titleSuffix": "",
+   "lead": "『ONE PIECE』（尾田栄一郎）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "ONE PIECE",
+     "creator": "尾田栄一郎",
+     "publisher": "集英社",
+     "label": "ジャンプコミックス",
+     "magazine": "週刊少年ジャンプ",
+     "kind": "漫画",
+     "latest": {
+      "vol": 116,
+      "date": "2026-12-04",
+      "price": 572
+     },
+     "next": null,
+     "officialUrl": "https://one-piece.com/"
+    }
+   ],
+   "notes": [
+    "117巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "新作アニメ『THE ONE PIECE』は2027年2月からスタート予定です。"
+   ],
+   "sources": [
+    {
+     "name": "電撃オンライン（116巻の発売日・価格）",
+     "url": "https://dengekionline.com/article/202307/908"
+    },
+    {
+     "name": "電撃オンライン（116巻の予約開始）",
+     "url": "https://dengekionline.com/article/202610/91611"
+    }
+   ]
+  },
+  "Q105087026": {
+   "titleSuffix": "",
+   "lead": "『SAKAMOTO DAYS』（鈴木祐斗）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "SAKAMOTO DAYS",
+     "creator": "鈴木祐斗",
+     "publisher": "集英社",
+     "label": "ジャンプコミックス",
+     "magazine": "週刊少年ジャンプ",
+     "kind": "漫画",
+     "latest": {
+      "vol": 29,
+      "date": "2026-11-04",
+      "price": 572
+     },
+     "next": null,
+     "officialUrl": "https://www.shueisha.co.jp/books/items/contents.html?isbn=978-4-08-885235-5"
+    }
+   ],
+   "notes": [
+    "30巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメ第2期は2027年1月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "集英社『SAKAMOTO DAYS 29』",
+     "url": "https://www.shueisha.co.jp/books/items/contents.html?isbn=978-4-08-885235-5"
+    },
+    {
+     "name": "電撃オンライン（29巻の発売日・価格）",
+     "url": "https://dengekionline.com/article/202308/1081"
+    }
+   ]
+  },
+  "Q104707659": {
+   "titleSuffix": "",
+   "lead": "『シャングリラ・フロンティア』（原作：硬梨菜／漫画：不二涼介）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "シャングリラ・フロンティア ～クソゲーハンター、神ゲーに挑まんとす～",
+     "creator": "原作：硬梨菜／漫画：不二涼介",
+     "publisher": "講談社",
+     "label": "KCデラックス",
+     "magazine": "週刊少年マガジン",
+     "kind": "漫画",
+     "latest": {
+      "vol": 28,
+      "date": "2026-10-16",
+      "edition": "エキスパンションパス（特装版）も同時発売"
+     },
+     "next": null,
+     "officialUrl": "https://www.kodansha.co.jp/comic/products/0000431862"
+    }
+   ],
+   "notes": [
+    "29巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメ3rd seasonは2027年1月10日から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "講談社『シャングリラ・フロンティア（28）』",
+     "url": "https://www.kodansha.co.jp/comic/products/0000431862"
+    },
+    {
+     "name": "講談社『シャングリラ・フロンティア（28）エキスパンションパス』",
+     "url": "https://www.kodansha.co.jp/comic/products/0000431863"
+    },
+    {
+     "name": "電撃オンライン（28巻の発売日）",
+     "url": "https://dengekionline.com/article/202610/90818"
+    },
+    {
+     "name": "電撃オンライン（アニメ3期の放送日）",
+     "url": "https://dengekionline.com/article/202609/88158"
+    }
+   ]
+  },
+  "Q22341690": {
+   "titleSuffix": "",
+   "lead": "『ワンパンマン』（原作：ONE／作画：村田雄介）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "ワンパンマン",
+     "creator": "原作：ONE／作画：村田雄介",
+     "publisher": "集英社",
+     "label": "ジャンプコミックス",
+     "magazine": "となりのヤングジャンプ",
+     "kind": "漫画",
+     "latest": {
+      "vol": 38,
+      "date": "2026-12-04",
+      "price": 572
+     },
+     "next": null,
+     "officialUrl": "https://tonarinoyj.jp/"
+    }
+   ],
+   "notes": [
+    "39巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメ第3期の第2クールは2027年1月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "電撃オンライン（38巻の発売日・価格）",
+     "url": "https://dengekionline.com/article/202612/96101"
+    },
+    {
+     "name": "集英社 TVアニメ第3期第2クール放送決定のお知らせ",
+     "url": "https://books.shueisha.co.jp/info/comics/3891.html"
+    }
+   ]
+  },
+  "Q123515772": {
+   "titleSuffix": "",
+   "lead": "『気になってる人が男じゃなかった』（新井すみこ）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "気になってる人が男じゃなかった",
+     "creator": "新井すみこ",
+     "publisher": "KADOKAWA",
+     "label": "キトラ",
+     "kind": "漫画",
+     "latest": {
+      "vol": 4,
+      "date": "2026-02-19",
+      "price": 1430
+     },
+     "next": {
+      "vol": 5,
+      "date": "2027-01-13",
+      "price": 1485,
+      "edition": "グッズ付きの特装版（4,840円）も同時発売"
+     },
+     "officialUrl": "https://www.kadokawa.co.jp/product/322505000989/"
+    }
+   ],
+   "notes": [
+    "TVアニメは2027年1月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "KADOKAWA『気になってる人が男じゃなかった VOL.4』",
+     "url": "https://www.kadokawa.co.jp/product/322505000989/"
+    },
+    {
+     "name": "KADOKAWAプレスリリース（PR TIMES、VOL.5の発売日）",
+     "url": "https://animeanime.jp/release/prtimes/20260831/309273.html"
+    }
+   ]
+  },
+  "Q28684028": {
+   "titleSuffix": "",
+   "lead": "『ザ・ファブル』（南勝久）シリーズの漫画最新刊と、次の巻の発売予定をまとめました。現在は第3部『The third secret』が連載中です。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "ザ・ファブル The third secret",
+     "creator": "南勝久",
+     "publisher": "講談社",
+     "label": "ヤングマガジンコミックス",
+     "magazine": "週刊ヤングマガジン",
+     "kind": "漫画",
+     "latest": {
+      "vol": 6,
+      "date": "2026-11-06",
+      "price": 792
+     },
+     "next": null,
+     "officialUrl": "https://www.kodansha.co.jp/titles/1000048804"
+    }
+   ],
+   "notes": [
+    "7巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメ第2期は2027年1月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "講談社『ザ・ファブル The third secret（6）』",
+     "url": "https://www.kodansha.co.jp/comic/products/0000431714"
+    },
+    {
+     "name": "電撃オンライン（6巻の発売日）",
+     "url": "https://dengekionline.com/article/202611/92460"
+    }
+   ]
+  },
+  "Q111437353": {
+   "titleSuffix": "",
+   "lead": "『あかね噺』（原作：末永裕樹／作画：馬上鷹将）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "あかね噺",
+     "creator": "原作：末永裕樹／作画：馬上鷹将",
+     "publisher": "集英社",
+     "label": "ジャンプコミックス",
+     "magazine": "週刊少年ジャンプ",
+     "kind": "漫画",
+     "latest": {
+      "vol": 25,
+      "date": "2026-12-04"
+     },
+     "next": null,
+     "officialUrl": "https://zebrack-comic.shueisha.co.jp/title/20503"
+    }
+   ],
+   "notes": [
+    "26巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメ第2期は2027年1月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "電撃オンライン（25巻の発売日）",
+     "url": "https://dengekionline.com/article/202612/95411"
+    },
+    {
+     "name": "集英社『あかね噺 24』",
+     "url": "https://www.shueisha.co.jp/books/items/contents.html?isbn=978-4-08-885199-0"
+    },
+    {
+     "name": "集英社『あかね噺』TVアニメ第2期制作決定のお知らせ",
+     "url": "https://books.shueisha.co.jp/info/comics/4083.html"
+    }
+   ]
+  },
+  "Q43238003": {
+   "titleSuffix": "",
+   "lead": "『魔入りました!入間くん』（西修）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "魔入りました！入間くん",
+     "creator": "西修",
+     "publisher": "秋田書店",
+     "label": "少年チャンピオン・コミックス",
+     "magazine": "週刊少年チャンピオン",
+     "kind": "漫画",
+     "latest": {
+      "vol": 51,
+      "date": "2026-10-07"
+     },
+     "next": {
+      "vol": 52,
+      "date": "2027-01-07",
+      "price": 594
+     },
+     "officialUrl": "https://www.akitashoten.co.jp/series/7482"
+    }
+   ],
+   "notes": [
+    "スピンオフのTVアニメ『魔入りました!入間くん if Episode of 魔フィア』は2027年1月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "コミックナタリー（51巻の発売日）",
+     "url": "https://natalie.mu/comic/news/691194"
+    },
+    {
+     "name": "電撃オンライン（52巻の発売日・価格）",
+     "url": "https://dengekionline.com/article/202611/93449"
+    }
    ]
   }
  }
