@@ -31,13 +31,13 @@
   "name": "dアニメストア",
   "url": "https://animestore.docomo.ne.jp/animestore/",
   "price": "月額660円",
-  "trial": "初回31日間無料",
+  "trial": "初月無料",
   "campaigns": [
    {
-    "title": "初回31日間無料",
-    "detail": "Webから初めて申し込むと31日間無料（通常7日間の無料期間をキャンペーンで延長、終了日未定）。※App Store／Google Play経由は月額760円で、無料期間は14日間",
+    "title": "初月無料（31日間無料）",
+    "detail": "公式の「初回は初月無料キャンペーン」で、Webから初めて申し込むと31日間無料（通常7日間の無料期間を延長、終了日未定）。31日を過ぎても続けると、その月から1か月分の料金（日割りなし）。※App Store／Google Play経由は月額760円で、無料期間は14日間",
     "validUntil": null,
-    "source": "https://www.docomo.ne.jp/service/dmarket/anime_store/index.html"
+    "source": "https://www.docomo.ne.jp/service/anime_store/index.html"
    },
    {
     "title": "アニメ化コミック・ノベルのセットが50%OFF",
