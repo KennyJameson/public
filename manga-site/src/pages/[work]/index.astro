@@ -1,4 +1,5 @@
 ---
+import ShareButtons from '../../components/ShareButtons.astro';
 // 作品の親ページ：/<slug>/ → アニメ /<slug>/anime/ ・漫画 /<slug>/manga/
 import Base from '../../layouts/Base.astro';
 import RawNotice from '../../components/RawNotice.astro';
@@ -187,6 +188,8 @@ const toc = (mw ? [
     <Similar f={f} />
 
     <XPosts ids={mw ? [f.key] : [f.key, ...f.anime]} title={T} max={3} />
+
+    <ShareButtons title={T} />
 
     <RawNotice title={T} />
 
