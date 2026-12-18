@@ -4,7 +4,7 @@
   "Q48751907": {
    "titleSuffix": "漫画2種類と小説",
    "lead": "『薬屋のひとりごと』は、同じ原作小説から2種類の漫画が出ています。スクウェア・エニックス版（作画：ねこクラゲ）と、小学館版『猫猫の後宮謎解き手帳』（作画：倉田三ノ路）です。それぞれの最新刊と、原作小説の最新刊をまとめました。",
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-18",
    "series": [
     {
      "id": "bg",
@@ -122,7 +122,7 @@
   "Q98642652": {
    "titleSuffix": "",
    "lead": "『葬送のフリーレン』（原作：山田鐘人／作画：アベツカサ）の漫画最新刊と、次の巻の予定をまとめました。",
-   "checkedAt": "2026-12-16",
+   "checkedAt": "2026-12-18",
    "series": [
     {
      "id": "comic",
@@ -155,7 +155,7 @@
     }
    ],
    "notes": [
-    "16巻の発売日は、2026年12月16日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "16巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
     "TVアニメ第3期【黄金郷編】は、2027年10月から日本テレビ系で放送予定です。"
    ],
    "sources": [
@@ -1061,6 +1061,242 @@
     {
      "name": "電撃オンライン（19巻）",
      "url": "https://dengekionline.com/article/202608/83529"
+    }
+   ]
+  },
+  "Q125768503": {
+   "titleSuffix": "",
+   "lead": "『ブレス』（園山ゆきの）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "ブレス",
+     "creator": "園山ゆきの",
+     "publisher": "講談社",
+     "label": "シリウスKC",
+     "magazine": "月刊少年シリウス",
+     "kind": "漫画",
+     "latest": {
+      "vol": 10,
+      "date": "2026-12-09"
+     },
+     "next": null,
+     "officialUrl": "https://shonen-sirius.com/comics/2026/12_01/0000434370.html"
+    }
+   ],
+   "notes": [
+    "11巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメは2027年1月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "月刊少年シリウス公式『ブレス（10）』",
+     "url": "https://shonen-sirius.com/comics/2026/12_01/0000434370.html"
+    },
+    {
+     "name": "講談社『ブレス』既刊一覧",
+     "url": "https://www.kodansha.co.jp/titles/1000041878"
+    }
+   ]
+  },
+  "Q128867811": {
+   "titleSuffix": "",
+   "lead": "『運命の巻戻士』（木村風太）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "運命の巻戻士",
+     "creator": "木村風太",
+     "publisher": "小学館",
+     "label": "コロコロコミックス",
+     "magazine": "月刊コロコロコミック",
+     "kind": "漫画",
+     "latest": {
+      "vol": 13,
+      "date": "2026-09-28",
+      "price": 638
+     },
+     "next": null,
+     "officialUrl": "https://shogakukan-comic.jp/book?isbn=9784091543530"
+    }
+   ],
+   "notes": [
+    "14巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメは2027年4月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "小学館『運命の巻戻士 13』",
+     "url": "https://shogakukan-comic.jp/book?isbn=9784091543530"
+    },
+    {
+     "name": "小学館『運命の巻戻士』既刊一覧",
+     "url": "https://shogakukan-comic.jp/book-series?cd=51197"
+    }
+   ]
+  },
+  "Q120336492": {
+   "titleSuffix": "",
+   "lead": "『幼稚園WARS』（千葉侑生）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "幼稚園WARS",
+     "creator": "千葉侑生",
+     "publisher": "集英社",
+     "label": "ジャンプコミックス",
+     "magazine": "少年ジャンプ+",
+     "kind": "漫画",
+     "latest": {
+      "vol": 19,
+      "date": "2026-12-04"
+     },
+     "next": null,
+     "officialUrl": "https://shonenjumpplus.com/episode/9253191258425837010"
+    }
+   ],
+   "notes": [
+    "20巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメは2027年4月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "少年ジャンプ+『幼稚園WARS』",
+     "url": "https://shonenjumpplus.com/episode/9253191258425837010"
+    },
+    {
+     "name": "アニメイトタイムズ（コミックス発売日）",
+     "url": "https://animatetimes.com/news/details.php?id=1777622705"
+    }
+   ]
+  },
+  "Q135218704": {
+   "titleSuffix": "",
+   "lead": "『朱色の仮面』（漫画：那波なばな／原作：Dr.Poro）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "朱色の仮面",
+     "creator": "漫画：那波なばな／原作：Dr.Poro",
+     "publisher": "少年画報社",
+     "label": "YKコミックス",
+     "magazine": "ヤングキングアワーズ",
+     "kind": "漫画",
+     "latest": {
+      "vol": 10,
+      "date": "2026-11-30"
+     },
+     "next": null,
+     "officialUrl": "https://www.shonengahosha.co.jp/book_Search.php?bookTag=%E6%9C%B1%E8%89%B2%E3%81%AE%E4%BB%AE%E9%9D%A2"
+    }
+   ],
+   "notes": [
+    "11巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメ第2クールは2027年4月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "少年画報社『朱色の仮面』書籍一覧",
+     "url": "https://www.shonengahosha.co.jp/book_Search.php?bookTag=%E6%9C%B1%E8%89%B2%E3%81%AE%E4%BB%AE%E9%9D%A2"
+    },
+    {
+     "name": "少年画報社 発売日カレンダー（2026年11月）",
+     "url": "https://www.shonengahosha.co.jp/cal.php?release=2026-11"
+    },
+    {
+     "name": "少年画報社『朱色の仮面 第9巻』",
+     "url": "https://www.shonengahosha.co.jp/book_Info.php?id=11356"
+    }
+   ]
+  },
+  "Q120336465": {
+   "titleSuffix": "",
+   "lead": "『メガネ、時々、ヤンキーくん』（なるき）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "メガネ、時々、ヤンキーくん",
+     "creator": "なるき",
+     "publisher": "講談社",
+     "label": "講談社コミックス別冊フレンド",
+     "magazine": "別冊フレンド",
+     "kind": "漫画",
+     "latest": {
+      "vol": 12,
+      "date": "2026-11-13"
+     },
+     "next": null,
+     "officialUrl": "https://www.kodansha.co.jp/comic/products/0000432605"
+    }
+   ],
+   "notes": [
+    "13巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメは2027年4月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "講談社『メガネ、時々、ヤンキーくん（12）』",
+     "url": "https://www.kodansha.co.jp/comic/products/0000432605"
+    },
+    {
+     "name": "講談社『メガネ、時々、ヤンキーくん（11）』",
+     "url": "https://www.kodansha.co.jp/comic/products/0000426621"
+    },
+    {
+     "name": "とのまつり（12巻の発売日）",
+     "url": "https://tonomatsuri.com/megane-tokidoki-yankee-vol-12/"
+    }
+   ]
+  },
+  "Q124306988": {
+   "titleSuffix": "",
+   "lead": "『放課後帰宅びより』（松田舞）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "checkedAt": "2026-12-18",
+   "series": [
+    {
+     "id": "comic",
+     "name": "漫画",
+     "bookTitle": "放課後帰宅びより",
+     "creator": "松田舞",
+     "publisher": "双葉社",
+     "label": "アクションコミックス",
+     "magazine": "webアクション",
+     "kind": "漫画",
+     "latest": {
+      "vol": 7,
+      "date": "2026-10-08",
+      "price": 814
+     },
+     "next": null,
+     "officialUrl": "https://comic-action.com/episode/12207421984411755240"
+    }
+   ],
+   "notes": [
+    "8巻の発売日は、2026年12月18日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "TVアニメは2027年4月から放送予定です。"
+   ],
+   "sources": [
+    {
+     "name": "webアクション『放課後帰宅びより』",
+     "url": "https://comic-action.com/episode/12207421984411755240"
+    },
+    {
+     "name": "松田舞さん公式X（7巻の発売日）",
+     "url": "https://x.com/_mymatsuda_/status/2094746440295911791"
+    },
+    {
+     "name": "とのまつり（7巻の価格）",
+     "url": "https://tonomatsuri.com/houkago-kitaku-biyori-vol7/"
     }
    ]
   }
