@@ -137,7 +137,7 @@ const toc = [
     </section>
 
     <section class="section">
-      <p class="note">作品情報の出典：{works.map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）</p>
+      <p class="note">作品情報の出典：{works.filter((w) => !w.manual).map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）</p>
     </section>
   </div>
 </Base>

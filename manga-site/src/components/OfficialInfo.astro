@@ -1,0 +1,90 @@
+---
+// アニメ公式サイトで確認した「放送・配信情報」と「キャスト・スタッフ」（official.json・availability.json）。
+// 公式の文章は写さず、日付・放送局・配信先・人名などの事実だけを並べる。
+import { animeOf, type Franchise } from '../lib/franchise';
+import { availability } from '../lib/catalog';
+import { officialOf, dateText } from '../lib/official';
+import { vodInfo, vodOrder } from '../lib/anime';
+import { dateLabel } from '../lib/offers';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+// 公式情報がある作品（新しい順）
+const items = animeOf(f)
+  .map((w) => ({ w, o: officialOf(w), av: availability[w.id] }))
+  .filter((x) => x.o)
+  .reverse();
+const people = items.find((x) => (x.o!.cast?.length ?? 0) + (x.o!.staff?.length ?? 0) > 0);
+---
+{items.length > 0 && (
+  <section class="section" id="onair">
+    <h2 class="section-title">放送・配信情報</h2>
+    {items.map(({ w, o, av }) => {
+      const seasons = [...(o!.seasons ?? [])].reverse();
+      const svc = av ? vodOrder.filter((k) => av.services[k]?.includes('見放題')) : [];
+      const rent = av ? vodOrder.filter((k) => av.services[k] && !av.services[k].includes('見放題')) : [];
+      const cta = svc.find((k) => vodInfo[k]?.trial);
+      const free = seasons.find((s) => s.free?.length)?.free ?? [];
+      const last = (o!.updates ?? []).slice().sort((a, b) => b.date.localeCompare(a.date))[0];
+      return (
+        <div class="card stack official">
+          {items.length > 1 && <p class="official-work">{w.title}</p>}
+          {seasons.map((s) => (
+            <div>
+              {s.label && <p class="official-season">{s.label}</p>}
+              <dl class="facts">
+                <dt>放送開始</dt><dd>{s.start ? dateText(s.start) : '未発表'}{s.start && s.start.length < 10 && '（日付は未発表）'}</dd>
+                {s.end && <><dt>放送終了</dt><dd>{dateText(s.end)}</dd></>}
+                {s.broadcast && <><dt>放送</dt><dd>{s.broadcast}</dd></>}
+                {s.streamStart && <><dt>配信開始</dt><dd>{s.streamStart}</dd></>}
+                {(s.notes ?? []).map((n) => <><dt>お知らせ</dt><dd>{n}</dd></>)}
+              </dl>
+            </div>
+          ))}
+          {svc.length > 0 && (
+            <div>
+              <p class="muted official-label">見放題で配信{av!.note ? `（${av!.note.replace(/の配信先.*$/, '')}）` : ''}</p>
+              <div class="svc-chips">
+                {svc.map((k) => <span class="on">{vodInfo[k].name}</span>)}
+                {(av!.others?.length ?? 0) > 0 && <span>ほか{av!.others!.length}サービス</span>}
+              </div>
+            </div>
+          )}
+          {rent.length > 0 && (
+            <div>
+              <p class="muted official-label">レンタル・その他</p>
+              <div class="svc-chips">{rent.map((k) => <span>{vodInfo[k].name}（{av!.services[k]}）</span>)}</div>
+            </div>
+          )}
+          {free.length > 0 && (
+            <div>
+              <p class="muted official-label">最新話を期間限定で無料配信</p>
+              <div class="svc-chips">{free.map((n) => <span>{n}</span>)}</div>
+            </div>
+          )}
+          {!av && <p class="muted">配信サービスは公式発表を確認中です。</p>}
+          {cta && (
+            <a class="btn btn-free" href={vodInfo[cta].url} rel="sponsored nofollow noopener" target="_blank">{vodInfo[cta].name}で無料で見る（{vodInfo[cta].trial}）</a>
+          )}
+          {last && <p class="official-update"><b>最新の更新</b>　{dateLabel(last.date)} {last.text}</p>}
+          <p class="note">
+            {o!.officialSite ? <a href={o!.officialSite} target="_blank" rel="noopener">アニメ公式サイト</a> : 'アニメ公式サイト'}で確認（{dateLabel(o!.checkedAt)}）。
+            放送・配信の予定は変わることがあります。最新の情報は公式サイトでご確認ください。
+          </p>
+        </div>
+      );
+    })}
+  </section>
+)}
+{people && (
+  <section class="section" id="cast">
+    <h2 class="section-title">キャスト・スタッフ</h2>
+    <div class="card">
+      {items.length > 1 && <p class="official-work">{people.w.title}</p>}
+      <dl class="facts facts-wide" style="margin-top:0">
+        {(people.o!.cast ?? []).map((c) => <><dt>{c.role}</dt><dd>{c.name}</dd></>)}
+        {(people.o!.staff ?? []).map((c) => <><dt>{c.role}</dt><dd>{c.name}</dd></>)}
+      </dl>
+      <p class="note" style="margin-top:12px">アニメ公式サイトで確認（{dateLabel(people.o!.checkedAt)}）</p>
+    </div>
+  </section>
+)}

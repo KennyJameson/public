@@ -3,6 +3,7 @@ import mangaWorksData from '../data/catalog/manga-works.json';
 import introData from '../data/intros.json';
 import { catalog, availability, manga, type CatalogWork, type MangaInfo } from './catalog';
 import { vodInfo } from './anime';
+import { officialOf } from './official';
 import jk from '../data/jujutsu-kaisen.json';
 import jkOffers from '../data/jujutsu-kaisen.offers.json';
 import jkVols from '../data/jujutsu-kaisen.volumes.json';
@@ -104,7 +105,7 @@ export const bestVodOf = (f: Franchise, order: string[]) => {
 /** 検索エンジンに出すか（確認済みの情報があるページだけ） */
 // 漫画だけの作品は、楽天で最新刊が確認できたら出す
 export const indexableParent = (f: Franchise) =>
-  !!richOf(f) || !!introOf(f) || verifiedAnime(f).length > 0 || (!!f.mangaOnly && !!mangaOf(f));
+  !!richOf(f) || !!introOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) || (!!f.mangaOnly && !!mangaOf(f));
 export const indexableAnime = (f: Franchise) => !!richOf(f) || verifiedAnime(f).length > 0;
 export const indexableManga = (f: Franchise) => !!richOf(f);
 

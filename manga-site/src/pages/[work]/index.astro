@@ -13,6 +13,8 @@ import BuyRoute from '../../components/BuyRoute.astro';
 import MangaValue from '../../components/MangaValue.astro';
 import Awards from '../../components/Awards.astro';
 import WhereBox from '../../components/WhereBox.astro';
+import OfficialInfo from '../../components/OfficialInfo.astro';
+import { officialOf } from '../../lib/official';
 import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
@@ -87,6 +89,10 @@ const extras = [
   authorWorksOf(f).length > 0 && { id: 'author', label: '作者の作品を年代順に' },
   similarOf(f).length > 0 && { id: 'similar', label: '次に見る・読むならこれ' },
 ];
+// 公式サイトで確認した情報
+const officials = works.map(officialOf).filter(Boolean);
+const hasOnair = officials.length > 0;
+const hasCast = officials.some((o) => (o!.cast?.length ?? 0) + (o!.staff?.length ?? 0) > 0);
 const toc = (mw ? [
   { id: 'manga', label: `${T}の漫画を読む` },
   latest && { id: 'latest', label: `${T}の最新刊` },
@@ -94,6 +100,8 @@ const toc = (mw ? [
   { id: 'source', label: '情報の出典' },
 ] : [
   { id: 'anime', label: `${T}のアニメ` },
+  hasOnair && { id: 'onair', label: '放送・配信情報' },
+  hasCast && { id: 'cast', label: 'キャスト・スタッフ' },
   withManga && { id: 'manga', label: `${T}の漫画` },
   latest && { id: 'latest', label: `${T}の最新刊` },
   ...extras,
@@ -151,6 +159,8 @@ const toc = (mw ? [
       </div>
     </section>}
 
+    {!mw && <OfficialInfo f={f} />}
+
     {withManga && (
       <section class="section" id="manga">
         <h2 class="section-title">{T}の漫画</h2>
@@ -192,9 +202,10 @@ const toc = (mw ? [
 
     <section class="section" id="source">
       <h2 class="section-title">情報の出典</h2>
-      <p class="note">作品情報：{mw && <a href={`https://www.wikidata.org/wiki/${mw.id}`} target="_blank" rel="noopener">Wikidata（{mw.title}）</a>}{works.map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
+      <p class="note">作品情報：{mw && <a href={`https://www.wikidata.org/wiki/${mw.id}`} target="_blank" rel="noopener">Wikidata（{mw.title}）</a>}{works.filter((w) => !w.manual).map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
         {rich && rich.factSources.map((s: any) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
-        {intro && intro.sources.map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
+        {intro && intro.sources.map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+        {officials.flatMap((o) => o!.sources).map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
       {intro && <p class="note">紹介文は上記の情報をもとに当サイトが作成しました（{intro.updatedAt}更新）。</p>}
     </section>
   </div>
