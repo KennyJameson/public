@@ -1,0 +1,173 @@
+{
+ "_note": "最新刊ページを作る・更新する作品の作業リスト（2026-12-18 ユーザー承認: これからアニメが始まる原作漫画）。key は作品まとめのキー（latest-volumes.json の works と同じ）。anime は選んだ理由のメモで、サイトには出さない。手順は SAISHINKAN_GUIDE.md",
+ "targets": [
+  {
+   "key": "Q28667972",
+   "slug": "one-piece",
+   "title": "ONE PIECE",
+   "anime": "新アニメ『THE ONE PIECE』2027年2月〜"
+  },
+  {
+   "key": "Q105087026",
+   "slug": "sakamoto-days",
+   "title": "SAKAMOTO DAYS",
+   "anime": "TVアニメ第2期 2027年1月〜"
+  },
+  {
+   "key": "Q104707659",
+   "slug": "shangri-la-frontier",
+   "title": "シャングリラ・フロンティア",
+   "anime": "TVアニメ3rd season 2027年1月〜"
+  },
+  {
+   "key": "Q22341690",
+   "slug": "one-punch-man",
+   "title": "ワンパンマン",
+   "anime": "TVアニメ第3期 第2クール 2027年1月〜"
+  },
+  {
+   "key": "Q123515772",
+   "slug": "the-guy-she-was-interested-in-wasnt-a-guy-at-all",
+   "title": "気になってる人が男じゃなかった",
+   "anime": "TVアニメ 2027年1月〜"
+  },
+  {
+   "key": "Q28684028",
+   "slug": "the-fable",
+   "title": "ザ・ファブル",
+   "anime": "TVアニメ第2期 2027年1月〜"
+  },
+  {
+   "key": "Q111437353",
+   "slug": "akane-banashi",
+   "title": "あかね噺",
+   "anime": "TVアニメ第2期 2027年1月〜"
+  },
+  {
+   "key": "Q109368327",
+   "slug": "medaka-kuroiwa-is-impervious-to-my-charms",
+   "title": "黒岩メダカに私の可愛いが通じない",
+   "anime": "TVアニメ第2期 2027年1月〜"
+  },
+  {
+   "key": "Q112114773",
+   "slug": "marriagetoxin",
+   "title": "マリッジトキシン",
+   "anime": "TVアニメ第2期 2027年1月〜"
+  },
+  {
+   "key": "Q1192726",
+   "slug": "historie",
+   "title": "ヒストリエ",
+   "anime": "TVアニメ 2027年1月〜"
+  },
+  {
+   "key": "Q111611202",
+   "slug": "hirayasumi",
+   "title": "ひらやすみ",
+   "anime": "TVアニメ 2027年1月〜"
+  },
+  {
+   "key": "Q43238003",
+   "slug": "welcome-to-demon-school-iruma-kun",
+   "title": "魔入りました!入間くん",
+   "anime": "TVアニメ『if Episode of 魔フィア』2027年1月〜"
+  },
+  {
+   "key": "Q125768503",
+   "slug": "bless",
+   "title": "ブレス",
+   "anime": "TVアニメ 2027年1月〜"
+  },
+  {
+   "key": "Q126923434",
+   "slug": "now-that-we-draw",
+   "title": "描くなるうえは",
+   "anime": "TVアニメ 2027年1月〜"
+  },
+  {
+   "key": "Q137399785",
+   "slug": "are-you-a-landmine-chihara-san",
+   "title": "地雷なんですか？ 地原さん",
+   "anime": "TVアニメ 2027年1月〜"
+  },
+  {
+   "key": "Q116648645",
+   "slug": "red-cat-ramen",
+   "title": "ラーメン赤猫",
+   "anime": "TVアニメ『其の二』2027年1月〜"
+  },
+  {
+   "key": "Q130958448",
+   "slug": "otherworldly-munchkin",
+   "title": "異世界マンチキン",
+   "anime": "TVアニメ 2027年1月〜"
+  },
+  {
+   "key": "Q136688537",
+   "slug": "ms-isshiki-wants-to-know-about-love",
+   "title": "一式さんは恋を知りたい。",
+   "anime": "TVアニメ 2027年1月〜"
+  },
+  {
+   "key": "Q122713274",
+   "slug": "kagurabachi",
+   "title": "カグラバチ",
+   "anime": "TVアニメ 2027年4月〜"
+  },
+  {
+   "key": "Q65239988",
+   "slug": "skip-and-loafer",
+   "title": "スキップとローファー",
+   "anime": "TVアニメ2nd season 2027年4月〜"
+  },
+  {
+   "key": "Q85876636",
+   "slug": "the-dangers-in-my-heart",
+   "title": "僕の心のヤバイやつ",
+   "anime": "TVアニメ第3期 2027年4月〜"
+  },
+  {
+   "key": "Q22100530",
+   "slug": "that-time-i-got-reincarnated-as-a-slime",
+   "title": "転生したらスライムだった件",
+   "anime": "アニメ『クレイマンREVENGE』2027年4月〜（漫画版と原作小説）"
+  },
+  {
+   "key": "Q28691353",
+   "slug": "laid-back-camp",
+   "title": "ゆるキャン△",
+   "anime": "TVアニメSEASON4 2027年4月〜"
+  },
+  {
+   "key": "Q128867811",
+   "slug": "fate-rewinder",
+   "title": "運命の巻戻士",
+   "anime": "TVアニメ 2027年4月〜"
+  },
+  {
+   "key": "Q120336492",
+   "slug": "kindergarten-wars",
+   "title": "幼稚園WARS",
+   "anime": "TVアニメ 2027年春〜"
+  },
+  {
+   "key": "Q135218704",
+   "slug": "the-vermillion-mask",
+   "title": "朱色の仮面",
+   "anime": "TVアニメ第2クール 2027年4月〜"
+  },
+  {
+   "key": "Q120336465",
+   "slug": "glasses-with-a-chance-of-delinquent",
+   "title": "メガネ、時々、ヤンキーくん",
+   "anime": "TVアニメ 2027年4月〜"
+  },
+  {
+   "key": "Q124306988",
+   "slug": "walking-home-with-you",
+   "title": "放課後帰宅びより",
+   "anime": "TVアニメ 2027年4月〜"
+  }
+ ]
+}
