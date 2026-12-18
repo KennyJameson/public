@@ -1,0 +1,140 @@
+---
+// 今日のアニメ・曜日別の配信スケジュール（/anime/schedule/）。Xの予約投稿（/x-post/）のリンク先。
+// 「今日放送・配信」「1週間以内に始まる新作」「曜日別」の3つ。各作品に「◯◯で見る」ボタン。
+// 曜日・時間は official.json の stream（最速・独占の配信）→ 放送の「毎週◯曜◯時」の順で使う。
+// ビルドは毎日3時。開いた時点の日本時間でブラウザ側でも並べ直す（ビルドが遅れても日付がずれないように）。
+import Base from '../../layouts/Base.astro';
+import { weekRows, wdNames, jstToday, buttonsOf, currentQuarter, seasonSlug, seasonLabel, seasonPages } from '../../lib/season';
+import { dateText } from '../../lib/official';
+
+const today = jstToday();
+const weekEnd = jstToday(7);
+const todayWd = new Date(today + 'T00:00:00Z').getUTCDay();
+const rows = weekRows();
+const md = (s: string) => dateText(s).replace(/^\d+年/, '');
+const where = (r: (typeof rows)[number]) =>
+  r.start === today || (r.day === todayWd && r.start! < today) ? 'today' : r.start! > today && r.start! <= weekEnd ? 'week' : 'none';
+const byDay = [1, 2, 3, 4, 5, 6, 0].map((d) => ({ d, rows: rows.filter((r) => r.day === d) }));
+const noDay = rows.filter((r) => r.day < 0);
+const pages = seasonPages();
+const cur = currentQuarter();
+const curPage = pages.find((p) => p.y === cur.y && p.q === cur.q);
+const nextPage = pages.find((p) => p.y * 4 + p.q === cur.y * 4 + cur.q + 1);
+const label = seasonLabel(cur.y, cur.q);
+---
+<Base title={`今日のアニメ（${md(today)}）・曜日別の配信スケジュール【${label}】`} description="今日放送・配信のアニメと、曜日ごとの配信スケジュールを毎日更新。どの配信サービスでいつから見られるかを、各作品の公式サイトで確認してまとめています。" breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '今日のアニメ・配信スケジュール' }]}>
+  <div class="container">
+    <h1>今日のアニメ・曜日別配信スケジュール</h1>
+    <p class="muted"><span id="sc-date">{md(today)}</span>の放送・配信と、曜日ごとのスケジュールです。放送日と配信サービスは公式サイトで確認した情報を毎日更新しています。</p>
+
+    <section class="section">
+      <h2 class="section-title">今日放送・配信</h2>
+      <div class="stack" id="sc-today">
+        {rows.map((r) => (
+          <article class="card sc-item" data-start={r.start} data-wd={r.day} hidden={where(r) !== 'today'}>
+            <p class="sc-when"><span class="sc-label">{r.start! < today && r.day >= 0 ? `毎週${wdNames[r.day]}曜${r.time ? ` ${r.time}` : ''}` : `${md(r.start!)}スタート`}</span>{r.exclusive && <span class="sc-ex">独占</span>}</p>
+            <h3 class="sc-title">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
+            {r.broadcast && <p class="muted sc-bc">{r.broadcast}</p>}
+            {r.slots[0] && <p class="sc-bc">{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} {r.slots[0].service}</p>}
+            {r.services.length > 0 ? (
+              <div class="sc-svc">
+                {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
+              </div>
+            ) : (
+              <p class="muted">配信サービスは未発表です。</p>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="muted" id="sc-empty" hidden={rows.some((r) => where(r) === 'today')}>今日始まる作品・今日放送の作品は見つかりませんでした。下の「1週間以内に始まる新作」「曜日別」もどうぞ。</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">1週間以内に始まる新作</h2>
+      <div class="stack" id="sc-week"></div>
+      <p class="muted" id="sc-week-empty">1週間以内に始まる新作はまだありません。</p>
+    </section>
+
+    <section class="section" id="days">
+      <h2 class="section-title">曜日別の配信スケジュール</h2>
+      <div class="sc-tabs" role="tablist">
+        {byDay.map((g) => <button type="button" role="tab" data-tab={String(g.d)} aria-selected={g.d === todayWd ? 'true' : 'false'}>{wdNames[g.d]}</button>)}
+      </div>
+      {byDay.map((g) => (
+        <div class="sc-day" data-panel={String(g.d)} role="tabpanel" hidden={g.d !== todayWd}>
+          {g.rows.length === 0 && <p class="muted">{wdNames[g.d]}曜の作品はまだありません。</p>}
+          {g.rows.map((r) => (
+            <div class="sc-slot">
+              <b class="sc-time">{r.time ?? '－'}</b>
+              <div>
+                <p class="sc-name">{r.href ? <a href={r.href}>{r.title}</a> : r.title}{r.start! > today && <span class="muted">（{md(r.start!)}から）</span>}</p>
+                <p class="sc-s">{r.slots[0] ? `${r.slots[0].service} ${r.slots[0].tag ?? ''}` : r.broadcast ? '放送時間' : ''}{r.services.length ? `／配信：${r.services.slice(0, 3).map((s) => s.name).join('・')}${r.services.length > 3 ? 'ほか' : ''}` : '／配信先は未発表'}</p>
+                {buttonsOf(r)[0] && <a class="btn btn-free sc-mini" href={buttonsOf(r)[0].url} rel="sponsored nofollow noopener" target="_blank">{buttonsOf(r)[0].name}で見る</a>}
+              </div>
+            </div>
+          ))}
+        </div>
+      ))}
+      <p class="note">時間は最速配信（わからない作品は地上波などの放送時間）です。24時以降は深夜の時間です。</p>
+      {noDay.length > 0 && <p class="note">曜日がまだわからない作品：{noDay.map((r) => r.title).join('、')}</p>}
+    </section>
+
+    <p class="section">
+      {curPage && <a class="btn btn-outline" href={`/anime/${curPage.slug}/`}>今期アニメ（{seasonLabel(curPage.y, curPage.q)}）一覧を見る</a>}
+      {nextPage && <a class="btn btn-outline sc-gap" href={`/anime/${nextPage.slug}/`}>{seasonLabel(nextPage.y, nextPage.q)}アニメ一覧を見る</a>}
+    </p>
+    <p class="note" style="margin-top:24px">放送日・配信サービスは各作品の公式サイトで確認した時点の情報です。予定は変わることがあるので、最新の情報は公式サイトでご確認ください。</p>
+  </div>
+</Base>
+
+<style>
+  .sc-item { display: grid; gap: 4px; }
+  .sc-when { margin: 0; }
+  .sc-label { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 4px; padding: 2px 8px; }
+  .sc-ex { display: inline-block; font-size: 12px; color: var(--accent-text); border: 1px solid var(--accent); border-radius: 2px; padding: 1px 6px; margin-left: 4px; }
+  .sc-title { margin: 0; font-size: 16px; line-height: 1.5; }
+  .sc-bc { margin: 0; font-size: 14px; }
+  .sc-svc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .sc-svc .btn { display: grid; place-items: center; text-align: center; min-height: 48px; height: auto; padding: 4px 8px; line-height: 1.3; font-size: 14px; }
+  .sc-svc small { font-size: 12px; font-weight: 400; }
+  .sc-tabs { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
+  .sc-tabs button { height: 40px; border: 0; border-right: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .sc-tabs button:last-child { border-right: 0; }
+  .sc-tabs button[aria-selected='true'] { background: var(--ink); color: #fff; font-weight: 700; }
+  .sc-slot { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .sc-time { font-size: 16px; }
+  .sc-name { margin: 0; font-size: 14px; font-weight: 700; }
+  .sc-name .muted { font-weight: 400; font-size: 12px; }
+  .sc-s { margin: 0; font-size: 12px; color: var(--teal-text); }
+  .sc-mini { height: 40px; padding: 0 16px; font-size: 14px; margin-top: 8px; }
+  .sc-gap { margin-top: 8px; }
+  .section > .btn { width: 100%; }
+</style>
+
+<script is:inline>
+  (function () {
+    var wd = ['日', '月', '火', '水', '木', '金', '土'];
+    var jst = function (d) { return new Date(Date.now() + 9 * 3600e3 + d * 86400e3).toISOString().slice(0, 10); };
+    var today = jst(0), weekEnd = jst(7);
+    var p = today.split('-').map(Number);
+    var todayWd = new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay();
+    document.getElementById('sc-date').textContent = p[1] + '月' + p[2] + '日（' + wd[todayWd] + '）';
+    var box = { today: document.getElementById('sc-today'), week: document.getElementById('sc-week') };
+    var n = { today: 0, week: 0 };
+    document.querySelectorAll('.sc-item').forEach(function (el) {
+      var s = el.getAttribute('data-start'), w = Number(el.getAttribute('data-wd'));
+      var k = s === today || (w === todayWd && s < today) ? 'today' : s > today && s <= weekEnd ? 'week' : null;
+      el.hidden = !k;
+      if (k) { box[k].appendChild(el); n[k]++; }
+    });
+    document.getElementById('sc-empty').hidden = n.today > 0;
+    document.getElementById('sc-week-empty').hidden = n.week > 0;
+    var tabs = document.querySelectorAll('.sc-tabs button');
+    function show(d) {
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t.getAttribute('data-tab') === String(d) ? 'true' : 'false'); });
+      document.querySelectorAll('.sc-day').forEach(function (x) { x.hidden = x.getAttribute('data-panel') !== String(d); });
+    }
+    tabs.forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-tab')); }); });
+    show(todayWd);
+  })();
+</script>

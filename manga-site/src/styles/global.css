@@ -503,3 +503,6 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .schedule-row a { font-weight: 700; }
 .schedule-row p { margin: 4px 0 0; font-size: 13px; }
 .badge-new { display: inline-block; font-size: 11px; font-weight: 700; line-height: 1; background: var(--accent); color: #fff; padding: 3px 5px; margin-right: 6px; vertical-align: 2px; }
+/* 季節アニメ一覧・曜日別へのリンク */
+.season-links { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.season-links .btn { height: 40px; padding: 0 16px; font-size: 14px; }

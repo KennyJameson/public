@@ -2,6 +2,8 @@
 import officialData from '../data/official.json';
 import { catalog, availability, type CatalogWork } from './catalog';
 
+/** 毎週の配信。service は vod.json のキー（dmmtv など）かサービス名。day は「土」など、time は「24:00」など */
+export type Stream = { service: string; day?: string; time?: string; tag?: '最速' | '独占' | '先行'; start?: string };
 export type Season = {
   label?: string;
   /** "2027-01-09" / "2027-01" / "2027"（わかっている細かさで） */
@@ -12,6 +14,8 @@ export type Season = {
   streamStart?: string;
   /** 最新話の期間限定無料配信（ABEMA・TVerなど） */
   free?: string[];
+  /** 毎週の配信（最速・独占・先行の配信を優先して書く） */
+  stream?: Stream[];
   notes?: string[];
 };
 export type Official = {

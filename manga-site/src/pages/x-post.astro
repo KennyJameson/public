@@ -4,7 +4,8 @@
 // 「明日」は開いた時点の日本時間で決める（ビルドした時刻に左右されないよう、日付の判定はブラウザで行う）。
 import Base from '../layouts/Base.astro';
 import { franchiseOfAnime } from '../lib/franchise';
-import { schedule } from '../lib/official';
+import { schedule, officialOf } from '../lib/official';
+import { slotFromBroadcast, wdNames } from '../lib/season';
 import { vodInfo, vodOrder } from '../lib/anime';
 
 const site = 'https://anime-net.com';
@@ -18,10 +19,13 @@ const { upcoming, onAir } = schedule();
 const rows = [...onAir, ...upcoming]
   .filter((r) => r.start && r.start.length >= 10)
   .map((r) => {
-    const m = r.broadcast?.match(/毎週([日月火水木金土])曜/);
-    return { title: r.title, start: r.start!, wd: m ? '日月火水木金土'.indexOf(m[1]) : -1, services: svcNames(r.services), url: href(r.work) };
+    // 曜日：公式で確認した毎週の配信（stream の最速・独占）→ 放送の「毎週◯曜」
+    const season = officialOf(r.work)?.seasons?.find((s) => s.start === r.start);
+    const st = season?.stream?.find((x) => x.tag) ?? season?.stream?.[0];
+    const wd = st?.day ? wdNames.indexOf(st.day.replace(/曜.*/, '')) : slotFromBroadcast(r.broadcast)?.day ?? -1;
+    return { title: r.title, start: r.start!, wd, services: svcNames(r.services), url: href(r.work) };
   });
-const data = JSON.stringify({ rows, upcomingUrl: `${site}/anime/today/` }).replace(/</g, '\\u003c');
+const data = JSON.stringify({ rows, upcomingUrl: `${site}/anime/schedule/` }).replace(/</g, '\\u003c');
 ---
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
   <div class="container">

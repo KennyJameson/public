@@ -1,6 +1,7 @@
 // 検索エンジンに出すページだけを並べたサイトマップ（noindexのページは入れない）
 import type { APIRoute } from 'astro';
 import { catalog, years, yearOf } from '../lib/catalog';
+import { seasonPages } from '../lib/season';
 import { hasLatestPage } from '../lib/latest';
 import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
@@ -15,7 +16,8 @@ export const GET: APIRoute = ({ site }) => {
   for (const p of ['/anime/', '/about/', '/privacy/', '/kaizokuban/', '/manga/', '/recommend/']) add(p);
   for (const y of years) if (indexableYearList(catalog.filter((w) => yearOf(w) === y))) add(`/anime/year/${y}/`);
   add('/anime/upcoming/', siteLastmod);
-  add('/anime/today/', siteLastmod);
+  add('/anime/schedule/', siteLastmod);
+  for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
   for (const r of kanaRows) if (mangaFranchises.some((f) => rowOf(f) === r.key)) add(`/manga/list/${r.key}/`);
   for (const f of franchises) {
     if (indexableParent(f)) add(`/${f.slug}/`, parentLastmod(f));
