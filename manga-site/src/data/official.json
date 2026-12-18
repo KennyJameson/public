@@ -1180,6 +1180,1165 @@
      "url": "https://about.netflix.com/ja/news/the-one-piece-coming-february-2027"
     }
    ]
+  },
+  "Q137477277": {
+   "officialSite": "https://kochikame-anime.com/",
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "フジテレビ（2027年放送）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "両津勘吉",
+     "name": "落合福嗣"
+    },
+    {
+     "role": "中川圭一",
+     "name": "蒼井翔太"
+    },
+    {
+     "role": "秋本麗子",
+     "name": "M・A・O"
+    },
+    {
+     "role": "大原大次郎",
+     "name": "坂本頼光"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "秋本治"
+    },
+    {
+     "role": "監督",
+     "name": "大地丙太郎"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "原憲一"
+    },
+    {
+     "role": "音楽",
+     "name": "佐橋俊彦"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ぎゃろっぷ"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「新こちら葛飾区亀有公園前派出所」公式サイト",
+     "url": "https://kochikame-anime.com/"
+    }
+   ]
+  },
+  "Q141711464": {
+   "officialSite": "https://www.nues-exorcist.com",
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "テレビ朝日系全国ネット（2027年夏放送）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "夜島学郎",
+     "name": "三浦魁"
+    },
+    {
+     "role": "鵺",
+     "name": "大西沙織"
+    },
+    {
+     "role": "周防七咲",
+     "name": "鈴代紗弓"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "川江康太"
+    },
+    {
+     "role": "監督",
+     "name": "橋本裕之"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "瀬古浩司"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "望月俊平"
+    },
+    {
+     "role": "音楽",
+     "name": "MONACA"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオ雲雀"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "2027年夏にテレビ朝日系で放送"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「鵺の陰陽師」公式サイト",
+     "url": "https://www.nues-exorcist.com/"
+    }
+   ]
+  },
+  "Q134488111": {
+   "officialSite": "https://eleceed-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "風早勇羽",
+     "name": "榎木淳弥"
+    },
+    {
+     "role": "龍岡仁",
+     "name": "畠中祐"
+    },
+    {
+     "role": "デレイン博士",
+     "name": "佐藤せつじ"
+    },
+    {
+     "role": "柳颯太",
+     "name": "堂島颯人"
+    },
+    {
+     "role": "柳天音",
+     "name": "伊藤静"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "SJH"
+    },
+    {
+     "role": "監督",
+     "name": "錦織博"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "黒田洋介"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "佐倉みなみ"
+    },
+    {
+     "role": "音楽",
+     "name": "岩﨑琢"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ダンデライオンアニメーションスタジオ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "2027年4月に放送開始"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「エレキシード」公式サイト",
+     "url": "https://eleceed-anime.com/"
+    }
+   ]
+  },
+  "Q141677515": {
+   "officialSite": "https://saikon-anime.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ナビエ",
+     "name": "日笠陽子"
+    },
+    {
+     "role": "ソビエシュ",
+     "name": "前野智昭"
+    },
+    {
+     "role": "ハインリ",
+     "name": "木村良平"
+    },
+    {
+     "role": "ラスタ",
+     "name": "上田麗奈"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "Alphatart"
+    },
+    {
+     "role": "監督",
+     "name": "柳沢テツヤ"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "井上亜樹子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中井準"
+    },
+    {
+     "role": "音楽",
+     "name": "深澤祐貴"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "TROYCA"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「再婚承認を要求します」公式サイト",
+     "url": "https://saikon-anime.com/"
+    }
+   ]
+  },
+  "Q135153048": {
+   "officialSite": "https://teenagemercenary-anime.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "YC"
+    },
+    {
+     "role": "監督",
+     "name": "小野学"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "小野学"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "羽田浩二"
+    },
+    {
+     "role": "音楽",
+     "name": "澤野弘之"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "J.C.STAFF"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「入学傭兵」公式サイト",
+     "url": "https://teenagemercenary-anime.com/"
+    }
+   ]
+  },
+  "Q136243033": {
+   "officialSite": "https://kaze-tsugu.com/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "CBC/TBS系全国28局ネット「アガルアニメ」枠 毎週日曜23時30分",
+     "streamStart": "U-NEXT・アニメ放題で1月11日（月）0時から最速配信。1月14日（木）0時からほかのサービスで配信",
+     "free": [
+      "ニコニコ生放送"
+     ],
+     "stream": [
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "アニメ放題",
+       "day": "日",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "netflix",
+       "day": "水",
+       "time": "24:00"
+      },
+      {
+       "service": "prime",
+       "day": "水",
+       "time": "24:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "立川迅助",
+     "name": "佐久間大介"
+    },
+    {
+     "role": "沖田総司",
+     "name": "梶裕貴"
+    },
+    {
+     "role": "小金井兵庫",
+     "name": "悠木碧"
+    },
+    {
+     "role": "土方歳三",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "近藤勇",
+     "name": "中村悠一"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "アニプレックス／成井豊"
+    },
+    {
+     "role": "監督",
+     "name": "河村友宏"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "蝦名芙美"
+    },
+    {
+     "role": "音楽",
+     "name": "岸田繁"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Live2D Creative Studio×ドライブ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「風を継ぐもの」公式サイト ON AIR",
+     "url": "https://kaze-tsugu.com/onair/"
+    }
+   ]
+  },
+  "Q138581827": {
+   "officialSite": "https://bless-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-08",
+     "broadcast": "フジテレビ系「ノイタミナ」毎週金曜23時30分、AT-X 1月11日から毎週月曜22時30分",
+     "streamStart": "Prime Videoで1月8日（金）24時から最速先行配信。1月12日（火）12時からほかのサービスで配信",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "金",
+       "time": "24:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "宇田川アイア",
+     "name": "大野智敬"
+    },
+    {
+     "role": "炭崎純",
+     "name": "三浦千幸"
+    },
+    {
+     "role": "大屋輝",
+     "name": "新垣樽助"
+    },
+    {
+     "role": "代々木ギンガ",
+     "name": "岡本信彦"
+    },
+    {
+     "role": "中野明治",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "大崎ジョー",
+     "name": "中島ヨシキ"
+    },
+    {
+     "role": "皇おろ花",
+     "name": "青山吉能"
+    },
+    {
+     "role": "皇したた花",
+     "name": "寺澤百花"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "園山ゆきの"
+    },
+    {
+     "role": "監督",
+     "name": "北村翔太郎"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "上座梟"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "横山穂乃花"
+    },
+    {
+     "role": "音楽",
+     "name": "吉俣良"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "A-1 Pictures"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「ブレス」公式サイト ON AIR",
+     "url": "https://bless-anime.com/onair/"
+    }
+   ]
+  },
+  "Q140135377": {
+   "officialSite": "https://dengeki-daisy.com",
+   "seasons": [
+    {
+     "start": "2027-01-09",
+     "broadcast": "TOKYO MX・BS11ほか 毎週土曜23時30分（連続2クール）",
+     "streamStart": "ABEMA・U-NEXT・アニメ放題で1月9日（土）23時30分から地上波同時・最速配信。1月12日（火）からほかのサービスで配信",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "23:30",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "土",
+       "time": "23:30",
+       "tag": "最速"
+      },
+      {
+       "service": "アニメ放題",
+       "day": "土",
+       "time": "23:30",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "紅林照",
+     "name": "青山吉能"
+    },
+    {
+     "role": "黒崎祐",
+     "name": "八代拓"
+    },
+    {
+     "role": "紅林奏一朗",
+     "name": "杉田智和"
+    },
+    {
+     "role": "鬼塚理子",
+     "name": "寺崎裕香"
+    },
+    {
+     "role": "増田",
+     "name": "佐藤せつじ"
+    },
+    {
+     "role": "アキラ",
+     "name": "天﨑滉平"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "最富キョウスケ"
+    },
+    {
+     "role": "監督",
+     "name": "上野壮大"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "平林佐和子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "村上彩香"
+    },
+    {
+     "role": "音楽",
+     "name": "横山克"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオディーン"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「電撃デイジー」公式サイト ON AIR",
+     "url": "https://dengeki-daisy.com/onair/"
+    }
+   ]
+  },
+  "Q135905951": {
+   "officialSite": "https://kekkaishi-ichirinka-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-06",
+     "broadcast": "TOKYO MX 毎週水曜23時ほか、AT-X 1月8日から毎週金曜21時（第1話は1時間スペシャル）",
+     "streamStart": "Netflixで1月6日（水）23時から地上波同時・先行配信。1月13日（水）からほかの見放題サービスで毎週水曜23時に配信",
+     "stream": [
+      {
+       "service": "netflix",
+       "day": "水",
+       "time": "23:00",
+       "tag": "先行"
+      },
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "23:00"
+      },
+      {
+       "service": "unext",
+       "day": "水",
+       "time": "23:00"
+      },
+      {
+       "service": "prime",
+       "day": "水",
+       "time": "23:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "一瀬華",
+     "name": "鬼頭明里"
+    },
+    {
+     "role": "一ノ宮朔",
+     "name": "戸谷菊之介"
+    },
+    {
+     "role": "一瀬葉月",
+     "name": "高尾奏音"
+    },
+    {
+     "role": "一ノ宮望",
+     "name": "清水大登"
+    },
+    {
+     "role": "一瀬柳",
+     "name": "小林千晃"
+    },
+    {
+     "role": "あずは",
+     "name": "田向結月"
+    },
+    {
+     "role": "葵",
+     "name": "木村太飛"
+    },
+    {
+     "role": "雅",
+     "name": "M・A・O"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "クレハ"
+    },
+    {
+     "role": "監督",
+     "name": "喜多幡徹"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "柿原優子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "村山未菜美"
+    },
+    {
+     "role": "音楽",
+     "name": "橋本由香利、川田瑠夏、R・O・N"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "TROYCA"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・Netflix先行配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「結界師の一輪華」公式サイト ON AIR",
+     "url": "https://kekkaishi-ichirinka-anime.com/onair/"
+    }
+   ]
+  },
+  "Q136409695": {
+   "officialSite": "https://matsurika-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-05",
+     "broadcast": "TOKYO MX 毎週火曜23時、MBS 毎週火曜27時、BS11 毎週火曜25時ほか",
+     "streamStart": "dアニメストア・U-NEXT・アニメ放題で1月5日（火）22時30分から地上波先行・最速配信。1月10日（日）から毎週日曜22時30分にほかのサービスで配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "火",
+       "time": "22:30",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "火",
+       "time": "22:30",
+       "tag": "最速"
+      },
+      {
+       "service": "アニメ放題",
+       "day": "火",
+       "time": "22:30",
+       "tag": "最速"
+      },
+      {
+       "service": "prime",
+       "day": "日",
+       "time": "22:30"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "晧茉莉花",
+     "name": "高橋李依"
+    },
+    {
+     "role": "珀陽",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "黎天河",
+     "name": "大塚剛央"
+    },
+    {
+     "role": "芳子星",
+     "name": "西山宏太朗"
+    },
+    {
+     "role": "鉦春雪",
+     "name": "小村将"
+    },
+    {
+     "role": "暁月",
+     "name": "佐藤拓也"
+    },
+    {
+     "role": "蕗莉杏",
+     "name": "河野ひより"
+    },
+    {
+     "role": "韋玉霞",
+     "name": "日笠陽子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "石田リンネ"
+    },
+    {
+     "role": "監督",
+     "name": "中澤勇一"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "待田堂子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "猪瀬愛美"
+    },
+    {
+     "role": "音楽",
+     "name": "伊賀拓郎"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "MAHO FILM"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「茉莉花官吏伝」公式サイト ON AIR",
+     "url": "https://matsurika-anime.com/"
+    }
+   ]
+  },
+  "Q138745501": {
+   "officialSite": "https://zatsuyofuyo-pr.com",
+   "seasons": [
+    {
+     "start": "2027-01-04",
+     "broadcast": "TOKYO MX 毎週月曜22時、BS11 毎週月曜24時、MBS 1月9日から毎週土曜26時38分ほか",
+     "streamStart": "Netflixで1月4日（月）22時から第1話・第2話を配信し、以降は地上波先行配信。ほかの配信サービスは地上波最速放送と同時に配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ヴィム＝シュトラウス",
+     "name": "川島零士"
+    },
+    {
+     "role": "ハイデマリー",
+     "name": "菱川花菜"
+    },
+    {
+     "role": "カミラ",
+     "name": "渡辺明乃"
+    },
+    {
+     "role": "クロノス",
+     "name": "水中雅章"
+    },
+    {
+     "role": "リタ＝ハインケス",
+     "name": "倉持若菜"
+    },
+    {
+     "role": "ラウラ",
+     "name": "野口衣織"
+    },
+    {
+     "role": "アーベル",
+     "name": "石谷春貴"
+    },
+    {
+     "role": "モニカ",
+     "name": "石川由依"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "戸倉儚、アラカワシン"
+    },
+    {
+     "role": "監督",
+     "name": "岡本英樹"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "吉岡たかを"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "村上雄"
+    },
+    {
+     "role": "音楽",
+     "name": "林ゆうき、Luke Standridge、Asa Taylor"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "J.C.STAFF"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「雑用付与術師が自分の最強に気付くまで」公式サイト ON AIR",
+     "url": "https://zatsuyofuyo-pr.com/"
+    }
+   ]
+  },
+  "Q137690989": {
+   "officialSite": "https://boukensha-license-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-07",
+     "broadcast": "TOKYO MX 毎週木曜24時、BS12 トゥエルビ 毎週木曜26時",
+     "streamStart": "各配信サイトで順次配信予定"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ダグラス",
+     "name": "安元洋貴"
+    },
+    {
+     "role": "ラビ",
+     "name": "井口裕香"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "斧名田マニマニ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・放送局が決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する」公式サイト ON AIR",
+     "url": "https://boukensha-license-anime.com/onair/"
+    }
+   ]
+  },
+  "Q138284603": {
+   "officialSite": "https://odebuakujo-anime.com",
+   "seasons": [
+    {
+     "start": "2027-01-01",
+     "broadcast": "AT-X 1月1日から毎週金曜22時30分、TOKYO MX 1月8日から毎週金曜25時、BS日テレ 毎週金曜26時ほか",
+     "streamStart": "dアニメストア・ABEMA・U-NEXT・アニメ放題で1月1日（金）25時から地上波先行・最速配信。1月8日からほかのサービスで順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "金",
+       "time": "25:00",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "金",
+       "time": "25:00",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "金",
+       "time": "25:00",
+       "tag": "最速"
+      },
+      {
+       "service": "アニメ放題",
+       "day": "金",
+       "time": "25:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "セリーヌ",
+     "name": "白石晴香"
+    },
+    {
+     "role": "ウィルフレッド",
+     "name": "大塚剛央"
+    },
+    {
+     "role": "ルイス",
+     "name": "土岐隼一"
+    },
+    {
+     "role": "アデル",
+     "name": "和泉風花"
+    },
+    {
+     "role": "リチャード",
+     "name": "松岡禎丞"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "琴子"
+    },
+    {
+     "role": "監督",
+     "name": "葛谷直行"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "広田光毅"
+    },
+    {
+     "role": "音楽",
+     "name": "伊藤翼"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオリングス"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「おデブ悪女に転生したら、なぜかラスボス王子様に執着されています」公式サイト ON AIR",
+     "url": "https://odebuakujo-anime.com/onair/"
+    }
+   ]
+  },
+  "Q135658547": {
+   "officialSite": "https://mercedes-anime.com",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "TBS系全国28局ネット 毎週日曜16時30分、AT-X 1月15日から毎週金曜21時30分",
+     "streamStart": "ABEMA・dアニメストア・U-NEXT・アニメ放題などで1月10日（日）17時から見放題最速配信。1月15日（金）からほかのサービスで順次配信"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「欠けた月のメルセデス」公式サイト ON AIR",
+     "url": "https://mercedes-anime.com/onair/"
+    }
+   ]
+  },
+  "Q140353833": {
+   "officialSite": "https://www.sudachi-anime.com",
+   "seasons": [
+    {
+     "start": "2027-01-04",
+     "broadcast": "TOKYO MX・BS11 毎週月曜23時30分、MBS 1月5日から毎週火曜26時30分"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ムラビト",
+     "name": "川島零士"
+    },
+    {
+     "role": "マオ",
+     "name": "大久保瑠美"
+    },
+    {
+     "role": "アッシュ",
+     "name": "阿座上洋平"
+    },
+    {
+     "role": "ジャバラ",
+     "name": "日野聡"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "森下真"
+    },
+    {
+     "role": "監督",
+     "name": "平純"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大知慶一郎"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "佐藤勝行"
+    },
+    {
+     "role": "音楽",
+     "name": "伊賀拓郎"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "project No.9"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・放送局が決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「すだちの魔王城」公式サイト ON AIR",
+     "url": "https://www.sudachi-anime.com/onair/"
+    }
+   ]
+  },
+  "Q140435560": {
+   "officialSite": "https://www.murcielago-anime.com",
+   "seasons": [
+    {
+     "start": "2027-01-09",
+     "broadcast": "TOKYO MX・BS11 毎週土曜22時30分、関西テレビ 1月10日から毎週日曜26時52分",
+     "streamStart": "1月9日（土）からNetflix・Prime Video・U-NEXTなど見放題サービスで配信",
+     "free": [
+      "TVer"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "紅守黒湖",
+     "name": "上田瞳"
+    },
+    {
+     "role": "弔桜ひな子",
+     "name": "鈴木みのり"
+    },
+    {
+     "role": "柳岡千代",
+     "name": "上坂すみれ"
+    },
+    {
+     "role": "浅葱凛子",
+     "name": "大森日雅"
+    },
+    {
+     "role": "朽葉怜子",
+     "name": "大地葉"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "よしむらかな"
+    },
+    {
+     "role": "監督",
+     "name": "浅見松雄"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "直谷たかし"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "立石聖"
+    },
+    {
+     "role": "音楽",
+     "name": "秋田真典、土屋裕一"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "サテライト×ステイプルエンタテイメント"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「MURCIÉLAGO -ムルシエラゴ-」公式サイト ON AIR",
+     "url": "https://murcielago-anime.com/onair/index.html"
+    }
+   ]
   }
  }
 }

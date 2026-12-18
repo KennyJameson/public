@@ -304,6 +304,265 @@
      "url": "https://about.netflix.com/ja/news/the-one-piece-coming-february-2027"
     }
    ]
+  },
+  "Q136243033": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "unext": "見放題（最速）",
+    "netflix": "見放題",
+    "prime": "見放題",
+    "abema": "見放題",
+    "danime": "見放題",
+    "lemino": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "アニメタイムズ",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "AnimeFesta",
+    "WOWOWオンデマンド",
+    "ニコニコチャンネル",
+    "ニコニコ生放送"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「風を継ぐもの」公式サイト ON AIR",
+     "url": "https://kaze-tsugu.com/onair/"
+    }
+   ]
+  },
+  "Q138581827": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "prime": "見放題（最速先行）",
+    "danime": "見放題",
+    "abema": "見放題",
+    "unext": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "netflix": "見放題",
+    "dmmtv": "見放題"
+   },
+   "others": [
+    "FOD",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "Disney+",
+    "アニメタイムズ",
+    "AnimeFesta",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "ニコニコチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ブレス」公式サイト ON AIR",
+     "url": "https://bless-anime.com/onair/"
+    }
+   ]
+  },
+  "Q140135377": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "見放題（最速）",
+    "unext": "見放題（最速）",
+    "danime": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "prime": "見放題",
+    "netflix": "見放題",
+    "dmmtv": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "バンダイチャンネル",
+    "TVer",
+    "アニメタイムズ",
+    "AnimeFesta",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "ニコニコチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「電撃デイジー」公式サイト ON AIR",
+     "url": "https://dengeki-daisy.com/onair/"
+    }
+   ]
+  },
+  "Q135905951": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "netflix": "配信（先行）",
+    "abema": "見放題",
+    "danime": "見放題",
+    "unext": "見放題",
+    "prime": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "dmmtv": "見放題"
+   },
+   "others": [
+    "Disney+",
+    "アニメ放題",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "FOD",
+    "AnimeFesta",
+    "HAPPY!動画",
+    "ムービーフルplus",
+    "ビデオマーケット",
+    "カンテレドーガ",
+    "music.jp"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「結界師の一輪華」公式サイト ON AIR",
+     "url": "https://kekkaishi-ichirinka-anime.com/onair/"
+    }
+   ]
+  },
+  "Q136409695": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "danime": "配信（最速）",
+    "unext": "配信（最速）",
+    "abema": "配信",
+    "prime": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "TVer"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「茉莉花官吏伝」公式サイト ON AIR",
+     "url": "https://matsurika-anime.com/"
+    }
+   ]
+  },
+  "Q138745501": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "netflix": "配信（先行）",
+    "unext": "配信",
+    "danime": "配信",
+    "prime": "配信",
+    "abema": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「雑用付与術師が自分の最強に気付くまで」公式サイト ON AIR",
+     "url": "https://zatsuyofuyo-pr.com/"
+    }
+   ]
+  },
+  "Q138284603": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "danime": "配信（最速）",
+    "abema": "配信（最速）",
+    "unext": "配信（最速）",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "prime": "配信",
+    "netflix": "配信（2027年6月16日から全話一挙）"
+   },
+   "others": [
+    "アニメ放題",
+    "AnimeFesta",
+    "Disney+",
+    "FOD",
+    "HAPPY!動画",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "ムービーフルPlus",
+    "music.jp",
+    "カンテレドーガ",
+    "ビデオマーケット"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「おデブ悪女に転生したら、なぜかラスボス王子様に執着されています」公式サイト ON AIR",
+     "url": "https://odebuakujo-anime.com/onair/"
+    }
+   ]
+  },
+  "Q135658547": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "見放題（最速）",
+    "danime": "見放題（最速）",
+    "unext": "見放題（最速）",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメタイムズ",
+    "ニコニコ生放送",
+    "バンダイチャンネル",
+    "FOD",
+    "TVer",
+    "ニコニコチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「欠けた月のメルセデス」公式サイト ON AIR",
+     "url": "https://mercedes-anime.com/onair/"
+    }
+   ]
+  },
+  "Q140435560": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "netflix": "見放題",
+    "prime": "見放題",
+    "unext": "見放題",
+    "abema": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "バンダイチャンネル",
+    "J:COM STREAM",
+    "TELASA",
+    "milplus",
+    "ニコニコチャンネル",
+    "AnimeFesta",
+    "HAPPY動画！"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「MURCIÉLAGO -ムルシエラゴ-」公式サイト ON AIR",
+     "url": "https://murcielago-anime.com/onair/index.html"
+    }
+   ]
   }
  }
 }
