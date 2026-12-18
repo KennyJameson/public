@@ -107,13 +107,15 @@ const breadcrumbLd = breadcrumbs.length
         </nav>
       </div>
     </header>
-    <div class="search-bar">
-      <form class="container search-form" action="/anime/" role="search" data-search>
-        <input type="search" name="q" placeholder="アニメ・漫画を検索" aria-label="作品名で検索" autocomplete="off" enterkeyhint="search" />
-        <button type="submit">検索</button>
-        <ul class="search-results" hidden></ul>
-      </form>
-    </div>
+    {bodyClass !== 'home' && (
+      <div class="search-bar">
+        <form class="container search-form" action="/anime/" role="search" data-search>
+          <input type="search" name="q" placeholder="アニメ・漫画を検索" aria-label="作品名で検索" autocomplete="off" enterkeyhint="search" />
+          <button type="submit">検索</button>
+          <ul class="search-results" hidden></ul>
+        </form>
+      </div>
+    )}
     <main>
       {breadcrumbs.length > 0 && (
         <nav class="container breadcrumb" aria-label="パンくずリスト">

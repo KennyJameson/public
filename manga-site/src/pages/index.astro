@@ -9,7 +9,7 @@ import { campaignsCheckedAt } from '../lib/anime';
 import { recentViewsOf } from '../lib/extras';
 import {
   franchises, animeOf, richData, richOf, introOf, verifiedAnime, mangaFranchises, kanaRows, rowOf,
-  type Franchise,
+  isUpcoming, startLabel, franchiseOfAnime, type Franchise,
 } from '../lib/franchise';
 
 // 無料体験の行：U-NEXT → DMM TV → dアニメストア（どれも無料体験ありで公式確認済み）
@@ -37,6 +37,22 @@ const featured = picks.slice(0, 8).map((f) => {
 });
 
 const animeCount = catalog.length;
+// ヒーロー：無料体験があるサービス（U-NEXT → DMM TV → dアニメストア → その他）。小さい字は「31日無料」のように短く
+const heroSvcKeys = [...trialKeys, ...Object.keys(vodInfo).filter((k) => vodInfo[k]?.trial && !trialKeys.includes(k))].slice(0, 5);
+const shortName = (k: string) => ({ danime: 'dアニメ', prime: 'Prime' } as Record<string, string>)[k] ?? vodInfo[k].name;
+const shortTrial = (t: string) => (t.includes('初月') ? '初月無料' : t.match(/(\d+)日間?無料/) ? `${t.match(/(\d+)日間?無料/)![1]}日無料` : '無料体験');
+// ヒーロー：よく見られている作品（注目のアニメの上位4つ）
+const heroTags = featured.slice(0, 4).map(({ f }) => f);
+// ヒーロー：もうすぐ放送（月までわかっている作品を近い順に。足りなければ年だけの作品）
+const upcomingAll = catalog.filter(isUpcoming);
+const hasMonth = (w: { start?: string }) => !w.start!.endsWith('-01-01');
+const soon = [...upcomingAll.filter(hasMonth), ...upcomingAll.filter((w) => !hasMonth(w))]
+  .sort((a, b) => Number(!hasMonth(a)) - Number(!hasMonth(b)) || a.start!.localeCompare(b.start!))
+  .slice(0, 6)
+  .map((w) => {
+    const f = franchiseOfAnime.get(w.id);
+    return { w, href: f ? `/${f.slug}/` : '/anime/upcoming/', when: startLabel(w).replace('（予定）', '') + (hasMonth(w) ? '〜' : ''), mono: [...w.title.replace(/^(映画|劇場版)\s*/, '')][0] };
+  });
 const mangaCount = mangaFranchises.length;
 const recentYears = years.slice(0, 8);
 const kanaCount = (k: string) => mangaFranchises.filter((f) => rowOf(f) === k).length;
@@ -51,11 +67,60 @@ const piracyImage = safetyImages.find((p) => p.endsWith('/piracy.webp'));
   title="アニメはどこで見れる？配信サービスと無料体験まとめ"
   description="アニメがどの動画配信サービスで見れるか、無料体験はあるかを、確認した日付つきでまとめています。原作漫画の最新刊も調べられます。"
 >
-  <section class="home-hero">
-    <div class="container">
-      {animeCount > 0 && <p class="count">アニメ {animeCount.toLocaleString()}作品{mangaCount > 0 && `・漫画 ${mangaCount.toLocaleString()}作品`}を掲載</p>}
-      <h1>見たいアニメが、<br />どこで見れるか。</h1>
+  <section class="hero">
+    <svg class="hero-play" viewBox="0 0 172 194" aria-hidden="true"><path d="M0 0L172 97L0 194Z" /></svg>
+    <div class="container hero-in">
+      <div class="hero-top">
+        <div>
+          <p class="hero-live"><i></i><b>毎日更新</b>アニメ{animeCount.toLocaleString()}作品を掲載</p>
+          <h1>そのアニメ、<br /><em>どこで</em>見れる？</h1>
+          <p class="hero-lead">配信サービスと無料体験を、<br />作品ごとに1ページで。</p>
+          <div class="hero-seek" aria-hidden="true">
+            <div class="bar"><span class="done"></span><span class="knob"></span></div>
+            <div class="nums"><span>配信先を確認中…</span><span><b>{animeCount.toLocaleString()}</b> / {animeCount.toLocaleString()}</span></div>
+          </div>
+        </div>
+        <div>
+          <form class="search-form hero-search" action="/anime/" role="search" data-search>
+            <input type="search" name="q" placeholder="作品名で探す（例：薬屋）" aria-label="作品名で検索" autocomplete="off" enterkeyhint="search" />
+            <button type="submit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l4 4" /></svg>探す</button>
+            <ul class="search-results" hidden></ul>
+          </form>
+          {heroTags.length > 0 && (
+            <p class="hero-tags"><span>よく見られている：</span>{heroTags.map((f) => <a href={`/${f.slug}/`}>{f.title}</a>)}</p>
+          )}
+          {heroSvcKeys.length > 0 && (
+            <div class="hero-svc">
+              <p class="hero-label">無料体験がある配信サービス</p>
+              <div class="hero-svc-row">
+                {heroSvcKeys.map((k, i) => (
+                  <a class={i === 0 ? 'is-top' : undefined} href={vodInfo[k].url} rel="sponsored nofollow noopener" target="_blank">{shortName(k)}<small>{shortTrial(vodInfo[k].trial!)}</small></a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
+    {soon.length > 0 && (
+      <div class="hero-soon">
+        <div class="container">
+          <div class="hero-soon-head">
+            <h2>もうすぐ放送</h2>
+            <a href="/anime/upcoming/">放送予定{upcomingAll.length}作品 ›</a>
+          </div>
+          <div class="hero-rail">
+            {soon.map(({ w, href, when, mono }, i) => (
+              <a class={`soon-card c${(i % 5) + 1}`} href={href}>
+                <div class="key"><span class="mono" aria-hidden="true">{mono}</span><span class="when">{when}</span></div>
+                <p class="t">{w.title.normalize('NFKC')}</p>
+                <p class="k">{w.type}</p>
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    )}
   </section>
 
   <section class="band band-warm" id="trial">
