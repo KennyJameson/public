@@ -1,28 +1,75 @@
 ---
-// これから放送・公開されるアニメ（2027年以降を含む）
+// これから放送・公開されるアニメと、今期放送中のアニメ。
+// 公式サイトで確認した放送日・放送局・配信先（official.json・availability.json）を優先し、
+// まだ確認していない作品は Wikidata の時期で並べる。毎日2回の定期実行で更新する。
 import Base from '../../layouts/Base.astro';
-import { catalog } from '../../lib/catalog';
-import { franchiseOfAnime, isUpcoming, startLabel } from '../../lib/franchise';
+import { franchiseOfAnime } from '../../lib/franchise';
+import { schedule, news, seasonKey, dateText, type ScheduleRow } from '../../lib/official';
+import { vodInfo, vodOrder } from '../../lib/anime';
+import { dateLabel } from '../../lib/offers';
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/` : '/anime/'; };
-const list = catalog.filter(isUpcoming).sort((a, b) => (a.start ?? '').localeCompare(b.start ?? ''));
-const years = [...new Set(list.map((w) => Number(w.start!.slice(0, 4))))];
+const { upcoming, onAir } = schedule();
+const groups: { key: string; label: string; rows: ScheduleRow[] }[] = [];
+for (const r of upcoming) {
+  const s = seasonKey(r.start);
+  const g = groups.find((x) => x.key === s.key) ?? (groups.push({ ...s, rows: [] }), groups[groups.length - 1]);
+  g.rows.push(r);
+}
+groups.sort((a, b) => a.key.localeCompare(b.key));
+const latest = news(8);
+const svcText = (keys: string[]) => {
+  const names = vodOrder.filter((k) => keys.includes(k)).map((k) => vodInfo[k].name);
+  return names.length ? `${names.slice(0, 3).join('・')}${names.length > 3 ? 'ほか' : ''}` : '未発表';
+};
 const now = new Date(Date.now() + 9 * 3600 * 1000);
 const ymNow = `${now.getUTCFullYear()}年${now.getUTCMonth() + 1}月`;
+const years = [...new Set(upcoming.map((r) => r.start?.slice(0, 4)).filter(Boolean))].slice(0, 2);
 ---
-<Base title={`放送・公開予定のアニメ一覧【${ymNow}更新】${years.map((y) => `${y}年`).slice(0, 2).join('・')}`} description={`これから放送・公開されるアニメ${list.length}作品を時期順にまとめました。原作や前作の情報もチェックできます。`} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '放送・公開予定' }]}>
+<Base title={`放送・公開予定のアニメ一覧【${ymNow}更新】${years.map((y) => `${y}年`).join('・')}`} description={`これから放送・公開されるアニメ${upcoming.length}作品を時期順にまとめました。放送日・放送局・配信サービスは公式サイトで確認して毎日更新しています。`} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '放送・公開予定' }]}>
   <div class="container">
     <h1>放送・公開予定のアニメ</h1>
-    <p class="muted">{list.length}作品（{ymNow}時点・Wikidataに登録されている作品）</p>
-    {years.map((y) => (
+    <p class="muted">{upcoming.length}作品。公式サイトとニュースを毎日確認して更新しています。</p>
+
+    {latest.length > 0 && (
       <section class="section">
-        <h2 class="section-title">{y}年</h2>
-        <ul class="franchise-list">
-          {list.filter((w) => w.start!.startsWith(String(y))).map((w) => (
-            <li><a href={href(w)}>{w.title}</a><span class="muted">（{w.type}・{startLabel(w)}）</span></li>
+        <h2 class="section-title">新着ニュース</h2>
+        <div class="card stack">
+          {latest.map((n) => (
+            <p class="official-update"><b>{dateLabel(n.date).replace(/^\d+年/, '')}</b>　<a href={href(n.work)}>{n.work.title}</a>：{n.text}</p>
           ))}
-        </ul>
+        </div>
+      </section>
+    )}
+
+    {onAir.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">いま放送中</h2>
+        <div class="card">
+          {onAir.map((r) => (
+            <div class="schedule-row">
+              {r.isNew && <span class="badge-new">NEW</span>}<a href={href(r.work)}>{r.title}</a>
+              <p>{dateText(r.start)}放送開始{r.broadcast ? `／${r.broadcast}` : ''}</p>
+              <p class="muted">配信：{svcText(r.services)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {groups.map((g) => (
+      <section class="section">
+        <h2 class="section-title">{g.label}</h2>
+        <div class="card">
+          {g.rows.map((r) => (
+            <div class="schedule-row">
+              {r.isNew && <span class="badge-new">NEW</span>}<a href={href(r.work)}>{r.title}</a>
+              <p>{!r.start ? '放送時期は未発表' : r.start.length >= 10 ? `${dateText(r.start)}放送・公開開始` : `${dateText(r.start)}放送・公開予定（日付は未発表）`}{r.broadcast ? `／${r.broadcast}` : ''}<span class="muted">（{r.work.type}）</span></p>
+              <p class="muted">配信：{svcText(r.services)}</p>
+            </div>
+          ))}
+        </div>
       </section>
     ))}
-    <p class="note">放送時期は発表時点の情報です。正式な日程は各作品の公式サイトでご確認ください。</p>
+    <p class="note" style="margin-top:24px">放送日・配信サービスは各作品の公式サイトで確認した時点の情報です。予定は変わることがあるので、最新の情報は公式サイトでご確認ください。</p>
   </div>
 </Base>

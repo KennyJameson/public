@@ -1,0 +1,45 @@
+{
+ "_note": "アニメ公式サイトで確認した事実（放送日・放送局・配信開始・キャスト・スタッフ）。文章や画像は写さず事実だけ。キーはWikidataのアニメID（Q123）。Wikidataにまだ無い新作は new-英語名 のキーで title・type を書くと作品ページができる。配信サービスは availability.json に同じキーで書く。手順は OFFICIAL_GUIDE.md。",
+ "works": {
+  "Q116787865": {
+   "officialSite": "https://kusuriyanohitorigoto.jp/",
+   "seasons": [
+    {
+     "label": "第3期",
+     "start": "2026-10-02",
+     "broadcast": "日本テレビ系「フラアニ」毎週金曜23時ほか",
+     "streamStart": "2026年10月3日（土）0時から毎週配信",
+     "free": ["ABEMA", "Lemino", "TVer", "ニコニコ生放送"]
+    },
+    {
+     "label": "第3期 第2クール",
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    { "role": "猫猫", "name": "悠木碧" },
+    { "role": "壬氏", "name": "大塚剛央" },
+    { "role": "高順", "name": "小西克幸" },
+    { "role": "馬閃", "name": "橘 龍丸" },
+    { "role": "羅半", "name": "豊永利行" },
+    { "role": "陸孫", "name": "内山昂輝" }
+   ],
+   "staff": [
+    { "role": "原作", "name": "日向夏" },
+    { "role": "監督", "name": "筆坂明規" },
+    { "role": "シリーズ構成", "name": "長沼範裕" },
+    { "role": "キャラクターデザイン", "name": "中谷友紀子" },
+    { "role": "音楽", "name": "神前 暁、Kevin Penkin、桶狭間ありさ" },
+    { "role": "アニメーション制作", "name": "OLM" }
+   ],
+   "updates": [
+    { "date": "2026-12-17", "text": "第3期の放送・配信情報とキャスト・スタッフを公式サイトで確認" }
+   ],
+   "checkedAt": "2026-12-17",
+   "sources": [
+    { "name": "アニメ「薬屋のひとりごと」公式サイト On Air", "url": "https://kusuriyanohitorigoto.jp/season3/onair/" },
+    { "name": "アニメ「薬屋のひとりごと」公式サイト Staff/Cast", "url": "https://kusuriyanohitorigoto.jp/season3/staffcast/" }
+   ]
+  }
+ }
+}

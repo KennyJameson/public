@@ -13,11 +13,17 @@ export type CatalogWork = {
   officialSite: string | null;
   basedOn: { id: string; title: string }[];
   studios: string[];
+  /** 公式情報（official.json）を手入力の新作キーで書いたあと、Wikidataに登録されて合流した場合の元のキー */
+  officialKey?: string;
+  /** official.json から作った作品（Wikidataにまだ無い新作） */
+  manual?: boolean;
 };
 export type Availability = {
   checkedAt: string;
   services: Record<string, string>; // vod.json のキー → 「見放題」など
   sources: { name: string; url: string }[];
+  /** vod.json に無い配信先の名前（「ほか12サービス」と表示） */
+  others?: string[];
   note?: string;
 };
 export type MangaInfo = {
@@ -29,7 +35,9 @@ export type MangaInfo = {
 
 export const catalog = (animeData as { works: CatalogWork[] }).works;
 export const catalogFetchedAt = (animeData as { fetchedAt: string | null }).fetchedAt;
-export const availability = (availData as { works: Record<string, Availability> }).works;
+export const availability: Record<string, Availability> = { ...(availData as { works: Record<string, Availability> }).works };
+// 新作キーで書いた配信情報を、Wikidataに合流した作品のIDでも引けるようにする
+for (const w of catalog) if (w.officialKey && !availability[w.id] && availability[w.officialKey]) availability[w.id] = availability[w.officialKey];
 export const manga = (mangaData as { items: Record<string, MangaInfo> }).items;
 
 /** 公式で配信状況を確認した作品だけ検索エンジンに出す（薄いページ対策） */

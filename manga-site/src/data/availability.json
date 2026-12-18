@@ -1,4 +1,39 @@
 {
  "_note": "公式ページで確認した配信状況だけを書く。キーはWikidataのID（例: Q123）。services の値は「見放題」「レンタル」「独占見放題」など。checkedAt と sources は必須。",
- "works": {}
+ "works": {
+  "Q116787865": {
+   "checkedAt": "2026-12-17",
+   "services": {
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "danime": "見放題",
+    "prime": "見放題",
+    "lemino": "見放題",
+    "netflix": "見放題",
+    "hulu": "見放題",
+    "abema": "見放題"
+   },
+   "others": [
+    "Disney+",
+    "dアニメストア for Prime Video",
+    "dアニメストア ニコニコ支店",
+    "dアニメストア LINEマンガ支店",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "WOWOWオンデマンド",
+    "アニメ放題",
+    "ニコニコチャンネル",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「薬屋のひとりごと」公式サイト On Air",
+     "url": "https://kusuriyanohitorigoto.jp/season3/onair/"
+    }
+   ],
+   "note": "第3期の配信先です。"
+  }
+ }
 }

@@ -43,6 +43,11 @@ anime-net.com（アニメネット）の作品ページに、オリジナルの�
   ```
 - 既存の作品の内容は消さない・書き換えない。JSONが壊れていないか `node -e "JSON.parse(require('fs').readFileSync('manga-site/src/data/intros.json','utf8'))"` で確認（x-posts.json も）。
 
+### 公式サイトの事実もわかったとき（できれば）
+アニメ公式サイトを開いて、放送日・配信サービス・キャスト・スタッフが確認できた作品は、`official.json` と `availability.json` にも書く（書き方は `OFFICIAL_GUIDE.md` の3節）。
+- **key が紹介文と違う**ので注意: こちらはアニメ作品の key（`https://anime-net.com/<slug>/anime/` のリンクの `#Q数字`）。紹介文の key（作品まとめ）と同じとは限らない。
+- 時間がかかりそうなら飛ばしてよい（新作は7時・19時の定期実行が確認する）。
+
 ## 6. プルリクエストを作る
 1. ブランチ `auto/intros-YYYYMMDD-HHMM` を作ってコミット（メッセージ例: `紹介文を25作品追加（2026-12-16）`）。
 2. push して、main へのプルリクエストを作る。本文に追加した作品の一覧（作品名とslug）を書く。
