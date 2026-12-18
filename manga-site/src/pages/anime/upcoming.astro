@@ -7,6 +7,8 @@ import { franchiseOfAnime } from '../../lib/franchise';
 import { schedule, news, seasonKey, dateText, type ScheduleRow } from '../../lib/official';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
+import { seasonPages, seasonLabel } from '../../lib/season';
+const seasonLinks = seasonPages();
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/` : '/anime/'; };
 const { upcoming, onAir } = schedule();
 const groups: { key: string; label: string; rows: ScheduleRow[] }[] = [];
@@ -29,6 +31,7 @@ const years = [...new Set(upcoming.map((r) => r.start?.slice(0, 4)).filter(Boole
   <div class="container">
     <h1>放送・公開予定のアニメ</h1>
     <p class="muted">{upcoming.length}作品。公式サイトとニュースを毎日確認して更新しています。</p>
+    <p class="season-links">{seasonLinks.map((p) => <a class="btn btn-outline" href={`/anime/${p.slug}/`}>{seasonLabel(p.y, p.q)}アニメ一覧</a>)}<a class="btn btn-outline" href="/anime/schedule/">今日のアニメ・曜日別</a></p>
 
     {latest.length > 0 && (
       <section class="section">

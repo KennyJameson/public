@@ -1,0 +1,211 @@
+---
+// 季節ごとのアニメ一覧（例 /anime/2027-winter/）。「今期アニメ」「2027冬アニメ」で探す人向け。
+// 放送日・配信先は公式サイトで確認した official.json・availability.json を使い、毎日のビルドで自動更新。
+// 公式でまだ確認していない作品は「確認中」と出し、配信サービスの数には入れない。
+import Base from '../../layouts/Base.astro';
+import { seasonPages, seasonLabel, seasonMonths, serviceCounts, currentQuarter, wdNames, buttonsOf, type SeasonRow } from '../../lib/season';
+import { dateText, news, officialOf } from '../../lib/official';
+
+export function getStaticPaths() {
+  return seasonPages().map((p) => ({ params: { season: p.slug }, props: p }));
+}
+const { y, q, rows } = Astro.props as { y: number; q: number; slug: string; rows: SeasonRow[] };
+const label = seasonLabel(y, q);
+const cur = currentQuarter();
+const isNow = cur.y === y && cur.q === q;
+const isNext = cur.y * 4 + cur.q + 1 === y * 4 + q;
+const confirmed = rows.filter((r) => r.confirmed);
+const counts = serviceCounts(confirmed);
+const max = counts[0]?.n ?? 1;
+const best = counts.find((c) => c.trial);
+const second = counts.find((c) => c.trial && c.k !== best?.k);
+const featured = [...rows].filter((r) => r.views > 0).sort((a, b) => b.views - a.views).slice(0, 10);
+const exclusive = rows.filter((r) => r.exclusive);
+const dated = rows.filter((r) => r.start && r.start.length >= 10);
+const undated = rows.filter((r) => !r.start || r.start.length < 10);
+const keys = new Set(rows.map((r) => r.work.id));
+const latest = news(30).filter((n) => keys.has(n.work.id)).slice(0, 6);
+const md = (s?: string) => (s ? dateText(s).replace(/^\d+年/, '') : '未発表');
+const checked = confirmed.map((r) => officialOf(r.work)?.checkedAt ?? '').sort().pop();
+const title = isNow
+  ? `今期アニメ一覧【${label}・全${rows.length}作品】配信サービス・放送日まとめ`
+  : `${label}アニメ一覧【全${rows.length}作品】配信サービス・放送日まとめ`;
+const description = `${label}アニメ（${y}年${seasonMonths(q)}）の新作・続編${rows.length}作品を、放送日・配信サービスつきで一覧に。各作品の公式サイトで確認した情報を毎日更新しています。`;
+const usedSvc = counts.slice(0, 6);
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ` }]}>
+  <div class="container">
+    <h1>{isNow ? `今期アニメ（${label}）` : `${label}アニメ`}一覧【全{rows.length}作品】配信サービス・放送日まとめ</h1>
+    <p class="muted">{y}年{seasonMonths(q)}に始まる新作・続編を、公式サイトで確認した配信先つきでまとめました。毎日更新{checked ? `・最終確認 ${md(checked).replace(/（.）/, "")}` : ''}。</p>
+
+    {best && (
+      <section class="section">
+        <h2 class="section-title">{isNow ? '今期' : label}いちばん多く見られるのは</h2>
+        <div class="card ss-answer">
+          <p class="muted">配信される作品の数（公式サイトで確認済みの{confirmed.length}作品のうち）</p>
+          <p class="ss-best">{best.name} <em>{best.n}作品</em></p>
+          <a class="btn btn-free" href={best.url} rel="sponsored nofollow noopener" target="_blank">{best.name}で{isNow ? '今期' : label}アニメを見る{best.trial ? `（${best.trial}）` : ''}</a>
+          {second && <a class="btn btn-outline" href={second.url} rel="sponsored nofollow noopener" target="_blank">{second.name}（{second.n}作品）も見る</a>}
+          <p class="note">各作品の公式サイトで確認した数です。まだ確認できていない作品は数えていません。</p>
+        </div>
+      </section>
+    )}
+
+    {counts.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">配信サービス別の作品数</h2>
+        <table class="ss-count">
+          <tbody>
+            {counts.map((c) => (
+              <tr><th scope="row">{c.name}</th><td class="ss-bar"><span style={`width:${Math.round((c.n / max) * 100)}%`}></span></td><td class="ss-n">{c.n}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="note">「独占」「最速」の配信は下の一覧に印をつけています。</p>
+      </section>
+    )}
+
+    <nav class="toc card" aria-label="目次">
+      <p class="toc-title">目次</p>
+      <ol>
+        {featured.length > 0 && <li><a href="#featured">注目作品（人気順）</a></li>}
+        <li><a href="#all">全作品一覧（曜日・サービスで絞り込み）</a></li>
+        {exclusive.length > 0 && <li><a href="#exclusive">独占配信の作品</a></li>}
+        {latest.length > 0 && <li><a href="#news">新着ニュース</a></li>}
+        <li><a href="/anime/schedule/">今日のアニメ・曜日別配信スケジュール</a></li>
+      </ol>
+    </nav>
+
+    {featured.length > 0 && (
+      <section class="section" id="featured">
+        <h2 class="section-title">注目作品（人気順）</h2>
+        <ol class="ss-rank">
+          {featured.map((r) => <li>{r.href ? <a href={r.href}>{r.title}</a> : r.title}<span class="muted">　{md(r.start)}〜</span></li>)}
+        </ol>
+        <p class="note">人気は日本語版Wikipediaの直近3か月の閲覧数で並べています。</p>
+      </section>
+    )}
+
+    <section class="section" id="all">
+      <h2 class="section-title">全作品一覧</h2>
+      <div class="ss-chips" role="group" aria-label="曜日で絞り込む">
+        <button type="button" class="on" data-day="">すべて</button>
+        {[1, 2, 3, 4, 5, 6, 0].map((d) => <button type="button" data-day={String(d)}>{wdNames[d]}</button>)}
+      </div>
+      <div class="ss-chips" role="group" aria-label="配信サービス・種類で絞り込む">
+        {usedSvc.map((c) => <button type="button" data-svc={c.k}>{c.name}</button>)}
+        <button type="button" data-kind="new">新作だけ</button>
+        <button type="button" data-kind="seq">続編だけ</button>
+      </div>
+      <div class="ss-list">
+        {[...dated, ...undated].map((r) => (
+          <article class="ss-card" data-day={String(r.day)} data-svc={r.services.map((s) => s.k).join(' ')} data-kind={r.sequel ? 'seq' : 'new'}>
+            <p class="ss-tags">
+              <span class={`ss-tag ${r.sequel ? 'seq' : 'new'}`}>{r.sequel ? '続編' : '新作'}</span>
+              {r.exclusive && <span class="ss-tag ex">独占</span>}
+              {r.isNew && <span class="badge-new">NEW</span>}
+            </p>
+            <h3 class="ss-title">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
+            <p class="ss-facts">
+              {r.start && r.start.length >= 10 ? `${md(r.start)}放送開始` : r.start ? `${dateText(r.start)}放送予定（日付は未発表）` : '放送日は未発表'}
+              {r.broadcast && <><br /><span class="muted">{r.broadcast}</span></>}
+              {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
+            </p>
+            {r.services.length > 0 ? (
+              <div class="ss-svc">
+                {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
+                {r.services.length + r.others.length > 4 && <p class="muted ss-more">ほか{r.services.length + r.others.length - Math.min(4, r.services.length)}サービスでも配信</p>}
+              </div>
+            ) : (
+              <p class="ss-wait">{r.confirmed ? '配信サービスは未発表です（発表されたら追加します）' : '公式サイトで確認中です'}</p>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="muted" id="ss-empty" hidden>条件に合う作品はありません。</p>
+      <p class="note">作品名を押すと、その作品の配信・キャスト・紹介文のページへ移動します。</p>
+    </section>
+
+    {exclusive.length > 0 && (
+      <section class="section" id="exclusive">
+        <h2 class="section-title">独占配信の作品</h2>
+        <div class="card stack">
+          {exclusive.map((r) => <p>{r.href ? <a href={r.href}>{r.title}</a> : r.title}：{r.slots.filter((s) => s.tag === '独占').map((s) => s.service).join('・')}</p>)}
+        </div>
+      </section>
+    )}
+
+    {latest.length > 0 && (
+      <section class="section" id="news">
+        <h2 class="section-title">新着ニュース</h2>
+        <div class="card stack">
+          {latest.map((n) => <p class="official-update"><b>{md(n.date)}</b>　{n.work.title}：{n.text}</p>)}
+        </div>
+      </section>
+    )}
+
+    <p class="section"><a class="btn btn-outline" href="/anime/schedule/">今日のアニメ・曜日別の配信スケジュールを見る</a></p>
+    {isNext && <p><a href="/anime/upcoming/">これから放送・公開されるアニメの一覧</a></p>}
+    <p class="note" style="margin-top:24px">放送日・配信サービスは各作品の公式サイトで確認した時点の情報です。予定は変わることがあるので、最新の情報は公式サイトでご確認ください。</p>
+  </div>
+</Base>
+
+<style>
+  .ss-answer { border: 2px solid var(--accent); display: grid; gap: 8px; }
+  .ss-best { font-size: 20px; font-weight: 700; margin: 0; }
+  .ss-best em { font-style: normal; color: var(--accent-text); }
+  .ss-answer .btn { width: 100%; }
+  .ss-count { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .ss-count th, .ss-count td { border-bottom: 1px solid var(--line); padding: 8px 4px; text-align: left; white-space: nowrap; font-weight: 400; }
+  .ss-count th { width: 9em; }
+  .ss-bar span { display: block; height: 8px; background: var(--teal); border-radius: 2px; min-width: 4px; }
+  .ss-n { width: 3em; text-align: right !important; font-weight: 700 !important; }
+  .ss-rank { margin: 0; padding-left: 1.5em; }
+  .ss-rank li { padding: 4px 0; }
+  .ss-chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin-bottom: 8px; }
+  .ss-chips button { flex: none; height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 4px; background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+  .ss-chips button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .ss-list { display: grid; gap: 8px; margin-top: 8px; }
+  .ss-card { border: 1px solid var(--line); border-radius: 8px; padding: 12px; display: grid; gap: 4px; }
+  .ss-tags { margin: 0; }
+  .ss-tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 6px; border-radius: 2px; margin-right: 4px; }
+  .ss-tag.new { background: var(--accent); color: #fff; }
+  .ss-tag.seq { background: var(--warm); color: var(--sub); }
+  .ss-tag.ex { background: #fff1ec; color: var(--accent-text); border: 1px solid var(--accent); padding: 3px 5px; }
+  .ss-title { font-size: 16px; margin: 0; }
+  .ss-facts { font-size: 14px; margin: 0; }
+  .ss-svc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+  .ss-svc .btn { display: grid; place-items: center; text-align: center; min-height: 48px; height: auto; padding: 4px 8px; line-height: 1.3; font-size: 14px; }
+  .ss-svc small { font-size: 12px; font-weight: 400; }
+  .ss-more { grid-column: 1 / -1; font-size: 12px; margin: 0; }
+  .ss-wait { font-size: 12px; color: var(--sub); background: var(--warm); padding: 4px 8px; border-radius: 2px; margin: 4px 0 0; }
+</style>
+
+<script is:inline>
+  (function () {
+    var day = '', svc = '', kind = '';
+    var cards = document.querySelectorAll('.ss-card');
+    function apply() {
+      var n = 0;
+      cards.forEach(function (c) {
+        var ok = (!day || c.getAttribute('data-day') === day) && (!svc || (' ' + c.getAttribute('data-svc') + ' ').indexOf(' ' + svc + ' ') >= 0) && (!kind || c.getAttribute('data-kind') === kind);
+        c.hidden = !ok; if (ok) n++;
+      });
+      document.getElementById('ss-empty').hidden = n > 0;
+    }
+    document.querySelectorAll('.ss-chips button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (b.hasAttribute('data-day')) {
+          day = b.getAttribute('data-day');
+          b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+        } else {
+          var isSvc = b.hasAttribute('data-svc'), v = isSvc ? b.getAttribute('data-svc') : b.getAttribute('data-kind');
+          var curr = isSvc ? svc : kind, next = curr === v ? '' : v;
+          if (isSvc) svc = next; else kind = next;
+          b.parentNode.querySelectorAll(isSvc ? 'button[data-svc]' : 'button[data-kind]').forEach(function (x) { x.classList.toggle('on', x === b && next !== ''); });
+        }
+        apply();
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,179 @@
+// 季節ごとのアニメ一覧（/anime/2027-winter/ など）と、今日のアニメ・曜日別スケジュール（/anime/schedule/）で使う。
+// 放送日・配信先は公式サイトで確認した official.json・availability.json だけを「確認済み」として数える。
+import { catalog, availability, type CatalogWork } from './catalog';
+import { officialOf, isFuture, isOnAir, type Season, type Stream } from './official';
+import { franchiseOfAnime } from './franchise';
+import { recentViewsOf } from './extras';
+import { vodInfo, vodOrder } from './anime';
+
+export const wdNames = ['日', '月', '火', '水', '木', '金', '土'];
+const seasonNames = ['冬', '春', '夏', '秋'];
+const seasonSlugs = ['winter', 'spring', 'summer', 'autumn'];
+
+export const jstToday = (offsetDays = 0) => new Date(Date.now() + 9 * 3600e3 + offsetDays * 86400e3).toISOString().slice(0, 10);
+
+/** 2027-01-09 → { y: 2027, q: 0 }。年だけ・Wikidataの「1月1日」（年だけの意味）は null */
+export const quarterOf = (start?: string | null) => {
+  if (!start || start.length < 7 || start.endsWith('-01-01')) return null;
+  const [y, m] = start.split('-').map(Number);
+  return { y, q: Math.floor((m - 1) / 3) };
+};
+export const seasonSlug = (y: number, q: number) => `${y}-${seasonSlugs[q]}`;
+export const seasonLabel = (y: number, q: number) => `${y}${seasonNames[q]}`;
+export const seasonMonths = (q: number) => `${q * 3 + 1}月〜${q * 3 + 3}月`;
+export const parseSeasonSlug = (s: string) => {
+  const m = s.match(/^(\d{4})-(winter|spring|summer|autumn)$/);
+  return m ? { y: Number(m[1]), q: seasonSlugs.indexOf(m[2]) } : null;
+};
+export const currentQuarter = () => quarterOf(jstToday())!;
+
+export type SvcLink = { k: string; name: string; url: string; status: string; trial: boolean };
+export type Slot = { service: string; day: number; time?: string; tag?: string; url?: string };
+export type SeasonRow = {
+  work: CatalogWork;
+  title: string;
+  start?: string;
+  end?: string;
+  broadcast?: string;
+  confirmed: boolean;
+  sequel: boolean;
+  exclusive: boolean;
+  services: SvcLink[];
+  others: string[];
+  /** 毎週の配信（最速・独占・先行）。無ければ放送の「毎週◯曜」から */
+  slots: Slot[];
+  /** 一覧の曜日（最速の配信 → 放送の曜日） */
+  day: number;
+  time?: string;
+  href: string | null;
+  views: number;
+  isNew: boolean;
+};
+
+const svcKeyOf = (name: string) =>
+  vodInfo[name] ? name : vodOrder.find((k) => vodInfo[k].name === name || vodInfo[k].name.replace(/\s/g, '') === name.replace(/\s/g, '')) ?? null;
+
+const dayOf = (s?: string) => {
+  if (!s) return -1;
+  const i = wdNames.indexOf(s.replace(/曜.*/, ''));
+  return i;
+};
+/** 「毎週土曜23時30分」→ { day: 6, time: '23:30' }。最初に出てくる「毎週◯曜」だけ読む */
+export const slotFromBroadcast = (b?: string) => {
+  const m = b?.match(/毎週([日月火水木金土])曜(?:日)?(?:深夜)?\s*(\d{1,2})時(?:(\d{1,2})分)?/);
+  const d = b?.match(/毎週([日月火水木金土])曜/);
+  if (!d) return null;
+  const late = /深夜/.test(m?.[0] ?? '');
+  let h = m ? Number(m[2]) : NaN;
+  if (late && h < 12) h += 24;
+  return { day: wdNames.indexOf(d[1]), time: m ? `${h}:${String(Number(m[3] ?? 0)).padStart(2, '0')}` : undefined };
+};
+
+const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[] } => {
+  const av = availability[w.id] ?? (w.officialKey ? availability[w.officialKey] : undefined);
+  const svc = av?.services ?? {};
+  const services = vodOrder
+    .filter((k) => svc[k])
+    .map((k) => ({ k, name: vodInfo[k].name, url: vodInfo[k].url, status: String(svc[k]), trial: !!vodInfo[k].trial }));
+  return { services, others: av?.others ?? [] };
+};
+
+const SEQUEL = /第\s*[2-9２-９]\s*期|第\s*[一二三四五六七八九十]+\s*期|[2-9](?:nd|rd|th)\s*season|season\s*[2-9]|最終章|其の[二三四五]|第\s*\d+\s*クール/i;
+
+export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): SeasonRow => {
+  const title = s?.label && !w.title.includes(s.label) ? `${w.title} ${s.label}` : w.title;
+  const { services, others } = servicesOf(w);
+  const streams: Stream[] = s?.stream ?? [];
+  const slots: Slot[] = streams
+    .map((x) => {
+      const k = svcKeyOf(x.service);
+      return { service: k ? vodInfo[k].name : x.service, day: dayOf(x.day), time: x.time, tag: x.tag, url: k ? vodInfo[k].url : undefined };
+    })
+    .filter((x) => x.day >= 0);
+  const fromBc = slotFromBroadcast(s?.broadcast);
+  const first = slots.find((x) => x.tag === '最速' || x.tag === '独占' || x.tag === '先行') ?? slots[0];
+  const f = franchiseOfAnime.get(w.id);
+  const recent = jstToday(-14);
+  const o = officialOf(w);
+  return {
+    work: w,
+    title,
+    start: s?.start ?? w.start ?? undefined,
+    end: s?.end,
+    broadcast: s?.broadcast,
+    confirmed,
+    sequel: !!s?.label && SEQUEL.test(s.label) || SEQUEL.test(w.title),
+    exclusive: streams.some((x) => x.tag === '独占'),
+    services,
+    others,
+    slots,
+    day: first?.day ?? fromBc?.day ?? -1,
+    time: first?.time ?? fromBc?.time,
+    href: f ? `/${f.slug}/` : null,
+    views: f ? recentViewsOf(f) : 0,
+    isNew: !!o?.updates?.some((u) => u.date >= recent),
+  };
+};
+
+/** その季節に放送・配信が始まる作品。公式で確認した期を優先し、無い作品はWikidataの開始月で入れる */
+export const seasonRows = (y: number, q: number): SeasonRow[] => {
+  const rows: SeasonRow[] = [];
+  for (const w of catalog) {
+    const o = officialOf(w);
+    const ss = (o?.seasons ?? []).filter((s) => {
+      const x = quarterOf(s.start);
+      return x && x.y === y && x.q === q;
+    });
+    if (ss.length) for (const s of ss) rows.push(makeRow(w, s, true));
+    else if (!o?.seasons?.length) {
+      const x = quarterOf(w.start);
+      if (x && x.y === y && x.q === q && w.type !== 'アニメ映画') rows.push(makeRow(w, null, false));
+    }
+  }
+  return rows.sort((a, b) => (a.start ?? '9999').localeCompare(b.start ?? '9999') || b.views - a.views);
+};
+
+/** ページを作る季節：前の季節〜2つ先まで、確認済みの作品が3つ以上ある季節 */
+export const seasonPages = () => {
+  const c = currentQuarter();
+  const out: { y: number; q: number; slug: string; rows: SeasonRow[] }[] = [];
+  for (let d = -1; d <= 2; d++) {
+    const n = c.y * 4 + c.q + d;
+    const y = Math.floor(n / 4), q = n % 4;
+    const rows = seasonRows(y, q);
+    if (rows.filter((r) => r.confirmed).length >= 3) out.push({ y, q, slug: seasonSlug(y, q), rows });
+  }
+  return out;
+};
+
+/** 配信サービスごとの作品数（公式で確認したものだけ） */
+export const serviceCounts = (rows: SeasonRow[]) =>
+  vodOrder
+    .map((k) => ({ k, name: vodInfo[k].name, url: vodInfo[k].url, trial: vodInfo[k].trial, n: rows.filter((r) => r.services.some((s) => s.k === k)).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n);
+
+/** いま放送中・これから2週間以内に始まる作品（今日のアニメ・曜日別スケジュール用） */
+export const weekRows = () => {
+  const until = jstToday(14);
+  const from = jstToday(-200);
+  const rows: SeasonRow[] = [];
+  for (const w of catalog) {
+    const o = officialOf(w);
+    for (const s of o?.seasons ?? []) {
+      if (!s.start || s.start.length < 10) continue;
+      const near = isFuture(s.start) ? s.start <= until : isOnAir(s) && s.start >= from;
+      if (near) rows.push(makeRow(w, s, true));
+    }
+  }
+  return rows.sort((a, b) => (a.time ?? '99').padStart(5, '0').localeCompare((b.time ?? '99').padStart(5, '0')) || b.views - a.views);
+};
+
+/** ボタンに出す配信サービス：最速・独占の配信 → 無料体験のあるサービス の順で最大4つ */
+export const buttonsOf = (r: SeasonRow) => {
+  const out: { name: string; url: string; label: string; free: boolean }[] = [];
+  for (const s of r.slots) if (s.url && s.tag && !out.some((o) => o.name === s.service)) out.push({ name: s.service, url: s.url, label: s.tag, free: true });
+  for (const s of [...r.services].sort((a, b) => Number(b.trial) - Number(a.trial)))
+    if (!out.some((o) => o.name === s.name)) out.push({ name: s.name, url: s.url, label: s.status === '配信' ? '' : s.status, free: s.trial });
+  return out.slice(0, 4);
+};
