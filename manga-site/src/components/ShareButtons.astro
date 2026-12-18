@@ -1,0 +1,38 @@
+---
+// 作品ページの「友達に教える」ボタン（X・LINE・リンクコピー）。外部スクリプトは読まない（共有用URLを開くだけ）
+type Props = { title: string; text?: string };
+const { title, text } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const msg = text ?? `『${title}』はどこで見れる？配信サービスと見る順番まとめ`;
+const xHref = `https://x.com/intent/post?text=${encodeURIComponent(msg)}&url=${encodeURIComponent(url)}`;
+const lineHref = `https://social-plugins.line.me/lineit/share?url=${encodeURIComponent(url)}`;
+---
+<section class="section" id="share">
+  <h2 class="section-title">友達に教える</h2>
+  <div class="share-row">
+    <a class="share-btn share-x" href={xHref} target="_blank" rel="noopener" data-share="x">Xでポスト</a>
+    <a class="share-btn share-line" href={lineHref} target="_blank" rel="noopener" data-share="line">LINEで送る</a>
+    <button class="share-btn share-copy" type="button" data-url={url} data-share="copy">リンクをコピー</button>
+  </div>
+</section>
+<style>
+  .share-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .share-btn { height: 48px; display: grid; place-items: center; border-radius: 4px; font-size: 14px; font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .share-x { background: #000; color: #fff; }
+  .share-line { background: #06c755; color: #fff; }
+  .share-copy { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+</style>
+<script is:inline>
+  // シェアボタン：押されたボタンを GA4 の share イベントで数える。「リンクをコピー」はURLをコピーして表示を変える
+  document.querySelectorAll('[data-share]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      var method = el.getAttribute('data-share');
+      if (window.gtag) window.gtag('event', 'share', { method: method, content_type: 'work', item_id: location.pathname });
+      if (method !== 'copy') return;
+      var done = function () { el.textContent = 'コピーしました'; setTimeout(function () { el.textContent = 'リンクをコピー'; }, 2000); };
+      var url = el.getAttribute('data-url');
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { window.prompt('このURLをコピーしてください', url); });
+      else window.prompt('このURLをコピーしてください', url);
+    });
+  });
+</script>
