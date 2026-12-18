@@ -190,7 +190,14 @@
      "label": "3rd season",
      "start": "2027-01-10",
      "broadcast": "MBS/TBS系全国28局ネット 毎週日曜17時（連続2クール）、AT-X 1月13日から毎週水曜21時",
-     "streamStart": "2027年1月10日（日）17時30分から毎週順次配信"
+     "streamStart": "2027年1月10日（日）17時30分から毎週順次配信",
+     "stream": [
+      {
+       "service": "順次配信",
+       "day": "日",
+       "time": "17:30"
+      }
+     ]
     }
    ],
    "cast": [
@@ -361,7 +368,20 @@
     {
      "start": "2027-01-08",
      "broadcast": "MBS/TBS系「アニメイズム」枠 毎週金曜深夜1時23分ほか（初回2話連続）、CBC・BS-TBS・AT-X",
-     "streamStart": "Prime Videoで1月8日（金）深夜1時53分から最速配信。ほかのサービスは1月13日（水）から順次配信"
+     "streamStart": "Prime Videoで1月8日（金）深夜1時53分から最速配信。ほかのサービスは1月13日（水）から順次配信",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "金",
+       "time": "25:53",
+       "tag": "最速"
+      },
+      {
+       "service": "順次配信",
+       "day": "水",
+       "time": "25:53"
+      }
+     ]
     }
    ],
    "cast": [
@@ -519,6 +539,20 @@
      "streamStart": "ABEMA・Netflixで1月10日（日）0時から先行配信、ほかのサービスで順次配信",
      "free": [
       "ABEMA"
+     ],
+     "stream": [
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "24:00",
+       "tag": "先行"
+      },
+      {
+       "service": "netflix",
+       "day": "土",
+       "time": "24:00",
+       "tag": "先行"
+      }
      ]
     }
    ],
@@ -591,7 +625,26 @@
      "label": "Season2",
      "start": "2027-01-05",
      "broadcast": "テレ東系列 毎週火曜24時",
-     "streamStart": "dアニメストア・U-NEXT・アニメ放題で1月5日（火）24時30分から先行配信。1月10日（日）からほかのサービスで順次配信"
+     "streamStart": "dアニメストア・U-NEXT・アニメ放題で1月5日（火）24時30分から先行配信。1月10日（日）からほかのサービスで順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "火",
+       "time": "24:30",
+       "tag": "先行"
+      },
+      {
+       "service": "unext",
+       "day": "火",
+       "time": "24:30",
+       "tag": "先行"
+      },
+      {
+       "service": "dmmtv",
+       "day": "日",
+       "time": "24:30"
+      }
+     ]
     }
    ],
    "cast": [
@@ -929,7 +982,26 @@
     {
      "start": "2027-01-07",
      "broadcast": "MBS/TBS系28局「スーパーアニメイズム TURBO」枠 毎週木曜深夜0時26分、AT-X 1月10日から毎週日曜21時",
-     "streamStart": "dアニメストア・アニメタイムズで1月7日（木）深夜1時から最速配信。1月10日（日）深夜1時からほかのサービスで順次配信"
+     "streamStart": "dアニメストア・アニメタイムズで1月7日（木）深夜1時から最速配信。1月10日（日）深夜1時からほかのサービスで順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "25:00",
+       "tag": "最速"
+      },
+      {
+       "service": "アニメタイムズ",
+       "day": "木",
+       "time": "25:00",
+       "tag": "最速"
+      },
+      {
+       "service": "順次配信",
+       "day": "日",
+       "time": "25:00"
+      }
+     ]
     }
    ],
    "cast": [
@@ -1077,6 +1149,35 @@
     {
      "name": "アニメ映画.com 気になってる人が男じゃなかった",
      "url": "https://anime.eiga.com/program/112639/"
+    }
+   ]
+  },
+  "Q123893209": {
+   "officialSite": "https://about.netflix.com/ja/news/the-one-piece-coming-february-2027",
+   "seasons": [
+    {
+     "label": "シーズン1",
+     "start": "2027-02",
+     "streamStart": "2027年2月からNetflixで全7話一挙配信",
+     "stream": [
+      {
+       "service": "netflix",
+       "tag": "独占"
+      }
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "Netflixで2月に独占配信"
+    }
+   ],
+   "checkedAt": "2026-12-18",
+   "sources": [
+    {
+     "name": "Netflix 公式ニュース",
+     "url": "https://about.netflix.com/ja/news/the-one-piece-coming-february-2027"
     }
    ]
   }
