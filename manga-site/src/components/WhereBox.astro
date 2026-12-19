@@ -3,15 +3,18 @@
 // 配信を公式で確認できた作品は、全作品を見放題で見られて無料体験があるサービスをすすめる。
 // まだ確認できていない作品は「配信中」とは書かず、無料体験のあるサービスで探せることだけ案内する。
 import { vodInfo, vodOrder } from '../lib/anime';
-import { bestVodOf, vodGroupsOf, type Franchise } from '../lib/franchise';
+import { bestVodOf, vodGroupsOf, noVodCheckedAt, type Franchise } from '../lib/franchise';
 interface Props { f: Franchise }
 const { f } = Astro.props;
 const T = f.title;
 const verified = vodGroupsOf(f).length > 0;
 const best = bestVodOf(f, vodOrder);
+// 主な配信サービスを確認して、どこにも配信が無かった作品（確認した日）
+const noneAt = noVodCheckedAt(f);
+const md = (d: string) => `${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`;
 // 未確認の作品で案内するサービス（トップページの「無料で始められる配信サービス」と同じ順）
 const fallback = ['unext', 'dmmtv'].filter((k) => vodInfo[k]?.trial);
-const keys = best.length ? best : verified ? [] : fallback;
+const keys = best.length ? best : verified || noneAt ? [] : fallback;
 ---
 <div class="answer section" id="where-box">
   <p class="q">{T}はどこで見れる？</p>
@@ -19,6 +22,8 @@ const keys = best.length ? best : verified ? [] : fallback;
     <p class="a">アニメを見るなら、{best.map((k) => vodInfo[k].name).join('か')}の無料体験がおすすめです。</p>
   ) : verified ? (
     <p class="a">配信しているサービスを、公式ページで確認してまとめました。</p>
+  ) : noneAt ? (
+    <p class="a">{md(noneAt)}時点で、主な配信サービスでは配信を確認できませんでした。配信が始まったら追加します。</p>
   ) : (
     <p class="a">配信状況は確認中です。無料体験のある配信サービスで、見られるか確かめられます。</p>
   )}

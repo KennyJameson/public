@@ -2,12 +2,13 @@
 // 毎日2回の定期実行（OFFICIAL_GUIDE.md）がこれを読み、上から順に公式サイトを確認して official.json を更新する。
 // 並び順: まだ一度も確認していない作品 → 確認が古い作品。同じなら放送が近い順。
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { loadAvailability } from './lib/availability.mjs';
 
 const read = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
 const anime = (await read('src/data/catalog/anime.json', { works: [] })).works;
 const fr = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
 const official = (await read('src/data/official.json', { works: {} })).works;
-const avail = (await read('src/data/availability.json', { works: {} })).works;
+const avail = await loadAvailability();
 const N = Number(process.env.OFFICIAL_QUEUE_SIZE ?? 150);
 
 const slugOf = new Map(fr.flatMap((g) => g.anime.map((id) => [id, g.slug])));
@@ -28,13 +29,14 @@ for (const w of anime) {
 }
 rows.sort((a, b) => a.checkedAt.localeCompare(b.checkedAt) || a.start.localeCompare(b.start) || a.key.localeCompare(b.key));
 
-// 旧作でも、配信サービスの確認から30日たったものは後ろに足す（配信は変わるので再確認）
+// 公式情報がある作品は、配信サービスの確認から30日たったら後ろに足す（配信は変わるので再確認）
+// それ以外の旧作は、配信チェックの定期実行（build-availability-queue.mjs / AVAILABILITY_GUIDE.md）が担当する
 const old = new Date(jst.getTime() - 30 * 86400 * 1000).toISOString().slice(0, 10);
 const inRows = new Set(rows.map((r) => r.key));
 for (const w of anime) {
   const key = keyOf(w);
   const a = avail[key];
-  if (!a || inRows.has(key) || a.checkedAt > old) continue;
+  if (!a || !official[key] || inRows.has(key) || a.checkedAt > old) continue;
   rows.push({ key, slug: slugOf.get(w.id) ?? '', title: w.title, type: w.type, start: w.start ?? '', site: official[key]?.officialSite ?? w.officialSite ?? '', checkedAt: a.checkedAt });
 }
 

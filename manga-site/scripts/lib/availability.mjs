@@ -1,0 +1,15 @@
+// 配信状況を読む（ビルド用スクリプト向け）。src/data/availability.json と、1作品1ファイルの src/data/availability/*.json の両方。
+// 同じ作品は確認日（checkedAt）が新しいほうを使う。src/lib/catalog.ts と同じ決まり。
+import { readFile, readdir } from 'node:fs/promises';
+
+export async function loadAvailability(root = 'src/data') {
+  const base = JSON.parse(await readFile(`${root}/availability.json`, 'utf8').catch(() => '{"works":{}}')).works ?? {};
+  const out = { ...base };
+  for (const f of await readdir(`${root}/availability`).catch(() => [])) {
+    if (!f.endsWith('.json')) continue;
+    const d = JSON.parse(await readFile(`${root}/availability/${f}`, 'utf8'));
+    const key = f.slice(0, -5);
+    if (!out[key] || (d.checkedAt ?? '') >= (out[key].checkedAt ?? '')) out[key] = d;
+  }
+  return out;
+}
