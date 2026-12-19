@@ -1,14 +1,32 @@
 ---
-// 英語版トップ。動画ヒーローは日本語版と同じ部品（HeroPv）。並びは英語圏の人気順（英語版Wikipediaの閲覧数）
+// 英語版トップ。動画ヒーローは日本語版トップと同じ並び（今期ランキング）。下の一覧は英語圏の人気順（英語版Wikipediaの閲覧数）
 import BaseEn from '../../layouts/BaseEn.astro';
 import HeroPv from '../../components/HeroPv.astro';
-import { enWorks, enHref, pvOfEn, studiosOfEn, enStudios, indexableEn } from '../../lib/en';
+import { enWorks, enHref, enBySlug, pvOfEn, studiosOfEn, enStudios, indexableEn } from '../../lib/en';
+import { rankRows, rankingSeason } from '../../lib/ranking';
+import { pvOf } from '../../lib/pv';
+import { franchiseOfAnime } from '../../lib/franchise';
 
-const heroPv = enWorks
-  .map((w) => ({ w, pv: pvOfEn(w) }))
+// 動画ヒーロー：日本版トップと同じ（今期アニメランキングの順に最新の公式PV。12/20 ユーザー「日本の週間トップで」）
+// 作品名は英語名、リンクは英語版ページがあればそちら、無ければ日本語版
+const newestPv = (ws: Parameters<typeof pvOf>[0][]) => ws.flatMap((w) => pvOf(w) ?? []).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
+const heroSeason = rankingSeason();
+const seasonEn = heroSeason ? `${['Winter', 'Spring', 'Summer', 'Fall'][heroSeason.q]} ${heroSeason.y}` : '';
+const enOfRow = (row: { work: { id: string; en?: string | null }; title: string; href?: string }) => {
+  const f = franchiseOfAnime.get(row.work.id);
+  const ew = f ? enBySlug.get(f.slug) : undefined;
+  return { title: row.work.en || ew?.en || f?.en || row.title, href: ew ? enHref(ew) : row.href ?? (f ? `/${f.slug}/anime/` : '/anime/ranking/') };
+};
+const heroRanked = (heroSeason ? rankRows(heroSeason.rows) : [])
+  .map((r) => ({ rank: r.rank, ...enOfRow(r.row), pv: newestPv([r.row.work]) }))
   .filter((x) => x.pv)
-  .slice(0, 10)
-  .map(({ w, pv }) => ({ rank: w.rank, title: w.en, href: enHref(w), pv: pv!, no: `#${w.rank}` }));
+  .slice(0, 10);
+const heroByRanking = heroRanked.length >= 3;
+const heroPv = (heroByRanking
+  ? heroRanked
+  : enWorks.map((w) => ({ rank: w.rank, title: w.en, href: enHref(w), pv: pvOfEn(w) })).filter((x) => x.pv).slice(0, 10)
+).map((x) => ({ ...x, pv: x.pv!, no: `#${x.rank}` }));
+const heroLabel = heroByRanking && heroSeason ? `${seasonEn} anime: ${heroSeason.preview ? 'most anticipated' : 'weekly ranking'}` : 'Most popular anime';
 const anyIndexable = enWorks.some(indexableEn);
 ---
 <BaseEn
@@ -22,10 +40,10 @@ const anyIndexable = enWorks.some(indexableEn);
     {heroPv.length > 0 && (
       <HeroPv
         items={heroPv}
-        label="Most popular anime"
+        label={heroLabel}
         unit=""
-        moreHref="#all"
-        moreText="See all ›"
+        moreHref={heroByRanking ? '/anime/ranking/' : '#all'}
+        moreText={heroByRanking ? 'Full ranking (Japanese) ›' : 'See all ›'}
         nextTitle="Up next"
         thumbLabel="Official trailer"
         goText="Explore this anime ›"
