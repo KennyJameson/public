@@ -8,7 +8,8 @@ import { dateLabel } from '../lib/offers';
 import { campaignsCheckedAt } from '../lib/anime';
 import { featuredFranchises } from '../lib/featured';
 import HeroPv from '../components/HeroPv.astro';
-import { pvOf } from '../lib/pv';
+import { pvOf, pvOfWork, pvOfFranchise, ctaOfFranchise } from '../lib/pv';
+import PvThumb from '../components/PvThumb.astro';
 import { recentViewsOf } from '../lib/extras';
 import {
   animeOf, richData, verifiedAnime, mangaFranchises, kanaRows, rowOf,
@@ -120,13 +121,21 @@ const topStudios = allStudios.filter(indexableStudio).sort((a, b) => studioScore
             <a href="/anime/upcoming/">放送予定{upcomingAll.length}作品 ›</a>
           </div>
           <div class="hero-rail">
-            {soon.map(({ w, href, when, mono }, i) => (
-              <a class={`soon-card c${(i % 5) + 1}`} href={href}>
-                <div class="key"><span class="mono" aria-hidden="true">{mono}</span><span class="when">{when}</span></div>
-                <p class="t">{w.title.normalize('NFKC')}</p>
-                <p class="k">{w.type}</p>
-              </a>
-            ))}
+            {soon.map(({ w, href, when, mono }, i) => {
+              const pv = pvOfWork(w);
+              const f = franchiseOfAnime.get(w.id);
+              return (
+                <div class={`soon-card c${(i % 5) + 1}`}>
+                  {pv ? (
+                    <PvThumb pv={pv} work={w.title} href={href} cta={f ? ctaOfFranchise(f) : null} label when={when} />
+                  ) : (
+                    <div class="key"><span class="mono" aria-hidden="true">{mono}</span><span class="when">{when}</span></div>
+                  )}
+                  <a class="t card-link" href={href}>{w.title.normalize('NFKC')}</a>
+                  <p class="k">{w.type}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -168,13 +177,14 @@ const topStudios = allStudios.filter(indexableStudio).sort((a, b) => studioScore
         <h2 class="ttl">いま注目のアニメ</h2>
         <div class="rank-scroll">
           {featured.map(({ f, subs, meta }, i) => (
-            <a class="rank-card" href={`/${f.slug}/anime/`}>
+            <div class="rank-card">
+              <PvThumb pv={pvOfFranchise(f)} work={f.title} href={`/${f.slug}/anime/`} cta={ctaOfFranchise(f)} fallback="PV準備中" class="rank-pvt" />
               <span class="rank-no">{i + 1}</span>
               <div>
-                <h3>{f.title}</h3>
+                <h3><a class="card-link" href={`/${f.slug}/anime/`}>{f.title}</a></h3>
                 <p>{subs > 0 && <><span class="tag">見放題 {subs}サービス</span> </>}{meta}</p>
               </div>
-            </a>
+            </div>
           ))}
         </div>
         <p class="more-wrap"><a class="more" href="/anime/">アニメ一覧を見る ›</a></p>

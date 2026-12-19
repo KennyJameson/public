@@ -124,12 +124,15 @@ const toc = (mw ? [
 ]).filter(Boolean) as { id: string; label: string }[];
 import { ogPathOf } from '../../lib/og-cards';
 
+import PvBlock from '../../components/PvBlock.astro';
+import { pvListOfFranchise } from '../../lib/pv';
 ---
 <Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]}>
   <div class="container">
     <section class="section card page-head" id="intro">
       {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
       <h1>{T}</h1>
+      {pvListOfFranchise(f).length > 0 && <PvBlock videos={pvListOfFranchise(f)} title={T} />}
       {rich?.intro && <p style="margin-top:12px">{rich.intro}</p>}
       {!rich?.intro && paragraphs.map((p) => <p style="margin-top:12px">{p}</p>)}
       <dl class="facts">

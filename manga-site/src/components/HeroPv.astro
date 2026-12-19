@@ -105,6 +105,9 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
       });
     };
 
+    // 一覧のPVをタップして下のプレーヤーが開いたら、ヒーローは止める（同時に2つ流さない）
+    document.addEventListener('pv-modal-open', () => { stopAuto(); player?.pauseVideo?.(); });
+
     // タップで再生（音あり・自動で次へ進まない）
     root.querySelector('[data-hp-start]')?.addEventListener('click', () => { stopAuto(); start(false); });
 

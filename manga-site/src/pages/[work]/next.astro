@@ -54,12 +54,15 @@ const faqLd = JSON.stringify({
   mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
 });
 import { ogPathOf } from '../../lib/og-cards';
+import PvBlock from '../../components/PvBlock.astro';
+import { pvListOfFranchise } from '../../lib/pv';
 ---
 <Base title={title} description={description} ogImage={ogPathOf(f, 'next')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: `${L}はいつ？` }]}>
   <div class="container">
     <section class="section card page-head" id="intro">
       <h1>{T} {L}はいつ？{s.status === 'dated' ? '放送日' : '発表状況'}と原作の続き</h1>
       <p class="checked">{dateLabel(s.checkedAt)}に公式情報で確認</p>
+      {pvListOfFranchise(f).length > 0 && <PvBlock videos={pvListOfFranchise(f)} title={T} />}
     </section>
 
     <div class="answer section" id="answer">

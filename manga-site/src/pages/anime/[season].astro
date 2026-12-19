@@ -32,6 +32,9 @@ const title = isNow
   : `${label}アニメ一覧【全${rows.length}作品】配信サービス・放送日まとめ`;
 const description = `${label}アニメ（${y}年${seasonMonths(q)}）の新作・続編${rows.length}作品を、放送日・配信サービスつきで一覧に。各作品の公式サイトで確認した情報を毎日更新しています。`;
 const usedSvc = counts.slice(0, 4);
+import PvThumb from '../../components/PvThumb.astro';
+import { pvOfWork } from '../../lib/pv';
+const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[] }) => { const s = r.services.find((x) => x.trial); return s ? { name: s.name, url: s.url } : null; };
 ---
 <Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ` }]}>
   <div class="container">
@@ -97,7 +100,9 @@ const usedSvc = counts.slice(0, 4);
       </div>
       <div class="ss-list">
         {[...dated, ...undated].map((r) => (
-          <article class="ss-card" data-day={String(r.day)} data-svc={r.services.map((s) => s.k).join(' ')} data-kind={r.sequel ? 'seq' : 'new'}>
+          <article class="ss-card with-pvt" data-day={String(r.day)} data-svc={r.services.map((s) => s.k).join(' ')} data-kind={r.sequel ? 'seq' : 'new'}>
+            <PvThumb pv={pvOfWork(r.work)} work={r.title} href={r.href} cta={ctaOfRow(r)} fallback="PV準備中" />
+            <div class="pvt-body">
             <p class="ss-tags">
               <span class={`ss-tag ${r.sequel ? 'seq' : 'new'}`}>{r.sequel ? '続編' : '新作'}</span>
               {r.exclusive && <span class="ss-tag ex">独占</span>}
@@ -109,13 +114,14 @@ const usedSvc = counts.slice(0, 4);
               {r.broadcast && <><br /><span class="muted">{r.broadcast}</span></>}
               {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
             </p>
+            </div>
             {r.services.length > 0 ? (
-              <div class="ss-svc">
+              <div class="ss-svc pvt-full">
                 {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
                 {r.services.length + r.others.length > 4 && <p class="muted ss-more">ほか{r.services.length + r.others.length - Math.min(4, r.services.length)}サービスでも配信</p>}
               </div>
             ) : (
-              <p class="ss-wait">{r.others.length ? `配信：${r.others.join('・')}` : r.confirmed ? '配信サービスは未発表です（発表されたら追加します）' : '公式サイトで確認中です'}</p>
+              <p class="ss-wait pvt-full">{r.others.length ? `配信：${r.others.join('・')}` : r.confirmed ? '配信サービスは未発表です（発表されたら追加します）' : '公式サイトで確認中です'}</p>
             )}
           </article>
         ))}
