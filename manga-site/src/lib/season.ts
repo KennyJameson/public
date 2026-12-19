@@ -4,7 +4,7 @@ import { catalog, availability, type CatalogWork } from './catalog';
 import { officialOf, isFuture, isOnAir, type Season, type Stream } from './official';
 import { franchiseOfAnime } from './franchise';
 import { recentViewsOf } from './extras';
-import { vodInfo, vodOrder } from './anime';
+import { vodInfo, vodOrder, vodUrl } from './anime';
 
 export const wdNames = ['日', '月', '火', '水', '木', '金', '土'];
 const seasonNames = ['冬', '春', '夏', '秋'];
@@ -69,12 +69,16 @@ export const slotFromBroadcast = (b?: string) => {
   return { day: wdNames.indexOf(d[1]), time: m ? `${h}:${String(Number(m[3] ?? 0)).padStart(2, '0')}` : undefined };
 };
 
+/** "2027-01-04" → その日の曜日（0=日）。日付まで分からなければ -1 */
+/** Wikidataの「1月1日」は年だけの意味のことが多いので、wikidata=true のときは使わない */
+const startDay = (d?: string, wikidata = false) => (d && d.length >= 10 && !(wikidata && d.endsWith('-01-01')) ? new Date(`${d}T00:00:00Z`).getUTCDay() : -1);
+
 const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[] } => {
   const av = availability[w.id] ?? (w.officialKey ? availability[w.officialKey] : undefined);
   const svc = av?.services ?? {};
   const services = vodOrder
     .filter((k) => svc[k])
-    .map((k) => ({ k, name: vodInfo[k].name, url: vodInfo[k].url, status: String(svc[k]), trial: !!vodInfo[k].trial }));
+    .map((k) => ({ k, name: vodInfo[k].name, url: vodUrl(k, w.title), status: String(svc[k]), trial: !!vodInfo[k].trial }));
   return { services, others: av?.others ?? [] };
 };
 
@@ -87,7 +91,7 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
   const slots: Slot[] = streams
     .map((x) => {
       const k = svcKeyOf(x.service);
-      return { service: k ? vodInfo[k].name : x.service, day: dayOf(x.day), time: x.time, tag: x.tag, url: k ? vodInfo[k].url : undefined };
+      return { service: k ? vodInfo[k].name : x.service, day: dayOf(x.day), time: x.time, tag: x.tag, url: k ? vodUrl(k, w.title) : undefined };
     })
     .filter((x) => x.day >= 0);
   const fromBc = slotFromBroadcast(s?.broadcast);
@@ -107,7 +111,8 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     services,
     others,
     slots,
-    day: first?.day ?? fromBc?.day ?? -1,
+    // 曜日：最速などの配信 → 放送の「毎週◯曜」 → 放送開始日の曜日（毎週の枠が未発表でも、初回の曜日で絞り込めるように）
+    day: first?.day ?? fromBc?.day ?? (s?.start ? startDay(s.start) : startDay(w.start ?? undefined, true)),
     time: first?.time ?? fromBc?.time,
     href: f ? `/${f.slug}/` : null,
     views: f ? recentViewsOf(f) : 0,

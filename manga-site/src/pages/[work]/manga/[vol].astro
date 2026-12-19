@@ -24,7 +24,7 @@ const first = volume.chapters[0]?.no;
 const last = volume.chapters[volume.chapters.length - 1]?.no;
 ---
 <Base
-  title={`${work.title} ${volume.no}巻はアニメの何話？配信サービスと無料で読む方法`}
+  title={`${work.title} ${volume.no}巻のあらすじ｜アニメは何話まで？無料で読む方法`}
   description={`${work.title} ${volume.no}巻（第${first}話〜第${last}話）を正規版で無料・お得に読めるサービスと、この巻の見どころを紹介します。`}
   noindex={!ed}
   breadcrumbs={[{ name: work.title, href: `/${work.slug}/` }, { name: '漫画', href: `/${work.slug}/manga/` }, { name: `${volume.no}巻` }]}

@@ -1,0 +1,45 @@
+---
+// 一覧やカードに出す公式PVのサムネイル。タップすると下からプレーヤーが出てその場で再生（PvModal）。
+// YouTubeの規約：サムネイルは加工しない・タップしたら必ず再生する。作品ページへのリンク画像にはしない。
+import { thumbMqWebp, thumbMqJpg, type Pv } from '../lib/pv';
+interface Props {
+  pv?: Pv | null;
+  /** 作品名 */
+  work: string;
+  /** 作品ページ（プレーヤーの下の「作品ページを見る」） */
+  href?: string | null;
+  /** 配信サービスのボタン */
+  cta?: { name: string; url: string } | null;
+  label?: boolean;
+  /** 右下の小さい文字（「2027年1月〜」など） */
+  when?: string;
+  /** PVが無いときに灰色の枠を出す文字。無ければ何も出さない */
+  fallback?: string;
+  class?: string;
+}
+const { pv, work, href, cta, label = false, when, fallback, class: cls = '' } = Astro.props;
+---
+{pv ? (
+  <button
+    type="button"
+    class={`pvt ${cls}`}
+    data-pv-modal
+    data-id={pv.id}
+    data-title={`${work} ${pv.title}`}
+    data-channel={pv.channel}
+    data-href={href ?? undefined}
+    data-cta-name={cta?.name}
+    data-cta-url={cta?.url}
+    aria-label={`${work} ${pv.title}を再生`}
+  >
+    <picture>
+      <source srcset={thumbMqWebp(pv.id)} type="image/webp" />
+      <img src={thumbMqJpg(pv.id)} width="320" height="180" alt="" loading="lazy" decoding="async" />
+    </picture>
+    {label && <span class="pv-label">公式PV</span>}
+    <span class="pv-play sm" aria-hidden="true"></span>
+    {when && <span class="pvt-when">{when}</span>}
+  </button>
+) : fallback ? (
+  <span class={`pvt pvt-none ${cls}`}>{fallback}{when && <span class="pvt-when">{when}</span>}</span>
+) : null}

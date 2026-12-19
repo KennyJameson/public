@@ -30,13 +30,15 @@ const rank = studioVodRank(s).slice(0, 3);
 const showRank = rank.length > 0 && rank[0].n >= 3;
 const related = relatedStudios(s);
 const others = studios.filter((o) => o.slug !== s.slug && indexableStudio(o) && !related.includes(o)).slice(0, 8);
-const title = `${N}の作品一覧｜おすすめアニメ・新作と配信先【${ym()}】`;
+const title = `${N}のアニメ作品一覧【${s.works.length}作品】代表作・新作・まず見る5本`;
 const description = `アニメ制作会社「${N}」が手がけたアニメ${s.works.length}作品をまとめました。${top[0] ? `まず見るなら『${top[0].f.title}』。` : ''}${next ? `次の新作は『${next.w.title}』（${startLabel(next.w)}）。` : ''}${showRank ? `${N}作品がいちばん見れるサブスクは${rank[0].name}です。` : '放送予定と配信サービスもわかります。'}`;
+import PvThumb from '../../components/PvThumb.astro';
+import { pvOfWork } from '../../lib/pv';
 ---
 <Base title={title} description={description} noindex={!indexableStudio(s)} breadcrumbs={[{ name: 'アニメ制作会社一覧', href: '/studio/' }, { name: N }]}>
   <div class="container">
     <section class="section card page-head">
-      <h1>{N}の作品一覧｜おすすめアニメ・新作と配信先</h1>
+      <h1>{N}のアニメ作品一覧</h1>
       <p class="checked">{s.works.length}作品</p>
     </section>
 
@@ -85,11 +87,14 @@ const description = `アニメ制作会社「${N}」が手がけたアニメ${s.
         <h2 class="section-title">放送予定・放送中</h2>
         <div class="studio-cards">
           {[...upcoming, ...onAir].map((x) => (
-            <a class="studio-card" href={href(x)}>
-              <b>{x.w.title}</b>
+            <div class="studio-card with-pvt">
+              <PvThumb pv={pvOfWork(x.w)} work={x.w.title} href={href(x)} fallback="PV準備中" />
+              <div class="pvt-body">
+              <b><a class="card-link" href={href(x)}>{x.w.title}</a></b>
               <span>{startLabel(x.w)}{isUpcoming(x.w) ? "" : "〜"}｜{x.w.type}</span>
               {isUpcoming(x.w) ? <em class="studio-tag is-soon">放送予定</em> : svc(x.w.id) && <em class="studio-tag">{svc(x.w.id)}</em>}
-            </a>
+              </div>
+            </div>
           ))}
         </div>
       </section>

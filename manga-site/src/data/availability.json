@@ -563,6 +563,394 @@
      "url": "https://murcielago-anime.com/onair/index.html"
     }
    ]
+  },
+  "Q126958206": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "配信",
+    "danime": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "prime": "配信",
+    "unext": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "AnimeFesta",
+    "アニメ放題",
+    "FOD",
+    "J:COM STREAM",
+    "TELASA",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "milplus"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「魔法騎士レイアース」公式サイト ON AIR",
+     "url": "https://rayearth-anime.com/onair/"
+    }
+   ],
+   "note": "第2クールの配信先です。"
+  },
+  "Q134168762": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "danime": "見放題",
+    "netflix": "見放題",
+    "unext": "見放題",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "abema": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題"
+   },
+   "others": [
+    "AnimeFesta",
+    "Disney+",
+    "FOD",
+    "アニメタイムズ",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「生徒会にも穴はある!」公式サイト 放送/配信情報",
+     "url": "https://nama-anaru.com/onair/"
+    }
+   ]
+  },
+  "Q137917221": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "配信",
+    "danime": "配信",
+    "unext": "配信",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "アニメタイムズ",
+    "Anime Festa",
+    "FOD",
+    "J:COM STREAM",
+    "TELASA",
+    "バンダイチャンネル",
+    "milplus",
+    "WOWOWオンデマンド"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「凶乱令嬢ニア・リストン」公式サイト",
+     "url": "https://kyoranreijo-pr.com"
+    }
+   ]
+  },
+  "Q137759805": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "見放題",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "danime": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "netflix": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "Disney+",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "WOWOWオンデマンド",
+    "アニメタイムズ",
+    "アニメ放題",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「ホタルの嫁入り」公式サイト 放送・配信情報",
+     "url": "https://hotaru-anime.com/onair/"
+    }
+   ]
+  },
+  "Q130270243": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "unext": "独占配信",
+    "netflix": "独占配信"
+   },
+   "others": [
+    "アニメタイムズ"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「ロメリア戦記」公式サイト 放送・配信情報",
+     "url": "https://romelia-senki.com/onair/"
+    }
+   ]
+  },
+  "Q132449749": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "unext": "見放題",
+    "prime": "都度課金"
+   },
+   "others": [
+    "アニメ放題",
+    "FODプレミアム",
+    "niconico",
+    "バンダイチャンネル",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「とある暗部の少女共棲」公式サイト OnAir",
+     "url": "https://toaru-project.com/item/onair/index.html"
+    }
+   ]
+  },
+  "Q133075860": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "配信",
+    "prime": "配信",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "TVer"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「転生した大聖女は、聖女であることをひた隠す」公式サイト ON AIR",
+     "url": "https://daiseijo-anime.com/onair/index.html"
+    }
+   ]
+  },
+  "Q137351587": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "見放題",
+    "prime": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメタイムズ",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "ふらっと動画"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「PSYREN -サイレン-」公式サイト ON AIR",
+     "url": "https://psyren-anime.com/on-air"
+    }
+   ]
+  },
+  "Q138530504": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "unext": "配信",
+    "abema": "配信",
+    "danime": "配信",
+    "dmmtv": "配信",
+    "prime": "配信",
+    "hulu": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "J:COM STREAM",
+    "TELASA",
+    "milplus",
+    "TVer",
+    "ニコニコチャンネル",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「魔法少女育成計画restart」公式サイト ON AIR",
+     "url": "https://mahoiku.com/anime/restart#onair"
+    }
+   ]
+  },
+  "Q132153995": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "danime": "配信",
+    "abema": "配信",
+    "unext": "配信",
+    "dmmtv": "配信",
+    "lemino": "配信",
+    "hulu": "配信",
+    "prime": "配信"
+   },
+   "others": [
+    "niconico",
+    "アニメ放題",
+    "FOD",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "TVer",
+    "ytv MyDo!"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「目覚めたら最強装備と宇宙船持ちだったので…」公式サイト ONAIR",
+     "url": "https://saikyosoubi.com/onair/"
+    }
+   ]
+  },
+  "Q136484403": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "abema": "配信",
+    "prime": "配信",
+    "danime": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "unext": "配信"
+   },
+   "others": [
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題",
+    "カンテレドーガ",
+    "ニコニコ動画",
+    "バンダイチャンネル",
+    "ふらっと動画"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「超巡！超条先輩」公式サイト ON AIR",
+     "url": "https://chojun-anime.com/onair/"
+    }
+   ]
+  },
+  "Q137883816": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "prime": "配信",
+    "unext": "配信",
+    "abema": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "netflix": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "J:COM",
+    "Disney+",
+    "TVer",
+    "TELASA",
+    "ニコニコ",
+    "Mil+",
+    "WOWOW"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「ドラゴンボール超 ビルス」公式サイト ON AIR",
+     "url": "https://dragonball-super.com/"
+    }
+   ]
+  },
+  "Q137993799": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "danime": "配信",
+    "unext": "配信",
+    "abema": "見放題",
+    "prime": "見放題",
+    "lemino": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "niconico",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "FOD",
+    "アニメフェスタ",
+    "TVer",
+    "MBS動画イズム"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「どうも、好きな人に惚れ薬を依頼された魔女です。」公式サイト ON AIR",
+     "url": "https://horemajo-anime.com/onair/index.html"
+    }
+   ]
+  },
+  "Q137759469": {
+   "checkedAt": "2026-12-19",
+   "services": {
+    "danime": "見放題",
+    "unext": "見放題",
+    "abema": "見放題",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメタイムズ",
+    "ニコニコ生放送",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「信者ゼロの女神サマと始める異世界攻略」公式サイト ON AIR",
+     "url": "https://zero-believers-anime.com/#onair"
+    }
+   ]
   }
  }
 }

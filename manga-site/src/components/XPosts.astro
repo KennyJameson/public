@@ -1,12 +1,14 @@
 ---
 // Xの公式埋め込みで感想ポストを表示する（APIもお金も不要）
 import { xPosts } from '../lib/intros';
-interface Props { id?: string; ids?: string[]; title: string; max?: number }
-const { id, ids = [], title, max = 6 } = Astro.props;
+interface Props { id?: string; ids?: string[]; title: string; max?: number; /** はじめから見せる件数（残りは「もっと見る」でたたむ） */ visible?: number;
+  /** アニメの感想だけ／漫画の感想だけ（未指定＝全部）。media の無いポストはアニメの感想として扱う */ media?: 'anime' | 'manga' }
+const { id, ids = [], title, max = 6, visible, media } = Astro.props;
 // 作品キーとアニメIDが同じ場合があるので、キーもURLも重複を除く
 const keys = [...new Set([id, ...ids].filter(Boolean))];
 const posts = keys
-  .flatMap((k) => (xPosts[k as string] ?? []) as { url: string }[]);
+  .flatMap((k) => (xPosts[k as string] ?? []) as { url: string; media?: 'anime' | 'manga' }[])
+  .filter((p) => !media || (p.media ?? 'anime') === media);
 // 公式の埋め込みコードと同じ形（twitter.com/…/status/ID）にそろえる
 const toEmbed = (u: string) => {
   const m = u.match(/(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/);
@@ -16,12 +18,22 @@ const urls = [...new Set(posts.map((p) => toEmbed(p.url)).filter(Boolean) as str
 ---
 {urls.length > 0 && (
   <section class="section" id="voices">
-    <h2 class="section-title">『{title}』を見た人の感想（X）</h2>
+    <h2 class="section-title">{media === 'manga' ? `漫画『${title}』を読んだ人の感想（X）` : `『${title}』を見た人の感想（X）`}</h2>
     <div class="x-posts">
-      {urls.map((u) => (
+      {urls.slice(0, visible ?? urls.length).map((u) => (
         <blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={u}>Xのポストを読み込み中…</a></blockquote>
       ))}
     </div>
+    {visible !== undefined && urls.length > visible && (
+      <details class="acc x-more">
+        <summary>感想をもっと見る（あと{urls.length - visible}件）</summary>
+        <div class="acc-body x-posts">
+          {urls.slice(visible).map((u) => (
+            <blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={u}>Xのポストを読み込み中…</a></blockquote>
+          ))}
+        </div>
+      </details>
+    )}
     <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
   </section>
 )}

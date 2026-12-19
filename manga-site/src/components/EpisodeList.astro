@@ -1,0 +1,54 @@
+---
+// アニメタブの「各話リスト」。シーズンのタブ（最新のシーズンが左で、最初に開く）＋話数・サブタイトル・放送日。
+// 次に放送される回には色をつける（見る人のブラウザで日付を比べる）。
+import { episodesOf } from '../lib/episodes';
+import { dateLabel } from '../lib/offers';
+import type { Franchise } from '../lib/franchise';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+const entries = episodesOf(f);
+// 新しいシーズンを先に（最初のタブが開く）
+const seasons = entries.flatMap((e) => e.seasons).reverse();
+const last = 0;
+const md = (d: string) => `${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`;
+---
+{seasons.length > 0 && (
+  <section class="section" id="episodes" data-eps>
+    <h2 class="section-title">『{f.title}』各話リスト</h2>
+    {seasons.length > 1 && (
+      <div class="ep-tabs" role="tablist">
+        {seasons.map((s, i) => <button type="button" role="tab" class:list={['ep-tab', { on: i === last }]} aria-selected={i === last ? 'true' : 'false'} data-ep-tab={i}>{s.label}</button>)}
+      </div>
+    )}
+    {seasons.map((s, i) => (
+      <div class="ep-panel" data-ep-panel={i} hidden={i !== last}>
+        {s.broadcastNote && <p class="muted ep-note">放送：{s.broadcastNote}</p>}
+        <ol class="ep-list">
+          {s.episodes.map((e) => (
+            <li class="ep" data-ep-date={e.date}>
+              <span class="ep-no">第{e.no}話</span>
+              <span class="ep-title">{e.title}</span>
+              {e.date && <span class="ep-date">{md(e.date)}</span>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+    <p class="note">{entries.map((e, i) => <>{i > 0 && '・'}<a href={e.source.url} target="_blank" rel="noopener">{e.source.name}</a></>)}で確認（{dateLabel(entries.map((e) => e.checkedAt).sort().pop()!)}）。話数は公式サイトの通し番号です。</p>
+  </section>
+)}
+<script>
+  const box = document.querySelector<HTMLElement>('[data-eps]');
+  if (box) {
+    box.addEventListener('click', (e) => {
+      const t = (e.target as HTMLElement).closest<HTMLElement>('[data-ep-tab]');
+      if (!t) return;
+      box.querySelectorAll<HTMLElement>('[data-ep-tab]').forEach((b) => { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
+      box.querySelectorAll<HTMLElement>('[data-ep-panel]').forEach((p) => { p.hidden = p.dataset.epPanel !== t.dataset.epTab; });
+    });
+    // 次に放送される回（今日以降で一番早い回）に色
+    const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    const next = [...box.querySelectorAll<HTMLElement>('[data-ep-date]')].find((li) => li.dataset.epDate && li.dataset.epDate >= today);
+    if (next) { next.classList.add('is-next'); const d = next.querySelector('.ep-date'); if (d) d.textContent = `次回 ${d.textContent}`; }
+  }
+</script>

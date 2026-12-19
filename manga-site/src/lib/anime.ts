@@ -1,5 +1,6 @@
 import vod from '../data/vod.json';
 import affiliate from '../data/affiliate.json';
+import { amazonSearch } from './amazon';
 
 export type Arc = { season: string; name: string; episodes: string; chapterFrom: number; chapterTo: number };
 export type Vol = { no: number; chapters: { no: number; title: string }[] };
@@ -50,6 +51,19 @@ export const ctaLabel = (k: string, label: string) => {
   if (a.ngWords?.some((w) => label.includes(w))) return `${vodInfo[k].name}の公式サイトへ`;
   return label;
 };
+
+/**
+ * 作品ごとのリンク先。サービスのトップではなく、その作品が出るページへ飛ばしたいときに使う。
+ * 報酬がつくまま作品ページへ飛ばせるサービスだけここに書く（今は Prime Video＝Amazonアソシエイトの検索ページ）。
+ * 書いていないサービスや作品名が無いときは、ふだんの url（アフィリエイトリンク or 公式トップ）
+ */
+const workUrlOf: Record<string, (title: string) => string> = {
+  prime: (t) => amazonSearch(t, 'instant-video'),
+};
+export const vodUrl = (k: string, title?: string | null) =>
+  (title && workUrlOf[k] && !(affServices[k]?.candidates ?? []).some((c) => c.status === '承認済' && c.url && !affServices[k]?.lock)
+    ? workUrlOf[k](title)
+    : vodInfo[k].url);
 
 /** 無料体験があるサービスを先頭にした表示順 */
 export const vodOrder = Object.keys(vodInfo).sort(

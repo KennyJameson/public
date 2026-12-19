@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 const updated = '2026年12月15日';
+const revised = '2026年12月19日';
 const ga = !!import.meta.env.PUBLIC_GA_ID;
 ---
 <Base title="プライバシーポリシー・免責事項" description="当サイトにおける個人情報の取り扱い、Cookieの利用、広告、免責事項、著作権について定めています。" breadcrumbs={[{ name: 'プライバシーポリシー・免責事項' }]} ogType="website">
@@ -12,7 +13,8 @@ const ga = !!import.meta.env.PUBLIC_GA_ID;
 
     <section class="section card stack">
       <h2>1. 取得する情報</h2>
-      <p>当サイトでは、会員登録やお問い合わせフォームなど、氏名・メールアドレス等の個人情報を直接入力いただく機能は現在設けていません。</p>
+      <p>当サイトの<a href="/contact/">お問い合わせフォーム</a>では、お名前、メールアドレス、お問い合わせ内容などをご入力いただきます。これらの情報は、お問い合わせへの回答、掲載内容の確認・修正、必要なご連絡のためにのみ利用し、法令に基づく場合を除き、ご本人の同意なく第三者に提供しません。</p>
+      <p>お問い合わせフォームでは、迷惑な自動送信を防ぐため、Cloudflare, Inc.の「Cloudflare Turnstile」を利用しています。その際、ご利用の端末やブラウザの情報がCloudflareに送信されます。取り扱いは<a href="https://www.cloudflare.com/ja-jp/privacypolicy/" target="_blank" rel="noopener">Cloudflareのプライバシーポリシー</a>に従います。</p>
       <p>当サイトの閲覧時には、ご利用のブラウザから、IPアドレス、ブラウザの種類、閲覧したページ、参照元、閲覧日時などの情報が、当サイトのホスティング事業者や、後述する外部サービスに自動的に送信される場合があります。</p>
     </section>
 
@@ -53,7 +55,7 @@ const ga = !!import.meta.env.PUBLIC_GA_ID;
     <section class="section card stack">
       <h2>6. 本ポリシーの変更</h2>
       <p>当社は、必要に応じて本ポリシーを変更することがあります。変更後の内容は、当ページに掲載した時点から効力を生じるものとします。</p>
-      <p class="muted">制定日：{updated}<br />BBQ株式会社</p>
+      <p class="muted">制定日：{updated}<br />改定日：{revised}<br />BBQ株式会社</p>
     </section>
   </div>
 </Base>

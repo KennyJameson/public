@@ -24,3 +24,25 @@ export const pvOf = (w: CatalogWork): Pv[] | null => {
 export const thumbWebp = (id: string) => `https://i.ytimg.com/vi_webp/${id}/hqdefault.webp`;
 export const thumbJpg = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 export const embedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}`;
+
+// ── サイト全体のサムネイル用（2026-12-19） ──
+import { animeOf, bestVodOf, type Franchise } from './franchise';
+import { vodInfo, vodOrder, vodUrl } from './anime';
+/** 16:9 のサムネイル（一覧用・黒帯なし） */
+export const thumbMqWebp = (id: string) => `https://i.ytimg.com/vi_webp/${id}/mqdefault.webp`;
+export const thumbMqJpg = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+const newest = (list: Pv[]) => [...list].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null;
+/** その作品（アニメ1作品）のいちばん新しいPV */
+export const pvOfWork = (w: CatalogWork): Pv | null => newest(pvOf(w) ?? []);
+/** 作品まとめ（シリーズ全体）でいちばん新しいPV */
+export const pvOfFranchise = (f: Franchise): Pv | null => newest(animeOf(f).flatMap((w) => pvOf(w) ?? []));
+/** PVを見たあとのボタン：全シリーズ見放題で無料体験があるサービス */
+export const ctaOfFranchise = (f: Franchise): { name: string; url: string } | null => {
+  const k = bestVodOf(f, vodOrder)[0];
+  return k ? { name: vodInfo[k].name, url: vodUrl(k, f.title) } : null;
+};
+/** シリーズ全体のPV（作品名つき・新しい順）。PvBlock に渡す */
+export const pvListOfFranchise = (f: Franchise) =>
+  animeOf(f)
+    .flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title })))
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
