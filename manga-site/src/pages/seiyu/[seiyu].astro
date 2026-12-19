@@ -20,7 +20,7 @@ const rows = s.works.map((x) => {
 const top = rows.slice(0, SHOW);
 const more = rows.slice(SHOW);
 const co = coStarsOf(s);
-const title = `${N}の出演アニメ一覧｜役名・新作【声優】`;
+const title = `${N}の出演アニメ・キャラ一覧【${s.works.length}作品】`;
 const description = `声優・${N}${s.kana ? `（${s.kana}）` : ''}さんが出演したアニメ${s.works.length}作品を新しい順にまとめました。${s.works[0] ? `最新は『${s.works[0].f.title}』。` : ''}役名と配信先も確認できます。`;
 ---
 <Base title={title} description={description} noindex={!indexableSeiyu(s)} breadcrumbs={[{ name: '声優一覧', href: '/seiyu/' }, { name: N }]}>
