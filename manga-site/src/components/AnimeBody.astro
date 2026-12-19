@@ -205,7 +205,9 @@ import { hm } from '../lib/extras';
               return (
                 <div class="card stack">
                   <h3>{w.title}</h3>
-                  {av ? (
+                  {av?.none ? (
+                    <p class="muted">{dateLabel(av.checkedAt)}時点で、主な配信サービス（U-NEXT・DMM TV・dアニメストア・Prime Video など）では配信を確認できませんでした。{av.note}</p>
+                  ) : av ? (
                     <>
                       <VodRows groups={[{ label: w.title, status: av.services }]} showUnknown={false} title={w.title} />
                       <p class="muted">{dateLabel(av.checkedAt)}に公式ページで確認。{av.note}</p>

@@ -2,6 +2,7 @@
 // src/data/catalog/manga.json に保存する。
 // 必要な環境変数: RAKUTEN_APP_ID, RAKUTEN_ACCESS_KEY（任意: RAKUTEN_AFFILIATE_ID）
 import { readFile } from 'node:fs/promises';
+import { loadAvailability } from './lib/availability.mjs';
 import { loadState, saveState } from './persist.mjs';
 
 const { RAKUTEN_APP_ID, RAKUTEN_ACCESS_KEY, RAKUTEN_AFFILIATE_ID } = process.env;
@@ -18,7 +19,7 @@ const deadline = Date.now() + TIME_LIMIT_MIN * 60_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const anime = JSON.parse(await readFile('src/data/catalog/anime.json', 'utf8'));
-const avail = JSON.parse(await readFile('src/data/availability.json', 'utf8')).works;
+const avail = await loadAvailability();
 const prev = await loadState('manga.json', { items: {} });
 
 // 原作タイトルの一覧（重複なし）。配信確認済みの作品 → 新しい作品 の順に調べる
