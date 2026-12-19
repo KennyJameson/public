@@ -522,3 +522,14 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .sequel-manga .strong { font-weight: 700; }
 .sequel-manga .btn { width: 100%; margin-top: 12px; }
 .sequel-note { margin-top: 8px; font-size: 12px; line-height: 1.7; color: var(--sub); }
+
+/* 制作会社ページ（/studio/<名前>/） */
+.studio-cards { display: grid; gap: 8px; }
+.studio-card { display: block; padding: 12px var(--pad); background: var(--gray); border-radius: var(--radius-row); text-decoration: none; }
+.studio-card b { display: block; font-size: 16px; line-height: 1.5; }
+.studio-card span { display: block; font-size: 12px; color: var(--sub); }
+.studio-tag { display: inline-block; margin-top: 6px; padding: 2px 8px; font-style: normal; font-size: 12px; font-weight: 700; background: var(--teal-soft); color: var(--teal-text); }
+.studio-tag.is-soon { background: var(--free-soft); color: var(--accent-text); }
+.studio-grid { display: grid; grid-template-columns: 1fr 72px 72px; font-size: 14px; }
+.studio-grid > div { padding: 8px; border-bottom: 1px solid var(--line); }
+.studio-grid .gh { background: var(--panel-head); font-size: 12px; font-weight: 700; }
