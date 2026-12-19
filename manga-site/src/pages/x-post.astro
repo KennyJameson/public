@@ -224,7 +224,10 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
     // ---- 画像（1200×675）。背景はCodexの画像生成、文字はここで載せる ----
     var renders = [];
     var FONT = '"Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif';
-    var C = { ink: '#303841', accent: '#ff5722', cream: '#efe8dd', teal: '#76abae', time: '#ff8a65' };
+    // 色はサイトのCSS変数から取る（ロゴ・キーカラーを変えたら画像も自動で変わる）
+    var css = getComputedStyle(document.documentElement);
+    var cv_ = function (k, d) { return (css.getPropertyValue(k) || '').trim() || d; };
+    var C = { ink: cv_('--ink', '#303841'), accent: cv_('--accent', '#ff5722'), cream: cv_('--cream', '#efe8dd'), teal: cv_('--teal', '#76abae'), time: '#ff8a65' };
     var imgs = {};
     var load = function (src) {
       if (!imgs[src]) imgs[src] = new Promise(function (ok, ng) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = ng; im.src = src; });
@@ -286,7 +289,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         ctx.fillStyle = '#fff';
         fitText(ctx, r.title, x, cy, 1136 - rightW - x, fs, 20, '700');
       });
-      foot(ctx, logo, 'どの配信で見れる？  anime-net.com');
+      foot(ctx, logo, 'どの配信で見れる？ 配信先はサイトで');
     };
     var drawCountdown = function (ctx, spec, bg, logo) {
       ctx.drawImage(bg, 0, 0, 1200, 675);
@@ -317,7 +320,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         ctx.fillStyle = '#fff'; fitText(ctx, r.title, 652, y + 66, 476, 26, 20, '700');
         if (r.right) { ctx.fillStyle = C.cream; ctx.font = '500 18px ' + FONT; ctx.fillText(r.right, 652, y + 89); }
       });
-      foot(ctx, logo, spec.season + 'アニメの配信先まとめ  anime-net.com');
+      foot(ctx, logo, spec.season + 'アニメの配信先まとめはサイトで');
     };
     var drawImg = function (cv, spec) {
       var bg = spec.kind === 'countdown' ? '/images/x/countdown-bg-1.webp' : bgNight();
