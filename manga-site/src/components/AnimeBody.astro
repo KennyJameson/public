@@ -9,6 +9,7 @@ import AnimeWhere from './AnimeWhere.astro';
 import VodRows from './VodRows.astro';
 import AnimeMap from './AnimeMap.astro';
 import StudioWorks from './StudioWorks.astro';
+import VodBuyBox from './VodBuyBox.astro';
 import Timeline from './Timeline.astro';
 import Popularity from './Popularity.astro';
 import OfficialInfo from './OfficialInfo.astro';
@@ -243,6 +244,8 @@ import { hm } from '../lib/extras';
     <RelatedGoods slug={f.slug} title={T} />
 
     <StudioWorks f={f} />
+
+    <VodBuyBox title={T} all={svcAll} some={svcSome} multi={groups.length > 1} />
 
     <Awards f={f} />
 

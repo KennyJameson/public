@@ -1,0 +1,38 @@
+---
+// アニメページ「制作会社」欄のすぐ下に置く「『〇〇』を見るなら」箱。
+// 公式ページで見放題を確認できたサービスだけを並べる（アフィリエイト承認済み→無料体験ありの順、最大3つ）。
+// 見放題の確認が1つも無い作品では出さない。ボタンは vodInfo の url（承認済みアフィリエイトがあればそのリンク）
+import { vodInfo, ctaLabel } from '../lib/anime';
+interface Props { title: string; all: string[]; some: string[]; multi: boolean }
+const { title, all, some, multi } = Astro.props;
+const rows = [...all.map((k) => ({ k, full: true })), ...some.map((k) => ({ k, full: false }))]
+  .sort((a, b) => Number(!!vodInfo[b.k].affiliate) - Number(!!vodInfo[a.k].affiliate)
+    || Number(b.full) - Number(a.full)
+    || Number(!!vodInfo[b.k].trial) - Number(!!vodInfo[a.k].trial))
+  .slice(0, 3);
+// 見放題の確認が無い作品：アフィリエイト承認済みのサービスを「公式で探す」形で出す（配信していると言い切らない）
+const unknown = rows.length === 0;
+const list = unknown
+  ? Object.keys(vodInfo).filter((k) => vodInfo[k].affiliate).slice(0, 3).map((k) => ({ k, full: false }))
+  : rows;
+---
+{list.length > 0 && (
+  <section class="section" id="buy-anime">
+    <div class="buy-box">
+      <h2>『{title}』を見るなら</h2>
+      <p class="buy-lead">{unknown ? 'この作品の配信状況は確認中です。各サービスの公式ページで作品名を検索してください。' : '公式ページで見放題を確認できたサービスです。'}</p>
+      {list.map(({ k, full }, i) => {
+        const v = vodInfo[k];
+        return (
+          <div class="buy-row">
+            <span class="buy-kind">{unknown ? '配信は公式で確認' : full ? (multi ? '全シリーズ見放題' : '見放題') : '一部のシリーズが見放題'}</span>
+            <h3>{v.name}</h3>
+            <p>{[v.trial, v.price].filter(Boolean).join('／') || '料金は公式でご確認ください'}</p>
+            <a class:list={['btn', i > 0 && 'btn-outline']} href={v.url} target="_blank" rel="sponsored nofollow noopener">{ctaLabel(k, unknown ? `${v.name}で探す` : `${v.name}で見る`)}</a>
+          </div>
+        );
+      })}
+      <p class="buy-note">広告リンクを含みます。配信状況・料金・無料体験の条件は変わることがあるので、リンク先でご確認ください。</p>
+    </div>
+  </section>
+)}
