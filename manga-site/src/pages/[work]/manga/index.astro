@@ -9,6 +9,8 @@ import OfferTable from '../../../components/OfferTable.astro';
 import BuyRoute from '../../../components/BuyRoute.astro';
 import MangaValue from '../../../components/MangaValue.astro';
 import Awards from '../../../components/Awards.astro';
+import AuthorWorks from '../../../components/AuthorWorks.astro';
+import { authorWorksOf } from '../../../lib/extras';
 import { activeFree, dateLabel } from '../../../lib/offers';
 import AmazonLinks from '../../../components/AmazonLinks.astro';
 import { amazonPaper, amazonKindle, amazonSearch } from '../../../lib/amazon';
@@ -38,6 +40,7 @@ const toc = [
   rich && { id: 'free', label: `${T}を無料・お得に読めるサービス` },
   rich && { id: 'about', label: 'どんな作品？' },
   rich && { id: 'volumes', label: `巻の一覧（全${work.totalVolumes}巻）` },
+  authorWorksOf(f).length > 0 && { id: 'author', label: '作者の作品を年代順に' },
   { id: 'anime', label: 'アニメもチェック' },
 ].filter(Boolean) as { id: string; label: string }[];
 ---
@@ -154,6 +157,7 @@ const toc = [
     <BuyRoute f={f} />
     <MangaValue f={f} />
     <Awards f={f} />
+    <AuthorWorks f={f} />
 
     <section class="section" id="anime">
       <h2 class="section-title">アニメもチェック</h2>
