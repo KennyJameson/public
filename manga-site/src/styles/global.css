@@ -894,3 +894,15 @@ html.pvm-open { overflow: hidden; }
 .ep-date { font-size: 12px; color: var(--sub); text-align: right; white-space: nowrap; }
 .ep.is-next { background: var(--cream); }
 .ep.is-next .ep-date { color: var(--ink); font-weight: 700; }
+
+/* トップに戻るボタン（サイト内の移動なので黒） */
+.to-top {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 40;
+  width: 48px; height: 48px; padding: 0; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--ink); color: #fff; border: 1px solid rgba(255, 255, 255, .6);
+  font-size: 10px; font-weight: 700; line-height: 1; cursor: pointer;
+}
+.to-top[hidden] { display: none; }
+.to-top svg { display: block; }
+.menu-open .to-top { display: none; }
