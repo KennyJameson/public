@@ -1,0 +1,69 @@
+---
+// 関連グッズ（Amazon商品の横スクロール）
+// Amazonの規約上、商品画像は Creators API（紹介売上がある人だけ使える）で取ったものしか出せない。
+// そのため amazon-goods.json の enabled が true で、その作品の商品が1つ以上あるときだけ表示する。
+import goods from '../data/amazon-goods.json';
+import { AMAZON_TAG } from '../lib/amazon';
+
+type Good = { asin: string; title: string; image: string; url?: string };
+interface Props { slug: string; title: string }
+const { slug, title } = Astro.props;
+const data = goods as { enabled: boolean; items: Record<string, Good[]> };
+const list = data.enabled ? (data.items[slug] ?? []).filter((g) => g.asin && g.image && g.title) : [];
+const hrefOf = (g: Good) => g.url || `https://www.amazon.co.jp/dp/${g.asin}?tag=${AMAZON_TAG}`;
+---
+{list.length > 0 && (
+  <section class="section" id="goods">
+    <h2 class="section-title">{title}の関連グッズ</h2>
+    <div class="goods-scroll" role="list">
+      {list.map((g) => (
+        <a class="goods-item" role="listitem" href={hrefOf(g)} target="_blank" rel="sponsored nofollow noopener">
+          <span class="goods-img"><img src={g.image} alt={g.title} loading="lazy" decoding="async" /></span>
+          <span class="goods-name">{g.title}</span>
+        </a>
+      ))}
+    </div>
+    <p class="goods-note">Amazonの商品ページが開きます。</p>
+  </section>
+)}
+
+<style>
+  .goods-scroll {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .goods-item {
+    flex: 0 0 132px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .goods-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 132px;
+    height: 132px;
+    background: #fff;
+    border: 1px solid var(--line, #e5e5e5);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .goods-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+  .goods-name {
+    font-size: 12px;
+    line-height: 1.4;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .goods-note { font-size: 11px; color: var(--muted, #888); margin-top: 4px; }
+</style>

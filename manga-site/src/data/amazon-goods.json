@@ -1,0 +1,5 @@
+{
+  "_note": "関連グッズ（Amazon）。Amazonの紹介売上が出て Creators API が使えるようになるまで enabled は false のまま（画像・商品名はAPIで取得したものだけを使う。手で画像を保存しない）。items は作品まとめの slug ごとの商品リスト。",
+  "enabled": false,
+  "items": {}
+}

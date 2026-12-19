@@ -25,7 +25,8 @@ import { pvOf, thumbWebp, thumbJpg } from '../lib/pv';
 import { availability } from '../lib/catalog';
 import { dateLabel } from '../lib/offers';
 import AmazonLinks from './AmazonLinks.astro';
-import { amazonPaper, amazonKindle, amazonSearch, type AmazonButton } from '../lib/amazon';
+import RelatedGoods from './RelatedGoods.astro';
+import { amazonPaper, amazonKindle, type AmazonButton } from '../lib/amazon';
 import { vodInfo, vodOrder } from '../lib/anime';
 import {
   animeFranchises, animeOf, vodGroupsOf, bestVodOf, kanaOf, richData, richOf, hasMangaPage, hasTrial, indexableAnime, startLabel, introOf, latestVolumeNo, type Franchise,
@@ -57,14 +58,13 @@ const pvs = works.map((w) => ({ w, v: pvOf(w) }));
 const pvList = pvs.flatMap(({ w, v }) => (v ?? []).map((x) => ({ ...x, work: w.title }))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 const hasPv = pvList.length > 0;
 
-// 原作・Blu-ray（Amazon）。原作漫画があるときは原作を一番目立たせる
+// 原作漫画（Amazon）。Blu-ray・DVDのボタンは 12/19 に廃止（関連グッズ欄に置き換え）
 const amazonItems: AmazonButton[] = withManga
   ? [
       { label: '原作漫画を1巻から（Amazon）', href: amazonPaper(T, 1), primary: true, wide: true },
-      { label: 'Blu-ray・DVD', href: amazonSearch(`${T} Blu-ray`, 'dvd') },
       { label: 'Kindle版の原作', href: amazonKindle(T, 1) },
     ]
-  : [{ label: 'Blu-ray・DVDを探す（Amazon）', href: amazonSearch(`${T} Blu-ray`, 'dvd'), wide: true }];
+  : [];
 
 // どんな作品？（紹介文・作品データ）。作品の入口ページから移した中身
 const intro = introOf(f);
@@ -230,13 +230,17 @@ import { hm } from '../lib/extras';
       </div>
     )}
 
-    <section class="section" id="amazon">
-      <h2 class="section-title">{withManga ? '原作・Blu-ray もチェック' : 'Blu-ray・DVD もチェック'}</h2>
-      <div class="card stack">
-        <p class="muted">{withManga ? 'アニメの続きは原作漫画で読めます。手元に残したい人はBlu-ray・DVDも。' : '手元に残したい人はBlu-ray・DVDもチェック。'}</p>
-        <AmazonLinks label={false} items={amazonItems} note="Amazonの検索結果ページが開きます。" />
-      </div>
-    </section>
+    {amazonItems.length > 0 && (
+      <section class="section" id="amazon">
+        <h2 class="section-title">原作漫画もチェック</h2>
+        <div class="card stack">
+          <p class="muted">アニメの続きは原作漫画で読めます。</p>
+          <AmazonLinks label={false} items={amazonItems} note="Amazonの検索結果ページが開きます。" />
+        </div>
+      </section>
+    )}
+
+    <RelatedGoods slug={f.slug} title={T} />
 
     <StudioWorks f={f} />
 
