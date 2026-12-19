@@ -530,9 +530,11 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 /* 同じ制作会社の作品（作品ページ）・制作会社ページの強化 */
 .studio-more + .studio-more { margin-top: var(--gap); }
 .studio-scroll { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; padding-bottom: 4px; scroll-snap-type: x mandatory; }
-.studio-mini { flex: 0 0 148px; scroll-snap-align: start; display: block; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--card); text-decoration: none; color: var(--ink); }
-.studio-mini b { display: block; font-size: 14px; line-height: 1.4; }
-.studio-mini span { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
+.studio-mini { flex: 0 0 168px; scroll-snap-align: start; display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--card); overflow: hidden; }
+.studio-mini > .pvt { border-radius: 0; }
+.studio-mini-body { display: block; flex: 1; padding: 10px 12px 12px; text-decoration: none; color: var(--ink); }
+.studio-mini-body b { display: block; font-size: 14px; line-height: 1.4; }
+.studio-mini-body span { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
 .btn.studio-all { display: flex; width: 100%; height: auto; min-height: 48px; padding: 8px 16px; white-space: normal; text-align: center; line-height: 1.4; }
 .studio-about { background: var(--warm); border-radius: var(--radius-row); padding: var(--pad); line-height: 1.8; }
 .studio-top { list-style: none; padding: 0; margin: 0; counter-reset: st; }

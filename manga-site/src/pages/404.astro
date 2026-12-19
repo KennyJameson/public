@@ -2,6 +2,8 @@
 // 404：迷い込んだ人を作品ページへ戻す（上の検索窓・注目のアニメ・探し方）。どのURLで404になったかは GA4 の page_not_found に送る
 import Base from '../layouts/Base.astro';
 import { featuredFranchises } from '../lib/featured';
+import PvThumb from '../components/PvThumb.astro';
+import { pvOfFranchise, ctaOfFranchise } from '../lib/pv';
 
 const picks = featuredFranchises.slice(0, 8);
 ---
@@ -17,10 +19,11 @@ const picks = featuredFranchises.slice(0, 8);
         <h2>いま注目のアニメ</h2>
         <div class="rank-scroll nf-picks">
           {picks.map((f, i) => (
-            <a class="rank-card" href={`/${f.slug}/anime/`}>
+            <div class="rank-card">
+              <PvThumb pv={pvOfFranchise(f)} work={f.title} href={`/${f.slug}/anime/`} cta={ctaOfFranchise(f)} fallback="PV準備中" class="rank-pvt" />
               <span class="rank-no">{i + 1}</span>
-              <div><h3>{f.title}</h3></div>
-            </a>
+              <div><h3><a class="card-link" href={`/${f.slug}/anime/`}>{f.title}</a></h3></div>
+            </div>
           ))}
         </div>
       </section>
