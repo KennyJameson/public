@@ -4,7 +4,8 @@ import legacyIntros from '../data/intros.json';
 import legacyX from '../data/x-posts.json';
 
 export type Intro = { text: string; sources: { name: string; url: string }[]; updatedAt: string };
-export type XPost = { url: string };
+// media: 'anime' はアニメの感想、'manga' は漫画の感想。無いものはアニメ扱い（XPosts.astro の media で絞り込む）
+export type XPost = { url: string; media?: 'anime' | 'manga' };
 type IntroFile = Intro & { title?: string; xPosts?: XPost[] };
 
 const files = import.meta.glob<{ default: IntroFile }>('../data/intros/*.json', { eager: true });

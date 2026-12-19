@@ -5,7 +5,10 @@ import { readFile, readdir } from 'node:fs/promises';
 
 const dir = 'src/data/intros';
 const legacy = JSON.parse(await readFile('src/data/intros.json', 'utf8')).works ?? {};
-const MAX_X = 6; // 1作品に載せるXの感想の上限（表示 XPosts.astro の max と同じ）
+const MAX_X = 6; // Xの感想の上限。アニメ・漫画それぞれ6件まで（media 無しはアニメ扱い）
+const mediaOf = (x) => (x?.media === 'manga' ? 'manga' : 'anime');
+const badMedia = (x) => x?.media !== undefined && !['anime', 'manga'].includes(x.media);
+const overLimit = (xs) => ['anime', 'manga'].filter((m) => xs.filter((x) => mediaOf(x) === m).length > MAX_X);
 const errors = [];
 let n = 0;
 for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort()) {
@@ -22,7 +25,10 @@ for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort(
   for (const s of d.sources ?? []) if (!s?.name || !/^https:\/\/[^\s]+$/.test(s?.url ?? '')) err(`sources の形がおかしい: ${JSON.stringify(s)}`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.updatedAt ?? '')) err('updatedAt は YYYY-MM-DD');
   const xs = d.xPosts ?? [];
-  if (!Array.isArray(xs) || xs.length > MAX_X) err(`xPosts は0〜${MAX_X}件の配列`);
+  if (!Array.isArray(xs)) err('xPosts は配列');
+  else for (const m of overLimit(xs)) err(`xPosts の${m === 'manga' ? '漫画' : 'アニメ'}の感想は${MAX_X}件まで`);
+  for (const x of Array.isArray(xs) ? xs : []) if (badMedia(x)) err(`media は "anime" か "manga": ${x.media}`);
+  for (const x of Array.isArray(xs) ? xs : []) for (const k of Object.keys(x ?? {})) if (!['url', 'media'].includes(k)) err(`xPosts の知らない項目: ${k}`);
   for (const x of xs) if (!/^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/.test(x?.url ?? '')) err(`xPosts のURLの形がおかしい: ${x?.url}`);
   if (new Set(xs.map((x) => x.url)).size !== xs.length) err('xPosts に同じURLが2回ある');
   for (const k of Object.keys(d)) if (!['title', 'text', 'sources', 'xPosts', 'updatedAt'].includes(k)) err(`知らない項目: ${k}`);
@@ -49,9 +55,12 @@ for (const name of (await readdir(xdir).catch(() => [])).filter((f) => f.endsWit
   let base = [];
   try { base = JSON.parse(await readFile(`${dir}/${name}`, 'utf8')).xPosts ?? []; } catch {}
   const id = (u) => String(u).match(/status\/(\d+)/)?.[1] ?? u;
-  const all = [...(legacyX[key] ?? []), ...base, ...xs].map((x) => id(x.url));
+  for (const x of xs) if (badMedia(x)) err(`media は "anime" か "manga": ${x.media}`);
+  for (const x of xs) for (const k of Object.keys(x ?? {})) if (!['url', 'media'].includes(k)) err(`xPosts の知らない項目: ${k}`);
+  const merged = [...(legacyX[key] ?? []), ...base, ...xs];
+  const all = merged.map((x) => id(x.url));
   if (new Set(all).size !== all.length) err('すでにあるポストと同じものが入っている');
-  if (all.length > MAX_X) err(`既存と合わせて${all.length}件（上限${MAX_X}件）`);
+  for (const m of overLimit(merged)) err(`既存と合わせて${m === 'manga' ? '漫画' : 'アニメ'}の感想が${MAX_X}件を超えている`);
 }
 if (errors.length) {
   console.error(`NG ${errors.length}件\n` + errors.join('\n'));
