@@ -3,12 +3,16 @@
 // 電子で1冊ずつ（DMMブックス）／読み放題（いつでも書店）／紙・Kindle（Amazon）の3つの読み方を並べる。
 // リンクは affiliate.json の「承認済みで一番単価が高いもの」を使い、無いサービスは行ごと出さない。
 import affiliate from '../data/affiliate.json';
+import dmmLinks from '../data/dmmbooks-links.json';
 import { pickAffiliate } from '../lib/anime';
 import { amazonPaper, amazonKindle } from '../lib/amazon';
-interface Props { title: string; vol?: number | null; complete?: boolean }
-const { title, vol, complete } = Astro.props;
+interface Props { title: string; slug?: string; vol?: number | null; complete?: boolean }
+const { title, slug, vol, complete } = Astro.props;
 const svc = (affiliate as any).services;
 const dmm = pickAffiliate(svc.dmmbooks);
+// 作品別リンク（A8の商品リンクで作った「DMMブックスで作品名を検索」したページ行き）があればそちらを使う
+const dmmWork = slug ? (dmmLinks as any).links[slug] : null;
+const dmmUrl = dmmWork?.url ?? dmm?.url;
 const itsudemo = pickAffiliate(svc.itsudemo);
 const volText = vol ? (complete ? `全${vol}巻で完結しています。` : `既刊${vol}巻。`) : '';
 ---
@@ -21,7 +25,7 @@ const volText = vol ? (complete ? `全${vol}巻で完結しています。` : `�
         <span class="buy-kind">電子書籍で1冊ずつ買う</span>
         <h3>DMMブックス</h3>
         <p>スマホですぐ読める。気になる巻だけ買える。</p>
-        <a class="btn" href={dmm.url} target="_blank" rel="sponsored nofollow noopener">DMMブックスで探す</a>
+        <a class="btn" href={dmmUrl} target="_blank" rel="sponsored nofollow noopener">{dmmWork ? `DMMブックスで『${title}』を見る` : 'DMMブックスで探す'}</a>
       </div>
     )}
     {itsudemo && (

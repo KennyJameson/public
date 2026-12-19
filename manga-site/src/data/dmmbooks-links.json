@@ -1,0 +1,10 @@
+{
+ "_how": "DMMブックスの作品別リンク（A8の商品リンク作成＞フリー素材生成で1作品ずつ作ったもの）。キー=作品まとめの slug。ここにある作品は「読んでみたくなったら」箱のDMMブックスボタンが作品の検索ページへ飛ぶ。無い作品は affiliate.json の dmmbooks（トップ行き）のまま。リンクはA8が作ったものをそのまま貼る（変更しない）。手順は DMMBOOKS_GUIDE.md",
+ "links": {
+  "jujutsu-kaisen": {
+   "title": "呪術廻戦",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E5%2591%25AA%25E8%25A1%2593%25E5%25BB%25BB%25E6%2588%25A6",
+   "createdAt": "2026-12-20"
+  }
+ }
+}

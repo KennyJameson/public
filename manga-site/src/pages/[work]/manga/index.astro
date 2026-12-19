@@ -50,7 +50,7 @@ const withTabs = animeFranchises.includes(f);
     {withTabs && <WorkTabs f={f} on="manga" />}
 
     <XPosts ids={[f.key]} title={T} max={8} visible={3} media="manga" />
-    <MangaBuyBox title={T} vol={vol} complete={complete} />
+    <MangaBuyBox title={T} slug={f.slug} vol={vol} complete={complete} />
 
     <section class="section" id="latest">
       <h2 class="section-title">{T}の{volLabel}</h2>
