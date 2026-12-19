@@ -89,7 +89,7 @@ const banner = best.map((k) => ({ k, b: vodInfo[k].affiliate?.banner })).find((x
 const svcAll = vodOrder.filter((k) => groups.length > 0 && groups.every((g) => g[k]?.includes('見放題')));
 const svcSome = vodOrder.filter((k) => !svcAll.includes(k) && groups.some((g) => g[k]?.includes('見放題')));
 const wt = watchTimeOf(f);
-const hasData = wt.total > 0 || timelineOf(f).length >= 2 || !!pageviewsOf(f);
+const hasData = (wt.total > 0 && wt.complete) || timelineOf(f).length >= 2 || !!pageviewsOf(f);
 const withTabs = withManga;
 import WorkHead from './WorkHead.astro';
 import WorkTabs from './WorkTabs.astro';
@@ -145,8 +145,7 @@ import { hm } from '../lib/extras';
             );
           })}
         </ol>
-        {wt.total > 0 && <p class="watch-total"><span>全部見ると{wt.complete ? '' : '（わかる分だけ）'}</span><b>約{hm(Math.round(wt.total / 60) * 60)}</b></p>}
-        {wt.total > 0 && <p class="watch-days">1日1時間ずつ見ると約{Math.ceil(wt.total / 60)}日で見終わります</p>}
+        {wt.total > 0 && wt.complete && <p class="watch-total"><span>全部見ると</span><b>約{hm(Math.round(wt.total / 60) * 60)}</b></p>}
       </div>
     </section>
 
