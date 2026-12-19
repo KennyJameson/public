@@ -69,6 +69,10 @@ export const slotFromBroadcast = (b?: string) => {
   return { day: wdNames.indexOf(d[1]), time: m ? `${h}:${String(Number(m[3] ?? 0)).padStart(2, '0')}` : undefined };
 };
 
+/** "2027-01-04" → その日の曜日（0=日）。日付まで分からなければ -1 */
+/** Wikidataの「1月1日」は年だけの意味のことが多いので、wikidata=true のときは使わない */
+const startDay = (d?: string, wikidata = false) => (d && d.length >= 10 && !(wikidata && d.endsWith('-01-01')) ? new Date(`${d}T00:00:00Z`).getUTCDay() : -1);
+
 const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[] } => {
   const av = availability[w.id] ?? (w.officialKey ? availability[w.officialKey] : undefined);
   const svc = av?.services ?? {};
@@ -107,7 +111,8 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     services,
     others,
     slots,
-    day: first?.day ?? fromBc?.day ?? -1,
+    // 曜日：最速などの配信 → 放送の「毎週◯曜」 → 放送開始日の曜日（毎週の枠が未発表でも、初回の曜日で絞り込めるように）
+    day: first?.day ?? fromBc?.day ?? (s?.start ? startDay(s.start) : startDay(w.start ?? undefined, true)),
     time: first?.time ?? fromBc?.time,
     href: f ? `/${f.slug}/` : null,
     views: f ? recentViewsOf(f) : 0,

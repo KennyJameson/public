@@ -103,7 +103,7 @@ const usedSvc = counts.slice(0, 4);
       </div>
       <div class="ss-list">
         {[...dated, ...undated].map((r) => (
-          <article class="ss-card" data-day={String(r.day)} data-svc={r.services.map((s) => s.k).join(' ')} data-kind={r.sequel ? 'seq' : 'new'}>
+          <article class="ss-card" data-day={String(r.day)} data-time={r.time ? r.time.padStart(5, '0') : '99:99'} data-svc={r.services.map((s) => s.k).join(' ')} data-kind={r.sequel ? 'seq' : 'new'}>
             <p class="ss-tags">
               <span class={`ss-tag ${r.sequel ? 'seq' : 'new'}`}>{r.sequel ? '続編' : '新作'}</span>
               {r.exclusive && <span class="ss-tag ex">独占</span>}
@@ -191,8 +191,13 @@ const usedSvc = counts.slice(0, 4);
   (function () {
     var day = '', svc = '', kind = '';
     var cards = document.querySelectorAll('.ss-card');
+    var list = document.querySelector('.ss-list');
+    var original = Array.prototype.slice.call(cards);
     function apply() {
       var n = 0;
+      // 曜日を選んだら放送・配信の時刻順、「すべて」なら元の放送日順に並べ直す
+      var order = day ? original.slice().sort(function (a, b) { return a.getAttribute('data-time').localeCompare(b.getAttribute('data-time')); }) : original;
+      order.forEach(function (c) { list.appendChild(c); });
       cards.forEach(function (c) {
         var ok = (!day || c.getAttribute('data-day') === day) && (!svc || (' ' + c.getAttribute('data-svc') + ' ').indexOf(' ' + svc + ' ') >= 0) && (!kind || c.getAttribute('data-kind') === kind);
         c.hidden = !ok; if (ok) n++;
