@@ -53,11 +53,11 @@ const ikEnding = ik.filter((x) => new Date(x.end).getTime() - Date.now() < 3 * d
 const ikUrl = `${site}/anime/ikkimi/`;
 const ikDays = (iso: string) => Math.max(0, Math.floor((new Date(iso).getTime() - Date.now()) / dayMs));
 const ikRow = (x: (typeof ik)[number]) => ({ left: ikDays(x.end) < 1 ? '今日まで' : `あと${ikDays(x.end)}日`, isNew: !!x.start && Date.now() - new Date(x.start).getTime() < 3 * dayMs, title: x.title, right: (x.episodes ?? '').replace(/[（(].*$/, '').trim() });
-const ikImg = (title: string, rows: (typeof ik)[number][], bg: string) => ({ kind: 'ikkimi', title, date: today, bg, rows: rows.slice(0, 6).map(ikRow), foot: `いま無料で見られる${ik.length}作品のまとめはサイトで` });
+const ikImg = (title: string, rows: (typeof ik)[number][], bg: string) => ({ kind: 'ikkimi', title, date: today, bg, rows: rows.slice(0, 6).map(ikRow), foot: `すべて公式YouTubeで無料公開中｜${ik.length}作品のまとめはサイトで` });
 const ikPosts = [
-  ikNew.length && { label: '新着（朝7:19のおすすめ）', img: ikImg('無料公開スタート', ikNew, 'night'), text: `【無料イッキ見】公式YouTubeで期間限定の無料公開が始まりました🎉\n${ikNew.slice(0, 4).map(ikLine).join('\n')}\n\nいま無料で見られる${ik.length}作品のまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
-  ikEnding.length && { label: '終了間近（夜19:19のおすすめ）', img: ikImg('無料公開もうすぐ終了', ikEnding, 'countdown'), text: `⏰【無料公開もうすぐ終了】\n${ikEnding.slice(0, 4).map(ikLine).join('\n')}\n\n公式YouTubeで全話無料のアニメまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
-  ik.length && { label: '週末まとめ（金曜のおすすめ）', img: ikImg('週末は無料でイッキ見', ik, 'night'), text: `【週末は無料でイッキ見】公式YouTubeで無料公開中のアニメ${ik.length}作品\n${ik.slice(0, 5).map(ikLine).join('\n')}${ik.length > 5 ? '\n…ほか全部はこちら' : ''}\n👉 ${ikUrl}\n#アニメ #無料公開` },
+  ikNew.length && { label: '新着（朝7:19のおすすめ）', img: ikImg('YouTubeで無料公開スタート', ikNew, 'night'), text: `【無料イッキ見】公式YouTubeで期間限定の無料公開が始まりました🎉\n${ikNew.slice(0, 4).map(ikLine).join('\n')}\n\nいま無料で見られる${ik.length}作品のまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
+  ikEnding.length && { label: '終了間近（夜19:19のおすすめ）', img: ikImg('YouTube無料公開 もうすぐ終了', ikEnding, 'countdown'), text: `⏰【無料公開もうすぐ終了】\n${ikEnding.slice(0, 4).map(ikLine).join('\n')}\n\n公式YouTubeで全話無料のアニメまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
+  ik.length && { label: '週末まとめ（金曜のおすすめ）', img: ikImg('週末はYouTubeで無料イッキ見', ik, 'night'), text: `【週末は無料でイッキ見】公式YouTubeで無料公開中のアニメ${ik.length}作品\n${ik.slice(0, 5).map(ikLine).join('\n')}${ik.length > 5 ? '\n…ほか全部はこちら' : ''}\n👉 ${ikUrl}\n#アニメ #無料公開` },
 ].filter(Boolean);
 const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
 ---
@@ -273,7 +273,9 @@ const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url
     };
     var head = function (ctx, title, date) {
       ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; shadow(ctx, true);
-      ctx.fillStyle = '#fff'; ctx.font = '900 60px ' + FONT; ctx.fillText(title, 56, 108);
+      ctx.fillStyle = '#fff'; var fs = 60; ctx.font = '900 60px ' + FONT;
+      while (fs > 40 && ctx.measureText(title).width > 1088 - 190) { fs -= 2; ctx.font = '900 ' + fs + 'px ' + FONT; }
+      ctx.fillText(title, 56, 108);
       var w = ctx.measureText(title).width;
       ctx.fillStyle = C.accent; ctx.font = '900 36px ' + FONT; ctx.fillText(md(date), 56 + w + 24, 106);
       shadow(ctx, false);
