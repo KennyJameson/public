@@ -951,6 +951,195 @@
      "url": "https://zero-believers-anime.com/#onair"
     }
    ]
+  },
+  "Q136523468": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "abema": "配信（最速）",
+    "danime": "配信（最速）",
+    "unext": "見放題",
+    "prime": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "dmmtv": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "niconico",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "FOD",
+    "TVer"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「一式さんは恋を知りたい。」公式サイト ON AIR",
+     "url": "https://isshikisan-anime.com/onair/index.html"
+    }
+   ]
+  },
+  "Q139390978": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "danime": "配信（同時）",
+    "unext": "配信",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "FOD",
+    "バンダイチャンネル",
+    "TELASA",
+    "niconico",
+    "TVer"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ペンと手錠と事実婚」公式サイト ON AIR&STREAMING",
+     "url": "https://pentowappa-anime.com/"
+    }
+   ]
+  },
+  "Q124407941": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "danime": "配信",
+    "unext": "配信",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "prime": "配信"
+   },
+   "others": [
+    "AnimeFesta",
+    "アニメタイムズ",
+    "アニメ放題",
+    "ニコニコチャンネル",
+    "バンダイチャンネル",
+    "FOD"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ゾンビのあふれた世界で俺だけが襲われない」公式サイト ON AIR",
+     "url": "https://zom-ore.com/onair/"
+    }
+   ],
+   "note": "Prime Videoは2027年4月30日から全話一挙配信。"
+  },
+  "Q141576973": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "abema": "見放題",
+    "prime": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "AnimeFesta",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "TVer",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "ふらっと動画"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「メラ×デス 死神と僕の異常な恋」公式サイト ON AIR",
+     "url": "https://anime.monster-strike.com/meradeath/onair/"
+    }
+   ]
+  },
+  "Q136834183": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "abema": "独占見放題（先行）",
+    "danime": "独占見放題（先行）",
+    "prime": "都度課金",
+    "dmmtv": "都度課金",
+    "hulu": "都度課金",
+    "lemino": "都度課金"
+   },
+   "others": [
+    "J:COM STREAM",
+    "みるプラス",
+    "TELASA",
+    "FOD",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「魔術を極めて旅に出た転生エルフ」公式サイト ON AIR",
+     "url": "https://tenseielf.asmik-ace.co.jp/onair/"
+    }
+   ]
+  },
+  "Q140529296": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "abema": "配信（最速）",
+    "danime": "配信",
+    "prime": "配信",
+    "unext": "配信",
+    "dmmtv": "配信",
+    "lemino": "配信",
+    "hulu": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "アニメフェスタ",
+    "アニメタイムズ",
+    "FOD",
+    "ニコニコチャンネル",
+    "バンダイチャンネル",
+    "TVer",
+    "TELASA",
+    "J:COM STREAM"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「傷口と包帯」公式サイト ON AIR",
+     "url": "https://houtaidoumei.com/onair/"
+    }
+   ]
+  },
+  "Q142066756": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "dmmtv": "配信（同時）",
+    "danime": "見放題",
+    "unext": "見放題",
+    "prime": "見放題"
+   },
+   "others": [
+    "AnimeFesta",
+    "アニメ放題",
+    "ふらっと動画",
+    "FOD",
+    "ニコニコチャンネル",
+    "J:COM STREAM",
+    "TELASA",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドウガ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「はぐれアイドル地獄変」公式サイト ON AIR",
+     "url": "https://hagureidol.deregula.com/onair/"
+    }
+   ]
   }
  }
 }
