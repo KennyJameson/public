@@ -2,6 +2,7 @@ import franchiseData from '../data/catalog/franchises.json';
 import mangaWorksData from '../data/catalog/manga-works.json';
 import { intros, type Intro } from './intros';
 import latestVolumesData from '../data/latest-volumes.json';
+import pageviewsData from '../data/catalog/pageviews.json';
 import { catalog, availability, manga, type CatalogWork, type MangaInfo } from './catalog';
 import { vodInfo } from './anime';
 import { officialOf } from './official';
@@ -105,8 +106,17 @@ export const bestVodOf = (f: Franchise, order: string[]) => {
 
 /** 検索エンジンに出すか（確認済みの情報があるページだけ） */
 // 漫画だけの作品は、楽天で最新刊が確認できたら出す。最新刊ページ（公式で確認済み）がある作品も出す
+// 紹介文だけの作品は、日本語版Wikipediaの月間閲覧数が過去2年でいちばん多い月でも3,000回未満なら出さない（需要が小さく中身も薄いため）
+// 閲覧数のデータが無い・6か月分そろっていない作品は判断できないので、今までどおり出す
+const LOW_DEMAND_PEAK = 3000;
+const pvItems = ((pageviewsData as any).items ?? {}) as Record<string, { months: [string, number][] }>;
+export const isLowDemand = (f: Franchise) => {
+  const m = pvItems[f.key]?.months ?? [];
+  return m.length >= 6 && Math.max(...m.map((x) => x[1])) < LOW_DEMAND_PEAK;
+};
 export const indexableParent = (f: Franchise) =>
-  !!latestWorks[f.key] || !!richOf(f) || !!introOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) || (!!f.mangaOnly && !!mangaOf(f));
+  !!latestWorks[f.key] || !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
+  (!!introOf(f) && !isLowDemand(f)) || (!!f.mangaOnly && !!mangaOf(f));
 export const indexableAnime = (f: Franchise) =>
   !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w));
 export const indexableManga = (f: Franchise) => !!richOf(f);

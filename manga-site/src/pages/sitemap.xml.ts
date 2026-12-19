@@ -6,7 +6,7 @@ import { hasLatestPage } from '../lib/latest';
 import { sequelOf } from '../lib/sequels';
 import { studios, indexableStudio } from '../lib/studios';
 import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
-import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
+import { franchises, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
 export const GET: APIRoute = ({ site }) => {
   // lastmod: データに書いた確認日・更新日があるページだけに付ける（無いページは付けない）
@@ -21,7 +21,7 @@ export const GET: APIRoute = ({ site }) => {
   add('/anime/schedule/', siteLastmod);
   add('/anime/ranking/', siteLastmod);
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
-  for (const r of kanaRows) if (mangaFranchises.some((f) => rowOf(f) === r.key)) add(`/manga/list/${r.key}/`);
+  // /manga/list/<行>/ はnoindexの漫画の名前が並ぶだけなので入れない
   for (const f of franchises) {
     if (indexableParent(f)) add(`/${f.slug}/`, parentLastmod(f));
     if (!f.mangaOnly && indexableAnime(f)) add(`/${f.slug}/anime/`, animeLastmod(f));
