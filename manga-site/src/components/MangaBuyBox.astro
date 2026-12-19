@@ -1,0 +1,45 @@
+---
+// 漫画の感想（X）のすぐ下に置く「読んでみたくなったら」箱。
+// 電子で1冊ずつ（DMMブックス）／読み放題（いつでも書店）／紙・Kindle（Amazon）の3つの読み方を並べる。
+// リンクは affiliate.json の「承認済みで一番単価が高いもの」を使い、無いサービスは行ごと出さない。
+import affiliate from '../data/affiliate.json';
+import { pickAffiliate } from '../lib/anime';
+import { amazonPaper, amazonKindle } from '../lib/amazon';
+interface Props { title: string; vol?: number | null; complete?: boolean }
+const { title, vol, complete } = Astro.props;
+const svc = (affiliate as any).services;
+const dmm = pickAffiliate(svc.dmmbooks);
+const itsudemo = pickAffiliate(svc.itsudemo);
+const volText = vol ? (complete ? `全${vol}巻で完結しています。` : `既刊${vol}巻。`) : '';
+---
+<section class="section" id="buy-manga">
+  <div class="buy-box">
+    <h2>読んでみたくなったら</h2>
+    <p class="buy-lead">漫画『{title}』は{volText}読み方に合わせて選べます。</p>
+    {dmm && (
+      <div class="buy-row">
+        <span class="buy-kind">電子書籍で1冊ずつ買う</span>
+        <h3>DMMブックス</h3>
+        <p>スマホですぐ読める。気になる巻だけ買える。</p>
+        <a class="btn" href={dmm.url} target="_blank" rel="sponsored nofollow noopener">DMMブックスで探す</a>
+      </div>
+    )}
+    {itsudemo && (
+      <div class="buy-row">
+        <span class="buy-kind">読み放題で読む</span>
+        <h3>いつでも書店</h3>
+        <p>月額の電子書籍読み放題。はじめての人は無料体験あり。この作品が対象かは公式で確認してください。</p>
+        <a class="btn btn-outline" href={itsudemo.url} target="_blank" rel="sponsored nofollow noopener">いつでも書店を見てみる</a>
+      </div>
+    )}
+    <div class="buy-row">
+      <span class="buy-kind">紙・Kindleで1巻から</span>
+      <h3>Amazon</h3>
+      <div class="buy-two">
+        <a class="btn btn-outline" href={amazonPaper(title, 1)} target="_blank" rel="sponsored nofollow noopener">1巻（紙）</a>
+        <a class="btn btn-outline" href={amazonKindle(title, 1)} target="_blank" rel="sponsored nofollow noopener">Kindle版1巻</a>
+      </div>
+    </div>
+    <p class="buy-note">広告リンクを含みます。価格・特典・配信状況はリンク先でご確認ください。</p>
+  </div>
+</section>
