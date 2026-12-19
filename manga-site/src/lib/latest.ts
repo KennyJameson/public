@@ -4,7 +4,7 @@ import latestData from '../data/latest-volumes.json';
 import mangaData from '../data/catalog/manga.json';
 import type { Franchise } from './franchise';
 
-export type Vol = { vol: number; date: string | null; price?: number; edition?: string; url?: string; auto?: boolean };
+export type Vol = { vol: number; date: string | null; price?: number; edition?: string; url?: string; isbn?: string; auto?: boolean };
 export type Series = {
   id: string;
   name: string;
