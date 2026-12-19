@@ -600,24 +600,80 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .amz-title { font-size: 20px; font-weight: 700; line-height: 1.45; }
 
 /* トップのヒーロー：人気順の公式PV（プレーヤーの上には何も重ねない） */
-.hero-pv { position: relative; z-index: 1; margin: -32px 0 24px; background: var(--ink); }
-.hero-pv-stage { max-width: var(--w); margin: 0 auto; background: #000; }
+/* トップのヒーロー：画面いっぱいの公式PV（2026-12-19 見本 design/hero-video/mock-v1 承認）
+   参考: Apple TV（幅いっぱいの映像）・Prime Video（左に大きな文字／右に映像）・呪術廻戦公式（背景に巨大な文字）
+   【規約】YouTubeプレーヤーの上には何も重ねない。巨大な順位は z-index を動画より下にして「後ろ」にもぐらせる */
+.hero-pv { position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; min-height: calc(100svh - 80px); margin: -32px 0 32px; background: #14181c; }
+.hero-pv-bg { position: absolute; left: -8px; top: 8px; font-size: 96px; font-weight: 900; line-height: 1; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .07); white-space: nowrap; pointer-events: none; }
+.hero-pv-in { position: relative; }
+.hero-pv-head { position: relative; z-index: 1; padding: 16px var(--pad) 0; }
+.hero-pv-label { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--hero-sub); }
+.hero-pv-label::before { content: ""; flex-shrink: 0; width: 24px; height: 2px; background: var(--accent); }
+.hero-pv-rank { display: flex; align-items: flex-end; gap: 8px; height: 136px; margin: 4px 0 -40px; pointer-events: none; }
+.hero-pv-rank b { font-size: 152px; font-weight: 900; line-height: .8; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 2px var(--accent); font-variant-numeric: tabular-nums; }
+.hero-pv-rank span { padding-bottom: 48px; font-size: 20px; font-weight: 900; color: var(--accent); }
+.hero-pv-stage { position: relative; z-index: 2; background: #000; }
 .hero-pv-player { position: relative; aspect-ratio: 16 / 9; min-height: 200px; background: #000; }
 .hero-pv-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .hero-pv-thumb { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
 .hero-pv-thumb picture { position: absolute; inset: 0; }
 .hero-pv-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.hero-pv-bar { display: flex; gap: 4px; max-width: var(--w); margin: 0 auto; padding: 8px var(--pad) 0; }
-.hero-pv-bar i { flex: 1; height: 3px; background: rgba(255, 255, 255, .3); }
-.hero-pv-bar i.on { background: var(--accent); }
-.hero-pv-info { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; max-width: var(--w); margin: 0 auto; padding: 12px var(--pad) 16px; }
-.hero-pv-no { padding: 6px 8px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; line-height: 1; }
-.hero-pv-t { min-width: 0; font-size: 16px; font-weight: 700; line-height: 1.4; color: #fff; }
-.hero-pv-t small { display: block; overflow: hidden; font-size: 12px; font-weight: 400; color: var(--hero-sub); white-space: nowrap; text-overflow: ellipsis; }
-.hero-pv-go { padding: 8px; border: 1px solid #fff; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; }
-@media (min-width: 768px) { .hero-pv { margin-top: -64px; } }
-/* PCでは動画を画面の高さいっぱいまで大きく（作品名の帯まで1画面に収める）。960px固定だと大きな画面で小さく見えた */
-@media (min-width: 768px) { .hero-pv-stage, .hero-pv-bar, .hero-pv-info { max-width: min(100%, max(var(--w), calc((100svh - 160px) * 16 / 9))); } }
+.hero-pv-thumb .pv-label { left: 0; top: 0; }
+.hero-pv-thumb .pv-play { width: 64px; height: 64px; margin: -32px 0 0 -32px; }
+.hero-pv-thumb .pv-play::after { left: 25px; top: 20px; }
+.hero-pv-info { position: relative; z-index: 1; padding: 16px var(--pad) 0; }
+.hero-pv-t { font-size: 26px; font-weight: 900; line-height: 1.3; color: #fff; }
+.hero-pv-no { display: inline-block; margin-right: 8px; padding: 4px 8px; background: var(--accent); font-size: 14px; line-height: 1.4; vertical-align: 4px; }
+.hero-pv-sub { margin-top: 8px; font-size: 12px; color: var(--hero-sub); }
+.hero-pv-act { display: flex; gap: 8px; margin-top: 16px; }
+.hero-pv-go { flex: 1; border-color: #fff; }
+.hero-pv-sound { flex: 0 0 112px; height: 48px; border: 1px solid var(--hero-line); border-radius: var(--radius); background: none; color: var(--hero-sub); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.hero-pv-next { position: relative; z-index: 1; margin-top: auto; padding: 24px 0; }
+.hero-pv-next-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 var(--pad); }
+.hero-pv-next-head h2 { font-size: 14px; font-weight: 700; color: var(--hero-sub); }
+.hero-pv-next-head a { font-size: 14px; color: var(--hero-sub); text-decoration: none; }
+.hero-pv-rail { display: flex; gap: 8px; overflow-x: auto; padding: 8px var(--pad) 0; scroll-padding-inline: var(--pad); scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hero-pv-rail::-webkit-scrollbar { display: none; }
+.hero-pv-rail button { flex: 0 0 160px; scroll-snap-align: start; display: block; padding: 0; border: 0; background: none; color: var(--hero-sub); font: inherit; text-align: left; cursor: pointer; }
+.hero-pv-rail .th { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+.hero-pv-rail .th picture, .hero-pv-rail .th img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hero-pv-rail .bar { display: block; height: 3px; margin-top: 4px; background: rgba(255, 255, 255, .25); }
+.hero-pv-rail .bar i { display: block; width: 0; height: 100%; background: var(--accent); }
+.hero-pv-rail .on .bar i { width: 100%; }
+.hero-pv.is-auto .hero-pv-rail .on .bar i { animation: hero-pv-step 8s linear; }
+@keyframes hero-pv-step { from { width: 0; } to { width: 100%; } }
+.hero-pv-rail .t { display: -webkit-box; margin-top: 4px; overflow: hidden; font-size: 12px; line-height: 1.4; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.hero-pv-rail .t b { margin-right: 4px; color: var(--accent); }
+.hero-pv-rail .on .t { color: #fff; font-weight: 700; }
+/* ヒーロー下：知りたいことから探す（6つの入口） */
+.hero-find { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 24px; }
+.hero-find a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 88px; padding: 8px 4px; border: 1px solid var(--hero-line); border-radius: var(--radius); color: #fff; font-size: 14px; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; }
+.hero-find svg { color: var(--accent); }
+.hero-find small { display: block; font-size: 12px; font-weight: 400; color: var(--hero-sub); }
+@media (min-width: 768px) {
+  .hero-pv { margin-top: -64px; }
+  .hero-find { grid-template-columns: repeat(6, 1fr); }
+}
+@media (min-width: 1024px) {
+  .hero-pv { --hp-vw: min(66vw, calc((100svh - 96px - 220px) * 16 / 9)); min-height: 0; }
+  .hero-pv-bg { top: auto; bottom: -40px; font-size: 200px; -webkit-text-stroke-color: rgba(255, 255, 255, .06); }
+  .hero-pv-in { display: grid; grid-template-columns: minmax(0, 1fr) var(--hp-vw); grid-template-rows: 1fr auto; }
+  .hero-pv-stage { grid-column: 2; grid-row: 1 / 3; }
+  .hero-pv-head { position: static; grid-column: 1; grid-row: 1; align-self: end; padding: 0 48px; }
+  .hero-pv-label { position: relative; z-index: 1; }
+  .hero-pv-rank { position: absolute; left: 96px; top: 24px; z-index: 0; height: auto; margin: 0; }
+  .hero-pv-rank b { font-size: 320px; line-height: .9; -webkit-text-stroke: 3px rgba(234, 85, 27, .85); }
+  .hero-pv-rank span { display: none; }
+  .hero-pv-info { grid-column: 1; grid-row: 2; padding: 16px 48px 32px; }
+  .hero-pv-t { font-size: 40px; line-height: 1.2; }
+  .hero-pv-no { display: none; }
+  .hero-pv-sub { font-size: 14px; }
+  .hero-pv-act { margin-top: 24px; }
+  .hero-pv-go { flex: 0 0 184px; }
+  .hero-pv-next { padding: 16px 48px 32px; }
+  .hero-pv-next-head, .hero-pv-rail { padding-left: 0; padding-right: 0; }
+  .hero-pv-rail button { flex-basis: 232px; }
+}
 
 /* 作品ページ：今期アニメランキングの順位 */
 .rank-badge { margin: 16px 0 0; font-size: 14px; }
