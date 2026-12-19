@@ -1,66 +1,87 @@
 ---
-// 運営用：X公式アカウントの「明日の配信」予約投稿の文面を作るページ（検索には出さない・サイトマップにも入れない）。
-// 毎朝10時に開いて、翌朝7:19の予約投稿にコピペする。X APIは使わない（無料）。
-// 「明日」は開いた時点の日本時間で決める（ビルドした時刻に左右されないよう、日付の判定はブラウザで行う）。
+// 運営用：X公式アカウントの予約投稿の文面を作るページ（検索には出さない・サイトマップにも入れない）。X APIは使わない（無料）。
+// 3日に1回開いて、明日から3日分 × 1日2本（朝7:19＝新作・開幕カウントダウン／夜19:19＝今夜のアニメ）をまとめて予約する。
+// 新着ニュース（公式で確認した更新）の投稿文も別に出す。日付の判定は開いた時点の日本時間でブラウザが行う。
 import Base from '../layouts/Base.astro';
-import { franchiseOfAnime } from '../lib/franchise';
-import { schedule, officialOf } from '../lib/official';
-import { slotFromBroadcast, wdNames } from '../lib/season';
-import { vodInfo, vodOrder } from '../lib/anime';
+import { catalog } from '../lib/catalog';
+import { officialOf, news } from '../lib/official';
+import { makeRow, weekRows, jstToday, wdNames } from '../lib/season';
 
 const site = 'https://anime-net.com';
-const href = (w: { id: string }) => {
-  const f = franchiseOfAnime.get(w.id);
-  return f ? `${site}/${f.slug}/` : `${site}/anime/upcoming/`;
+const today = jstToday();
+const until = jstToday(90);
+
+// 投稿に使う形にまとめる：時刻・最速などの配信・声優・無料配信
+type Row = ReturnType<typeof makeRow>;
+const pack = (r: Row) => {
+  const season = officialOf(r.work)?.seasons?.find((s) => s.start === r.start);
+  const tagged = r.slots.filter((s) => s.tag);
+  const tag = tagged[0]?.tag;
+  const fast = tag ? `${tagged.filter((s) => s.tag === tag).slice(0, 2).map((s) => s.service).join('・')}${tag}` : '';
+  const station = (r.broadcast ?? '').split(/毎週|「|、|（|\d+月/)[0].trim().replace(/系.*$/, '系').slice(0, 14);
+  return {
+    title: r.title,
+    start: r.start ?? '',
+    end: r.end ?? '',
+    day: r.day,
+    time: r.time ?? '',
+    via: fast || station,
+    cast: (officialOf(r.work)?.cast ?? []).slice(0, 2).map((c) => c.name),
+    free: (season?.free ?? []).slice(0, 2),
+    views: r.views,
+  };
 };
-const svcNames = (keys: string[]) => vodOrder.filter((k) => keys.includes(k)).map((k) => vodInfo[k].name);
-const { upcoming, onAir } = schedule();
-// 日付まで分かっている作品だけ（月だけ・年だけは「明日から」と言えないので使わない）
-const rows = [...onAir, ...upcoming]
-  .filter((r) => r.start && r.start.length >= 10)
-  .map((r) => {
-    // 曜日：公式で確認した毎週の配信（stream の最速・独占）→ 放送の「毎週◯曜」
-    const season = officialOf(r.work)?.seasons?.find((s) => s.start === r.start);
-    const st = season?.stream?.find((x) => x.tag) ?? season?.stream?.[0];
-    const wd = st?.day ? wdNames.indexOf(st.day.replace(/曜.*/, '')) : slotFromBroadcast(r.broadcast)?.day ?? -1;
-    return { title: r.title, start: r.start!, wd, services: svcNames(r.services), url: href(r.work) };
-  });
-const data = JSON.stringify({ rows, upcomingUrl: `${site}/anime/schedule/` }).replace(/</g, '\\u003c');
+// 毎週の放送・配信（放送中＋2週間以内に始まる作品）
+const weekly = weekRows().map(pack);
+// これから始まる作品（日付まで公式で確認したもの、90日先まで）
+const upcoming: ReturnType<typeof pack>[] = [];
+for (const w of catalog) {
+  for (const s of officialOf(w)?.seasons ?? []) {
+    if (s.start && s.start.length >= 10 && s.start > today && s.start <= until) upcoming.push(pack(makeRow(w, s, true)));
+  }
+}
+upcoming.sort((a, b) => a.start.localeCompare(b.start) || b.views - a.views);
+const newsRows = news(12).map((n) => ({ date: n.date, title: n.work.title, text: n.text }));
+const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
 ---
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
   <div class="container">
     <h1>X予約投稿の文面</h1>
-    <p class="muted" id="xp-target">明日の配信を準備中…</p>
+    <p class="muted">明日から3日分 × 朝・夜の2本です。データは公式情報（1日2回更新）から自動で作っています。気になる所は直接書き換えてからコピーしてください。</p>
 
     <section class="section">
-      <div class="card stack">
-        <textarea id="xp-text" rows="9" class="xp-text" aria-label="投稿文"></textarea>
-        <p class="muted" id="xp-count"></p>
-        <div class="xp-row">
-          <button type="button" class="xp-btn xp-copy" id="xp-copy">① 文面をコピー</button>
-          <a class="xp-btn xp-open" href="https://x.com/compose/post" target="_blank" rel="noopener">② Xの投稿画面を開く</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <h2 class="section-title">予約のしかた（毎朝10時・約1分）</h2>
+      <h2 class="section-title">予約のしかた（3日に1回・約5分）</h2>
       <div class="card">
         <ol class="xp-steps">
-          <li>「① 文面をコピー」を押す</li>
-          <li>「② Xの投稿画面を開く」を押す（スマホは<b>アプリではなくブラウザ</b>で開く。アプリには予約機能がありません）</li>
-          <li>投稿欄の下の<b>カレンダーのアイコン</b>を押す</li>
-          <li>日付を<b id="xp-date">明日</b>、時刻を<b>7:19</b>にして「確認する」</li>
-          <li>投稿欄に貼り付けて「予約設定」を押す</li>
+          <li>「② Xの投稿画面を開く」を押す（スマホは<b>アプリではなくブラウザ</b>で。アプリには予約機能がありません）</li>
+          <li>「① 文面をコピー」→ 投稿欄に貼り付け</li>
+          <li>投稿欄の下の<b>カレンダーのアイコン</b>で、各カードに書いた日付・時刻にして「確認する」→「予約設定」</li>
+          <li>6本くり返す（予約した投稿は、カレンダーのアイコン →「予約済みポスト」で確認・修正できます）</li>
         </ol>
       </div>
     </section>
 
+    <div id="xp-posts"></div>
+
     <section class="section">
-      <h2 class="section-title">ほかの候補</h2>
-      <div class="card" id="xp-list"></div>
+      <h2 class="section-title">ニュース（大きな発表があった日の追加投稿用・任意）</h2>
+      <div id="xp-news"></div>
     </section>
   </div>
+  <template id="xp-card">
+    <section class="section">
+      <h2 class="section-title xp-when"></h2>
+      <div class="card stack">
+        <p class="muted xp-label"></p>
+        <textarea rows="8" class="xp-text" aria-label="投稿文"></textarea>
+        <p class="muted xp-count"></p>
+        <div class="xp-row">
+          <button type="button" class="xp-btn xp-copy">① 文面をコピー</button>
+          <a class="xp-btn xp-open" href="https://x.com/compose/post" target="_blank" rel="noopener">② Xの投稿画面を開く</a>
+        </div>
+      </div>
+    </section>
+  </template>
   <script is:inline type="application/json" id="xp-data" set:html={data}></script>
 </Base>
 
@@ -76,91 +97,142 @@ const data = JSON.stringify({ rows, upcomingUrl: `${site}/anime/schedule/` }).re
 
 <script is:inline>
   (function () {
-    var data = JSON.parse(document.getElementById('xp-data').textContent);
-    var wd = ['日', '月', '火', '水', '木', '金', '土'];
-    // 日本時間の日付（YYYY-MM-DD）。offsetDays 日後
-    var jst = function (offsetDays) {
-      return new Date(Date.now() + 9 * 3600e3 + offsetDays * 86400e3).toISOString().slice(0, 10);
-    };
-    var md = function (s) {
-      var p = s.split('-').map(Number);
-      return p[1] + '/' + p[2] + '(' + wd[new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay()] + ')';
-    };
-    var tomorrow = jst(1);
-    var weekEnd = jst(7);
-    var svc = function (r) {
-      return r.services.length ? '（' + r.services.slice(0, 2).join('・') + (r.services.length > 2 ? 'ほか' : '') + '）' : '';
-    };
+    var D = JSON.parse(document.getElementById('xp-data').textContent);
+    var wd = D.wd;
+    var SEASON = ['冬', '春', '夏', '秋'];
+    var jst = function (n) { return new Date(Date.now() + 9 * 3600e3 + n * 86400e3).toISOString().slice(0, 10); };
+    var parts = function (s) { return s.split('-').map(Number); };
+    var dow = function (s) { var p = parts(s); return new Date(Date.UTC(p[0], p[1] - 1, p[2])).getUTCDay(); };
+    var md = function (s) { var p = parts(s); return p[1] + '/' + p[2] + '(' + wd[dow(s)] + ')'; };
+    var days = function (a, b) { return Math.round((Date.parse(b) - Date.parse(a)) / 86400e3); };
+    var q = function (s) { var p = parts(s); return { y: p[0], q: Math.floor((p[1] - 1) / 3) }; };
+    var tag = function (s) { return '#' + SEASON[q(s).q] + 'アニメ'; };
     // Xの文字数（日本語などは2、半角は1、URLは23。上限280）
     var weight = function (t) {
       var n = 0;
-      t.replace(/https?:\/\/\S+/g, function () { n += 23; return ''; }).split('').forEach(function (c) {
-        n += c.charCodeAt(0) <= 0x10ff ? 1 : 2;
-      });
+      t.replace(/https?:\/\/\S+/g, function () { n += 23; return ''; }).split('').forEach(function (c) { n += c.charCodeAt(0) <= 0x10ff ? 1 : 2; });
       return n;
     };
-    var build = function (head, items, withDate, url) {
-      var lines;
-      for (var k = Math.min(items.length, 4); k >= 1; k--) {
-        lines = [head];
-        items.slice(0, k).forEach(function (r) {
-          lines.push('・' + (withDate ? md(r.start) + ' ' : '') + r.title + svc(r));
-        });
-        if (items.length > k) lines.push('ほか' + (items.length - k) + '作品');
-        lines.push('', 'どの配信で見れる？今日のアニメまとめ👇', url, '#アニメ');
-        var t = lines.join('\n');
+    var sortTime = function (a, b) { return (a.time || '99').padStart(5, '0').localeCompare((b.time || '99').padStart(5, '0')) || b.views - a.views; };
+    // 入るだけ作品を入れる（多い日は人気順で残し、「ほか◯本」）
+    var fit = function (head, items, line, foot) {
+      var t;
+      for (var k = Math.min(items.length, 5); k >= 1; k--) {
+        var keep = items.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, k);
+        var shown = items.filter(function (r) { return keep.indexOf(r) >= 0; });
+        t = [head].concat(shown.map(line)).concat(foot(items.length - k)).join('\n');
         if (weight(t) <= 280) return t;
       }
       return t;
     };
-    var tp = tomorrow.split('-').map(Number);
-    var tWd = new Date(Date.UTC(tp[0], tp[1] - 1, tp[2])).getUTCDay();
-    // 明日から始まる作品＋明日の曜日に毎週放送している作品
-    var starts = data.rows.filter(function (r) { return r.start === tomorrow; }).concat(
-      data.rows.filter(function (r) { return r.wd === tWd && r.start < tomorrow; }));
-    var week = data.rows.filter(function (r) { return r.start > tomorrow && r.start <= weekEnd; });
-    var later = data.rows.filter(function (r) { return r.start > tomorrow; });
-    var text, label;
-    if (starts.length) {
-      var nNew = starts.filter(function (r) { return r.start === tomorrow; }).length;
-      label = '明日 ' + md(tomorrow) + ' の作品：' + starts.length + '件（うち明日スタート' + nNew + '件）';
-      text = build('📺 ' + md(tomorrow) + (nNew ? ' 今日スタート＆放送のアニメ' : ' 今日放送のアニメ'), starts, false, data.upcomingUrl);
-    } else if (week.length) {
-      label = '明日始まる作品は無し → 1週間以内に始まる作品：' + week.length + '件';
-      text = build('📺 ' + md(tomorrow) + ' 今週スタートの新作アニメ', week, true, data.upcomingUrl);
-    } else if (later.length) {
-      label = '1週間以内に始まる作品は無し → これから始まる作品';
-      text = build('📅 ' + md(tomorrow) + ' これから始まる新作アニメ', later, true, data.upcomingUrl);
-    } else {
-      label = '載せられる作品がありません（文面は手で直してください）';
-      text = '📺 ' + md(tomorrow) + ' 今日のアニメ\nどの配信で見れる？今日のアニメまとめ👇\n' + data.upcomingUrl + '\n#アニメ';
-    }
-    document.getElementById('xp-target').textContent = label;
-    document.getElementById('xp-date').textContent = '明日 ' + md(tomorrow);
-    var area = document.getElementById('xp-text');
-    var count = document.getElementById('xp-count');
-    var showCount = function () {
-      var n = weight(area.value);
-      count.textContent = '文字数 ' + n + ' / 280（日本語は1文字2、URLは23で数えます）';
-      count.className = n > 280 ? 'xp-over' : 'muted';
+    var footer = function (s, lead) {
+      return function (rest) { return ['', (rest > 0 ? 'ほか' + rest + '本、' : '') + lead, D.url, tag(s)]; };
     };
-    area.value = text || '';
-    showCount();
-    area.addEventListener('input', showCount);
-    var btn = document.getElementById('xp-copy');
-    btn.addEventListener('click', function () {
-      var done = function () { btn.textContent = 'コピーしました'; setTimeout(function () { btn.textContent = '① 文面をコピー'; }, 2000); };
-      if (navigator.clipboard) navigator.clipboard.writeText(area.value).then(done, function () { area.select(); document.execCommand('copy'); done(); });
-      else { area.select(); document.execCommand('copy'); done(); }
-    });
-    // ほかの候補：明日から2週間に始まる作品（手で差し替えたい時用）
-    var list = document.getElementById('xp-list');
-    var cand = data.rows.filter(function (r) { return r.start >= tomorrow && r.start <= jst(14); });
-    if (!cand.length) list.textContent = '2週間以内に始まる作品はまだありません。';
-    cand.forEach(function (r) {
-      var p = document.createElement('p');
-      p.textContent = md(r.start) + '　' + r.title + svc(r);
-      list.appendChild(p);
+    var via = function (r) { return r.via ? ' ' + r.via : ''; };
+    var tm = function (r) { return r.time ? ' ' + r.time + '〜' : ''; };
+    // 1本だけの日は濃く：声優・無料配信
+    var detail = function (r) {
+      var out = [];
+      if (r.cast.length) out.push('CV ' + r.cast.join('・'));
+      if (r.free.length) out.push('見逃しは' + r.free.join('・') + 'で無料配信あり');
+      return out;
+    };
+    var dated = function (r) { return md(r.start) + ' ' + r.title + (r.via ? '（' + r.via + '）' : ''); };
+
+    // 朝7:19：その日スタートの新作 → 開幕カウントダウン → もうすぐ始まる新作
+    var morning = function (d, used) {
+      var starts = D.upcoming.filter(function (r) { return r.start === d; });
+      if (starts.length) {
+        var head = '🆕 ' + md(d) + ' 今日スタートの新作アニメ';
+        if (starts.length === 1) {
+          var r = starts[0];
+          return { label: '今日スタートの新作 1本', text: [head, r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
+        }
+        return { label: '今日スタートの新作 ' + starts.length + '本', text: fit(head, starts, function (r) { return '・' + r.title + tm(r) + via(r); }, footer(d, 'どの配信で見れる？👇')) };
+      }
+      var next = D.upcoming.filter(function (r) { return r.start > d; });
+      if (!next.length) return { label: 'これから始まる新作がありません（手で書いてください）', text: '' };
+      // 前の日と同じ作品ばかりにならないよう、まだ載せていない作品を優先
+      var pick = next.filter(function (r) { return used.indexOf(r.title) < 0; });
+      if (pick.length < 3) pick = next;
+      pick = pick.slice(0, 4);
+      // 次の季節の開幕（その季節で一番早い放送日）までのカウントダウン
+      var nq = q(next[0].start), cur = q(d);
+      var open = next.filter(function (r) { var x = q(r.start); return x.y === nq.y && x.q === nq.q; })[0].start;
+      var left = days(d, open);
+      if ((nq.y !== cur.y || nq.q !== cur.q) && left > 0) {
+        var t = fit('⏳ ' + SEASON[nq.q] + 'アニメ開幕まであと' + left + '日（' + md(d) + '）', pick, dated,
+          function () { return ['', SEASON[nq.q] + 'アニメの配信先まとめ👇', D.url, tag(open)]; });
+        return { label: '開幕カウントダウン（' + SEASON[nq.q] + 'アニメは ' + md(open) + ' 開幕）', text: t, used: pick };
+      }
+      return { label: 'もうすぐ始まる新作', text: fit('📅 ' + md(d) + ' もうすぐ始まる新作アニメ', pick, dated, footer(d, 'どの配信で見れる？👇')), used: pick };
+    };
+
+    // 夜19:19：今夜のアニメ（時刻順）→ 無ければ新着ニュース → 注目の新作
+    var night = function (d, newsLeft) {
+      var w = dow(d);
+      var tonight = D.weekly.filter(function (r) {
+        return r.start === d || (r.day === w && r.start && r.start < d && (!r.end || r.end >= d));
+      }).sort(sortTime);
+      var head = '🌙 ' + md(d) + ' 今夜のアニメ';
+      if (tonight.length === 1) {
+        var r = tonight[0];
+        return { label: '今夜のアニメ 1本', text: [head, (r.start === d ? '🆕' : '') + r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
+      }
+      if (tonight.length) {
+        return { label: '今夜のアニメ ' + tonight.length + '本', text: fit(head, tonight, function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r) + via(r); }, footer(d, 'どの配信で見れる？👇')) };
+      }
+      var ns = newsLeft.splice(0, 3);
+      if (ns.length) {
+        var foot = ['', '放送日・配信先はこちら👇', D.url, '#新作アニメ'];
+        var lines = ['📰 アニメ新着ニュース（' + md(d) + '）'].concat(ns.map(function (n) { return '・' + n.title + '：' + n.text; }));
+        while (weight(lines.concat(foot).join('\n')) > 280 && lines.length > 2) lines.pop();
+        return { label: '今夜の放送が無いので新着ニュース', text: lines.concat(foot).join('\n') };
+      }
+      var pop = D.upcoming.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 3);
+      return { label: '今夜の放送・ニュースが無いので注目の新作', text: fit('🔥 ' + md(d) + ' 注目の新作アニメ', pop, dated, footer(d, '配信先まとめ👇')) };
+    };
+
+    var tpl = document.getElementById('xp-card');
+    var card = function (box, when, p) {
+      var el = tpl.content.cloneNode(true);
+      el.querySelector('.xp-when').textContent = when;
+      el.querySelector('.xp-label').textContent = p.label;
+      var area = el.querySelector('.xp-text');
+      var count = el.querySelector('.xp-count');
+      var btn = el.querySelector('.xp-copy');
+      var show = function () {
+        var n = weight(area.value);
+        count.textContent = '文字数 ' + n + ' / 280（日本語は2、URLは23で数えます）';
+        count.className = n > 280 ? 'xp-over xp-count' : 'muted xp-count';
+      };
+      area.value = p.text || '';
+      show();
+      area.addEventListener('input', show);
+      btn.addEventListener('click', function () {
+        var done = function () { btn.textContent = 'コピーしました'; setTimeout(function () { btn.textContent = '① 文面をコピー'; }, 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(area.value).then(done, function () { area.select(); document.execCommand('copy'); done(); });
+        else { area.select(); document.execCommand('copy'); done(); }
+      });
+      box.appendChild(el);
+    };
+
+    var box = document.getElementById('xp-posts');
+    var newsLeft = D.news.slice();
+    var used = [];
+    for (var i = 1; i <= 3; i++) {
+      var d = jst(i);
+      var m = morning(d, used);
+      (m.used || []).forEach(function (r) { used.push(r.title); });
+      card(box, md(d) + ' 朝 7:19', m);
+      card(box, md(d) + ' 夜 19:19', night(d, newsLeft));
+    }
+    // ニュース：まだ使っていない新着を1本ずつ
+    var nb = document.getElementById('xp-news');
+    var left = newsLeft.slice(0, 3);
+    if (!left.length) { var p = document.createElement('p'); p.className = 'muted'; p.textContent = '新着ニュースはありません。'; nb.appendChild(p); }
+    left.forEach(function (n) {
+      card(nb, md(n.date) + ' のニュース', { label: n.title, text: ['📰 ' + n.title, n.text, '', '放送日・配信先はこちら👇', D.url, '#新作アニメ'].join('\n') });
     });
   })();
 </script>
