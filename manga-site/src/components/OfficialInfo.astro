@@ -17,8 +17,9 @@ const items = animeOf(f)
 const people = items.find((x) => (x.o!.staff?.length ?? 0) > 0);
 ---
 {items.length > 0 && (
-  <section class="section" id="onair">
-    <h2 class="section-title">放送・配信情報</h2>
+  <details class="acc" id="onair">
+    <summary>放送・配信情報</summary>
+    <div class="acc-body">
     {items.map(({ w, o, av }) => {
       const seasons = [...(o!.seasons ?? [])].reverse();
       const svc = av ? vodOrder.filter((k) => av.services[k]?.includes('見放題')) : [];
@@ -74,11 +75,13 @@ const people = items.find((x) => (x.o!.staff?.length ?? 0) > 0);
         </div>
       );
     })}
-  </section>
+    </div>
+  </details>
 )}
 {people && (
-  <section class="section" id="cast">
-    <h2 class="section-title">スタッフ</h2>
+  <details class="acc" id="cast">
+    <summary>スタッフ</summary>
+    <div class="acc-body">
     <div class="card">
       {items.length > 1 && <p class="official-work">{people.w.title}</p>}
       <dl class="facts facts-wide" style="margin-top:0">
@@ -86,5 +89,6 @@ const people = items.find((x) => (x.o!.staff?.length ?? 0) > 0);
       </dl>
       <p class="note" style="margin-top:12px">アニメ公式サイトで確認（{dateLabel(people.o!.checkedAt)}）</p>
     </div>
-  </section>
+    </div>
+  </details>
 )}

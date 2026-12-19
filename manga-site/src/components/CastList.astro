@@ -10,8 +10,9 @@ const first = rows.slice(0, SHOW);
 const rest = rows.slice(SHOW, 40);
 ---
 {rows.length > 0 && (
-  <section class="section" id="cast-list">
-    <h2 class="section-title">『{f.title}』のキャスト（声優）</h2>
+  <details class="acc" id="cast-list">
+    <summary>『{f.title}』のキャスト（声優）</summary>
+    <div class="acc-body">
     {[first, rest].map((list, i) => {
       const ul = (
         <ul class="cast-list">
@@ -30,5 +31,6 @@ const rest = rows.slice(SHOW, 40);
       );
     })}
     <p class="note">出典：Wikidata（CC0）・アニメ公式サイト。声優名を押すとその声優の出演アニメ一覧を見られます。</p>
-  </section>
+    </div>
+  </details>
 )}
