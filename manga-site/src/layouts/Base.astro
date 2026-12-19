@@ -159,6 +159,12 @@ import PvModal from '../components/PvModal.astro';
     </main>
     <footer class="site-footer">
       <div class="container">
+        {Astro.slots.has('sources') && (
+          <details class="footer-src" id="source">
+            <summary>このページの情報の出典</summary>
+            <div class="footer-src-body"><slot name="sources" /></div>
+          </details>
+        )}
         {rawTitle && <a class="footer-raw" href="/kaizokuban/">『{rawTitle}』を「raw」で探している方へ ― 海賊版の危険性と、安全に見る方法 ›</a>}
         <a class="footer-logo" href="/"><img src="/logo-white.svg" width="135" height="16" alt={siteName} /></a>
         <nav class="footer-nav" aria-label="サイト案内">

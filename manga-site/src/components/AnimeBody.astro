@@ -259,9 +259,8 @@ import { hm } from '../lib/extras';
       </details>
     )}
 
-    <details class="acc" id="source">
-      <summary>情報の出典</summary>
-      <div class="acc-body">
+  </div>
+  <Fragment slot="sources">
         <p class="note">作品情報：{works.filter((w) => !w.manual).map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
           {richF && richF.factSources.map((s: any) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
           {intro && intro.sources.map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
@@ -270,7 +269,5 @@ import { hm } from '../lib/extras';
           <p class="note">配信：{av.sources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
         ))}
         {intro && <p class="note">紹介文は上記の情報をもとに当サイトが作成しました（{intro.updatedAt}更新）。</p>}
-      </div>
-    </details>
-  </div>
+  </Fragment>
 </Base>

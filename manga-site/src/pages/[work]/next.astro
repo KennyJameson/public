@@ -3,7 +3,6 @@
 // 1画面目で「次の期は発表されている？いつ？」に答え、原作の続き・前の期を見返す配信サービスにつなぐ。
 // データは sequels.json（公式で確認して入れる。毎日7時・19時の定期実行が更新）。
 import Base from '../../layouts/Base.astro';
-import RawNotice from '../../components/RawNotice.astro';
 import { franchises, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { latestOf, latestHref, jpDate } from '../../lib/latest';
@@ -57,7 +56,7 @@ import { ogPathOf } from '../../lib/og-cards';
 import PvBlock from '../../components/PvBlock.astro';
 import { pvListOfFranchise } from '../../lib/pv';
 ---
-<Base title={title} description={description} ogImage={ogPathOf(f, 'next')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: `${L}はいつ？` }]}>
+<Base title={title} description={description} ogImage={ogPathOf(f, 'next')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: `${L}はいつ？` }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">
       <h1>{T} {L}はいつ？{s.status === 'dated' ? '放送日' : '発表状況'}と原作の続き</h1>
@@ -126,15 +125,12 @@ import { pvListOfFranchise } from '../../lib/pv';
       </section>
     )}
 
-    <RawNotice title={T} />
-
-    <section class="section" id="source">
-      <h2 class="section-title">情報の出典</h2>
+  </div>
+  <script is:inline type="application/ld+json" set:html={faqLd} />
+  <Fragment slot="sources">
       <p class="note">
         {s.sources.map((x, i) => (<>{i > 0 && '／'}<a href={x.url} target="_blank" rel="noopener">{x.name}</a></>))}
         <br />{dateLabel(s.checkedAt)}に確認しました。発表内容は毎日確認し、変わったらこのページも更新します。
       </p>
-    </section>
-  </div>
-  <script is:inline type="application/ld+json" set:html={faqLd} />
+  </Fragment>
 </Base>

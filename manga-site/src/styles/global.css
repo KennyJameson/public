@@ -442,9 +442,6 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .article .mark-figure img { width: 100%; max-width: 400px; height: auto; }
 .article .source-list { margin: 0; padding: 12px var(--pad) 12px calc(var(--pad) + 1.2em); }
 .article .source-list li + li { margin-top: 4px; }
-.raw-notice { border: 1px solid var(--line); border-left: 4px solid var(--ink); background: var(--gray); border-radius: var(--radius); padding: 12px var(--pad); font-size: 14px; }
-.raw-notice strong { display: block; font-size: 14px; }
-.raw-notice a { font-weight: 700; color: var(--accent-text); }
 /* 独自コンテンツ：年表・似ている作品・人気の推移・視聴時間・診断 */
 .timeline { list-style: none; padding: 0; margin: 0; }
 .timeline li { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -796,6 +793,11 @@ html.pvm-open { overflow: hidden; }
 }
 .menu-nav a::after { content: "›"; font-size: 20px; color: var(--sub); }
 .menu-nav a.hot { font-weight: 700; }
+.site-footer .footer-src { margin-bottom: 16px; border-bottom: 1px solid #646b73; }
+.site-footer .footer-src summary { padding: 0 0 12px; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer; }
+.site-footer .footer-src-body { padding-bottom: 16px; }
+.site-footer .footer-src-body .note { font-size: 12px; line-height: 1.7; color: #b9bec3; }
+.site-footer .footer-src-body .note + .note { margin-top: 8px; }
 .site-footer .footer-raw {
   display: block; margin-bottom: 24px; padding: 12px 16px; border: 1px solid #646b73; border-radius: var(--radius);
   font-size: 14px; line-height: 1.6; text-decoration: none;
