@@ -94,7 +94,13 @@ export const vodGroupsOf = (f: Franchise): Record<string, string | undefined>[] 
   const rich = richData[f.slug];
   return rich
     ? rich.anime.seasons.map((s: any) => s.availability)
-    : verifiedAnime(f).map((w) => availability[w.id].services);
+    : verifiedAnime(f).filter((w) => !availability[w.id].none).map((w) => availability[w.id].services);
+};
+/** 主な配信サービスを確認したが、どの作品も配信が見つからなかった（いつ確認したか）。確認済みの配信がある作品は null */
+export const noVodCheckedAt = (f: Franchise): string | null => {
+  if (richData[f.slug] || vodGroupsOf(f).length) return null;
+  const ws = verifiedAnime(f).filter((w) => availability[w.id].none);
+  return ws.length ? ws.map((w) => availability[w.id].checkedAt).sort().pop()! : null;
 };
 /** 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ） */
 export const bestVodOf = (f: Franchise, order: string[]) => {

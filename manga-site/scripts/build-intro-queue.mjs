@@ -5,6 +5,7 @@
 // 国内の定額配信にほぼ無いスタジオジブリ作品や、アニメ化されていない漫画は低くする。
 // 閲覧数がまだ取れていない作品は、Wikidata の sitelinks（言語版の数）で並べる。
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
+import { loadAvailability } from './lib/availability.mjs';
 
 const read = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
 const fr = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
@@ -13,7 +14,7 @@ const mangaWorks = new Map((await read('src/data/catalog/manga-works.json', { wo
 const intros = { ...(await read('src/data/intros.json', { works: {} })).works };
 // 1作品1ファイルの紹介文（src/data/intros/<key>.json）も「紹介文あり」に数える
 for (const f of await readdir('src/data/intros').catch(() => [])) if (f.endsWith('.json')) intros[f.slice(0, -5)] = true;
-const avail = (await read('src/data/availability.json', { works: {} })).works;
+const avail = await loadAvailability();
 const pageviews = (await read('src/data/catalog/pageviews.json', { items: {} })).items ?? {};
 const N = Number(process.env.INTRO_QUEUE_SIZE ?? 600);
 
