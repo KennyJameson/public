@@ -91,6 +91,19 @@
           "ngWords": []
         }
       ]
+    },
+    "audiobook": {
+      "_note": "audiobook.jp（オーディオブック）。まだサイトに表示する場所は無い（置き場所は見本→許可で決める）",
+      "candidates": [
+        {
+          "asp": "a8",
+          "reward": 0,
+          "status": "承認済",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4NATRM+3CJQ+5YRHE",
+          "note": "A8 テキスト素材「オーディオブック聴き放題なら - audiobook.jp」（12/19ユーザー提供）。ほかの素材: 64RJ6「オーディオブック配信サービス - audiobook.jp」。報酬単価は未確認（A8管理画面で確認してrewardを更新）",
+          "ngWords": []
+        }
+      ]
     }
   }
 }
