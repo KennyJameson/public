@@ -120,6 +120,7 @@ const toc = (mw ? [
   { id: 'source', label: '情報の出典' },
 ]).filter(Boolean) as { id: string; label: string }[];
 import { ogPathOf } from '../../lib/og-cards';
+import { studioHref } from '../../lib/studios';
 ---
 <Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]}>
   <div class="container">
@@ -129,7 +130,7 @@ import { ogPathOf } from '../../lib/og-cards';
       {rich?.intro && <p style="margin-top:12px">{rich.intro}</p>}
       {!rich?.intro && paragraphs.map((p) => <p style="margin-top:12px">{p}</p>)}
       <dl class="facts">
-        {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+        {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{k === 'アニメ制作' ? studios.map((n, i) => (<>{i > 0 && '、'}{studioHref(n) ? <a href={studioHref(n)!}>{n}</a> : n}</>)) : v}</dd></>))}
       </dl>
       {official && <p style="margin-top:8px"><a href={official} target="_blank" rel="noopener">アニメ公式サイト</a></p>}
     </section>

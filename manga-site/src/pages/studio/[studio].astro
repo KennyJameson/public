@@ -1,0 +1,83 @@
+---
+// 制作会社ページ：/studio/<名前>/「MAPPAのアニメ一覧｜新作・放送予定と配信先」
+// Wikidata の制作会社（P272）から自動で作る。作品が増えれば毎日のビルドで自動更新。
+import Base from '../../layouts/Base.astro';
+import { studios, indexableStudio, recentCutoff, isUpcoming, isVodChecked, type Studio } from '../../lib/studios';
+import { startLabel, ym } from '../../lib/franchise';
+import { availability } from '../../lib/catalog';
+import { vodInfo, vodOrder } from '../../lib/anime';
+
+export function getStaticPaths() {
+  return studios.map((s) => ({ params: { studio: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Studio };
+const N = s.name;
+const href = (x: Studio['works'][number]) => (x.f ? `/${x.f.slug}/` : '/anime/');
+const upcoming = s.works.filter((x) => isUpcoming(x.w)).reverse();
+const cutoff = recentCutoff();
+const onAir = s.works.filter((x) => !isUpcoming(x.w) && (x.w.start ?? '') >= cutoff);
+const past = s.works.filter((x) => !upcoming.includes(x) && !onAir.includes(x));
+const next = upcoming[0];
+const svc = (id: string) => {
+  const a = availability[id];
+  if (!a) return null;
+  const keys = vodOrder.filter((k) => a.services[k]?.includes('見放題'));
+  return keys.length ? `見放題 ${keys.slice(0, 2).map((k) => vodInfo[k].name).join('・')}${keys.length > 2 ? 'ほか' : ''}` : null;
+};
+const others = studios.filter((o) => o.slug !== s.slug && indexableStudio(o)).slice(0, 8);
+const title = `${N}のアニメ一覧｜新作・放送予定と配信先【${ym()}】`;
+const description = `アニメ制作会社「${N}」が手がけたアニメ${s.works.length}作品を新しい順にまとめました。${next ? `次の新作は『${next.w.title}』（${startLabel(next.w)}）。` : ''}放送予定と配信サービスもわかります。`;
+---
+<Base title={title} description={description} noindex={!indexableStudio(s)} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: N }]}>
+  <div class="container">
+    <section class="section card page-head">
+      <h1>{N}のアニメ一覧｜新作・放送予定と配信先</h1>
+      <p class="checked">{s.works.length}作品</p>
+    </section>
+
+    {next && (
+      <div class="answer section">
+        <p class="q">{N}の次の新作は？</p>
+        <p class="a">{next.w.title}（{startLabel(next.w)}）</p>
+        <a class="answer-more" href="/anime/upcoming/">放送・公開予定のアニメをすべて見る</a>
+      </div>
+    )}
+
+    {(upcoming.length > 0 || onAir.length > 0) && (
+      <section class="section">
+        <h2 class="section-title">放送予定・放送中</h2>
+        <div class="studio-cards">
+          {[...upcoming, ...onAir].map((x) => (
+            <a class="studio-card" href={href(x)}>
+              <b>{x.w.title}</b>
+              <span>{startLabel(x.w)}{isUpcoming(x.w) ? "" : "〜"}｜{x.w.type}</span>
+              {isUpcoming(x.w) ? <em class="studio-tag is-soon">放送予定</em> : svc(x.w.id) && <em class="studio-tag">{svc(x.w.id)}</em>}
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {past.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">これまでの作品（新しい順）</h2>
+        <div class="studio-grid">
+          <div class="gh">作品</div><div class="gh">放送</div><div class="gh">配信</div>
+          {past.map((x) => <><div><a href={href(x)}>{x.w.title}</a></div><div>{x.w.start ? `${x.w.start.slice(0, 4)}年` : '—'}</div><div>{isVodChecked(x.w) ? '確認済' : '—'}</div></>)}
+        </div>
+        <p class="sequel-note">「配信」は公式サイトで配信サービスを確認できた作品です。</p>
+      </section>
+    )}
+
+    {others.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">ほかの制作会社</h2>
+        <ul class="new-list">{others.map((o) => <li><a href={`/studio/${o.slug}/`}>{o.name}のアニメ一覧</a></li>)}</ul>
+      </section>
+    )}
+
+    <section class="section">
+      <p class="note">出典：Wikidata（CC0）・各作品の公式サイト。作品が増えたら毎日自動で更新します。</p>
+    </section>
+  </div>
+</Base>
