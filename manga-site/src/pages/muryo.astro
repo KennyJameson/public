@@ -7,6 +7,7 @@ import Toc from '../components/Toc.astro';
 import { vodInfo, ctaLabel, campaignsCheckedAt } from '../lib/anime';
 import { ikkimiItems, endText, relayWorks, trialDays, trialServices } from '../lib/ikkimi';
 import { dateLabel } from '../lib/offers';
+import PvThumb from '../components/PvThumb.astro';
 
 const now = new Date(Date.now() + 9 * 3600e3);
 const ym = `${now.getUTCFullYear()}年${now.getUTCMonth() + 1}月`;
@@ -57,9 +58,11 @@ const faq = [
       <div class="stack">
         <p>アニメ会社の公式チャンネルは、ときどき<b>期間限定で全話を無料公開</b>しています。登録もお金もいらない、いちばん手軽な方法です。終了が近い順に並べています。</p>
         <div class="card">
-          {ikkimi.slice(0, 5).map((x) => (
-            <p class="mu-ik"><b>{x.title}</b><br /><span class="muted">{endText(x.end)}まで｜{x.channel}</span></p>
-          ))}
+          <ul class="pvl">
+            {ikkimi.slice(0, 5).map((x) => (
+              <li><PvThumb pv={x.thumb} work={x.title} href={x.href} fallback="準備中" /><p class="mu-ik"><b>{x.title}</b><br /><span class="muted">{endText(x.end)}まで｜{x.channel}</span></p></li>
+            ))}
+          </ul>
           {ikkimi.length === 0 && <p class="muted">いま見つかっている無料公開はありません。</p>}
         </div>
         <a class="btn btn-free" href="/anime/ikkimi/">無料イッキ見カレンダーを全部見る →</a>
@@ -159,7 +162,7 @@ const faq = [
   .mu-answer div:last-child { border-bottom: 0; padding-bottom: 0; }
   .mu-answer dt { font-weight: 700; font-size: 14px; }
   .mu-answer dd { margin: 2px 0 0; font-size: 14px; line-height: 1.6; }
-  .mu-ik { margin: 0 0 10px; line-height: 1.5; }
+  .mu-ik { margin: 0; line-height: 1.5; font-size: 14px; }
   .mu-lb { display: block; font-weight: 700; font-size: 14px; margin: 0 0 6px; }
   .mu-add { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
   .mu-add input { font: inherit; font-size: 16px; height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; min-width: 0; }

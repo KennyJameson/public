@@ -7,12 +7,15 @@
 //   重なって見える演出にしている（z-indexは 文字 < 動画）。作品名とボタンは動画の外に置く。
 // 「次に流れるPV」のサムネはタップでその場の動画が切り替わる（サムネは再生のためだけに使う）。
 import { thumbJpg, thumbWebp, type Pv } from '../lib/pv';
-interface Item { rank: number; title: string; href: string; pv: Pv }
-interface Props { items: Item[]; label: string; moreHref?: string }
-const { items, label, moreHref = '/anime/ranking/' } = Astro.props;
+// 無料イッキ見カレンダーでも使う：big（大きい数字）・no（作品名の前の小さい札）・unit・各文言を差し替えられる
+interface Item { rank: number; title: string; href: string; pv: Pv; big?: string; no?: string }
+interface Props { items: Item[]; label: string; moreHref?: string; moreText?: string; nextTitle?: string; unit?: string; thumbLabel?: string; goText?: string; goExternal?: boolean }
+const { items, label, moreHref = '/anime/ranking/', moreText = 'ランキングを見る ›', nextTitle = '次に流れるPV', unit = '位', thumbLabel = '公式PV', goText = 'この作品を知る ›', goExternal = false } = Astro.props;
 const first = items[0];
 const two = (n: number) => String(n).padStart(2, '0');
-const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, href: x.href, id: x.pv.id, pvTitle: x.pv.title, channel: x.pv.channel })));
+const bigOf = (x: Item) => x.big ?? two(x.rank);
+const noOf = (x: Item) => x.no ?? `${x.rank}位`;
+const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), title: x.title, href: x.href, id: x.pv.id, pvTitle: x.pv.title, channel: x.pv.channel })));
 ---
 {first && (
   <div class="hero-pv is-auto" data-hero-pv data-items={data}>
@@ -20,7 +23,7 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
     <div class="hero-pv-in">
       <div class="hero-pv-head">
         <p class="hero-pv-label">{label}</p>
-        <p class="hero-pv-rank" aria-hidden="true"><b data-hp-big>{two(first.rank)}</b><span>位</span></p>
+        <p class="hero-pv-rank" aria-hidden="true"><b data-hp-big>{bigOf(first)}</b><span>{unit}</span></p>
       </div>
       <div class="hero-pv-stage">
         <div class="hero-pv-player" data-hp-player>
@@ -29,16 +32,16 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
               <source srcset={thumbWebp(first.pv.id)} type="image/webp" />
               <img src={thumbJpg(first.pv.id)} width="480" height="360" alt={`${first.title} ${first.pv.title}`} fetchpriority="high" />
             </picture>
-            <span class="pv-label">公式PV</span>
+            <span class="pv-label">{thumbLabel}</span>
             <span class="pv-play" aria-hidden="true"></span>
           </button>
         </div>
       </div>
       <div class="hero-pv-info">
-        <h2 class="hero-pv-t"><span class="hero-pv-no" data-hp-no>{first.rank}位</span><span data-hp-title>{first.title}</span></h2>
+        <h2 class="hero-pv-t"><span class="hero-pv-no" data-hp-no>{noOf(first)}</span><span data-hp-title>{first.title}</span></h2>
         <p class="hero-pv-sub" data-hp-sub>{first.pv.title}（YouTube {first.pv.channel}）</p>
         <div class="hero-pv-act">
-          <a class="btn hero-pv-go" href={first.href} data-hp-href>この作品を知る ›</a>
+          <a class="btn hero-pv-go" href={first.href} data-hp-href {...(goExternal ? { target: '_blank', rel: 'noopener' } : {})}>{goText}</a>
           <button type="button" class="hero-pv-sound" data-hp-sound>音を出す</button>
         </div>
       </div>
@@ -46,8 +49,8 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
     {items.length > 1 && (
       <div class="hero-pv-next">
         <div class="hero-pv-next-head">
-          <h2>次に流れるPV</h2>
-          <a href={moreHref}>ランキングを見る ›</a>
+          <h2>{nextTitle}</h2>
+          <a href={moreHref}>{moreText}</a>
         </div>
         <div class="hero-pv-rail">
           {items.map((x, i) => (
@@ -59,7 +62,7 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
                 </picture>
               </span>
               <span class="bar"><i></i></span>
-              <span class="t"><b>{x.rank}位</b>{x.title}</span>
+              <span class="t"><b>{noOf(x)}</b>{x.title}</span>
             </button>
           ))}
         </div>
@@ -68,7 +71,7 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
   </div>
 )}
 <script>
-  type It = { rank: number; title: string; href: string; id: string; pvTitle: string; channel: string };
+  type It = { big: string; no: string; title: string; href: string; id: string; pvTitle: string; channel: string };
   const root = document.querySelector<HTMLElement>('[data-hero-pv]');
   if (root) {
     const items: It[] = JSON.parse(root.dataset.items || '[]');
@@ -84,8 +87,8 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
 
     const show = (i: number) => {
       const it = items[i];
-      root.querySelector('[data-hp-big]')!.textContent = String(it.rank).padStart(2, '0');
-      root.querySelector('[data-hp-no]')!.textContent = `${it.rank}位`;
+      root.querySelector('[data-hp-big]')!.textContent = it.big;
+      root.querySelector('[data-hp-no]')!.textContent = it.no;
       root.querySelector('[data-hp-title]')!.textContent = it.title;
       root.querySelector('[data-hp-sub]')!.textContent = `${it.pvTitle}（YouTube ${it.channel}）`;
       root.querySelector<HTMLAnchorElement>('[data-hp-href]')!.href = it.href;
