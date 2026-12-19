@@ -7,6 +7,7 @@ import { catalog, years, yearOf, availability } from '../lib/catalog';
 import { dateLabel } from '../lib/offers';
 import { campaignsCheckedAt } from '../lib/anime';
 import { featuredFranchises } from '../lib/featured';
+import { rankRows, rankingSeason } from '../lib/ranking';
 import HeroPv from '../components/HeroPv.astro';
 import { pvOf } from '../lib/pv';
 import { recentViewsOf } from '../lib/extras';
@@ -54,12 +55,22 @@ const soon = [...upcomingAll.filter(hasMonth), ...upcomingAll.filter((w) => !has
     const f = franchiseOfAnime.get(w.id);
     return { w, href: f ? `/${f.slug}/` : '/anime/upcoming/', when: startLabel(w).replace('（予定）', '') + (hasMonth(w) ? '〜' : ''), mono: [...w.title.replace(/^(映画|劇場版)\s*/, '')][0] };
   });
-// ヒーローのPV：人気順（注目のアニメの順）に、公式PVがある作品の最新PVを最大10本
-const heroPv = featuredFranchises
-  .map((f, i) => ({ f, rank: i + 1, pv: animeOf(f).flatMap((w) => pvOf(w) ?? []).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] }))
+// ヒーローのPV：今期アニメランキングの順に、公式PVがある作品の最新PVを最大10本。足りなければ注目のアニメの順
+const newestPv = (ws: Parameters<typeof pvOf>[0][]) => ws.flatMap((w) => pvOf(w) ?? []).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
+const heroSeason = rankingSeason();
+const heroRanked = (heroSeason ? rankRows(heroSeason.rows) : [])
+  .map((r) => ({ rank: r.rank, title: r.row.title, href: r.row.href ?? '/anime/ranking/', pv: newestPv([r.row.work]) }))
   .filter((x) => x.pv)
-  .slice(0, 10)
-  .map(({ f, rank, pv }) => ({ rank, title: f.title, href: `/${f.slug}/anime/`, pv: pv! }));
+  .slice(0, 10);
+const heroByRanking = heroRanked.length >= 3;
+const heroPv = (heroByRanking
+  ? heroRanked
+  : featuredFranchises
+      .map((f, i) => ({ rank: i + 1, title: f.title, href: `/${f.slug}/anime/`, pv: newestPv(animeOf(f)) }))
+      .filter((x) => x.pv)
+      .slice(0, 10)
+).map((x) => ({ ...x, pv: x.pv! }));
+const heroLabel = heroByRanking && heroSeason ? `${heroSeason.y}${['冬', '春', '夏', '秋'][heroSeason.q]}アニメ${heroSeason.preview ? '期待度' : ''}ランキング` : 'いま注目のアニメ';
 const mangaCount = mangaFranchises.length;
 const recentYears = years.slice(0, 8);
 const kanaCount = (k: string) => mangaFranchises.filter((f) => rowOf(f) === k).length;
@@ -77,7 +88,7 @@ const topStudios = allStudios.filter(indexableStudio).sort((a, b) => studioScore
   description="アニメがどの動画配信サービスで見れるか、無料体験はあるかを、確認した日付つきでまとめています。原作漫画の最新刊も調べられます。"
 >
   <section class="hero">
-    <HeroPv items={heroPv} label="いま注目のアニメ" />
+    <HeroPv items={heroPv} label={heroLabel} />
     <svg class="hero-play" viewBox="0 0 172 194" aria-hidden="true"><path d="M0 0L172 97L0 194Z" /></svg>
     <div class="container hero-in">
       <div class="hero-top">
