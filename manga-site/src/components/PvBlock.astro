@@ -1,0 +1,73 @@
+---
+// 作品ページの一番上に出す「公式PV」。公式YouTubeチャンネルの動画だけ（pv.json）。
+// タップするまではサムネイル画像だけ読み込み、タップしたらその場でYouTubeの公式プレーヤーに差し替える。
+import { thumbWebp, thumbJpg, embedUrl, type Pv } from '../lib/pv';
+interface Props { videos: (Pv & { work: string })[]; title: string }
+const { videos, title } = Astro.props;
+const main = videos[0];
+const more = videos.slice(1, 6);
+// Googleの動画検索向け（VideoObject）
+const ld = JSON.stringify(videos.filter((v) => v.date).map((v) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: `${v.work} ${v.title}`,
+  description: `アニメ『${v.work}』の${v.title}（${v.channel}）`,
+  thumbnailUrl: [thumbJpg(v.id)],
+  uploadDate: v.date,
+  embedUrl: embedUrl(v.id),
+  contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+})));
+---
+{main && (
+  <div class="pv" data-pv-block>
+    <div class="pv-main" data-pv-player>
+      <button type="button" class="pv-thumb" data-pv={main.id} data-pv-title={`${main.work} ${main.title}`} aria-label={`${main.work} ${main.title}を再生`}>
+        <picture>
+          <source srcset={thumbWebp(main.id)} type="image/webp" />
+          <img src={thumbJpg(main.id)} width="480" height="360" alt={`${main.work} ${main.title}`} fetchpriority="high" />
+        </picture>
+        <span class="pv-label">公式PV</span>
+        <span class="pv-play" aria-hidden="true"></span>
+      </button>
+    </div>
+    <p class="pv-cap" data-pv-cap>{main.work} {main.title}</p>
+    <p class="pv-src">YouTube（{main.channel}）・タップでその場で再生</p>
+    {more.length > 0 && (
+      <div class="pv-more">
+        {more.map((v) => (
+          <button type="button" class="pv-small" data-pv={v.id} data-pv-title={`${v.work} ${v.title}`} aria-label={`${v.work} ${v.title}を再生`}>
+            <span class="pv-box">
+              <picture>
+                <source srcset={thumbWebp(v.id)} type="image/webp" />
+                <img src={thumbJpg(v.id)} width="480" height="360" alt="" loading="lazy" />
+              </picture>
+              <span class="pv-play sm" aria-hidden="true"></span>
+            </span>
+            <span class="pv-name">{v.work === title ? v.title : `${v.work} ${v.title}`}</span>
+          </button>
+        ))}
+      </div>
+    )}
+    <script type="application/ld+json" set:html={ld} />
+  </div>
+)}
+<script>
+  // サムネイルをタップ → 上の大きい枠でYouTubeの公式プレーヤーを再生
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pv]');
+    if (!b) return;
+    const block = document.querySelector<HTMLElement>('[data-pv-block]');
+    const player = block?.querySelector<HTMLElement>('[data-pv-player]');
+    if (!block || !player) return;
+    const id = b.dataset.pv!;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    f.title = b.dataset.pvTitle || 'YouTube';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    player.replaceChildren(f);
+    const cap = block.querySelector('[data-pv-cap]');
+    if (cap) cap.textContent = b.dataset.pvTitle || '';
+    if (!player.contains(b)) player.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+</script>

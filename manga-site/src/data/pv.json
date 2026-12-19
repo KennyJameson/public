@@ -1,0 +1,49 @@
+{
+ "works": {
+  "Q98836216": {
+   "checkedAt": "2026-12-19",
+   "videos": [
+    {
+     "id": "ruX3rIj3--w",
+     "title": "第3期「死滅回游 前編」PV第1弾",
+     "channel": "TOHO animation チャンネル",
+     "date": "2025-12-20"
+    },
+    {
+     "id": "aybr_9MzKXI",
+     "title": "第2期「懐玉・玉折」PV第1弾",
+     "channel": "TOHO animation チャンネル",
+     "date": "2023-03-25"
+    },
+    {
+     "id": "RIyb52EMx8c",
+     "title": "PV第1弾",
+     "channel": "TOHO animation チャンネル",
+     "date": "2020-05-20"
+    }
+   ]
+  },
+  "Q109914608": {
+   "checkedAt": "2026-12-19",
+   "videos": [
+    {
+     "id": "h3YKB_XWcb4",
+     "title": "予告",
+     "channel": "TOHO animation チャンネル",
+     "date": "2021-11-05"
+    }
+   ]
+  },
+  "Q136436677": {
+   "checkedAt": "2026-12-19",
+   "videos": [
+    {
+     "id": "VEjVqXiiUNY",
+     "title": "本予告",
+     "channel": "TOHO animation チャンネル",
+     "date": "2025-09-19"
+    }
+   ]
+  }
+ }
+}
