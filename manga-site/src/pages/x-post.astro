@@ -56,10 +56,10 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       <h2 class="section-title">予約のしかた（3日に1回・約5分）</h2>
       <div class="card">
         <ol class="xp-steps">
-          <li>「② Xの投稿画面を開く」を押す（スマホは<b>アプリではなくブラウザ</b>で。アプリには予約機能がありません）</li>
-          <li>「① 文面をコピー」→ 投稿欄に貼り付け</li>
+          <li>「③ 画像を保存」（画像があるカードだけ）</li>
+          <li>「② 文面入りでXを開く」を押す → 投稿欄に文面が入った状態で開きます（スマホは<b>アプリではなくブラウザ</b>で。アプリには予約機能がありません。文面が入らない時は「① 文面をコピー」して貼り付け）</li>
           <li>投稿欄の下の<b>カレンダーのアイコン</b>で、各カードに書いた日付・時刻にして「確認する」→「予約設定」</li>
-          <li>画像があるカードは「③ 画像を保存」→ 投稿欄の画像アイコンから添付</li>
+          <li>投稿欄の画像アイコンから、保存した画像を添付</li>
           <li>6本くり返す（予約した投稿は、カレンダーのアイコン →「予約済みポスト」で確認・修正できます）</li>
         </ol>
       </div>
@@ -89,7 +89,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         </div>
         <div class="xp-row">
           <button type="button" class="xp-btn xp-copy">① 文面をコピー</button>
-          <a class="xp-btn xp-open" href="https://x.com/compose/post" target="_blank" rel="noopener">② Xの投稿画面を開く</a>
+          <a class="xp-btn xp-open" href="https://x.com/intent/post" target="_blank" rel="noopener">② 文面入りでXを開く</a>
         </div>
       </div>
     </section>
@@ -341,7 +341,9 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       var area = el.querySelector('.xp-text');
       var count = el.querySelector('.xp-count');
       var btn = el.querySelector('.xp-copy');
+      var open = el.querySelector('.xp-open');
       var show = function () {
+        open.href = 'https://x.com/intent/post?text=' + encodeURIComponent(area.value);
         var n = weight(area.value);
         count.textContent = '文字数 ' + n + ' / 280（日本語は2、URLは23で数えます）';
         count.className = n > 280 ? 'xp-over xp-count' : 'muted xp-count';
