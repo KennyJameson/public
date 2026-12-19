@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { catalog, years, yearOf } from '../../../lib/catalog';
+import { catalog, listedYears as years, yearOf } from '../../../lib/catalog';
 import { franchiseOfAnime, indexableYearList } from '../../../lib/franchise';
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/anime/#${w.id}` : '/anime/'; };
 export function getStaticPaths() {

@@ -1,6 +1,6 @@
 // 検索エンジンに出すページだけを並べたサイトマップ（noindexのページは入れない）
 import type { APIRoute } from 'astro';
-import { catalog, years, yearOf } from '../lib/catalog';
+import { catalog, listedYears as years, yearOf } from '../lib/catalog';
 import { seasonPages } from '../lib/season';
 import { hasLatestPage } from '../lib/latest';
 import { sequelOf } from '../lib/sequels';

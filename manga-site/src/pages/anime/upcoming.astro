@@ -8,12 +8,15 @@ import { schedule, news, seasonKey, dateText, type ScheduleRow } from '../../lib
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import { seasonPages, seasonLabel } from '../../lib/season';
+import { lastListedYear } from '../../lib/catalog';
 const seasonLinks = seasonPages();
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/` : '/anime/'; };
 const { upcoming, onAir } = schedule();
 const groups: { key: string; label: string; rows: ScheduleRow[] }[] = [];
 for (const r of upcoming) {
-  const s = seasonKey(r.start);
+  // 再来年以降（年だけ発表の劇場版など）は1つにまとめる。年代一覧（/anime/year/）には出さない
+  const far = Number(r.start?.slice(0, 4)) > lastListedYear;
+  const s = far ? { key: '9000', label: `${lastListedYear + 1}年以降の公開予定` } : seasonKey(r.start);
   const g = groups.find((x) => x.key === s.key) ?? (groups.push({ ...s, rows: [] }), groups[groups.length - 1]);
   g.rows.push(r);
 }
