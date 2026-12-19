@@ -11,6 +11,7 @@ import AnimeMap from './AnimeMap.astro';
 import StudioWorks from './StudioWorks.astro';
 import Timeline from './Timeline.astro';
 import Popularity from './Popularity.astro';
+import ShortToc from './ShortToc.astro';
 import OfficialInfo from './OfficialInfo.astro';
 import Awards from './Awards.astro';
 import ThemeSongs from './ThemeSongs.astro';
@@ -109,8 +110,18 @@ import { hm } from '../lib/extras';
   breadcrumbs={parent ? [{ name: T }] : [{ name: T, href: `/${f.slug}/` }, { name: 'アニメ' }]}
 >
   <div class="container">
-    <WorkHead f={f} h1={`アニメ『${T}』まとめ`} sub={vodChecked ? ['感想', '見る順番', '配信先'] : ['感想', '見る順番']} />
+    <WorkHead f={f} h1={`アニメ『${T}』まとめ`} />
     {withTabs && <WorkTabs f={f} on="anime" />}
+    <ShortToc items={[
+      { ids: ['voices'], label: '感想' },
+      { ids: ['order'], label: '見る順番' },
+      { ids: ['where'], label: '配信先' },
+      { ids: ['songs'], label: '主題歌' },
+      { ids: ['episodes'], label: '各話' },
+      { ids: ['map', 'amazon'], label: '原作' },
+      { ids: ['studio'], label: '制作会社' },
+      { ids: ['awards'], label: '受賞歴' },
+    ]} />
 
     <XPosts ids={[f.key, ...f.anime]} title={T} max={8} visible={3} media="anime" />
 
