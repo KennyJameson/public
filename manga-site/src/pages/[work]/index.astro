@@ -70,14 +70,21 @@ const facts = mw ? [
   ['漫画', rich ? `全${rich.totalVolumes}巻（${rich.status}）` : vol ? `既刊${vol}巻` : null],
 ].filter(([, v]) => v);
 
+// 配信先を公式で確認できたか（確認済みの作品・期があるか、公式サイトで配信情報を確認したか）
+// 確認できていない作品は、タイトルで「どこで見れる？配信まとめ」と約束しない（本文と食い違うため）
+const vodChecked = vodGroups.length > 0 || works.some((w) => (officialOf(w)?.seasons ?? []).some((s) => (s.stream?.length ?? 0) > 0));
 const title = mw
   ? `${T}の漫画を読むには？${vol ? `最新刊${vol}巻・` : ''}作品情報まとめ【${ym()}】`
-  : withManga ? `${T}｜アニメ配信と漫画最新刊まとめ【${ym()}】` : `${T}｜アニメはどこで見れる？配信まとめ【${ym()}】`;
+  : vodChecked
+  ? withManga ? `${T}｜アニメ配信と漫画最新刊まとめ【${ym()}】` : `${T}｜アニメはどこで見れる？配信まとめ【${ym()}】`
+  : withManga ? `${T}はどんな作品？あらすじ・アニメと漫画の情報【${ym()}】` : `${T}はどんなアニメ？あらすじと作品情報【${ym()}】`;
 const description = paragraphs[0]
   ? paragraphs[0].slice(0, 110) + (paragraphs[0].length > 110 ? '…' : '')
   : mw
   ? `漫画『${T}』${mw.authors[0] ? `（${mw.authors[0]}）` : ''}の作品情報${mg?.latest ? 'と最新刊の発売日' : ''}をまとめました。正規版で読む方法も紹介します。`
-  : `『${T}』のアニメ${works.length}作品の配信サービスと見る順番${withManga ? '、原作漫画の最新刊情報' : ''}をまとめました。確認した日付つきで紹介します。`;
+  : vodChecked
+  ? `『${T}』のアニメ${works.length}作品の配信サービスと見る順番${withManga ? '、原作漫画の最新刊情報' : ''}をまとめました。確認した日付つきで紹介します。`
+  : `『${T}』のアニメ${works.length}作品の作品情報${withManga ? 'と原作漫画の情報' : ''}をまとめました。`;
 
 // 自動で作る独自コンテンツ（データがあるものだけ目次に出す）
 const extras = [
