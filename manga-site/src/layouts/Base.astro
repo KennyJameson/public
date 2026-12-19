@@ -220,7 +220,8 @@ import PvModal from '../components/PvModal.astro';
         };
         var load = function () {
           if (!loading) loading = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) {
-            data = d.map(function (w) { return { t: w[0], k: w[1], h: w[2], m: w[3], n: norm(w[0]) + ' ' + norm(w[1]) }; });
+            // w[1] は読み・別名を | でつないだもの。作品名と読みを別々に持ち、どれかの頭に合う作品を上に出す
+            data = d.map(function (w, i) { return { t: w[0], h: w[2], m: w[3], i: i, s: [norm(w[0])].concat((w[1] || '').split('|').map(norm)).filter(Boolean) }; });
           });
           return loading;
         };
@@ -229,8 +230,20 @@ import PvModal from '../components/PvModal.astro';
         var render = function () {
           var q = norm(input.value);
           if (!q || !data) { list.hidden = true; return; }
-          hits = data.filter(function (w) { return w.n.indexOf(q) !== -1; })
-            .sort(function (a, b) { return a.n.indexOf(q) - b.n.indexOf(q) || a.t.length - b.t.length; }).slice(0, 8);
+          // 点数：読み・作品名がぴったり＝0、頭から合う＝1、途中に含む＝2。同点なら人気順（一覧の並び順）
+          var score = function (w) {
+            var best = 9;
+            for (var j = 0; j < w.s.length; j++) {
+              var p = w.s[j].indexOf(q);
+              if (p === -1) continue;
+              best = Math.min(best, w.s[j] === q ? 0 : p === 0 ? 1 : 2);
+            }
+            return best;
+          };
+          hits = data.map(function (w) { return { w: w, sc: score(w) }; })
+            .filter(function (x) { return x.sc < 9; })
+            .sort(function (a, b) { return a.sc - b.sc || a.w.i - b.w.i; })
+            .slice(0, 8).map(function (x) { return x.w; });
           list.innerHTML = hits.length
             ? hits.map(function (w) { return '<li><a href="' + w.h + '">' + esc(w.t) + '<small>' + w.m + '</small></a></li>'; }).join('')
             : '<li class="empty">見つかりませんでした</li>';
