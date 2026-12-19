@@ -52,7 +52,6 @@ const withTabs = animeFranchises.includes(f);
     <XPosts ids={[f.key]} title={T} max={8} visible={3} media="manga" />
     <MangaBuyBox title={T} vol={vol} complete={complete} />
 
-
     <section class="section" id="latest">
       <h2 class="section-title">{T}の{volLabel}</h2>
       <div class="card stack">
@@ -69,14 +68,12 @@ const withTabs = animeFranchises.includes(f);
       </div>
     </section>
 
-
     {rich && (
       <>
         <div id="free">
           <FreeBox offers={rich.offers} title={`漫画『${T}』`} />
           <OfferTable offers={rich.offers} heading={`漫画『${T}』が読めるサービス比較`} />
         </div>
-
 
         <section class="section">
           <h2 class="section-title">{T}の見どころ {import.meta.env.DEV && work.editorial.draft && <span class="badge badge-draft">下書き・監修前</span>}</h2>
@@ -131,13 +128,8 @@ const withTabs = animeFranchises.includes(f);
     <Awards f={f} />
     <AuthorWorks f={f} />
 
-
-
-    <details class="acc" id="source">
-      <summary>情報の出典</summary>
-      <div class="acc-body">
-      <p class="note">出典：{rich ? work.factSources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)) : '楽天ブックス'}</p>
-      </div>
-    </details>
   </div>
+  <Fragment slot="sources">
+      <p class="note">出典：{rich ? work.factSources.map((s: any, i: number) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)) : '楽天ブックス'}</p>
+  </Fragment>
 </Base>

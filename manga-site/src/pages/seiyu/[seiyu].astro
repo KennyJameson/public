@@ -72,11 +72,8 @@ const description = `声優・${N}${s.kana ? `（${s.kana}）` : ''}さんが出
       </section>
     )}
 
-    <details class="acc" id="source">
-      <summary>情報の出典</summary>
-      <div class="acc-body">
-        <p class="note">出演情報：<a href={`https://www.wikidata.org/wiki/${s.id}`} target="_blank" rel="noopener">Wikidata（{N}）</a>（CC0）。当サイトに載っている作品だけを表示しています。PVは各アニメの公式YouTubeチャンネルの動画です。</p>
-      </div>
-    </details>
   </div>
+  <Fragment slot="sources">
+        <p class="note">出演情報：<a href={`https://www.wikidata.org/wiki/${s.id}`} target="_blank" rel="noopener">Wikidata（{N}）</a>（CC0）。当サイトに載っている作品だけを表示しています。PVは各アニメの公式YouTubeチャンネルの動画です。</p>
+  </Fragment>
 </Base>
