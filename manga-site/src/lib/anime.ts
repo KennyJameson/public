@@ -5,9 +5,11 @@ export type Arc = { season: string; name: string; episodes: string; chapterFrom:
 export type Vol = { no: number; chapters: { no: number; title: string }[] };
 
 export type Campaign = { title: string; detail: string; validUntil: string | null; source: string | null };
-type VodEntry = { name: string; url: string; officialUrl: string; affiliate: { asp: string; reward: number; buttonText?: string; ngWords?: string[] } | null; price: string | null; trial: string | null; trialNote?: string; campaigns: Campaign[] };
+type VodEntry = { name: string; url: string; officialUrl: string; affiliate: { asp: string; reward: number; buttonText?: string; ngWords?: string[]; banner?: AffBanner } | null; price: string | null; trial: string | null; trialNote?: string; campaigns: Campaign[] };
 /** buttonText: 案件で指定されたボタン文言（あればこれを使う） / ngWords: 案件で使ってはいけない言葉（「無料」など） */
-type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[] };
+/** banner: ASPの公式バナー素材（画像URL・サイズ・計測用の1x1画像）。あるときだけアニメページの「結論」にバナーを出す */
+export type AffBanner = { img: string; width: number; height: number; alt?: string; pixel?: string };
+type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[]; banner?: AffBanner };
 type AffService = { lock?: boolean; candidates: AffCandidate[] };
 
 /** affiliate.json から「承認済みで一番単価が高いリンク」を選ぶ。無ければ null（公式URLのまま） */
@@ -23,7 +25,7 @@ const affServices = (affiliate as { services: Record<string, AffService> }).serv
 export const vodInfo: Record<string, VodEntry> = Object.fromEntries(
   Object.entries(vod as Record<string, Omit<VodEntry, 'officialUrl' | 'affiliate'>>).map(([k, v]) => {
     const pick = pickAffiliate(affServices[k]);
-    return [k, { ...v, url: pick?.url ?? v.url, officialUrl: v.url, affiliate: pick ? { asp: pick.asp, reward: pick.reward, buttonText: pick.buttonText, ngWords: pick.ngWords } : null }];
+    return [k, { ...v, url: pick?.url ?? v.url, officialUrl: v.url, affiliate: pick ? { asp: pick.asp, reward: pick.reward, buttonText: pick.buttonText, ngWords: pick.ngWords, banner: pick.banner } : null }];
   }),
 );
 export const campaignsCheckedAt = '2026-12-07';

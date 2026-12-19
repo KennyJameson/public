@@ -7,17 +7,15 @@ import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
 import Timeline from '../../components/Timeline.astro';
 import Similar from '../../components/Similar.astro';
-import StudioWorks from '../../components/StudioWorks.astro';
 import AuthorWorks from '../../components/AuthorWorks.astro';
 import Popularity from '../../components/Popularity.astro';
-import WatchTime from '../../components/WatchTime.astro';
 import BuyRoute from '../../components/BuyRoute.astro';
 import MangaValue from '../../components/MangaValue.astro';
 import Awards from '../../components/Awards.astro';
-import WhereBox from '../../components/WhereBox.astro';
-import OfficialInfo from '../../components/OfficialInfo.astro';
 import { officialOf } from '../../lib/official';
-import { studioHref, sameStudioOf } from '../../lib/studios';
+import { sameStudioOf } from '../../lib/studios';
+import PvBlock from '../../components/PvBlock.astro';
+import { pvOf } from '../../lib/pv';
 import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
@@ -124,9 +122,9 @@ const toc = (mw ? [
 ]).filter(Boolean) as { id: string; label: string }[];
 import { ogPathOf } from '../../lib/og-cards';
 
-import PvBlock from '../../components/PvBlock.astro';
-import { pvListOfFranchise } from '../../lib/pv';
 import { currentRankOf } from '../../lib/ranking';
+// アニメのカードに出す公式PV（いちばん新しいもの1本。タップでその場で再生）
+const pvTop = works.flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title }))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null;
 const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).sort((a, b) => a!.rank - b!.rank)[0] ?? null;
 ---
 <Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]}>
@@ -134,22 +132,53 @@ const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).
     <section class="section card page-head" id="intro">
       {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
       <h1>{T}</h1>
-      {pvListOfFranchise(f).length > 0 && <PvBlock videos={pvListOfFranchise(f)} title={T} />}
-      {rich?.intro && <p style="margin-top:12px">{rich.intro}</p>}
-      {!rich?.intro && paragraphs.map((p) => <p style="margin-top:12px">{p}</p>)}
-      <dl class="facts">
-        {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{k === 'アニメ制作' ? studios.map((n, i) => (<>{i > 0 && '、'}{studioHref(n) ? <a href={studioHref(n)!}>{n}</a> : n}</>)) : v}</dd></>))}
-      </dl>
-      {official && <p style="margin-top:8px"><a href={official} target="_blank" rel="noopener">アニメ公式サイト</a></p>}
+      {mw ? (
+        <>
+          {paragraphs.map((p) => <p style="margin-top:12px">{p}</p>)}
+          <dl class="facts">
+            {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}
+          </dl>
+        </>
+      ) : (
+        // 入口ページ：紹介文は最初の段落だけ。くわしい作品データ・紹介文の続きはアニメページへ
+        (rich?.intro ?? paragraphs[0]) && <p style="margin-top:12px">{rich?.intro ?? paragraphs[0]}</p>
+      )}
     </section>
-
-    {!mw && works.length > 0 && <WhereBox f={f} />}
 
     {rk && (
       <p class="card rank-badge"><a href="/anime/ranking/"><b>{rk.label}アニメ ランキング {rk.rank}位</b><span class="muted">　ランキングを見る ›</span></a></p>
     )}
 
-    <Toc items={toc} />
+    {!mw && (
+      <section class="section" id="choose">
+        <h2 class="visually-hidden">『{T}』のアニメと漫画</h2>
+        <div class="choice">
+          <div class="choice-card">
+            {pvTop && <PvBlock videos={[pvTop]} title={T} />}
+            <div class="choice-body">
+              <p class="choice-kind">{kinds}</p>
+              <p class="choice-title">アニメを見る</p>
+              <p class="choice-desc">配信サービス・見る順番・全部見ると何時間？・人気の推移・受賞歴・見た人の感想など</p>
+              <a class="btn choice-go" href={`/${f.slug}/anime/`}>アニメ『{T}』へ<span aria-hidden="true">›</span></a>
+              {sequel && <a class="choice-sub" href={sequelHref(f)}>{sequelLabel(sequel)}はいつ？｜{statusText(sequel)} ›</a>}
+            </div>
+          </div>
+          {withManga && (
+            <div class="choice-card">
+              <div class="choice-body">
+                <p class="choice-kind">{rich ? `全${rich.totalVolumes}巻（${rich.status}）` : vol ? `既刊${vol}巻` : '原作漫画'}</p>
+                <p class="choice-title">漫画を読む</p>
+                <p class="choice-desc">無料・お得に読む方法・最新刊・巻の一覧・作者の作品など</p>
+                <a class="btn choice-go" href={`/${f.slug}/manga/`}>漫画『{T}』へ<span aria-hidden="true">›</span></a>
+                {latest && <a class="choice-sub" href={latestHref(f)}>最新刊{latest.series[0].latest.vol}巻の発売日と次の巻の予定 ›</a>}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    {mw && <Toc items={toc} />}
 
     {mw && (
       <section class="section" id="manga">
@@ -168,40 +197,7 @@ const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).
       </section>
     )}
 
-    {!mw && <section class="section" id="anime">
-      <h2 class="section-title">{T}のアニメ</h2>
-      <div class="card stack">
-        <ol class="anime-order">
-          {works.map((w) => (
-            <li><a href={`/${f.slug}/anime/#${w.id}`}>{w.title}</a><span class="muted">（{w.type}・{startLabel(w)}）</span></li>
-          ))}
-        </ol>
-        {services.length > 0 ? (
-          <p>配信中：{services.map((k) => vodInfo[k].name).join('、')}<span class="muted">（公式ページで確認済み）</span></p>
-        ) : (
-          <p class="muted">配信状況は現在確認中です。</p>
-        )}
-        <a class="btn" href={`/${f.slug}/anime/`}>アニメの配信サービスと見る順番を見る</a>
-      </div>
-    </section>}
-
-    {!mw && <OfficialInfo f={f} />}
-
-    {withManga && (
-      <section class="section" id="manga">
-        <h2 class="section-title">{T}の漫画</h2>
-        <div class="card stack">
-          {rich ? (
-            <p>全{rich.totalVolumes}巻（{rich.status}）。正規版で無料・お得に読めるサービスを比較しています。</p>
-          ) : mg?.latest && (
-            <p>最新刊：{mg.latest.title}（{mg.latest.salesDate}発売／{mg.latest.publisher}）<span class="muted">　{dateLabel(mg.checkedAt)}時点</span></p>
-          )}
-          <a class="btn" href={`/${f.slug}/manga/`}>漫画をお得に読む方法を見る</a>
-        </div>
-      </section>
-    )}
-
-    {latest && (
+    {mw && latest && (
       <section class="section" id="latest">
         <h2 class="section-title">{T}の最新刊</h2>
         <a class="card latest-link" href={latestHref(f)}>
@@ -213,27 +209,18 @@ const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).
       </section>
     )}
 
-    {sequel && (
-      <section class="section" id="sequel">
-        <h2 class="section-title">{T} {sequelLabel(sequel)}はいつ？</h2>
-        <a class="card latest-link" href={sequelHref(f)}>
-          <span class="latest-link-row"><strong>{statusText(sequel)}</strong></span>
-          <span class="latest-link-more">{sequelLabel(sequel)}の発表状況と原作の続きを見る ›</span>
-        </a>
-      </section>
+    {mw && (
+      <>
+        <BuyRoute f={f} />
+        <MangaValue f={f} />
+        <Timeline f={f} />
+        <Awards f={f} />
+        <Popularity f={f} />
+        <AuthorWorks f={f} />
+        <Similar f={f} />
+        <XPosts ids={[f.key]} title={T} max={3} />
+      </>
     )}
-
-    <StudioWorks f={f} />
-    <WatchTime f={f} />
-    <BuyRoute f={f} />
-    <MangaValue f={f} />
-    <Timeline f={f} />
-    <Awards f={f} />
-    <Popularity f={f} />
-    <AuthorWorks f={f} />
-    <Similar f={f} />
-
-    <XPosts ids={mw ? [f.key] : [f.key, ...f.anime]} title={T} max={3} />
 
     <ShareButtons title={T} />
 

@@ -10,6 +10,16 @@ import AnimeWhere from '../../../components/AnimeWhere.astro';
 import VodRows from '../../../components/VodRows.astro';
 import AnimeMap from '../../../components/AnimeMap.astro';
 import PvBlock from '../../../components/PvBlock.astro';
+import StudioWorks from '../../../components/StudioWorks.astro';
+import Timeline from '../../../components/Timeline.astro';
+import Awards from '../../../components/Awards.astro';
+import Popularity from '../../../components/Popularity.astro';
+import Similar from '../../../components/Similar.astro';
+import OfficialInfo from '../../../components/OfficialInfo.astro';
+import { officialOf } from '../../../lib/official';
+import { studioHref, sameStudioOf } from '../../../lib/studios';
+import { timelineOf, similarOf, pageviewsOf, watchTimeOf, awardsOf } from '../../../lib/extras';
+import { sequelOf, sequelHref, sequelLabel, statusText } from '../../../lib/sequels';
 import { pvOf, thumbWebp, thumbJpg } from '../../../lib/pv';
 import { availability } from '../../../lib/catalog';
 import { dateLabel } from '../../../lib/offers';
@@ -17,7 +27,7 @@ import AmazonLinks from '../../../components/AmazonLinks.astro';
 import { amazonPaper, amazonKindle, amazonSearch, type AmazonButton } from '../../../lib/amazon';
 import { vodInfo, vodOrder } from '../../../lib/anime';
 import {
-  animeFranchises, animeOf, vodGroupsOf, bestVodOf, kanaOf, richData, hasMangaPage, hasTrial, indexableAnime, startLabel, type Franchise,
+  animeFranchises, animeOf, vodGroupsOf, bestVodOf, kanaOf, richData, richOf, hasMangaPage, hasTrial, indexableAnime, startLabel, introOf, latestVolumeNo, type Franchise,
 } from '../../../lib/franchise';
 
 export function getStaticPaths() {
@@ -30,8 +40,14 @@ const rich = richData[f.slug];
 const withManga = hasMangaPage(f);
 const free = hasTrial(f) || !!rich;
 
-const title = `${T}アニメはどこで見れる？${free ? '無料配信・' : '配信サービス・'}見る順番${rich ? '・原作何巻まで' : ''}`;
-const description = `アニメ『${T}』（全${works.length}作品）を配信しているサービスと${free ? '無料体験、' : ''}見る順番をまとめました。${rich ? 'アニメが原作漫画の何巻までかもわかります。' : ''}`;
+// 配信先を公式で確認できたか。確認できていない作品は「どこで見れる？」と約束しない（本文と食い違うため）
+const vodChecked = !!rich || vodGroupsOf(f).length > 0 || works.some((w) => (officialOf(w)?.seasons ?? []).some((x) => (x.stream?.length ?? 0) > 0));
+const title = vodChecked
+  ? `${T}アニメはどこで見れる？${free ? '無料配信・' : '配信サービス・'}見る順番${rich ? '・原作何巻まで' : ''}`
+  : `アニメ『${T}』はどんな作品？見る順番・人気の推移・感想`;
+const description = vodChecked
+  ? `アニメ『${T}』（全${works.length}作品）を配信しているサービスと${free ? '無料体験、' : ''}見る順番をまとめました。${rich ? 'アニメが原作漫画の何巻までかもわかります。' : ''}`
+  : `アニメ『${T}』（全${works.length}作品）のあらすじ・見る順番・全話の視聴時間・人気の推移などをまとめました。`;
 
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
 const groups = vodGroupsOf(f);
@@ -51,9 +67,41 @@ const amazonItems: AmazonButton[] = withManga
     ]
   : [{ label: 'Blu-ray・DVDを探す（Amazon）', href: amazonSearch(`${T} Blu-ray`, 'dvd'), wide: true }];
 
+// どんな作品？（紹介文・作品データ）。作品の入口ページから移した中身
+const intro = introOf(f);
+const paragraphs = intro ? intro.text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean) : [];
+const richF = richOf(f);
+const vol = latestVolumeNo(f);
+const studios = [...new Set(works.flatMap((w) => w.studios))].slice(0, 4);
+const official = works.find((w) => w.officialSite)?.officialSite;
+const count = (t: string) => works.filter((w) => w.type === t).length;
+const kinds = ['TVアニメ', 'アニメ映画', 'OVA', 'Webアニメ'].filter(count).map((t) => `${t} ${count(t)}作品`).join('・');
+const facts = [
+  ['原作', richF ? `${richF.author}（${richF.publisher}）` : f.originals.map((o) => o.title).join('、') || 'オリジナルアニメ'],
+  ['アニメ', kinds],
+  ['初めてのアニメ化', works[0] ? startLabel(works[0]) : null],
+  ['アニメ制作', studios.join('、') || null],
+  ['漫画', richF ? `全${richF.totalVolumes}巻（${richF.status}）` : vol ? `既刊${vol}巻` : null],
+].filter(([, v]) => v) as [string, string][];
+const sequel = sequelOf(f);
+const officials = works.map(officialOf).filter(Boolean);
+const hasOnair = officials.length > 0;
+const hasCast = officials.some((o) => (o!.cast?.length ?? 0) + (o!.staff?.length ?? 0) > 0);
+// 結論の下に出すASPの公式バナー（素材を affiliate.json に入れたサービスだけ）
+const banner = best.map((k) => ({ k, b: vodInfo[k].affiliate?.banner })).find((x) => x.b) ?? null;
+
 const toc = [
   { id: 'order', label: `${T}のアニメを見る順番` },
   { id: 'where', label: `${T}のアニメはどこで見れる？` },
+  hasOnair && { id: 'onair', label: '放送・配信情報' },
+  hasCast && { id: 'cast', label: 'キャスト・スタッフ' },
+  watchTimeOf(f).total > 0 && { id: 'watchtime', label: 'アニメ全話の視聴時間' },
+  sameStudioOf(f).length > 0 && { id: 'studio', label: '同じ制作会社の作品' },
+  sequel && { id: 'sequel', label: `${T} ${sequelLabel(sequel)}はいつ？` },
+  timelineOf(f).length >= 2 && { id: 'history', label: '作品の歴史・年表' },
+  awardsOf(f).length > 0 && { id: 'awards', label: '受賞歴・ランキング' },
+  pageviewsOf(f) && { id: 'popularity', label: '人気の推移' },
+  similarOf(f).length > 0 && { id: 'similar', label: '次に見るならこれ' },
   { id: 'campaign', label: '動画配信サービスの最新キャンペーン' },
   rich && { id: 'map', label: '原作漫画の何巻まで？' },
   { id: 'original', label: '原作について' },
@@ -68,9 +116,17 @@ const toc = [
   <div class="container">
     <section class="section card page-head" id="intro">
       {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
-      <h1>アニメ『{T}』はどこで見れる？</h1>
-      <p style="margin-top:12px">『{T}』のアニメは全{works.length}作品。配信しているサービスと、放送・公開された順番をまとめました。{free && '無料体験を使えば、お金をかけずに見られるサービスもあります。'}</p>
+      <h1>{vodChecked ? `アニメ『${T}』はどこで見れる？` : `アニメ『${T}』`}</h1>
+      <p style="margin-top:12px">『{T}』のアニメは全{works.length}作品。{vodChecked ? '配信しているサービスと、放送・公開された順番をまとめました。' : '放送・公開された順番と、どんな作品かをまとめました。'}{free && '無料体験を使えば、お金をかけずに見られるサービスもあります。'}</p>
       {hasPv && <PvBlock videos={pvList} title={T} />}
+      <div class="about-work" id="about">
+        <h2>どんな作品？</h2>
+        {richF?.intro ? <p>{richF.intro}</p> : paragraphs.map((p) => <p>{p}</p>)}
+        <dl class="facts">
+          {facts.map(([k, v]) => (<><dt>{k}</dt><dd>{k === 'アニメ制作' ? studios.map((n, i) => (<>{i > 0 && '、'}{studioHref(n) ? <a href={studioHref(n)!}>{n}</a> : n}</>)) : v}</dd></>))}
+        </dl>
+        {official && <p><a href={official} target="_blank" rel="noopener">アニメ公式サイト</a></p>}
+      </div>
     </section>
 
     {best.length > 0 && (
@@ -80,6 +136,12 @@ const toc = [
         {best.map((k, i) => (
           <a class={`btn ${i === 0 ? 'btn-free' : 'btn-outline'}`} href={vodInfo[k].url} rel="sponsored nofollow noopener" target="_blank">{vodInfo[k].name}で無料で見る（{vodInfo[k].trial}）</a>
         ))}
+        {banner && (
+          <a class="aff-banner" href={vodInfo[banner.k].url} rel="sponsored nofollow noopener" target="_blank">
+            <img src={banner.b!.img} width={banner.b!.width} height={banner.b!.height} alt={banner.b!.alt ?? vodInfo[banner.k].name} loading="lazy" />
+          </a>
+        )}
+        {banner?.b?.pixel && <img src={banner.b.pixel} width="1" height="1" alt="" style="border:0" />}
       </div>
     )}
 
@@ -153,8 +215,27 @@ const toc = [
       )}
     </div>
 
+    <OfficialInfo f={f} />
+
     <RawNotice title={T} />
     <WatchTime f={f} />
+    <StudioWorks f={f} />
+
+    {sequel && (
+      <section class="section" id="sequel">
+        <h2 class="section-title">{T} {sequelLabel(sequel)}はいつ？</h2>
+        <a class="card latest-link" href={sequelHref(f)}>
+          <span class="latest-link-row"><strong>{statusText(sequel)}</strong></span>
+          <span class="latest-link-more">{sequelLabel(sequel)}の発表状況と原作の続きを見る ›</span>
+        </a>
+      </section>
+    )}
+
+    <Timeline f={f} />
+    <Awards f={f} />
+    <Popularity f={f} />
+    <XPosts ids={[f.key, ...f.anime]} title={T} />
+    <Similar f={f} />
 
     <VodCampaigns />
 
@@ -172,8 +253,6 @@ const toc = [
       </div>
     </section>
 
-    <XPosts ids={f.anime} title={T} />
-
     <section class="section" id="original">
       <h2 class="section-title">原作について</h2>
       <div class="card stack">
@@ -183,12 +262,16 @@ const toc = [
           <p>オリジナルアニメ（原作なし）として登録されている作品です。</p>
         )}
         {withManga && <a class="btn btn-outline" href={`/${f.slug}/manga/`}>原作漫画をお得に読む方法</a>}
-        <a href={`/${f.slug}/`}>『{T}』のまとめページへ戻る</a>
+        <a href={`/${f.slug}/`}>『{T}』のトップ（アニメ・漫画を選ぶ）へ</a>
       </div>
     </section>
 
     <section class="section">
-      <p class="note">作品情報の出典：{works.filter((w) => !w.manual).map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）</p>
+      <p class="note">作品情報の出典：{works.filter((w) => !w.manual).map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
+        {richF && richF.factSources.map((s: any) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+        {intro && intro.sources.map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+        {officials.flatMap((o) => o!.sources).map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
+      {intro && <p class="note">紹介文は上記の情報をもとに当サイトが作成しました（{intro.updatedAt}更新）。</p>}
     </section>
   </div>
 </Base>

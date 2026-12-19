@@ -1,5 +1,5 @@
 {
-  "_how": "配信サービスごとのアフィリエイト候補。status が「承認済」で url があるものの中から reward（円）が一番高いリンクを、サイト全体の配信ボタンに自動で使う。どれも無ければ vod.json の公式URLのまま。lock: true のサービスは自動で切り替えない。承認されたら status と url を書き換えるだけでOK。案件に指定のボタン文言があれば buttonText、使ってはいけない言葉があれば ngWords（例: [\"無料\"]）に書くと、そのリンクを使うボタンの文言が自動で切り替わる",
+  "_how": "配信サービスごとのアフィリエイト候補。status が「承認済」で url があるものの中から reward（円）が一番高いリンクを、サイト全体の配信ボタンに自動で使う。どれも無ければ vod.json の公式URLのまま。lock: true のサービスは自動で切り替えない。承認されたら status と url を書き換えるだけでOK。案件に指定のボタン文言があれば buttonText、使ってはいけない言葉があれば ngWords（例: [\"無料\"]）に書くと、そのリンクを使うボタンの文言が自動で切り替わる。公式バナー素材があれば banner に {\"img\": 画像URL, \"width\": 320, \"height\": 100, \"alt\": 説明, \"pixel\": 計測用1x1画像URL（あれば）} を書くと、アニメページの「結論」にバナーが出る",
   "updatedAt": "2026-12-19",
   "services": {
     "dmmtv": {
@@ -86,9 +86,10 @@
           "asp": "a8",
           "reward": 1200,
           "status": "承認済",
-          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3SY4KI",
-          "note": "A8 テキスト素材「【DMMブックス】」（12/19ユーザー提供）。ほかの素材: 3SXWUQ「いつでもどこでも漫画が読める！！【DMMブックス】」、3T1RQQ「人気コミック絶賛発売中！【DMMブックス】」。どれが良いかはA8のクリック/成果で判断",
-          "ngWords": []
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3SXWUQ",
+          "note": "A8 テキスト素材001「いつでもどこでも漫画が読める！！【DMMブックス】」（EPC3.63で一番成績が良い、12/19確認）。ほかの素材: 3SY4KI、3T1RQQ。作品別の商品リンクも作成可",
+          "ngWords": [],
+          "program": "s00000000842023"
         }
       ]
     },
@@ -101,6 +102,29 @@
           "status": "承認済",
           "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4NATRM+3CJQ+5YRHE",
           "note": "A8 テキスト素材「オーディオブック聴き放題なら - audiobook.jp」（12/19ユーザー提供）。ほかの素材: 64RJ6「オーディオブック配信サービス - audiobook.jp」。報酬単価は未確認（A8管理画面で確認してrewardを更新）",
+          "ngWords": []
+        }
+      ]
+    },
+    "itsudemo": {
+      "_note": "いつでも書店（電子書籍の読み放題）。同じサービスの2プラン。まだサイトに表示する場所は無い",
+      "candidates": [
+        {
+          "asp": "a8",
+          "program": "s00000027950001",
+          "reward": 1500,
+          "status": "承認済",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4DRW36+5ZNW+5YJRM",
+          "note": "2,200円プラン・新規無料体験。素材001",
+          "ngWords": []
+        },
+        {
+          "asp": "a8",
+          "program": "s00000027950002",
+          "reward": 700,
+          "status": "承認済",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4IJCXE+5ZNW+BWVTE",
+          "note": "1,100円プラン・新規無料体験。素材001",
           "ngWords": []
         }
       ]
