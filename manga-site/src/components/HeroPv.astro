@@ -69,7 +69,6 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
         // 音を出した人は見ているので、次へ進まない
         if (typeof player.isMuted === 'function' && !player.isMuted()) return stopAuto();
         idx = (idx + 1) % items.length;
-        show(idx);
         player.loadVideoById({ videoId: items[idx].id, startSeconds: 10 });
       }, STEP);
     };
@@ -97,7 +96,7 @@ const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, hr
           onReady: (e: any) => { if (muted) e.target.mute(); e.target.playVideo(); },
           onStateChange: (e: any) => {
             const S = (window as any).YT.PlayerState;
-            if (e.data === S.PLAYING) schedule();
+            if (e.data === S.PLAYING) { show(idx); schedule(); } // 動画が映ってから作品名を切り替える
             // 見ている人が一時停止したら止めたまま
             if (e.data === S.PAUSED && visible) stopAuto();
             if (e.data === S.ENDED && auto) schedule();
