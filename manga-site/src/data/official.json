@@ -517,7 +517,7 @@
      "text": "第2期の放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "sources": [
     {
      "name": "TVアニメ「狼と香辛料」公式サイト",
@@ -1140,7 +1140,7 @@
      "text": "放送日・放送枠が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-19",
    "sources": [
     {
      "name": "TVアニメ「気になってる人が男じゃなかった」公式サイト ON AIR",
@@ -2339,6 +2339,518 @@
      "url": "https://murcielago-anime.com/onair/index.html"
     }
    ]
+  },
+  "Q142442347": {
+   "officialSite": "https://tsumiki-ogami.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "尾守つみき",
+     "name": "橘めい"
+    },
+    {
+     "role": "真層友孝",
+     "name": "梅田修一朗"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "森下みゆ"
+    },
+    {
+     "role": "監督",
+     "name": "柴田裕介"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "米内山陽子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "森田莉奈"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "A-1 Pictures"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-10",
+     "text": "2027年にTVアニメ化が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「尾守つみきと奇日常。」公式サイト",
+     "url": "https://tsumiki-ogami.com/"
+    }
+   ],
+   "checkedAt": "2026-12-19"
+  },
+  "Q142464049": {
+   "officialSite": "https://blacknightparade.jp",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "日野三春",
+     "name": "浦和希"
+    },
+    {
+     "role": "クネヒト",
+     "name": "中村悠一"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "中村光"
+    },
+    {
+     "role": "監督",
+     "name": "浜名孝行"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "志茂文彦"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "安彦英二"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ライデンフィルム"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "2027年にTVアニメ化が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ブラックナイトパレード」公式サイト",
+     "url": "https://blacknightparade.jp/"
+    },
+    {
+     "name": "電撃オンライン（キャスト・スタッフ発表）",
+     "url": "https://dengekionline.com/article/202612/97072"
+    }
+   ],
+   "checkedAt": "2026-12-19"
+  },
+  "Q142367127": {
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "NHK（2027年秋放送）"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "藤子・F・不二雄"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "マッドハウス"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-03",
+     "text": "NHKで2027年秋に新作アニメ放送"
+    }
+   ],
+   "sources": [
+    {
+     "name": "PHILE WEB（NHK発表）",
+     "url": "https://www.phileweb.com/news/hobby/202612/03/8769.html"
+    }
+   ],
+   "checkedAt": "2026-12-19"
+  },
+  "Q22341674": {
+   "officialSite": "https://onepunchman-anime.net/",
+   "seasons": [
+    {
+     "label": "第3期 第2クール",
+     "start": "2027-01-09",
+     "broadcast": "テレビ東京ほか 毎週土曜23時、BSテレ東 毎週土曜24時"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "第3期第2クールの放送局が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ワンパンマン」公式サイト ON AIR",
+     "url": "https://onepunchman-anime.net/onair/"
+    }
+   ],
+   "checkedAt": "2026-12-19"
+  },
+  "Q136407355": {
+   "officialSite": "https://www.marriagetoxin-anime.com/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-01-05",
+     "broadcast": "カンテレ・フジテレビ系全国ネット「火アニバル!!」枠 毎週火曜23時、AT-X 1月7日から毎週木曜23時30分",
+     "streamStart": "2027年1月5日（火）23時30分から順次配信",
+     "free": [
+      "ABEMA",
+      "カンテレドーガ",
+      "TVer"
+     ],
+     "stream": [
+      {
+       "service": "danime",
+       "day": "火",
+       "time": "23:30"
+      },
+      {
+       "service": "dmmtv",
+       "day": "火",
+       "time": "23:30"
+      },
+      {
+       "service": "netflix",
+       "day": "火",
+       "time": "23:30"
+      },
+      {
+       "service": "unext",
+       "day": "火",
+       "time": "23:30"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "下呂ヒカル",
+     "name": "石谷春貴"
+    },
+    {
+     "role": "城崎メイ",
+     "name": "若山詩音"
+    },
+    {
+     "role": "赤倉ちなつ",
+     "name": "鈴代紗弓"
+    },
+    {
+     "role": "蔵王エリナ",
+     "name": "明智璃子"
+    },
+    {
+     "role": "鉄輪カズマ",
+     "name": "小西克幸"
+    },
+    {
+     "role": "氷見マコト",
+     "name": "関根瞳"
+    },
+    {
+     "role": "盃レイジ",
+     "name": "浦和希"
+    },
+    {
+     "role": "別府レオ",
+     "name": "福西勝也"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "堀元宣"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "うえのきみこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "徳岡紘平"
+    },
+    {
+     "role": "音楽",
+     "name": "岩崎太整、yuma yamaguchi"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ボンズフィルム"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "第2期の放送・配信日が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「マリッジトキシン」公式サイト ON AIR",
+     "url": "https://www.marriagetoxin-anime.com/onair/index.html"
+    }
+   ],
+   "checkedAt": "2026-12-19"
+  },
+  "Q130239943": {
+   "officialSite": "https://yaiba-pr.com/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-01-09",
+     "broadcast": "読売テレビ・日本テレビ系全国ネット 毎週土曜17時30分、アニマックス 1月30日から毎週土曜20時30分",
+     "streamStart": "2027年1月9日（土）から毎週土曜18時30分以降に順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "鉄刃",
+     "name": "高山みなみ"
+    },
+    {
+     "role": "峰さやか",
+     "name": "石見舞菜香"
+    },
+    {
+     "role": "鬼丸猛",
+     "name": "細谷佳正"
+    },
+    {
+     "role": "鉄剣十郎",
+     "name": "小西克幸"
+    },
+    {
+     "role": "宮本武蔵",
+     "name": "諏訪部順一"
+    },
+    {
+     "role": "かぐや",
+     "name": "小清水亜美"
+    },
+    {
+     "role": "ツキカゲ",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "龍神",
+     "name": "大塚明夫"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "青山剛昌"
+    },
+    {
+     "role": "監督",
+     "name": "蓮井隆弘"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "待田堂子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "亀田祥倫"
+    },
+    {
+     "role": "音楽",
+     "name": "廣瀬清志"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Studio Kurm、WIT STUDIO"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "第2期の放送・配信情報が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「真・侍伝 YAIBA」公式サイト ON AIR",
+     "url": "https://yaiba-pr.com/onair/index.html"
+    }
+   ],
+   "checkedAt": "2026-12-19"
+  },
+  "Q124407941": {
+   "officialSite": "https://zom-ore.com/",
+   "seasons": [
+    {
+     "start": "2027-01-01",
+     "broadcast": "AT-X 毎週金曜25時",
+     "streamStart": "健全版は1月1日（金）25時からアニメタイムズ・dアニメストアで配信、1月4日（月）24時からほかのサービスで配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "金",
+       "time": "25:00"
+      },
+      {
+       "service": "アニメタイムズ",
+       "day": "金",
+       "time": "25:00"
+      },
+      {
+       "service": "AnimeFesta",
+       "day": "金",
+       "time": "25:30"
+      },
+      {
+       "service": "unext",
+       "day": "月",
+       "time": "24:00"
+      }
+     ]
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "裏地ろくろ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "配信サービスが決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ゾンビのあふれた世界で俺だけが襲われない」公式サイト ON AIR",
+     "url": "https://zom-ore.com/onair/"
+    }
+   ],
+   "checkedAt": "2026-12-19"
+  },
+  "Q140985423": {
+   "officialSite": "https://akazukin-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-11",
+     "broadcast": "TOKYO MX・BS日テレ 毎週月曜23時、読売テレビ 毎週月曜26時29分"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "青柳碧人"
+    },
+    {
+     "role": "監督",
+     "name": "川崎逸朗"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "南方麻奈美、八尋裕子"
+    },
+    {
+     "role": "音楽",
+     "name": "市川淳"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "BENTEN Film"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-05",
+     "text": "放送日・放送局が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "電撃オンライン（放送日・キャスト発表）",
+     "url": "https://dengekionline.com/article/202612/96281"
+    }
+   ],
+   "checkedAt": "2026-12-19"
+  },
+  "Q142140856": {
+   "officialSite": "https://isekai-douraku.aniplex.co.jp/",
+   "seasons": [
+    {
+     "start": "2027-01-07",
+     "broadcast": "tvkテレビ神奈川 毎週木曜24時"
+    }
+   ],
+   "cast": [
+    {
+     "role": "グリン",
+     "name": "杉田智和"
+    },
+    {
+     "role": "キイコ",
+     "name": "鈴代紗弓"
+    },
+    {
+     "role": "アンコ",
+     "name": "福島美里衣"
+    },
+    {
+     "role": "エンコ",
+     "name": "大久保瑠美"
+    },
+    {
+     "role": "エレレ",
+     "name": "日笠陽子"
+    },
+    {
+     "role": "ソマリ",
+     "name": "内田彩"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "三文烏札矢"
+    },
+    {
+     "role": "監督",
+     "name": "ポエ山"
+    },
+    {
+     "role": "音楽",
+     "name": "Morrigan(WAVE)"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-02",
+     "text": "放送日とメインキャストが決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「異世界道楽に飽きたら」公式サイト",
+     "url": "https://isekai-douraku.aniplex.co.jp/"
+    }
+   ],
+   "checkedAt": "2026-12-19"
   }
  }
 }
