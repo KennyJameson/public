@@ -9,6 +9,8 @@ import WatchTime from '../../../components/WatchTime.astro';
 import AnimeWhere from '../../../components/AnimeWhere.astro';
 import VodRows from '../../../components/VodRows.astro';
 import AnimeMap from '../../../components/AnimeMap.astro';
+import PvBlock from '../../../components/PvBlock.astro';
+import { pvOf, thumbWebp, thumbJpg } from '../../../lib/pv';
 import { availability } from '../../../lib/catalog';
 import { dateLabel } from '../../../lib/offers';
 import AmazonLinks from '../../../components/AmazonLinks.astro';
@@ -34,6 +36,11 @@ const description = `アニメ『${T}』（全${works.length}作品）を配信�
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
 const groups = vodGroupsOf(f);
 const best = bestVodOf(f, vodOrder);
+
+// 公式PV：新しいシリーズのPVを先に
+const pvs = works.map((w) => ({ w, v: pvOf(w) }));
+const pvList = pvs.flatMap(({ w, v }) => (v ?? []).map((x) => ({ ...x, work: w.title }))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+const hasPv = pvList.length > 0;
 
 // 原作・Blu-ray（Amazon）。原作漫画があるときは原作を一番目立たせる
 const amazonItems: AmazonButton[] = withManga
@@ -63,6 +70,7 @@ const toc = [
       {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
       <h1>アニメ『{T}』はどこで見れる？</h1>
       <p style="margin-top:12px">『{T}』のアニメは全{works.length}作品。配信しているサービスと、放送・公開された順番をまとめました。{free && '無料体験を使えば、お金をかけずに見られるサービスもあります。'}</p>
+      {hasPv && <PvBlock videos={pvList} title={T} />}
     </section>
 
     {best.length > 0 && (
@@ -80,15 +88,39 @@ const toc = [
     <section class="section" id="order">
       <h2 class="section-title">{T}のアニメを見る順番</h2>
       <div class="card">
-        <ol class="anime-order">
-          {works.map((w) => (
-            <li id={w.id}>
-              <strong>{w.title}</strong>
-              <p class="muted">{w.type}・{startLabel(w)}{w.episodes ? `・全${w.episodes}話` : ''}{w.studios.length ? `・制作 ${w.studios.join('、')}` : ''}</p>
-            </li>
-          ))}
+        <ol class={`anime-order${hasPv ? ' with-pv' : ''}`}>
+          {pvs.map(({ w, v }) => {
+            const info = (
+              <>
+                <strong>{w.title}</strong>
+                <p class="muted">{w.type}・{startLabel(w)}{w.episodes ? `・全${w.episodes}話` : ''}{w.studios.length ? `・制作 ${w.studios.join('、')}` : ''}</p>
+              </>
+            );
+            if (!hasPv) return <li id={w.id}>{info}</li>;
+            const p = v?.[0];
+            return (
+              <li id={w.id}>
+                <div class="order-pv">
+                  {p ? (
+                    <button type="button" class="pv-small" data-pv={p.id} data-pv-title={`${w.title} ${p.title}`} aria-label={`${w.title} ${p.title}を再生`}>
+                      <span class="pv-box">
+                        <picture>
+                          <source srcset={thumbWebp(p.id)} type="image/webp" />
+                          <img src={thumbJpg(p.id)} width="480" height="360" alt="" loading="lazy" />
+                        </picture>
+                        <span class="pv-play sm" aria-hidden="true"></span>
+                      </span>
+                    </button>
+                  ) : (
+                    <span class="pv-nopv">PVなし</span>
+                  )}
+                  <div>{info}</div>
+                </div>
+              </li>
+            );
+          })}
         </ol>
-        <p class="muted" style="margin-top:8px">放送・公開された順に並べています。</p>
+        <p class="muted" style="margin-top:8px">放送・公開された順に並べています。{hasPv && 'PVは各公式YouTubeチャンネルの動画です。'}</p>
       </div>
     </section>
 
