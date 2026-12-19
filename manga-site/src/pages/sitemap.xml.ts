@@ -6,6 +6,7 @@ import { hasLatestPage } from '../lib/latest';
 import { sequelOf } from '../lib/sequels';
 import { studios, indexableStudio } from '../lib/studios';
 import { seiyuList, seiyuHref, indexableSeiyu } from '../lib/cast';
+import { newsItems, newsHref } from '../lib/news';
 import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import { franchises, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
@@ -23,6 +24,8 @@ export const GET: APIRoute = ({ site }) => {
   add('/anime/ranking/', siteLastmod);
   add('/anime/ikkimi/', siteLastmod);
   add('/muryo/', siteLastmod);
+  if (newsItems.length) add('/news/', newsItems[0].date);
+  for (const n of newsItems) add(newsHref(n), n.checkedAt > n.date ? n.checkedAt : n.date);
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
   // /manga/list/<行>/ はnoindexの漫画の名前が並ぶだけなので入れない
   for (const f of franchises) {

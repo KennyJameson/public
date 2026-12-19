@@ -1,6 +1,8 @@
 ---
 // 作品ページの共通部分（アニメ・漫画どちらのタブでも同じ）：タイトル・PV・紹介・作品データ
 import PvBlock from './PvBlock.astro';
+import PvThumb from './PvThumb.astro';
+import { latestNewsOf, newsHref, mdLabel } from '../lib/news';
 import IntroSections from './IntroSections.astro';
 import { pvOf } from '../lib/pv';
 import { studioHref } from '../lib/studios';
@@ -34,12 +36,24 @@ const facts: [string, string | null][] = [
 const pvList = works
   .flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title })))
   .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+// 最新ニュース（30日以内）があれば、PVの下に1枠
+const latestNews = latestNewsOf(f.slug);
 ---
 <section class="section card page-head work-head-common" id="intro">
   {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
   <h1>{h1}</h1>
   {sub.length > 0 && <p class="head-sub">{sub.map((s) => <span>{s}</span>)}</p>}
   {pvList.length > 0 && <PvBlock videos={pvList} title={T} />}
+  {latestNews && (
+    <div class="news-box with-pvt">
+      <PvThumb pv={latestNews.video ?? null} work={latestNews.headline} href={newsHref(latestNews)} />
+      <div class="pvt-body">
+        <p class="news-box-lbl">最新ニュース　{mdLabel(latestNews.date)}</p>
+        <a class="news-box-title" href={newsHref(latestNews)}>{latestNews.headline}</a>
+        <a class="news-box-more" href={newsHref(latestNews)}>記事を読む ›</a>
+      </div>
+    </div>
+  )}
   {intro?.sections?.length ? <IntroSections sections={intro.sections} title={T} /> : lead.map((p) => <p class="head-lead">{p}</p>)}
   <dl class="facts">
     {facts.filter(([, v]) => v).map(([k, v]) => (

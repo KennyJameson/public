@@ -1,0 +1,23 @@
+---
+// アニメのニュース一覧（新しい順）。データは src/data/news.json
+import Base from '../../layouts/Base.astro';
+import PvThumb from '../../components/PvThumb.astro';
+import { newsItems, newsHref, mdLabel, isNewNews } from '../../lib/news';
+---
+<Base title="アニメのニュース｜新作・続編・放送日の発表まとめ" description="新作アニメ・続編・劇場版・放送日の発表を、公式サイトや公式YouTubeで確かめてまとめています。" breadcrumbs={[{ name: 'ニュース' }]}>
+  <div class="container">
+    <h1>アニメのニュース</h1>
+    <p class="muted">新作・続編・放送日の発表を、公式の情報で確かめてまとめています。</p>
+    <div class="news-list">
+      {newsItems.map((n) => (
+        <div class="news-item with-pvt">
+          <PvThumb pv={n.video ?? null} work={n.headline} href={newsHref(n)} fallback="PV準備中" />
+          <div class="pvt-body">
+            <p class="news-date">{isNewNews(n) && <span class="badge-new">NEW</span>}{mdLabel(n.date)}</p>
+            <a class="news-title" href={newsHref(n)}>{n.title}</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</Base>
