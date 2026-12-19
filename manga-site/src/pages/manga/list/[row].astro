@@ -12,7 +12,7 @@ export function getStaticPaths() {
 const { r, list } = Astro.props as any;
 const label = `${r.label}の作品`;
 ---
-<Base title={`漫画作品一覧（${r.label}）`} description={`${label}の漫画${list.length}作品の一覧です。`} breadcrumbs={[{ name: '漫画一覧', href: '/manga/' }, { name: r.label }]}>
+<Base noindex title={`漫画作品一覧（${r.label}）`} description={`${label}の漫画${list.length}作品の一覧です。`} breadcrumbs={[{ name: '漫画一覧', href: '/manga/' }, { name: r.label }]}>
   <div class="container">
     <h1>漫画作品一覧（{r.label}）</h1>
     <p class="muted">{list.length.toLocaleString()}作品</p>
