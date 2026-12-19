@@ -9,16 +9,19 @@
 import { thumbJpg, thumbWebp, type Pv } from '../lib/pv';
 // 無料イッキ見カレンダーでも使う：big（大きい数字）・no（作品名の前の小さい札）・unit・各文言を差し替えられる
 interface Item { rank: number; title: string; href: string; pv: Pv; big?: string; no?: string }
-interface Props { items: Item[]; label: string; moreHref?: string; moreText?: string; nextTitle?: string; unit?: string; thumbLabel?: string; goText?: string; goExternal?: boolean }
-const { items, label, moreHref = '/anime/ranking/', moreText = 'ランキングを見る ›', nextTitle = '次に流れるPV', unit = '位', thumbLabel = '公式PV', goText = 'この作品を知る ›', goExternal = false } = Astro.props;
+interface Props { items: Item[]; label: string; moreHref?: string; moreText?: string; nextTitle?: string; unit?: string; thumbLabel?: string; goText?: string; goExternal?: boolean;
+  /** 英語版(/en/)用の文言。日本語ページでは指定しない */
+  soundOnText?: string; soundOffText?: string; playText?: string; subOf?: (pvTitle: string, channel: string) => string }
+const { items, label, moreHref = '/anime/ranking/', moreText = 'ランキングを見る ›', nextTitle = '次に流れるPV', unit = '位', thumbLabel = '公式PV', goText = 'この作品を知る ›', goExternal = false,
+  soundOnText = '音を出す', soundOffText = '音を消す', playText = 'を再生', subOf = (t: string, c: string) => `${t}（YouTube ${c}）` } = Astro.props;
 const first = items[0];
 const two = (n: number) => String(n).padStart(2, '0');
 const bigOf = (x: Item) => x.big ?? two(x.rank);
 const noOf = (x: Item) => x.no ?? `${x.rank}位`;
-const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), title: x.title, href: x.href, id: x.pv.id, pvTitle: x.pv.title, channel: x.pv.channel })));
+const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), title: x.title, href: x.href, id: x.pv.id, sub: subOf(x.pv.title, x.pv.channel) })));
 ---
 {first && (
-  <div class="hero-pv is-auto" data-hero-pv data-items={data}>
+  <div class="hero-pv is-auto" data-hero-pv data-items={data} data-sound-on={soundOnText} data-sound-off={soundOffText}>
     <div class="hero-pv-bg" aria-hidden="true">ANIME-NET</div>
     <div class="hero-pv-in">
       <div class="hero-pv-head">
@@ -27,7 +30,7 @@ const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), titl
       </div>
       <div class="hero-pv-stage">
         <div class="hero-pv-player" data-hp-player>
-          <button type="button" class="hero-pv-thumb" data-hp-start aria-label={`${first.title} ${first.pv.title}を再生`}>
+          <button type="button" class="hero-pv-thumb" data-hp-start aria-label={`${first.title} ${first.pv.title}${playText}`}>
             <picture>
               <source srcset={thumbWebp(first.pv.id)} type="image/webp" />
               <img src={thumbJpg(first.pv.id)} width="480" height="360" alt={`${first.title} ${first.pv.title}`} fetchpriority="high" />
@@ -39,10 +42,10 @@ const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), titl
       </div>
       <div class="hero-pv-info">
         <h2 class="hero-pv-t"><span class="hero-pv-no" data-hp-no>{noOf(first)}</span><span data-hp-title>{first.title}</span></h2>
-        <p class="hero-pv-sub" data-hp-sub>{first.pv.title}（YouTube {first.pv.channel}）</p>
+        <p class="hero-pv-sub" data-hp-sub>{subOf(first.pv.title, first.pv.channel)}</p>
         <div class="hero-pv-act">
           <a class="btn hero-pv-go" href={first.href} data-hp-href {...(goExternal ? { target: '_blank', rel: 'noopener' } : {})}>{goText}</a>
-          <button type="button" class="hero-pv-sound" data-hp-sound>音を出す</button>
+          <button type="button" class="hero-pv-sound" data-hp-sound>{soundOnText}</button>
         </div>
       </div>
     </div>
@@ -54,7 +57,7 @@ const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), titl
         </div>
         <div class="hero-pv-rail">
           {items.map((x, i) => (
-            <button type="button" class={i === 0 ? 'on' : undefined} data-hp-pick={i} aria-label={`${x.title} ${x.pv.title}を再生`}>
+            <button type="button" class={i === 0 ? 'on' : undefined} data-hp-pick={i} aria-label={`${x.title} ${x.pv.title}${playText}`}>
               <span class="th">
                 <picture>
                   <source srcset={thumbWebp(x.pv.id)} type="image/webp" />
@@ -71,7 +74,7 @@ const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), titl
   </div>
 )}
 <script>
-  type It = { big: string; no: string; title: string; href: string; id: string; pvTitle: string; channel: string };
+  type It = { big: string; no: string; title: string; href: string; id: string; sub: string };
   const root = document.querySelector<HTMLElement>('[data-hero-pv]');
   if (root) {
     const items: It[] = JSON.parse(root.dataset.items || '[]');
@@ -90,7 +93,7 @@ const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), titl
       root.querySelector('[data-hp-big]')!.textContent = it.big;
       root.querySelector('[data-hp-no]')!.textContent = it.no;
       root.querySelector('[data-hp-title]')!.textContent = it.title;
-      root.querySelector('[data-hp-sub]')!.textContent = `${it.pvTitle}（YouTube ${it.channel}）`;
+      root.querySelector('[data-hp-sub]')!.textContent = it.sub;
       root.querySelector<HTMLAnchorElement>('[data-hp-href]')!.href = it.href;
       picks.forEach((b, j) => b.classList.remove('on'));
       void root.offsetWidth; // 進みぐあいのバーのアニメーションを最初から
@@ -98,7 +101,9 @@ const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), titl
     };
     const stopAuto = () => { auto = false; clearTimeout(timer); root.classList.remove('is-auto'); };
     const muted = () => !player || typeof player.isMuted !== 'function' || player.isMuted();
-    const syncSound = () => { sound.textContent = muted() ? '音を出す' : '音を消す'; };
+    const ON = root.dataset.soundOn || '音を出す';
+    const OFF = root.dataset.soundOff || '音を消す';
+    const syncSound = () => { sound.textContent = muted() ? ON : OFF; };
     const schedule = () => {
       clearTimeout(timer);
       if (!auto || items.length < 2) return;
@@ -161,7 +166,7 @@ const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), titl
     }));
     // 音を出す／消す
     sound.addEventListener('click', () => {
-      if (!player) { stopAuto(); start(false); sound.textContent = '音を消す'; return; }
+      if (!player) { stopAuto(); start(false); sound.textContent = OFF; return; }
       if (muted()) { stopAuto(); player.unMute(); player.playVideo?.(); } else player.mute();
       setTimeout(syncSound, 100);
     });
