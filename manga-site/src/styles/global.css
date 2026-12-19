@@ -1025,3 +1025,7 @@ html.pvm-open { overflow: hidden; }
 .en-made p { font-size: 14px; opacity: .85; }
 .en-ja { display: flex; width: 100%; margin: 32px 0; }
 .en-sec p.en-note { font-size: 12px; color: var(--sub); margin-top: 8px; }
+.en-src { margin-top: 24px; font-size: 14px; color: var(--sub); }
+.en-src summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; }
+.en-src ul { margin: 0; padding-left: 16px; }
+.en-src li { margin: 8px 0; overflow-wrap: anywhere; }

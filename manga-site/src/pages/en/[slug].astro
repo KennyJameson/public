@@ -116,6 +116,16 @@ const titleOf = (x: (typeof order)[number]) => x.en || x.title;
     )}
 
     <a class="btn en-ja" href={`/${w.slug}/anime/`} hreflang="ja" lang="ja">日本語版で見る（{w.f.title}）</a>
+
+    {(c?.sources?.length || us.some((x) => x.source)) && (
+      <details class="en-src">
+        <summary>Sources{c?.updatedAt && ` · Updated ${fmtDate(c.updatedAt)}`}</summary>
+        <ul>
+          {c?.sources?.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a></li>)}
+          {us.filter((x) => x.source).map((x) => <li><a href={x.source} rel="nofollow noopener" target="_blank">{x.service} (US availability)</a></li>)}
+        </ul>
+      </details>
+    )}
   </article>
   <script>
     // 公式PV：サムネイルをタップしたら、その場でYouTubeの公式プレーヤーに置き換えて再生
