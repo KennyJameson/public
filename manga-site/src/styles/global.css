@@ -311,8 +311,10 @@ td.cta { width: 1%; }
 .hero-live b { color: #fff; }
 .hero-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: hero-blink 1.6s infinite; }
 @keyframes hero-blink { 50% { opacity: .25; } }
-.hero h1 { font-size: 33px; line-height: 1.4; font-weight: 900; letter-spacing: .02em; margin-top: 16px; color: #fff; }
+.hero h1 { font-size: min(33px, 8.6vw); line-height: 1.4; font-weight: 900; letter-spacing: .02em; margin-top: 16px; color: #fff; }
 .hero h1 em { font-style: normal; color: var(--accent); }
+/* キャッチは1行ずつ途中で折り返さない（文字の大きさを画面幅に合わせて小さくする） */
+.hero h1 span { display: inline-block; white-space: nowrap; }
 .hero-lead { font-size: 16px; color: var(--hero-sub); margin-top: 8px; }
 .hero-seek { margin-top: 24px; }
 .hero-seek .bar { position: relative; height: 4px; background: var(--hero-line); border-radius: 2px; }
@@ -358,7 +360,7 @@ td.cta { width: 1%; }
   .hero { padding-top: 64px; }
   .hero-play { right: -40px; top: 24px; width: 400px; height: 460px; }
   .hero-top { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
-  .hero h1 { font-size: 52px; }
+  .hero h1 { font-size: clamp(33px, 3.4vw, 46px); }
   .hero-search { margin-top: 0; }
   .hero-svc-row a { height: 64px; font-size: 16px; }
   .hero-soon { margin-top: 48px; padding: 32px 0 48px; }
@@ -654,6 +656,8 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
   .hero-pv { margin-top: -64px; }
   .hero-find { grid-template-columns: repeat(6, 1fr); }
 }
+/* PCは左の列が狭いので3つずつ（6つ並べると文字が細切れになる） */
+@media (min-width: 900px) { .hero-find { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1024px) {
   .hero-pv { --hp-vw: min(66vw, calc((100svh - 96px - 220px) * 16 / 9)); min-height: 0; }
   .hero-pv-bg { top: auto; bottom: -40px; font-size: 200px; -webkit-text-stroke-color: rgba(255, 255, 255, .06); }
