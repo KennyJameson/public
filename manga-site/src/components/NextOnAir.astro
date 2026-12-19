@@ -1,0 +1,57 @@
+---
+// アニメタブの「次の放送まで」。放送前は「放送開始まで」、放送中は次の回まで。
+// ビルドは1日1回なので、表示するか・残り時間は見る人のブラウザで計算する（放送期間外は自動で消える）。
+import { onAirOf } from '../lib/onair';
+import type { Franchise } from '../lib/franchise';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+const now = Date.now();
+// 次のビルドまでに放送期間に入る可能性があるものだけ
+const list = onAirOf(f).filter((x) => new Date(x.until).getTime() > now);
+---
+{list.length > 0 && (
+  <section class="section" id="next-onair" data-onair-wrap hidden>
+    <h2 class="section-title" data-onair-h>次の放送まで</h2>
+    {list.map((x) => (
+      <div class="onair" data-onair data-first={x.first} data-until={x.until} hidden>
+        <p class="onair-label" data-onair-label>{x.label ? `${f.title} ${x.label}` : x.work}</p>
+        <p class="onair-time" data-onair-time></p>
+        <p class="onair-when"><span data-onair-date></span>{x.station && `（${x.station}）`}<br />{x.weekly}〜</p>
+      </div>
+    ))}
+    <p class="note">公式サイトの放送情報から計算（日本時間）。放送休止・時間変更があることがあります。</p>
+  </section>
+)}
+<script>
+  const DAY = ['日', '月', '火', '水', '木', '金', '土'];
+  const WEEK = 7 * 24 * 3600e3;
+  function tick() {
+    const wrap = document.querySelector<HTMLElement>('[data-onair-wrap]');
+    if (!wrap) return;
+    const now = Date.now();
+    let shown = 0;
+    wrap.querySelectorAll<HTMLElement>('[data-onair]').forEach((el) => {
+      const first = Date.parse(el.dataset.first!);
+      const until = Date.parse(el.dataset.until!);
+      // 次の放送：第1話がまだなら第1話、始まっていれば次の週（放送中の30分は「放送中」）
+      let next = first;
+      let n = 1;
+      if (now > first) { n = Math.floor((now - first) / WEEK) + 1; next = first + n * WEEK; if (now - (next - WEEK) < 30 * 60e3) { next -= WEEK; n -= 1; } }
+      if (next > until || shown > 0) { el.hidden = true; return; }
+      el.hidden = false; shown++;
+      const left = next - now;
+      const t = el.querySelector('[data-onair-time]')!;
+      if (left <= 0) t.textContent = '放送中';
+      else {
+        const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60;
+        t.innerHTML = `${d ? `${d}<small>日</small>` : ''}${h}<small>時間</small>${m}<small>分</small>`;
+      }
+      const j = new Date(next + 9 * 3600e3);
+      el.querySelector('[data-onair-date]')!.textContent = `${n === 1 && now < first ? '放送開始 ' : ''}${j.getUTCMonth() + 1}月${j.getUTCDate()}日（${DAY[j.getUTCDay()]}）${j.getUTCHours()}:${String(j.getUTCMinutes()).padStart(2, '0')}〜`;
+      if (now < first) wrap.querySelector('[data-onair-h]')!.textContent = '放送開始まで';
+    });
+    wrap.hidden = shown === 0;
+  }
+  tick();
+  setInterval(tick, 30e3);
+</script>

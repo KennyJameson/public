@@ -1,0 +1,63 @@
+{
+ "_note": "アニメの主題歌（OP・ED・劇場版の主題歌）。キーはWikidataのアニメID（Q123）。曲名・歌手は公式発表の事実だけ。mv は公式YouTubeチャンネル（歌手の公式 > アニメ公式のノンクレジット映像）の動画IDだけ。無ければ書かない（「MV準備中」と出る）。手順は OFFICIAL_GUIDE.md §8。",
+ "works": {
+  "Q98836216": {
+   "checkedAt": "2026-12-19",
+   "groups": [
+    {
+     "label": "第1期 第1クール（2020年）",
+     "date": "2020-10",
+     "songs": [
+      { "type": "OP", "title": "廻廻奇譚", "artist": "Eve", "mv": { "id": "1tk1pqwrOys", "channel": "Eve" } },
+      { "type": "ED", "title": "LOST IN PARADISE feat. AKLO", "artist": "ALI", "mv": { "id": "tLsJQ5srVQA", "channel": "ALI" } }
+     ]
+    },
+    {
+     "label": "第1期 第2クール（2021年）",
+     "date": "2021-01",
+     "songs": [
+      { "type": "OP", "title": "VIVID VICE", "artist": "Who-ya Extended", "mv": { "id": "EU6I8TxU6Z4", "channel": "Who-ya Extended official YouTube channel" } },
+      { "type": "ED", "title": "give it back", "artist": "Cö shu Nie", "mv": { "id": "QJ8P-81gYA8", "channel": "Cö shu Nie" } }
+     ]
+    },
+    {
+     "label": "第2期「懐玉・玉折」（2023年）",
+     "date": "2023-07",
+     "songs": [
+      { "type": "OP", "title": "青のすみか", "artist": "キタニタツヤ", "mv": { "id": "zuoVd2QNxJo", "channel": "キタニタツヤ" } },
+      { "type": "ED", "title": "燈", "artist": "崎山蒼志", "mv": { "id": "4jWzGkRsHw8", "channel": "崎山蒼志" } }
+     ]
+    },
+    {
+     "label": "第2期「渋谷事変」（2023年）",
+     "date": "2023-08",
+     "songs": [
+      { "type": "OP", "title": "SPECIALZ", "artist": "King Gnu", "mv": { "id": "fhzKLBZJC3w", "channel": "King Gnu official YouTube channel" } },
+      { "type": "ED", "title": "more than words", "artist": "羊文学", "mv": { "id": "kGY6N9DL4Jw", "channel": "羊文学" } }
+     ]
+    },
+    {
+     "label": "第3期「死滅回游 前編」（2026年）",
+     "date": "2026-01",
+     "songs": [
+      { "type": "OP", "title": "AIZO", "artist": "King Gnu", "mv": { "id": "zz2a9Q2Wru0", "channel": "King Gnu official YouTube channel" } },
+      { "type": "ED", "title": "よあけのうた", "artist": "jo0ji", "mv": { "id": "ufcDIOS1HRo", "channel": "jo0ji" } }
+     ]
+    }
+   ]
+  },
+  "Q109914608": {
+   "checkedAt": "2026-12-19",
+   "groups": [
+    {
+     "label": "劇場版 呪術廻戦 0（2021年）",
+     "date": "2021-12",
+     "songs": [
+      { "type": "主題歌", "title": "一途", "artist": "King Gnu", "mv": { "id": "hm1na9R2uYA", "channel": "King Gnu official YouTube channel" } },
+      { "type": "主題歌", "title": "逆夢", "artist": "King Gnu", "mv": { "id": "M6gcoDN9jBc", "channel": "King Gnu official YouTube channel" } }
+     ]
+    }
+   ]
+  }
+ }
+}
