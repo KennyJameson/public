@@ -55,17 +55,6 @@ p { margin: 0; }
 
 .container { width: 100%; max-width: var(--w); margin: 0 auto; padding: 0 var(--pad); }
 
-/* PR表記（ステマ規制対応）*/
-.pr-bar {
-  margin: 0;
-  padding: 4px var(--pad);
-  background: var(--bg);
-  font-size: 12px;
-  line-height: 1.6;
-  text-align: center;
-  color: var(--sub);
-}
-
 /* ヘッダー：濃い帯＋今いるカテゴリーを白く反転（Filmarks型） */
 .site-header { background: var(--ink); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; height: 48px; }
