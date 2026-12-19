@@ -4,7 +4,7 @@ import extraData from '../data/catalog/extra.json';
 import pvData from '../data/catalog/pageviews.json';
 import awardsData from '../data/catalog/awards.json';
 import {
-  franchises, animeOf, mangaWorkOf, mangaOf, latestVolumeNo, richOf, mangaHref, type Franchise,
+  franchises, animeOf, mangaWorkOf, mangaOf, latestVolumeNo, richOf, mangaHref, indexableParent, type Franchise,
 } from './franchise';
 import type { CatalogWork } from './catalog';
 
@@ -78,13 +78,20 @@ export const similarOf = (f: Franchise, n = 6): Similar[] => {
     x.reasons.add(reason);
     score.set(o.f.key, x);
   };
+  // 重み：同じ作者 5 ＞ 同じ制作会社 4 ＞ ジャンル（作品数が多い「アクション」などほど軽く 1〜3）
   me.authors.forEach((a) => byAuthor.get(a)?.forEach((o) => bump(o, 5, `同じ作者（${a}）`)));
-  me.studios.forEach((s) => byStudio.get(s)?.slice(0, 300).forEach((o) => bump(o, 2, `同じ制作会社（${s}）`)));
-  me.genres.forEach((g) => byGenre.get(g)?.slice(0, 400).forEach((o) => bump(o, 3, g)));
+  me.studios.forEach((s) => byStudio.get(s)?.slice(0, 300).forEach((o) => bump(o, 4, `同じ制作会社（${s}）`)));
+  me.genres.forEach((g) => {
+    const list = byGenre.get(g) ?? [];
+    const w = list.length > 500 ? 1 : list.length > 150 ? 2 : 3;
+    list.slice(0, 400).forEach((o) => bump(o, w, g));
+  });
+  // 検索エンジンに出している（情報がそろった）作品を少し優先する
   return [...score.entries()]
     .map(([k, x]) => ({ ft: feats.get(k)!, ...x }))
     .filter((x) => x.s >= 5 || x.reasons.size >= 2)
-    .sort((a, b) => b.s - a.s || b.ft.pop - a.ft.pop)
+    .map((x) => ({ ...x, rank: x.s + (indexableParent(x.ft.f) ? 1.5 : 0) }))
+    .sort((a, b) => b.rank - a.rank || b.ft.pop - a.ft.pop)
     .slice(0, n)
     .map((x) => ({ f: x.ft.f, href: hrefOf(x.ft.f), reasons: [...x.reasons].slice(0, 3) }));
 };

@@ -1,2 +1,9 @@
 /data/*
   X-Robots-Tag: noindex
+
+# anime-net.pages.dev（同じ中身の別URL）は検索エンジンに出さない。本番は anime-net.com
+https://anime-net.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.anime-net.pages.dev/*
+  X-Robots-Tag: noindex
