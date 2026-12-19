@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 export type OgCard = { kicker: string; title: string; chips: { text: string; tone?: 'teal' | 'orange' }[]; date?: string };
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = join(process.cwd(), 'node_modules', '.cache', 'anime-net-og');
 const fontCache = new Map<number, ArrayBuffer>();
 async function font(weight: 400 | 700): Promise<ArrayBuffer> {
@@ -53,11 +53,11 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
             background: c.tone === 'orange' ? '#fff1ec' : '#e3eff0', color: c.tone === 'orange' ? '#c63d0f' : '#2f5f62',
           }, c.text))),
         h('div', { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: 32 }, [
-          { type: 'img', props: { src: logo, height: 40, width: 244 } },
+          { type: 'img', props: { src: logo, height: 32, width: 270 } },
           h('div', { fontSize: 24, color: '#646b73' }, card.date ?? ''),
         ]),
       ]),
-      h('div', { display: 'flex', height: 10, background: '#303841' }, [h('div', { width: '38%', height: 10, background: '#ff5722' })]),
+      h('div', { display: 'flex', height: 10, background: '#303841' }, [h('div', { width: '38%', height: 10, background: '#ea551b' })]),
     ]),
   ]);
   const svg = await satori(tree as any, {
