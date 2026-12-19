@@ -9,6 +9,8 @@ import XPosts from '../../components/XPosts.astro';
 import { franchises, hasMangaPage, ym, type Franchise } from '../../lib/franchise';
 import { hasLatestPage, latestOf, jpDate, jpDateW, type Series } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
+import AmazonLinks from '../../components/AmazonLinks.astro';
+import { amazonPaper, amazonKindle, type AmazonButton } from '../../lib/amazon';
 
 export function getStaticPaths() {
   return franchises.filter(hasLatestPage).map((f) => ({ params: { work: f.slug }, props: { f } }));
@@ -18,6 +20,19 @@ const T = f.title;
 const d = latestOf(f)!;
 const series = d.series;
 const main = series[0];
+// Amazonのボタン（次巻の予約は発売日が決まっていて、まだ発売前のときだけ）
+const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+const canPreorder = (s: Series) => !!(s.next?.date && s.next.date.length === 10 && s.next.date > todayJst);
+const answerButtons = (s: Series): AmazonButton[] => [
+  ...(canPreorder(s) ? [{ label: `Amazonで${s.next!.vol}巻を予約`, href: amazonPaper(s.bookTitle, s.next!.vol, s.next!.isbn), primary: true, wide: true }] : []),
+  { label: `${s.latest.vol}巻（紙）`, href: amazonPaper(s.bookTitle, s.latest.vol, s.latest.isbn), primary: !canPreorder(s) },
+  { label: `${s.latest.vol}巻（Kindle）`, href: amazonKindle(s.bookTitle, s.latest.vol), primary: !canPreorder(s) },
+];
+const seriesButtons = (s: Series): AmazonButton[] => [
+  { label: `${s.latest.vol}巻（紙）`, href: amazonPaper(s.bookTitle, s.latest.vol, s.latest.isbn), primary: true },
+  { label: `${s.latest.vol}巻（Kindle）`, href: amazonKindle(s.bookTitle, s.latest.vol), primary: true },
+  ...(s.latest.vol > 1 ? [{ label: '1巻から読む（Amazon）', href: amazonPaper(s.bookTitle, 1), wide: true }] : []),
+];
 const yen = (n?: number) => (n ? `${n.toLocaleString('ja-JP')}円（税込）` : null);
 const nextLabel = (s: Series) => (s.next ? `${s.next.vol}巻は${jpDateW(s.next.date)}発売予定` : `${s.latest.vol + 1}巻の発売日は未発表`);
 
@@ -69,6 +84,7 @@ import { ogPathOf } from '../../lib/og-cards';
           </li>
         ))}
       </ul>
+      <AmazonLinks items={answerButtons(main)} label={series.length > 1 ? `Amazonで見る：${main.name}` : 'Amazonで見る'} />
     </div>
 
     <Toc items={toc} />
@@ -88,11 +104,11 @@ import { ogPathOf } from '../../lib/og-cards';
             {s.magazine && <><dt>連載</dt><dd>{s.magazine}</dd></>}
           </dl>
           {s.extra && <p>{s.extra}</p>}
-          {s.latest.url ? (
-            <a class="btn" href={s.latest.url} target="_blank" rel="sponsored nofollow noopener">楽天ブックスで{s.latest.vol}巻を見る</a>
-          ) : (
-            <a class="btn btn-outline" href={s.officialUrl} target="_blank" rel="noopener">公式ページで見る</a>
+          <AmazonLinks items={seriesButtons(s)} note="価格・在庫・発送日はAmazonのページでご確認ください。" />
+          {s.latest.url && (
+            <a class="btn btn-outline" href={s.latest.url} target="_blank" rel="sponsored nofollow noopener">楽天ブックスで{s.latest.vol}巻を見る</a>
           )}
+          <a class="btn btn-outline" href={s.officialUrl} target="_blank" rel="noopener">公式ページで見る</a>
         </div>
       </section>
     ))}

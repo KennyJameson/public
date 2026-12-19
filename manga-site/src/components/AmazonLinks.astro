@@ -1,0 +1,14 @@
+---
+// Amazonへのボタン（画像なし）。rel="sponsored" なので GA4 の affiliate_click で自動計測される
+import type { AmazonButton } from '../lib/amazon';
+const { items, label = 'Amazonで見る', note } = Astro.props as { items: AmazonButton[]; label?: string | false; note?: string };
+---
+<div class="amz-box">
+  {label && <p class="amz-label">{label}</p>}
+  <div class="amz">
+    {items.map((b) => (
+      <a class:list={['btn', !b.primary && 'btn-outline', b.wide && 'wide']} href={b.href} target="_blank" rel="sponsored nofollow noopener">{b.label}</a>
+    ))}
+  </div>
+  {note && <p class="amz-note">{note}</p>}
+</div>

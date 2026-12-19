@@ -101,7 +101,7 @@ const breadcrumbLd = breadcrumbs.length
     <p class="pr-bar">本ページはプロモーション（広告）を含みます</p>
     <header class="site-header">
       <div class="container header-inner">
-        <a class="logo" href="/"><img src="/logo-white.svg" width="147" height="24" alt={siteName} /><span class="logo-tagline">アニメ漫画PRサイト</span></a>
+        <a class="logo" href="/"><img src="/logo.svg" width="118" height="14" alt={siteName} /><span class="logo-tagline">アニメ漫画PRサイト</span></a>
         <nav class="header-nav" aria-label="カテゴリー">
           <a href="/anime/" aria-current={section === 'anime' ? 'page' : undefined}>アニメ</a>
           <a href="/manga/" aria-current={section === 'manga' ? 'page' : undefined}>漫画</a>
@@ -128,15 +128,17 @@ const breadcrumbLd = breadcrumbs.length
     </main>
     <footer class="site-footer">
       <div class="container">
-        <a class="footer-logo" href="/"><img src="/logo-white.svg" width="147" height="24" alt={siteName} /></a>
+        <a class="footer-logo" href="/"><img src="/logo-white.svg" width="135" height="16" alt={siteName} /></a>
         <nav class="footer-nav" aria-label="サイト案内">
           <a href="/anime/">アニメ一覧</a>
           <a href="/manga/">漫画一覧</a>
+          <a href="/studio/">アニメ制作会社一覧</a>
           <a href="/kaizokuban/">海賊版（raw）の危険性</a>
           <a href="/about/">運営者情報</a>
           <a href="/privacy/">プライバシーポリシー・免責事項</a>
         </nav>
         <p class="footer-pr">本ページはプロモーション（広告）を含みます</p>
+        <p class="footer-amz">Amazonのアソシエイトとして、{siteName}は適格販売により収入を得ています。</p>
         <p class="footer-note">当サイトは、アニメと漫画を正規のサービスで楽しむための情報をまとめたサイトです。掲載している価格・無料キャンペーンは、各ページに記載した確認日時点の情報です。最新の内容は必ず各サービスの公式ページでご確認ください。</p>
         <p class="copy">運営：BBQ株式会社　© {new Date().getFullYear()} {siteName}</p>
       </div>

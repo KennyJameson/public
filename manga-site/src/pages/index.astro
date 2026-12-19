@@ -59,6 +59,8 @@ const kanaLinks = kanaRows.filter((r) => r.chars && kanaCount(r.key));
 // 「安全に楽しむ」の説明画像。public/images/safety/piracy.webp を置くと、海賊版のタイルに自動で表示される
 const safetyImages = Object.keys(import.meta.glob('/public/images/safety/*.webp')).map((p) => p.replace('/public', ''));
 const piracyImage = safetyImages.find((p) => p.endsWith('/piracy.webp'));
+import { studios as allStudios, indexableStudio, studioScore } from '../lib/studios';
+const topStudios = allStudios.filter(indexableStudio).sort((a, b) => studioScore(b) - studioScore(a)).slice(0, 8);
 ---
 <Base
   ogType="website"
@@ -182,7 +184,7 @@ const piracyImage = safetyImages.find((p) => p.endsWith('/piracy.webp'));
     </section>
   )}
 
-  {(recentYears.length > 0 || kanaLinks.length > 0) && <section class="band band-warm" id="find">
+  {(recentYears.length > 0 || kanaLinks.length > 0 || topStudios.length > 0) && <section class="band band-warm" id="find">
     <div class="container">
       <h2 class="ttl">アニメ・漫画を探す</h2>
       {recentYears.length > 0 && (
@@ -192,6 +194,15 @@ const piracyImage = safetyImages.find((p) => p.endsWith('/piracy.webp'));
             {recentYears.map((y) => <li><a href={`/anime/year/${y}/`}>{y}年</a></li>)}
           </ul>
           <p class="more-wrap"><a class="more" href="/anime/">もっと見る ›</a></p>
+        </div>
+      )}
+      {topStudios.length > 0 && (
+        <div class="panel">
+          <h3>制作会社から</h3>
+          <ul class="panel-grid">
+            {topStudios.map((s) => <li><a href={`/studio/${s.slug}/`}>{s.name}</a></li>)}
+          </ul>
+          <p class="more-wrap"><a class="more" href="/studio/">制作会社一覧を見る ›</a></p>
         </div>
       )}
       {kanaLinks.length > 0 && (
