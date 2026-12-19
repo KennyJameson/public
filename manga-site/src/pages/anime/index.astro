@@ -11,7 +11,7 @@ const checked = catalog.filter(isIndexable);
 const exclusives = checked.filter((w) => exclusiveService(w));
 const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length;
 ---
-<Base title="アニメ作品一覧｜どこで見れるかまとめ" description="アニメ作品を放送・配信開始の年ごとに一覧にしました。各作品の配信サービスと無料体験の情報を確認できます。" breadcrumbs={[{ name: 'アニメ一覧' }]} ogType="website">
+<Base title="アニメ作品一覧｜放送年・制作会社・声優から探す" description="アニメ作品を放送・配信開始の年ごとに一覧にしました。各作品のあらすじ、声優、制作会社、どこで見れるかを確認できます。" breadcrumbs={[{ name: 'アニメ一覧' }]} ogType="website">
   <div class="container">
     <h1>アニメ作品一覧</h1>
     <p><a class="btn" href="/anime/upcoming/">放送・公開予定のアニメを見る</a></p>

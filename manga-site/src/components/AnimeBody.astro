@@ -20,6 +20,7 @@ import NextOnAir from './NextOnAir.astro';
 import CastList from './CastList.astro';
 import EpisodeList from './EpisodeList.astro';
 import { officialOf } from '../lib/official';
+import { castOf } from '../lib/cast';
 import { studioHref, sameStudioOf } from '../lib/studios';
 import { timelineOf, pageviewsOf, watchTimeOf } from '../lib/extras';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../lib/sequels';
@@ -44,12 +45,26 @@ const free = hasTrial(f) || !!rich;
 
 // 配信先を公式で確認できたか。確認できていない作品は「どこで見れる？」と約束しない（本文と食い違うため）
 const vodChecked = !!rich || vodGroupsOf(f).length > 0 || works.some((w) => (officialOf(w)?.seasons ?? []).some((x) => (x.stream?.length ?? 0) > 0));
-const title = vodChecked
-  ? `${T}アニメまとめ｜感想・見る順番・どこで見れる？（配信先）`
-  : `${T}アニメまとめ｜感想・見る順番・どんな作品？`;
-const description = vodChecked
-  ? `アニメ『${T}』（全${works.length}作品）の見た人の感想、見る順番、どこで見れるか（配信サービスの比較）をまとめました。`
-  : `アニメ『${T}』（全${works.length}作品）の見た人の感想、見る順番、あらすじなどをまとめました。`;
+// タイトル（12/19 見直し）：テーマは「そのアニメのことを知りたかったら、ここ」。配信先はタイトルから外し、説明文と見出しに残す。
+// ページに実際にある中身だけをタイトルに並べる（無い情報を約束しない）
+const titleParts = [
+  introOf(f) || richOf(f)?.intro ? 'あらすじ' : null,
+  castOf(f).length > 0 ? '声優' : null,
+  '見る順番',
+  richData[f.slug] ? '何巻まで' : null,
+].filter(Boolean) as string[];
+if (titleParts.length < 3 && vodChecked) titleParts.push('配信先');
+if (titleParts.length < 3) titleParts.push('作品情報');
+const title = `${T} アニメ｜${titleParts.join('・')}`;
+const descParts = [
+  titleParts.includes('あらすじ') ? 'あらすじ' : null,
+  titleParts.includes('声優') ? '声優' : null,
+  '見る順番',
+  titleParts.includes('何巻まで') ? '原作の何巻までか' : null,
+  '見た人の感想',
+  vodChecked ? 'どこで見れるか（配信サービスの比較）' : null,
+].filter(Boolean) as string[];
+const description = `アニメ『${T}』（全${works.length}作品）の${descParts.join('、')}をまとめました。`;
 
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
 const groups = vodGroupsOf(f);
@@ -111,7 +126,7 @@ import { hm } from '../lib/extras';
   breadcrumbs={parent ? [{ name: T }] : [{ name: T, href: `/${f.slug}/` }, { name: 'アニメ' }]}
 >
   <div class="container">
-    <WorkHead f={f} h1={`アニメ『${T}』まとめ`} />
+    <WorkHead f={f} h1={`『${T}』アニメのこと、ぜんぶ`} />
     {withTabs && <WorkTabs f={f} on="anime" />}
     <ShortToc items={[
       { ids: ['voices'], label: '感想' },
