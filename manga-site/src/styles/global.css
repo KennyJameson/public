@@ -146,12 +146,14 @@ main { padding: 24px 0 64px; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
   height: 48px; padding: 0 24px; border-radius: var(--radius);
-  background: var(--accent); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
-  white-space: nowrap; border: 1px solid var(--accent);
+  background: var(--ink); color: #fff; font-weight: 700; font-size: 16px; text-decoration: none;
+  white-space: nowrap; border: 1px solid var(--ink);
   transition: transform 150ms ease-out, opacity 150ms ease-out;
 }
 .btn:active { transform: translateY(1px); opacity: .9; }
-.btn-free { background: var(--accent); border-color: var(--accent); }
+/* ボタンの色ルール（2026-12-19）：サイト内リンクは黒、配信サービス・ショップなど外部（アフィリエイト）だけオレンジ */
+.btn-free,
+a.btn[rel~="sponsored"]:not(.btn-outline) { background: var(--accent); border-color: var(--accent); }
 .btn-outline { background: #fff; color: var(--ink); border-color: var(--ink); }
 .card .btn, .answer .btn { max-width: 100%; white-space: normal; text-align: center; line-height: 1.4; }
 .card > .btn { width: 100%; height: auto; min-height: 48px; padding: 8px 16px; }
@@ -231,7 +233,7 @@ td.cta { width: 1%; }
   height: 32px; padding: 0 8px; border: 0; border-radius: 0; cursor: pointer;
   background: var(--gray); color: var(--ink); font: inherit; font-size: 12px; font-weight: 700;
 }
-.vod-tabs button[aria-selected="true"] { background: var(--accent); color: #fff; }
+.vod-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; }
 .vod-rows { display: grid; gap: 8px; }
 .vod-row {
   display: grid; grid-template-columns: 1fr 1fr 128px; align-items: stretch;
@@ -322,7 +324,7 @@ td.cta { width: 1%; }
 .hero-seek .nums b { color: #fff; }
 .hero-search { margin-top: 24px; gap: 0; }
 .hero-search input { height: 56px; padding: 0 16px; background: #fff; border: 0; border-radius: var(--radius) 0 0 var(--radius); }
-.hero-search button { width: 88px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--accent); font-size: 16px; border-radius: 0 var(--radius) var(--radius) 0; }
+.hero-search button { width: 88px; height: 56px; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--ink); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6); font-size: 16px; border-radius: 0 var(--radius) var(--radius) 0; }
 .hero-search .search-results { top: 64px; right: 0; color: var(--ink); }
 .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 14px; }
 .hero-tags span { color: var(--hero-sub); }
@@ -473,7 +475,7 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .watch-table td:last-child { white-space: nowrap; text-align: right; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); font: inherit; cursor: pointer; }
-.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 
 /* 受賞歴 */
 .award-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -619,3 +621,93 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .rank-badge { margin: 16px 0 0; font-size: 14px; }
 .rank-badge a { color: var(--ink); text-decoration: none; display: block; }
 .rank-badge b { color: var(--accent-text); }
+
+/* 作品の入口ページ：アニメ・漫画の2択（サイト内リンクなのでボタンは黒） */
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.choice { display: grid; gap: 16px; }
+@media (min-width: 720px) { .choice { grid-template-columns: 1fr 1fr; align-items: start; } }
+.choice-card { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--card); }
+.choice-card .pv { margin-top: 0; }
+.choice-card .pv-main { border-radius: 0; }
+.choice-card .pv-cap, .choice-card .pv-src { padding: 0 16px; }
+.choice-card .pv-cap { margin-top: 8px; font-size: 14px; }
+.choice-body { padding: 16px; }
+.choice-kind { font-size: 14px; color: var(--sub); }
+.choice-title { font-size: 20px; font-weight: 700; line-height: 1.45; margin-top: 4px; }
+.choice-desc { font-size: 14px; color: var(--sub); line-height: 1.6; margin-top: 4px; }
+.choice-go { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 48px; margin-top: 16px; background: var(--ink); color: #fff; border-color: var(--ink); }
+.choice-sub { display: block; margin-top: 8px; font-size: 14px; }
+/* アニメページ「どんな作品？」・公式バナー */
+.about-work { margin-top: 24px; }
+.about-work h2 { font-size: 20px; }
+.about-work p { margin-top: 8px; }
+.aff-banner { display: block; margin-top: 16px; line-height: 0; }
+.aff-banner img { width: 100%; max-width: 100%; height: auto; }
+
+/* ヘッダー（12/19〜）：左＝3本線メニュー・中央＝ロゴ・右＝検索（アニメイトタイムズのスマホ表示が参考） */
+.header-inner { height: 56px; }
+.site-header .header-inner, .menu-head .header-inner { padding: 0 4px; }
+.site-header .logo, .menu-head .logo { flex: 1; justify-content: center; }
+.hd-icon {
+  flex: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit;
+}
+.hd-label { font-size: 10px; line-height: 1; }
+.burger { width: 22px; height: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.burger i { display: block; height: 2px; background: #fff; border-radius: 1px; }
+.site-menu { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: var(--bg); }
+.site-menu[hidden] { display: none; }
+.menu-open, .menu-open body { overflow: hidden; }
+.menu-head { background: var(--ink); }
+.menu-close { font-size: 28px; line-height: 1; }
+.menu-search { background: var(--cream); padding: 16px 0; }
+.menu-nav { display: flex; flex-direction: column; padding-bottom: 32px; }
+.menu-grp { padding: 16px 0 4px; font-size: 12px; font-weight: 700; color: var(--sub); }
+.menu-nav a {
+  display: flex; align-items: center; justify-content: space-between; min-height: 52px;
+  border-bottom: 1px solid var(--line); font-size: 16px; text-decoration: none;
+}
+.menu-nav a::after { content: "›"; font-size: 20px; color: var(--sub); }
+.menu-nav a.hot { font-weight: 700; }
+.site-footer .footer-raw {
+  display: block; margin-bottom: 24px; padding: 12px 16px; border: 1px solid #646b73; border-radius: var(--radius);
+  font-size: 14px; line-height: 1.6; text-decoration: none;
+}
+
+/* 作品ページ：共通部分＋アニメ｜漫画タブ（12/19〜） */
+.head-sub { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.head-sub span { font-size: 14px; line-height: 24px; padding: 0 8px; border: 1px solid var(--ink); border-radius: var(--radius); }
+.head-lead { margin-top: 16px; }
+.head-official { margin-top: 12px; font-size: 14px; }
+.work-tabs {
+  position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr 1fr;
+  margin: 16px calc(var(--pad) * -1) 0; padding: 8px var(--pad); background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.work-tabs a {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; height: 48px;
+  border: 1px solid var(--ink); background: #fff; font-size: 16px; font-weight: 700; line-height: 1.2; text-decoration: none;
+}
+.work-tabs a small { font-size: 12px; font-weight: 400; }
+.work-tabs a:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.work-tabs a:last-child { border-radius: 0 var(--radius) var(--radius) 0; border-left: 0; }
+.work-tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
+/* たたむ（アコーディオン） */
+.acc { margin-top: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.acc > summary {
+  display: flex; align-items: center; justify-content: space-between; min-height: 48px; padding: 0 16px;
+  font-size: 14px; font-weight: 700; cursor: pointer; list-style: none;
+}
+.acc > summary::-webkit-details-marker { display: none; }
+.acc > summary::after { content: "＋"; font-size: 16px; }
+.acc[open] > summary::after { content: "−"; }
+.acc-body { padding: 0 16px 16px; }
+.acc-body > .section:first-child { margin-top: 0; }
+.acc-plain { border: 0; background: none; }
+.acc-plain > summary { padding: 0; min-height: 40px; }
+.acc-plain .acc-body { padding: 0; }
+.vod-summary { background: var(--cream); border-radius: var(--radius); padding: 12px 16px; font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+.vod-summary b { font-size: 16px; margin-right: 8px; }
+.watch-total { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding: 8px 12px; background: var(--cream); border-radius: var(--radius); font-size: 14px; }
+.watch-total b { font-size: 16px; }
+.x-more { margin-top: 8px; }
+.watch-total b { white-space: nowrap; }
