@@ -1,0 +1,36 @@
+---
+// 作品ページの「アニメ｜漫画」タブ。URLはそれぞれ別（検索エンジンには別ページとして出す）
+import { animeOf, richOf, latestVolumeNo, vodGroupsOf, type Franchise } from '../lib/franchise';
+import { vodOrder } from '../lib/anime';
+interface Props { f: Franchise; on: 'anime' | 'manga' }
+const { f, on } = Astro.props;
+const rich = richOf(f);
+const vol = latestVolumeNo(f);
+const groups = vodGroupsOf(f);
+const svc = vodOrder.filter((k) => groups.some((g) => g[k])).length;
+const animeSub = `${animeOf(f).length}作品${svc ? `・配信${svc}社` : ''}`;
+const mangaSub = rich ? `全${rich.totalVolumes}巻・${rich.status}` : vol ? `既刊${vol}巻` : '原作漫画';
+---
+<nav class="work-tabs" aria-label="アニメと漫画の切り替え" data-work-tabs>
+  <a href={`/${f.slug}/anime/`} aria-current={on === 'anime' ? 'page' : undefined}>アニメ<small>{animeSub}</small></a>
+  <a href={`/${f.slug}/manga/`} aria-current={on === 'manga' ? 'page' : undefined}>漫画<small>{mangaSub}</small></a>
+</nav>
+<script is:inline>
+  // タブで移動したときは、移動先でもタブの位置から見せる（ページの先頭に戻らない）
+  (function () {
+    var bar = document.querySelector('[data-work-tabs]');
+    if (!bar) return;
+    bar.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () {
+        if (a.getAttribute('aria-current')) return;
+        try { sessionStorage.setItem('workTabJump', '1'); } catch (e) {}
+      });
+    });
+    try {
+      if (sessionStorage.getItem('workTabJump')) {
+        sessionStorage.removeItem('workTabJump');
+        window.scrollTo(0, bar.getBoundingClientRect().top + window.scrollY);
+      }
+    } catch (e) {}
+  })();
+</script>

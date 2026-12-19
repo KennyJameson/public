@@ -117,8 +117,11 @@ export const isLowDemand = (f: Franchise) => {
 export const indexableParent = (f: Franchise) =>
   !!latestWorks[f.key] || !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
   (!!introOf(f) && !isLowDemand(f)) || (!!f.mangaOnly && !!mangaOf(f));
+// 12/19 作品ページの中身（紹介文・人気の推移・受賞歴・感想など）をアニメページへ集めたので、
+// 紹介文がある作品もアニメページを検索エンジンに出す（親ページと同じく、需要がとても低い作品は除く）
 export const indexableAnime = (f: Franchise) =>
-  !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w));
+  !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
+  (!!introOf(f) && !isLowDemand(f));
 export const indexableManga = (f: Franchise) => !!richOf(f);
 
 export const franchiseOfAnime = new Map<string, Franchise>();
