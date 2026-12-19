@@ -253,6 +253,23 @@ import PvModal from '../components/PvModal.astro';
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) set(false); });
       })();
     </script>
+    <button class="to-top" type="button" aria-label="ページの先頭へ戻る" data-to-top hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>TOP
+    </button>
+    <script is:inline>
+      // トップに戻るボタン：1画面ぶん下にスクロールしたら右下に出す
+      (function () {
+        var b = document.querySelector('[data-to-top]');
+        if (!b) return;
+        var update = function () { b.hidden = window.scrollY < window.innerHeight; };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+        b.addEventListener('click', function () {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
     <PvModal />
   </body>
 </html>
