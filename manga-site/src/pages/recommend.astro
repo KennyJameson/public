@@ -2,7 +2,13 @@
 // 次に読む・見る作品の診断（好きなジャンルを選ぶと、人気作品の中から近いものを出す）
 import Base from '../layouts/Base.astro';
 import { recommendPool } from '../lib/extras';
-const pool = recommendPool(600);
+import { pvOfFranchise, ctaOfFranchise, thumbMqWebp, thumbMqJpg } from '../lib/pv';
+// v: 公式PV（id・タイトル・チャンネル）、c: PVのあとの配信ボタン。アニメが無い作品はサムネを出さない
+const pool = recommendPool(600).map(({ f, ...p }) => {
+  const pv = p.a ? pvOfFranchise(f) : null;
+  return { ...p, v: pv ? [pv.id, pv.title, pv.channel] : null, c: pv ? ctaOfFranchise(f) : null };
+});
+const thumbBase = { webp: thumbMqWebp('ID'), jpg: thumbMqJpg('ID') };
 const count = new Map<string, number>();
 pool.forEach((p) => p.g.forEach((g) => count.set(g, (count.get(g) ?? 0) + 1)));
 const genres = [...count.entries()].filter(([, n]) => n >= 5).sort((a, b) => b[1] - a[1]).slice(0, 24).map(([g]) => g);
@@ -30,8 +36,10 @@ const genres = [...count.entries()].filter(([, n]) => n >= 5).sort((a, b) => b[1
     </section>
   </div>
   <script type="application/json" id="pool" set:html={JSON.stringify(pool)}></script>
+  <script type="application/json" id="thumb" set:html={JSON.stringify(thumbBase)}></script>
   <script is:inline>
     const pool = JSON.parse(document.getElementById('pool').textContent);
+    const thumb = JSON.parse(document.getElementById('thumb').textContent);
     const sel = new Set();
     let fmt = 'any';
     document.querySelectorAll('#genres .chip').forEach((b) => b.addEventListener('click', () => {
@@ -54,13 +62,34 @@ const genres = [...count.entries()].filter(([, n]) => n >= 5).sort((a, b) => b[1
       list.innerHTML = '';
       for (const { p } of res) {
         const li = document.createElement('li');
-        li.className = 'card';
+        li.className = p.a ? 'card with-pvt' : 'card';
         const a = document.createElement('a');
         a.href = p.h; a.textContent = p.t;
         const tags = document.createElement('span');
         tags.className = 'tags';
         p.g.slice(0, 3).forEach((g) => { const t = document.createElement('span'); t.className = 'tag' + (sel.has(g) ? ' on' : ''); t.textContent = g; tags.appendChild(t); });
-        li.append(a, tags);
+        const body = document.createElement('div');
+        body.className = 'pvt-body';
+        body.append(a, tags);
+        // アニメのある作品は公式PVのサムネ（タップで下からプレーヤー。PvThumbと同じ形）
+        if (p.v) {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'pvt'; b.setAttribute('data-pv-modal', '');
+          Object.assign(b.dataset, { id: p.v[0], title: `${p.t} ${p.v[1]}`, channel: p.v[2], href: p.h });
+          if (p.c) Object.assign(b.dataset, { ctaName: p.c.name, ctaUrl: p.c.url });
+          b.setAttribute('aria-label', `${p.t} ${p.v[1]}を再生`);
+          const pic = document.createElement('picture');
+          const src = document.createElement('source'); src.type = 'image/webp'; src.srcset = thumb.webp.replace('ID', p.v[0]);
+          const img = document.createElement('img'); img.src = thumb.jpg.replace('ID', p.v[0]); img.alt = ''; img.loading = 'lazy'; img.width = 320; img.height = 180;
+          pic.append(src, img);
+          const play = document.createElement('span'); play.className = 'pv-play sm'; play.setAttribute('aria-hidden', 'true');
+          b.append(pic, play);
+          li.append(b);
+        } else if (p.a) {
+          const n = document.createElement('span'); n.className = 'pvt pvt-none'; n.textContent = 'PV準備中';
+          li.append(n);
+        }
+        li.append(body);
         list.appendChild(li);
       }
       if (!res.length) list.innerHTML = '<li class="card">条件に合う作品が見つかりませんでした。ジャンルを減らしてみてください。</li>';
