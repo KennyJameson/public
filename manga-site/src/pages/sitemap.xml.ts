@@ -15,7 +15,7 @@ export const GET: APIRoute = ({ site }) => {
     if (!mods.has(p) || (mod && (!mods.get(p) || mod > mods.get(p)!))) mods.set(p, mod);
   };
   add('/', siteLastmod);
-  for (const p of ['/anime/', '/about/', '/privacy/', '/kaizokuban/', '/manga/', '/recommend/']) add(p);
+  for (const p of ['/anime/', '/about/', '/contact/', '/privacy/', '/kaizokuban/', '/manga/', '/recommend/']) add(p);
   for (const y of years) if (indexableYearList(catalog.filter((w) => yearOf(w) === y))) add(`/anime/year/${y}/`);
   add('/anime/upcoming/', siteLastmod);
   add('/anime/schedule/', siteLastmod);

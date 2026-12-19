@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+// Turnstile（ロボット確認）のサイトキー。Cloudflare Pages の環境変数 PUBLIC_TURNSTILE_SITE_KEY に入れると有効になる
+const siteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+const types = ['掲載内容の誤り・修正のご依頼', '広告・提携のご相談', '権利者の方からのご連絡', 'その他'];
+---
+<Base title="お問い合わせ" description="アニメネット（運営：BBQ株式会社）へのお問い合わせフォームです。掲載内容の誤りのご指摘、広告・提携のご相談などはこちらから。" breadcrumbs={[{ name: '運営者情報', href: '/about/' }, { name: 'お問い合わせ' }]} ogType="website">
+  <div class="container">
+    <section class="section card stack page-head contact">
+      <h1>お問い合わせ</h1>
+      <div data-contact-form-wrap>
+        <p>アニメネット（運営：BBQ株式会社）へのお問い合わせは、こちらのフォームからお送りください。内容を確認のうえ、必要に応じて3営業日以内を目安にメールでご返信します。</p>
+        <ul class="contact-note">
+          <li>掲載内容の誤り（配信状況・放送日など）のご指摘も歓迎です</li>
+          <li>作品の視聴方法など個別のサポートにはお答えできない場合があります</li>
+        </ul>
+        <form class="contact-form" method="post" action="/api/contact" data-contact-form novalidate>
+          <div class="cf-field">
+            <label class="cf-label" for="cf-type">お問い合わせの種類<span class="cf-req">必須</span></label>
+            <select id="cf-type" name="type" required>
+              {types.map((t) => <option value={t}>{t}</option>)}
+            </select>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="cf-name">お名前<span class="cf-req">必須</span></label>
+            <input id="cf-name" name="name" type="text" maxlength="50" autocomplete="name" required />
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="cf-email">メールアドレス<span class="cf-req">必須</span></label>
+            <input id="cf-email" name="email" type="email" maxlength="254" autocomplete="email" inputmode="email" required />
+            <p class="cf-hint">ご返信先です。お間違いのないようご確認ください</p>
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="cf-url">関係するページのURL<span class="cf-req cf-opt">任意</span></label>
+            <input id="cf-url" name="url" type="url" maxlength="500" inputmode="url" placeholder="https://anime-net.com/…" />
+          </div>
+          <div class="cf-field">
+            <label class="cf-label" for="cf-body">お問い合わせ内容<span class="cf-req">必須</span></label>
+            <textarea id="cf-body" name="body" rows="8" maxlength="3000" required></textarea>
+          </div>
+          <div class="cf-hp" aria-hidden="true">
+            <label for="cf-website">ウェブサイト（入力しないでください）</label>
+            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <div class="cf-field">
+            <label class="cf-check"><input type="checkbox" name="agree" value="1" required /><span><a href="/privacy/" target="_blank">プライバシーポリシー</a>に同意して送信します<span class="cf-req">必須</span></span></label>
+          </div>
+          {siteKey && (
+            <div class="cf-field">
+              <div class="cf-turnstile" data-sitekey={siteKey} data-language="ja"></div>
+              <p class="cf-hint">ロボットによる迷惑送信を防ぐ確認です（通常は自動で完了します）</p>
+            </div>
+          )}
+          <p class="cf-error" role="alert" hidden data-contact-error></p>
+          <button class="btn cf-submit" type="submit" data-contact-submit>送信する</button>
+        </form>
+      </div>
+      <div class="contact-done" hidden data-contact-done tabindex="-1">
+        <p class="contact-done-mark" aria-hidden="true">✓</p>
+        <h2>送信しました</h2>
+        <p>お問い合わせありがとうございます。内容を確認のうえ、必要に応じて3営業日以内を目安に、ご入力のメールアドレスへご返信します。</p>
+        <a class="btn" href="/">トップへ戻る</a>
+      </div>
+    </section>
+  </div>
+  {siteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+  <script is:inline>
+    (function () {
+      var form = document.querySelector('[data-contact-form]');
+      if (!form) return;
+      var err = form.querySelector('[data-contact-error]');
+      var btn = form.querySelector('[data-contact-submit]');
+      var showError = function (msg) { err.textContent = msg; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        err.hidden = true;
+        var bad = Array.prototype.find.call(form.elements, function (el) { return el.willValidate && !el.checkValidity(); });
+        if (bad) {
+          var label = bad.type === 'checkbox' ? 'プライバシーポリシーへの同意' : (form.querySelector('label[for="' + bad.id + '"]') || {}).firstChild;
+          showError((typeof label === 'string' ? label : label ? label.textContent : '入力内容') + 'を確認してください。');
+          bad.focus();
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = '送信中…';
+        fetch(form.action, { method: 'POST', body: new FormData(form) })
+          .then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .then(function (res) {
+            if (!res.ok) throw new Error(res.error || '送信に失敗しました。時間をおいてもう一度お試しください。');
+            document.querySelector('[data-contact-form-wrap]').hidden = true;
+            var done = document.querySelector('[data-contact-done]');
+            done.hidden = false;
+            done.focus();
+            done.scrollIntoView({ block: 'start' });
+            if (window.gtag) window.gtag('event', 'contact_submit', { contact_type: form.elements.type.value });
+          })
+          .catch(function (x) {
+            showError(x.message || '送信に失敗しました。時間をおいてもう一度お試しください。');
+            if (window.turnstile) window.turnstile.reset();
+            btn.disabled = false;
+            btn.textContent = '送信する';
+          });
+      });
+    })();
+  </script>
+</Base>
