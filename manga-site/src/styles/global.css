@@ -953,3 +953,24 @@ html.pvm-open { overflow: hidden; }
 .isec-yt { margin-top: 16px; }
 .isec-yt .pvt { width: 100%; }
 .isec-cap { font-size: 12px; color: var(--sub); margin-top: 4px; }
+
+/* ニュース（/news/・作品ページの最新ニュース枠）2026-12-20 */
+.news-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--sub); }
+.news-tag { display: inline-block; background: var(--ink); color: #fff; font-weight: 700; border-radius: var(--radius); padding: 0 8px; line-height: 24px; }
+.news-article h1 { font-size: 20px; line-height: 1.5; }
+.news-facts { margin-top: 8px; grid-template-columns: 11em 1fr; }
+.news-facts dd { font-weight: 700; }
+.news-facts dd.news-na { color: var(--accent-text); }
+.news-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
+.news-links .btn { width: 100%; padding: 0 8px; font-size: 14px; }
+.news-ol { padding-left: 24px; }
+.news-cta { width: 100%; }
+.news-more { margin: 24px 0; text-align: center; font-size: 14px; }
+.news-list { margin-top: 16px; border-top: 1px solid var(--line); }
+.news-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.news-date { font-size: 12px; color: var(--sub); line-height: 1.6; }
+.news-title { display: block; font-weight: 700; font-size: 14px; line-height: 1.5; text-decoration: none; margin-top: 4px; }
+.news-box { margin-top: 16px; border: 2px solid var(--ink); border-radius: var(--radius-row); padding: 12px; }
+.news-box-lbl { font-size: 12px; font-weight: 700; color: var(--accent-text); line-height: 1.6; }
+.news-box-title { display: block; font-weight: 700; font-size: 14px; line-height: 1.5; text-decoration: none; margin-top: 4px; }
+.news-box-more { display: inline-block; font-size: 14px; font-weight: 700; margin-top: 4px; }

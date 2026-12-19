@@ -9,6 +9,7 @@ import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import { seasonPages, seasonLabel } from '../../lib/season';
 import { lastListedYear } from '../../lib/catalog';
+import { newsItems, newsHref } from '../../lib/news';
 const seasonLinks = seasonPages();
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/` : '/anime/'; };
 const { upcoming, onAir } = schedule();
@@ -21,7 +22,11 @@ for (const r of upcoming) {
   g.rows.push(r);
 }
 groups.sort((a, b) => a.key.localeCompare(b.key));
-const latest = news(8);
+// 公式情報の更新（official.json）とニュース記事（news.json）をまとめて新しい順に
+const latest = [
+  ...news(8).map((n) => ({ date: n.date, name: n.work.title, href: href(n.work), text: n.text, article: null as string | null })),
+  ...newsItems.slice(0, 8).map((n) => ({ date: n.date, name: n.subject, href: newsHref(n), text: n.short, article: newsHref(n) as string | null })),
+].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
 const svcText = (keys: string[]) => {
   const names = vodOrder.filter((k) => keys.includes(k)).map((k) => vodInfo[k].name);
   return names.length ? `${names.slice(0, 3).join('・')}${names.length > 3 ? 'ほか' : ''}` : '未発表';
@@ -44,7 +49,7 @@ const ctaOfKeys = (keys: string[], title?: string) => { const k = keys.find((x) 
         <h2 class="section-title">新着ニュース</h2>
         <div class="card stack">
           {latest.map((n) => (
-            <p class="official-update"><b>{dateLabel(n.date).replace(/^\d+年/, '')}</b>　<a href={href(n.work)}>{n.work.title}</a>：{n.text}</p>
+            <p class="official-update"><b>{dateLabel(n.date).replace(/^\d+年/, '')}</b>　<a href={n.href}>{n.name}</a>：{n.text}{n.article && <> <a href={n.article}>記事を読む</a></>}</p>
           ))}
         </div>
       </section>
