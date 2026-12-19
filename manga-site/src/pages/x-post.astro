@@ -114,19 +114,24 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       return n;
     };
     var sortTime = function (a, b) { return (a.time || '99').padStart(5, '0').localeCompare((b.time || '99').padStart(5, '0')) || b.views - a.views; };
-    // 入るだけ作品を入れる（多い日は人気順で残し、「ほか◯本」）
-    var fit = function (head, items, line, foot) {
+    // 作品は出し惜しみせず全部載せる：入らなければ1行を短くする（時刻・配信 → 時刻だけ → 題名だけ）。
+    // それでも280を超える日だけ人気順で残し、最後に「全◯本」の案内を付ける
+    var fit = function (head, items, lines, foot) {
       var t;
-      for (var k = Math.min(items.length, 5); k >= 1; k--) {
+      for (var j = 0; j < lines.length; j++) {
+        t = [head].concat(items.map(lines[j])).concat(foot(0)).join('\n');
+        if (weight(t) <= 280) return t;
+      }
+      var line = lines[lines.length - 1];
+      for (var k = items.length - 1; k >= 1; k--) {
         var keep = items.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, k);
-        var shown = items.filter(function (r) { return keep.indexOf(r) >= 0; });
-        t = [head].concat(shown.map(line)).concat(foot(items.length - k)).join('\n');
+        t = [head].concat(items.filter(function (r) { return keep.indexOf(r) >= 0; }).map(line)).concat(foot(items.length)).join('\n');
         if (weight(t) <= 280) return t;
       }
       return t;
     };
     var footer = function (s, lead) {
-      return function (rest) { return ['', (rest > 0 ? 'ほか' + rest + '本、' : '') + lead, D.url, tag(s)]; };
+      return function (all) { return ['', (all > 0 ? '全' + all + '本の時間と配信先はこちら👇' : lead), D.url, tag(s)]; };
     };
     var via = function (r) { return r.via ? ' ' + r.via : ''; };
     var tm = function (r) { return r.time ? ' ' + r.time + '〜' : ''; };
@@ -138,17 +143,20 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       return out;
     };
     var dated = function (r) { return md(r.start) + ' ' + r.title + (r.via ? '（' + r.via + '）' : ''); };
+    var datedS = function (r) { return md(r.start) + ' ' + r.title; };
+    var titleOnly = function (r) { return '・' + r.title; };
+    var DATED = [dated, datedS, titleOnly];
 
     // 朝7:19：その日スタートの新作 → 開幕カウントダウン → もうすぐ始まる新作
     var morning = function (d, used) {
-      var starts = D.upcoming.filter(function (r) { return r.start === d; });
+      var starts = D.upcoming.filter(function (r) { return r.start === d; }).sort(sortTime);
       if (starts.length) {
         var head = '🆕 ' + md(d) + ' 今日スタートの新作アニメ';
         if (starts.length === 1) {
           var r = starts[0];
           return { label: '今日スタートの新作 1本', text: [head, r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
         }
-        return { label: '今日スタートの新作 ' + starts.length + '本', text: fit(head, starts, function (r) { return '・' + r.title + tm(r) + via(r); }, footer(d, 'どの配信で見れる？👇')) };
+        return { label: '今日スタートの新作 ' + starts.length + '本', text: fit(head, starts, [function (r) { return '・' + r.title + tm(r) + via(r); }, function (r) { return '・' + r.title + tm(r); }, titleOnly], footer(d, 'どの配信で見れる？👇')) };
       }
       var next = D.upcoming.filter(function (r) { return r.start > d; });
       if (!next.length) return { label: 'これから始まる新作がありません（手で書いてください）', text: '' };
@@ -161,11 +169,11 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       var open = next.filter(function (r) { var x = q(r.start); return x.y === nq.y && x.q === nq.q; })[0].start;
       var left = days(d, open);
       if ((nq.y !== cur.y || nq.q !== cur.q) && left > 0) {
-        var t = fit('⏳ ' + SEASON[nq.q] + 'アニメ開幕まであと' + left + '日（' + md(d) + '）', pick, dated,
+        var t = fit('⏳ ' + SEASON[nq.q] + 'アニメ開幕まであと' + left + '日（' + md(d) + '）', pick, DATED,
           function () { return ['', SEASON[nq.q] + 'アニメの配信先まとめ👇', D.url, tag(open)]; });
         return { label: '開幕カウントダウン（' + SEASON[nq.q] + 'アニメは ' + md(open) + ' 開幕）', text: t, used: pick };
       }
-      return { label: 'もうすぐ始まる新作', text: fit('📅 ' + md(d) + ' もうすぐ始まる新作アニメ', pick, dated, footer(d, 'どの配信で見れる？👇')), used: pick };
+      return { label: 'もうすぐ始まる新作', text: fit('📅 ' + md(d) + ' もうすぐ始まる新作アニメ', pick, DATED, footer(d, 'どの配信で見れる？👇')), used: pick };
     };
 
     // 夜19:19：今夜のアニメ（時刻順）→ 無ければ新着ニュース → 注目の新作
@@ -180,7 +188,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         return { label: '今夜のアニメ 1本', text: [head, (r.start === d ? '🆕' : '') + r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
       }
       if (tonight.length) {
-        return { label: '今夜のアニメ ' + tonight.length + '本', text: fit(head, tonight, function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r) + via(r); }, footer(d, 'どの配信で見れる？👇')) };
+        return { label: '今夜のアニメ ' + tonight.length + '本', text: fit(head, tonight, [function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r) + via(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title; }], footer(d, 'どの配信で見れる？👇')) };
       }
       var ns = newsLeft.splice(0, 3);
       if (ns.length) {
@@ -190,7 +198,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         return { label: '今夜の放送が無いので新着ニュース', text: lines.concat(foot).join('\n') };
       }
       var pop = D.upcoming.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 3);
-      return { label: '今夜の放送・ニュースが無いので注目の新作', text: fit('🔥 ' + md(d) + ' 注目の新作アニメ', pop, dated, footer(d, '配信先まとめ👇')) };
+      return { label: '今夜の放送・ニュースが無いので注目の新作', text: fit('🔥 ' + md(d) + ' 注目の新作アニメ', pop, DATED, footer(d, '配信先まとめ👇')) };
     };
 
     var tpl = document.getElementById('xp-card');
