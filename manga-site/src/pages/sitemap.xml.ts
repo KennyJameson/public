@@ -3,6 +3,7 @@ import type { APIRoute } from 'astro';
 import { catalog, years, yearOf } from '../lib/catalog';
 import { seasonPages } from '../lib/season';
 import { hasLatestPage } from '../lib/latest';
+import { sequelOf } from '../lib/sequels';
 import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import { franchises, mangaFranchises, kanaRows, rowOf, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
@@ -24,6 +25,8 @@ export const GET: APIRoute = ({ site }) => {
     if (!f.mangaOnly && indexableAnime(f)) add(`/${f.slug}/anime/`, animeLastmod(f));
     if (hasMangaPage(f) && indexableManga(f)) add(`/${f.slug}/manga/`);
     if (hasLatestPage(f)) add(`/${f.slug}/saishinkan/`, latestLastmod(f));
+    const sq = sequelOf(f);
+    if (sq) add(`/${f.slug}/next/`, sq.checkedAt);
     const rich = richData[f.slug];
     if (rich) for (const v of rich.volumes) if ((rich.work.volumeEditorial as any)?.[String(v.no)]) add(`/${f.slug}/manga/${v.no}/`);
   }

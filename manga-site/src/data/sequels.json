@@ -1,0 +1,96 @@
+{
+ "_note": "続編（次の期）の発表状況。作品キー＝作品の親ページのキー（原作やアニメのWikidata ID）。書き方は OFFICIAL_GUIDE.md の「続編の発表状況」。status: unannounced（未発表）/ announced（制作決定・時期未定）/ dated（放送・公開時期が決定）",
+ "works": {
+  "Q115792176": {
+   "next": 3,
+   "label": "3期",
+   "status": "dated",
+   "announcedAt": "2026-03-27",
+   "start": "2027-10",
+   "broadcast": "日本テレビ系",
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2023-09-29",
+     "episodes": 28
+    },
+    {
+     "label": "2期",
+     "start": "2026-01-16",
+     "episodes": 10
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「葬送のフリーレン」公式サイト",
+     "url": "https://frieren-anime.jp/"
+    },
+    {
+     "name": "ファミ通.com（2026年3月の発表記事）",
+     "url": "https://www.famitsu.com/article/202603/70081"
+    }
+   ]
+  },
+  "Q123564285": {
+   "next": 3,
+   "status": "dated",
+   "start": "2027",
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2024-10",
+     "episodes": 12
+    },
+    {
+     "label": "2期",
+     "start": "2025-07",
+     "episodes": 12
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「ダンダダン」公式サイト",
+     "url": "https://anime-dandadan.com/"
+    },
+    {
+     "name": "アニメハック「ダンダダン（第3期）」",
+     "url": "https://anime.eiga.com/program/112900/"
+    }
+   ]
+  },
+  "Q102126892": {
+   "next": 3,
+   "label": "3期 第2クール",
+   "status": "dated",
+   "start": "2027",
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2021-01"
+    },
+    {
+     "label": "2期",
+     "start": "2023-07"
+    },
+    {
+     "label": "3期 第1クール",
+     "start": "2026-07-04",
+     "episodes": 14
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "TVアニメ「無職転生」公式サイト",
+     "url": "https://mushokutensei.jp/"
+    },
+    {
+     "name": "Real Sound（2026年9月28日の記事）",
+     "url": "https://realsound.jp/movie/2026/09/post-2536192.html"
+    }
+   ]
+  }
+ }
+}

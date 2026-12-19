@@ -20,6 +20,7 @@ import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRout
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import { latestOf, latestHref, jpDate } from '../../lib/latest';
+import { sequelOf, sequelHref, sequelLabel, statusText } from '../../lib/sequels';
 import {
   franchises, animeOf, kanaOf, richOf, mangaOf, hasMangaPage, latestVolumeNo,
   indexableParent, introOf, vodGroupsOf, mangaWorkOf, ym, startLabel, type Franchise,
@@ -46,6 +47,8 @@ const services = vodOrder.filter((k) => vodGroups.some((g) => g[k]));
 
 // 最新刊ページ（あれば1画面目と目次からつなぐ）
 const latest = latestOf(f);
+// 続編ページ（/<slug>/next/）
+const sequel = sequelOf(f);
 
 // アニメ化されていない漫画
 const mw = mangaWorkOf(f);
@@ -112,6 +115,7 @@ const toc = (mw ? [
   hasCast && { id: 'cast', label: 'キャスト・スタッフ' },
   withManga && { id: 'manga', label: `${T}の漫画` },
   latest && { id: 'latest', label: `${T}の最新刊` },
+  sequel && { id: 'sequel', label: `${T} ${sequelLabel(sequel)}はいつ？` },
   ...extras,
   { id: 'source', label: '情報の出典' },
 ]).filter(Boolean) as { id: string; label: string }[];
@@ -191,6 +195,16 @@ const toc = (mw ? [
             <span class="latest-link-row">{latest.series.length > 1 && <span class="muted">{s.name}</span>}<strong>{s.latest.vol}巻</strong>（{jpDate(s.latest.date)}発売）</span>
           ))}
           <span class="latest-link-more">発売日と次の巻の予定を見る ›</span>
+        </a>
+      </section>
+    )}
+
+    {sequel && (
+      <section class="section" id="sequel">
+        <h2 class="section-title">{T} {sequelLabel(sequel)}はいつ？</h2>
+        <a class="card latest-link" href={sequelHref(f)}>
+          <span class="latest-link-row"><strong>{statusText(sequel)}</strong></span>
+          <span class="latest-link-more">{sequelLabel(sequel)}の発表状況と原作の続きを見る ›</span>
         </a>
       </section>
     )}

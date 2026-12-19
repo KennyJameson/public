@@ -1,0 +1,136 @@
+---
+// 続編ページ：/<slug>/next/「◯◯ 3期はいつ？」
+// 1画面目で「次の期は発表されている？いつ？」に答え、原作の続き・前の期を見返す配信サービスにつなぐ。
+// データは sequels.json（公式で確認して入れる。毎日7時・19時の定期実行が更新）。
+import Base from '../../layouts/Base.astro';
+import RawNotice from '../../components/RawNotice.astro';
+import { franchises, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
+import { vodInfo, vodOrder } from '../../lib/anime';
+import { latestOf, latestHref, jpDate } from '../../lib/latest';
+import { dateLabel } from '../../lib/offers';
+import { hasSequelPage, sequelOf, sequelLabel, sequelAnswer, statusText, ymdLabel, sequelFranchises, sequelHref } from '../../lib/sequels';
+
+export function getStaticPaths() {
+  return franchises.filter(hasSequelPage).map((f) => ({ params: { work: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: Franchise };
+const T = f.title;
+const s = sequelOf(f)!;
+const L = sequelLabel(s);
+
+// これまでの期：手で書いた seasons があればそれ、無ければ TVアニメを放送順に
+const seasons = s.seasons?.length
+  ? s.seasons.map((x) => ({ label: x.label, start: x.start, episodes: x.episodes ?? null }))
+  : animeOf(f)
+      .filter((w) => w.type === 'TVアニメ' && w.start)
+      .sort((a, b) => a.start!.localeCompare(b.start!))
+      .map((w, i) => ({ label: `${i + 1}期`, start: w.start!, episodes: w.episodes }));
+// 期と期のあいだ（参考）：直近の2つの期の開始月の差
+const months = (a: string, b: string) => (Number(b.slice(0, 4)) - Number(a.slice(0, 4))) * 12 + (Number(b.slice(5, 7) || 1) - Number(a.slice(5, 7) || 1));
+const gap = seasons.length >= 2 ? months(seasons[seasons.length - 2].start, seasons[seasons.length - 1].start) : null;
+const gapLabel = gap && gap > 0 ? (gap >= 12 ? `約${Math.floor(gap / 12)}年${gap % 12 ? `${gap % 12}か月` : ''}` : `約${gap}か月`) : null;
+
+// 原作の続き
+const latest = latestOf(f);
+const mainSeries = latest?.series[0];
+const nextVol = s.coveredTo ? s.coveredTo.volume + 1 : null;
+
+// 前の期を見返す配信サービス（公式で確認済みのときだけ「見放題」と書く）
+const best = bestVodOf(f, vodOrder);
+const verified = vodGroupsOf(f).length > 0;
+const keys = best.length ? best : verified ? [] : ['unext', 'dmmtv'].filter((k) => vodInfo[k]?.trial);
+
+const others = sequelFranchises().filter((x) => x.key !== f.key).slice(0, 6);
+
+const title = `${T} ${L}はいつ？${s.status === 'dated' ? '放送日' : '発表状況'}と原作の続き【${ym()}】`;
+const description = `『${T}』${sequelAnswer(s)}これまでの放送と間隔、原作の続きは何巻からか、${L}の前に見返せる配信サービスをまとめました（${dateLabel(s.checkedAt)}確認）。`;
+const faq = [
+  { q: `${T}の${L}はいつ？`, a: `${sequelAnswer(s)}（${dateLabel(s.checkedAt)}時点）` },
+  ...(nextVol ? [{ q: 'アニメの続きは原作の何巻から？', a: `アニメは原作${s.coveredTo!.volume}巻${s.coveredTo!.note ? `（${s.coveredTo!.note}）` : ''}まで。続きは${nextVol}巻から読めます。` }] : []),
+];
+const faqLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
+});
+---
+<Base title={title} description={description} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: `${L}はいつ？` }]}>
+  <div class="container">
+    <section class="section card page-head" id="intro">
+      <h1>{T} {L}はいつ？{s.status === 'dated' ? '放送日' : '発表状況'}と原作の続き</h1>
+      <p class="checked">{dateLabel(s.checkedAt)}に公式情報で確認</p>
+    </section>
+
+    <div class="answer section" id="answer">
+      <p class="q">{T}の{L}はいつ？</p>
+      <p class="a">{sequelAnswer(s)}</p>
+      <dl class="facts sequel-facts">
+        <dt>状況</dt><dd>{statusText(s)}</dd>
+        {s.announcedAt && <><dt>発表日</dt><dd>{ymdLabel(s.announcedAt)}</dd></>}
+        <dt>放送・配信</dt><dd>{s.status === 'dated' ? `${ymdLabel(s.start)}〜${s.broadcast ? `（${s.broadcast}）` : ''}` : '未発表（決まりしだい更新します）'}</dd>
+        <dt>発表元</dt><dd>{s.sources.map((x, i) => (<>{i > 0 && '／'}<a href={x.url} target="_blank" rel="noopener">{x.name}</a></>))}</dd>
+      </dl>
+    </div>
+
+    {seasons.length > 0 && (
+      <section class="section" id="seasons">
+        <h2 class="section-title">これまでのアニメと間隔</h2>
+        <div class="sequel-grid">
+          <div class="gh">期</div><div class="gh">放送</div><div class="gh">話数</div>
+          {seasons.map((x) => <><div>{x.label}</div><div>{ymdLabel(x.start)}〜</div><div>{x.episodes ? `全${x.episodes}話` : '—'}</div></>)}
+          <div class="nx"><strong>{L}</strong></div><div class="nx"><strong>{s.status === 'dated' ? `${ymdLabel(s.start)}〜` : '未発表'}</strong></div><div class="nx">—</div>
+        </div>
+        {gapLabel && <p class="sequel-note">{seasons[seasons.length - 2].label}から{seasons[seasons.length - 1].label}までは{gapLabel}でした（参考。{L}の時期を予想するものではありません）。</p>}
+      </section>
+    )}
+
+    {(nextVol || mainSeries) && (
+      <section class="section" id="manga">
+        <h2 class="section-title">原作の続きは何巻から？</h2>
+        <div class="next-box sequel-manga">
+          {nextVol && <p class="strong">アニメは原作{s.coveredTo!.volume}巻{s.coveredTo!.note ? `（${s.coveredTo!.note}）` : ''}まで。続きは{nextVol}巻から読めます。</p>}
+          {mainSeries && <p class="muted">最新刊は{mainSeries.latest.vol}巻（{jpDate(mainSeries.latest.date)}発売）</p>}
+          {mainSeries && <a class="btn btn-outline" href={latestHref(f)}>最新刊と次の巻の発売日を見る</a>}
+        </div>
+      </section>
+    )}
+
+    {keys.length > 0 && (
+      <section class="section" id="watch">
+        <h2 class="section-title">{L}の前に見返すなら</h2>
+        <div class="answer">
+          <p class="a" style="margin-top:0">
+            {best.length ? `これまでのアニメは、${best.map((k) => vodInfo[k].name).join('と')}で見放題です（公式で確認）。` : '無料体験のある配信サービスで、見られるか確かめられます。'}
+          </p>
+          {keys.map((k, i) => (
+            <a class={`btn ${i === 0 ? 'btn-free' : 'btn-outline'}`} href={vodInfo[k].url} rel="sponsored nofollow noopener" target="_blank">
+              {best.length ? `${vodInfo[k].name}で無料で見る（${vodInfo[k].trial}）` : `${vodInfo[k].name}で探す（${vodInfo[k].trial}）`}
+            </a>
+          ))}
+          <a class="answer-more" href={`/${f.slug}/anime/`}>配信サービスの比較と見る順番を見る</a>
+        </div>
+      </section>
+    )}
+
+    {others.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">ほかの続編情報</h2>
+        <ul class="new-list">
+          {others.map((o) => <li><a href={sequelHref(o)}>{o.title} {sequelLabel(sequelOf(o)!)}はいつ？</a></li>)}
+          <li><a href="/anime/upcoming/">放送・公開予定のアニメ一覧</a></li>
+        </ul>
+      </section>
+    )}
+
+    <RawNotice title={T} />
+
+    <section class="section" id="source">
+      <h2 class="section-title">情報の出典</h2>
+      <p class="note">
+        {s.sources.map((x, i) => (<>{i > 0 && '／'}<a href={x.url} target="_blank" rel="noopener">{x.name}</a></>))}
+        <br />{dateLabel(s.checkedAt)}に確認しました。発表内容は毎日確認し、変わったらこのページも更新します。
+      </p>
+    </section>
+  </div>
+  <script is:inline type="application/ld+json" set:html={faqLd} />
+</Base>
