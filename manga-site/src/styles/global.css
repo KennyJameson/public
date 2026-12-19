@@ -649,3 +649,7 @@ html.pvm-open { overflow: hidden; }
 .soon-card a.t { display: -webkit-box; }
 .rank-card .rank-pvt { grid-column: 1 / -1; }
 .with-pvt[hidden], .pvm[hidden] { display: none !important; }
+/* 作品ページ：今期アニメランキングの順位 */
+.rank-badge { margin: 16px 0 0; font-size: 14px; }
+.rank-badge a { color: var(--ink); text-decoration: none; display: block; }
+.rank-badge b { color: var(--accent-text); }

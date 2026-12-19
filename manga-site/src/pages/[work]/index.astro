@@ -126,6 +126,8 @@ import { ogPathOf } from '../../lib/og-cards';
 
 import PvBlock from '../../components/PvBlock.astro';
 import { pvListOfFranchise } from '../../lib/pv';
+import { currentRankOf } from '../../lib/ranking';
+const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).sort((a, b) => a!.rank - b!.rank)[0] ?? null;
 ---
 <Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]}>
   <div class="container">
@@ -142,6 +144,10 @@ import { pvListOfFranchise } from '../../lib/pv';
     </section>
 
     {!mw && works.length > 0 && <WhereBox f={f} />}
+
+    {rk && (
+      <p class="card rank-badge"><a href="/anime/ranking/"><b>{rk.label}アニメ ランキング {rk.rank}位</b><span class="muted">　ランキングを見る ›</span></a></p>
+    )}
 
     <Toc items={toc} />
 
