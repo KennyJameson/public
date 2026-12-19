@@ -22,7 +22,8 @@ const siteName = 'アニメネット';
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const fullTitle = `${title}｜${siteName}`;
-const ogImage = new URL(ogPath ?? '/og-image.png', Astro.site).href;
+// ?v= はロゴ変更時に上げる（X・LINE・Facebook は画像URLごとにキャッシュするため）
+const ogImage = new URL(`${ogPath ?? '/og-image.png'}?v=20261219`, Astro.site).href;
 const websiteLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',
