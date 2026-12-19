@@ -56,3 +56,36 @@ const head = '# 紹介文がまだ無い作品（人気順）。列: key\tslug\t
 await mkdir('public/data', { recursive: true });
 await writeFile('public/data/intro-queue.txt', [head, ...rows].join('\n') + '\n');
 console.log(`紹介文の作業リスト ${rows.length}件（紹介文あり ${Object.keys(intros).length}件）`);
+
+// ---- Xの感想の追い足しリスト（public/data/x-extra-queue.txt）----
+// 紹介文がある作品のうち、Xの感想が6件未満の作品を「感想が少ない順 → 人気順」に並べる。
+// 追い足し担当の定期実行がこのファイルを読んで、上から順に感想を足す（手順は X_EXTRA_GUIDE.md）。
+// 追い足しで確認した作品（src/data/x-extra/<key>.json の checkedAt）は30日間リストから外す。
+const legacyX = (await read('src/data/x-posts.json', { works: {} })).works;
+const MAX_X = 6;
+const today = new Date();
+const xCount = {};
+const recent = new Set();
+const sid = (u) => String(u).match(/status\/(\d+)/)?.[1] ?? u;
+const addX = (key, list) => { (xCount[key] ??= new Set()); for (const x of list ?? []) xCount[key].add(sid(x.url)); };
+for (const [k, v] of Object.entries(legacyX)) addX(k, v);
+for (const f of await readdir('src/data/intros').catch(() => [])) {
+  if (!f.endsWith('.json')) continue;
+  addX(f.slice(0, -5), (await read(`src/data/intros/${f}`, {})).xPosts);
+}
+for (const f of await readdir('src/data/x-extra').catch(() => [])) {
+  if (!f.endsWith('.json')) continue;
+  const d = await read(`src/data/x-extra/${f}`, {});
+  addX(f.slice(0, -5), d.xPosts);
+  if (d.checkedAt && (today - new Date(d.checkedAt)) / 86400000 < 30) recent.add(f.slice(0, -5));
+}
+const XN = Number(process.env.X_EXTRA_QUEUE_SIZE ?? 300);
+const xRows = fr
+  .filter((g) => intros[g.key] && !recent.has(g.key))
+  .map((g) => ({ g, c: xCount[g.key]?.size ?? 0, s: score(g) }))
+  .filter(({ c }) => c < MAX_X)
+  .sort((a, b) => Math.min(a.c, 3) - Math.min(b.c, 3) || b.s - a.s || a.g.key.localeCompare(b.g.key))
+  .slice(0, XN)
+  .map(({ g, c }) => [g.key, g.slug, clean(g.title), c].join('\t'));
+await writeFile('public/data/x-extra-queue.txt', ['# Xの感想を追い足す作品（感想が少ない順→人気順）。列: key\tslug\ttitle\tいまの件数', ...xRows].join('\n') + '\n');
+console.log(`Xの感想の追い足しリスト ${xRows.length}件`);
