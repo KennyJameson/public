@@ -4,7 +4,7 @@
 // データは sequels.json（公式で確認して入れる。毎日7時・19時の定期実行が更新）。
 import Base from '../../layouts/Base.astro';
 import { franchises, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
-import { vodInfo, vodOrder } from '../../lib/anime';
+import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
 import { latestOf, latestHref, jpDate } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
 import { hasSequelPage, sequelOf, sequelLabel, sequelAnswer, statusText, ymdLabel, sequelFranchises, sequelHref } from '../../lib/sequels';
@@ -106,7 +106,7 @@ import { pvListOfFranchise } from '../../lib/pv';
             {best.length ? `これまでのアニメは、${best.map((k) => vodInfo[k].name).join('と')}で見放題です（公式で確認）。` : '無料体験のある配信サービスで、見られるか確かめられます。'}
           </p>
           {keys.map((k, i) => (
-            <a class={`btn ${i === 0 ? 'btn-free' : 'btn-outline'}`} href={vodInfo[k].url} rel="sponsored nofollow noopener" target="_blank">
+            <a class={`btn ${i === 0 ? 'btn-free' : 'btn-outline'}`} href={vodUrl(k, T)} rel="sponsored nofollow noopener" target="_blank">
               {best.length ? `${vodInfo[k].name}で無料で見る（${vodInfo[k].trial}）` : `${vodInfo[k].name}で探す（${vodInfo[k].trial}）`}
             </a>
           ))}

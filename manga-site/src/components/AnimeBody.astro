@@ -30,7 +30,7 @@ import { dateLabel } from '../lib/offers';
 import AmazonLinks from './AmazonLinks.astro';
 import RelatedGoods from './RelatedGoods.astro';
 import { amazonPaper, amazonKindle, type AmazonButton } from '../lib/amazon';
-import { vodInfo, vodOrder } from '../lib/anime';
+import { vodInfo, vodOrder, vodUrl } from '../lib/anime';
 import {
   animeFranchises, animeOf, vodGroupsOf, bestVodOf, kanaOf, richData, richOf, hasMangaPage, hasTrial, indexableAnime, startLabel, introOf, latestVolumeNo, type Franchise,
 } from '../lib/franchise';
@@ -207,7 +207,7 @@ import { hm } from '../lib/extras';
                   <h3>{w.title}</h3>
                   {av ? (
                     <>
-                      <VodRows groups={[{ label: w.title, status: av.services }]} showUnknown={false} />
+                      <VodRows groups={[{ label: w.title, status: av.services }]} showUnknown={false} title={w.title} />
                       <p class="muted">{dateLabel(av.checkedAt)}に公式ページで確認。{av.note}</p>
                     </>
                   ) : (
@@ -220,7 +220,7 @@ import { hm } from '../lib/extras';
         </section>
       )}
       {banner && (
-        <a class="aff-banner" href={vodInfo[banner.k].url} rel="sponsored nofollow noopener" target="_blank">
+        <a class="aff-banner" href={vodUrl(banner.k, T)} rel="sponsored nofollow noopener" target="_blank">
           <img src={banner.b!.img} width={banner.b!.width} height={banner.b!.height} alt={banner.b!.alt ?? vodInfo[banner.k].name} loading="lazy" />
         </a>
       )}

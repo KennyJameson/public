@@ -2,7 +2,7 @@
 // アニメページ「制作会社」欄のすぐ下に置く「『〇〇』を見るなら」箱。
 // 公式ページで見放題を確認できたサービスだけを並べる（アフィリエイト承認済み→無料体験ありの順、最大3つ）。
 // 見放題の確認が1つも無い作品では出さない。ボタンは vodInfo の url（承認済みアフィリエイトがあればそのリンク）
-import { vodInfo, ctaLabel } from '../lib/anime';
+import { vodInfo, ctaLabel, vodUrl } from '../lib/anime';
 interface Props { title: string; all: string[]; some: string[]; multi: boolean }
 const { title, all, some, multi } = Astro.props;
 const rows = [...all.map((k) => ({ k, full: true })), ...some.map((k) => ({ k, full: false }))]
@@ -28,7 +28,7 @@ const list = unknown
             <span class="buy-kind">{unknown ? '配信は公式で確認' : full ? (multi ? '全シリーズ見放題' : '見放題') : '一部のシリーズが見放題'}</span>
             <h3>{v.name}</h3>
             <p>{[v.trial, v.price].filter(Boolean).join('／') || '料金は公式でご確認ください'}</p>
-            <a class:list={['btn', i > 0 && 'btn-outline']} href={v.url} target="_blank" rel="sponsored nofollow noopener">{ctaLabel(k, unknown ? `${v.name}で探す` : `${v.name}で見る`)}</a>
+            <a class:list={['btn', i > 0 && 'btn-outline']} href={vodUrl(k, title)} target="_blank" rel="sponsored nofollow noopener">{ctaLabel(k, unknown ? `${v.name}で探す` : `${v.name}で見る`)}</a>
           </div>
         );
       })}
