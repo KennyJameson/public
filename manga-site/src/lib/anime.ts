@@ -1,13 +1,31 @@
 import vod from '../data/vod.json';
+import affiliate from '../data/affiliate.json';
 
 export type Arc = { season: string; name: string; episodes: string; chapterFrom: number; chapterTo: number };
 export type Vol = { no: number; chapters: { no: number; title: string }[] };
 
 export type Campaign = { title: string; detail: string; validUntil: string | null; source: string | null };
-export const vodInfo = vod as Record<
-  string,
-  { name: string; url: string; price: string | null; trial: string | null; trialNote?: string; campaigns: Campaign[] }
->;
+type VodEntry = { name: string; url: string; officialUrl: string; affiliate: { asp: string; reward: number; buttonText?: string; ngWords?: string[] } | null; price: string | null; trial: string | null; trialNote?: string; campaigns: Campaign[] };
+/** buttonText: 案件で指定されたボタン文言（あればこれを使う） / ngWords: 案件で使ってはいけない言葉（「無料」など） */
+type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[] };
+type AffService = { lock?: boolean; candidates: AffCandidate[] };
+
+/** affiliate.json から「承認済みで一番単価が高いリンク」を選ぶ。無ければ null（公式URLのまま） */
+export const pickAffiliate = (svc: AffService | undefined): AffCandidate | null => {
+  if (!svc || svc.lock) return null;
+  const ok = svc.candidates.filter((c) => c.status === '承認済' && c.url);
+  return ok.sort((a, b) => b.reward - a.reward)[0] ?? null;
+};
+
+const affServices = (affiliate as { services: Record<string, AffService> }).services;
+
+/** 配信サービス情報。url はアフィリエイトリンクがあればそれ、無ければ公式URL（サイト全体の配信ボタンはこの url を使う） */
+export const vodInfo: Record<string, VodEntry> = Object.fromEntries(
+  Object.entries(vod as Record<string, Omit<VodEntry, 'officialUrl' | 'affiliate'>>).map(([k, v]) => {
+    const pick = pickAffiliate(affServices[k]);
+    return [k, { ...v, url: pick?.url ?? v.url, officialUrl: v.url, affiliate: pick ? { asp: pick.asp, reward: pick.reward, buttonText: pick.buttonText, ngWords: pick.ngWords } : null }];
+  }),
+);
 export const campaignsCheckedAt = '2026-12-07';
 export const campaignSources = [
   { name: 'DMM TV', url: 'https://premium.dmm.com/welcome/' },
@@ -18,6 +36,18 @@ export const campaignSources = [
   { name: 'Hulu', url: 'https://www.hulu.jp/' },
   { name: 'ABEMAプレミアム', url: 'https://abema.tv/about/premium' },
 ];
+
+/**
+ * 配信ボタンの文言。使っているアフィリエイト案件に「指定の文言」があればそれ、
+ * 「使ってはいけない言葉」が入っていれば「〇〇の公式サイトへ」に置き換える。それ以外はふだんの文言のまま
+ */
+export const ctaLabel = (k: string, label: string) => {
+  const a = vodInfo[k]?.affiliate;
+  if (!a) return label;
+  if (a.buttonText) return a.buttonText;
+  if (a.ngWords?.some((w) => label.includes(w))) return `${vodInfo[k].name}の公式サイトへ`;
+  return label;
+};
 
 /** 無料体験があるサービスを先頭にした表示順 */
 export const vodOrder = Object.keys(vodInfo).sort(
