@@ -78,7 +78,7 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
                   <div class="rk-body">
                     <h2 class="rk-title">
                       {r.href ? <a href={r.href}>{r.title}</a> : r.title}
-                      {r.sequel ? <span class="rk-tag seq">続編</span> : <span class="rk-tag new">新作</span>}
+                      {r.remake ? <span class="rk-tag remake">リメイク</span> : r.sequel ? <span class="rk-tag seq">続編</span> : <span class="rk-tag new">新作</span>}
                       {x.growth !== null && x.growth >= 0.3 && <span class="rk-tag up">急上昇 {pct(x.growth)}</span>}
                     </h2>
                     <p class="rk-meta">{r.start && r.start.length >= 10 ? `${md(r.start)}〜` : r.start ? `${dateText(r.start)}予定` : ''}</p>
@@ -157,6 +157,7 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
   .rk-tag { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 2px; margin-left: 4px; vertical-align: 2px; }
   .rk-tag.seq { background: var(--warm); color: var(--sub); }
   .rk-tag.new { background: var(--teal-soft); color: var(--teal-text); }
+  .rk-tag.remake { background: #fff1ec; color: var(--accent-text); }
   .rk-tag.up { background: var(--free-soft); color: var(--accent-text); }
   .rk-meta { font-size: 12px; color: var(--sub); margin: 4px 0 0; }
   .rk-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--warm); margin: 8px 0 4px; }

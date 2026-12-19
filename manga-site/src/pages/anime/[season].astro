@@ -110,7 +110,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
             <PvThumb pv={pvOfWork(r.work)} work={r.title} href={r.href} cta={ctaOfRow(r)} fallback="PV準備中" />
             <div class="pvt-body">
             <p class="ss-tags">
-              <span class={`ss-tag ${r.sequel ? 'seq' : 'new'}`}>{r.sequel ? '続編' : '新作'}</span>
+              <span class={`ss-tag ${r.remake ? 'remake' : r.sequel ? 'seq' : 'new'}`}>{r.remake ? 'リメイク' : r.sequel ? '続編' : '新作'}</span>
               {r.exclusive && <span class="ss-tag ex">独占</span>}
               {r.isNew && <span class="badge-new">NEW</span>}
             </p>
@@ -183,6 +183,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
   .ss-tag { display: inline-block; font-size: 12px; line-height: 1; padding: 4px 6px; border-radius: 2px; margin-right: 4px; }
   .ss-tag.new { background: var(--accent); color: #fff; }
   .ss-tag.seq { background: var(--warm); color: var(--sub); }
+  .ss-tag.remake { background: #fff1ec; color: var(--accent-text); }
   .ss-tag.ex { background: #fff1ec; color: var(--accent-text); border: 1px solid var(--accent); padding: 3px 5px; }
   .ss-title { font-size: 16px; margin: 0; }
   .ss-facts { font-size: 14px; margin: 0; }

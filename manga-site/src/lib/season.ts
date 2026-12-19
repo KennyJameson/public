@@ -5,6 +5,7 @@ import { officialOf, isFuture, isOnAir, type Season, type Stream } from './offic
 import { franchiseOfAnime } from './franchise';
 import { recentViewsOf } from './extras';
 import { vodInfo, vodOrder, vodUrl } from './anime';
+import remakeData from '../data/remakes.json';
 
 export const wdNames = ['日', '月', '火', '水', '木', '金', '土'];
 const seasonNames = ['冬', '春', '夏', '秋'];
@@ -37,6 +38,8 @@ export type SeasonRow = {
   broadcast?: string;
   confirmed: boolean;
   sequel: boolean;
+  /** 原作の最初から作り直す新シリーズ（data/remakes.json・期の名前に「リメイク」など） */
+  remake: boolean;
   exclusive: boolean;
   services: SvcLink[];
   others: string[];
@@ -82,6 +85,9 @@ const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[] } =
   return { services, others: av?.others ?? [] };
 };
 
+const REMAKE = /リメイク|再アニメ化/;
+const remakeTitles = new Set((remakeData as { titles: string[] }).titles);
+
 const SEQUEL = /第\s*[2-9２-９]\s*期|第\s*[一二三四五六七八九十]+\s*期|[2-9](?:nd|rd|th)\s*season|season\s*[2-9]|最終章|其の[二三四五]|第\s*\d+\s*クール/i;
 
 export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): SeasonRow => {
@@ -107,6 +113,7 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     broadcast: s?.broadcast,
     confirmed,
     sequel: !!s?.label && SEQUEL.test(s.label) || SEQUEL.test(w.title),
+    remake: remakeTitles.has(w.title) || (!!s?.label && REMAKE.test(s.label)),
     exclusive: streams.some((x) => x.tag === '独占'),
     services,
     others,
