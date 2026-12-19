@@ -6,6 +6,7 @@ import AnimeBody from '../../components/AnimeBody.astro';
 import RawNotice from '../../components/RawNotice.astro';
 import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
+import MangaBuyBox from '../../components/MangaBuyBox.astro';
 import Timeline from '../../components/Timeline.astro';
 import Similar from '../../components/Similar.astro';
 import AuthorWorks from '../../components/AuthorWorks.astro';
@@ -221,6 +222,7 @@ const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).
         <AuthorWorks f={f} />
         <Similar f={f} />
         <XPosts ids={[f.key]} title={T} max={3} />
+        <MangaBuyBox title={T} vol={vol} complete={rich?.status === '完結'} />
       </>
     )}
 
