@@ -1,10 +1,11 @@
 // 英語版（/en/）の作品リストと英語の中身。2026-12-20 ユーザー「英語サイト作ろうか、100作品から」
-// - 作品の並び：src/data/en-works.json（英語版Wikipediaの月間閲覧数の多い順）
+// - 作品の並び：src/data/en-works.json（英語版Wikipediaの月間閲覧数の多い順）＋日本版トップの今期ランキング上位10（自動）
 // - 英語の紹介文・米国の配信先：src/data/en/<作品キー>.json（定期実行が英語で書いて追加する）
 // - 英語の紹介文と米国の配信先（公式確認済み）がそろった作品だけ index。それまでは noindex
 import list from '../data/en-works.json';
-import { franchises, animeOf, type Franchise } from './franchise';
-import { pvOfFranchise } from './pv';
+import { franchises, animeOf, franchiseOfAnime, type Franchise } from './franchise';
+import { pvOfFranchise, pvOf } from './pv';
+import { rankRows, rankingSeason } from './ranking';
 import type { CatalogWork } from './catalog';
 
 export type EnSection = { heading: string; kind?: string; text: string };
@@ -27,7 +28,19 @@ const contents: Record<string, EnContent> = Object.fromEntries(
 
 const byKey = new Map(franchises.map((f) => [f.key, f]));
 export type EnWork = { rank: number; key: string; slug: string; en: string; f: Franchise; c: EnContent | null };
-export const enWorks: EnWork[] = (list as { works: { key: string; slug: string; en: string }[] }).works
+const base = (list as { works: { key: string; slug: string; en: string }[] }).works;
+// 日本版トップの動画（今期ランキング）に出る作品も英語版に入れる（12/20 ユーザー「トップの作品も追加して」）
+const season = rankingSeason();
+const rankingTop: Franchise[] = (season ? rankRows(season.rows) : [])
+  .filter((r) => pvOf(r.row.work)?.length)
+  .slice(0, 10)
+  .map((r) => franchiseOfAnime.get(r.row.work.id))
+  .filter((f): f is Franchise => !!f);
+// 英文がもう書かれた作品は、ランキングから外れても残す
+const extras = [...rankingTop, ...Object.keys(contents).map((k) => byKey.get(k)).filter((f): f is Franchise => !!f)];
+const seen = new Set(base.map((x) => x.key));
+const added = extras.filter((f) => !seen.has(f.key) && (seen.add(f.key), true)).map((f) => ({ key: f.key, slug: f.slug, en: f.en || f.title }));
+export const enWorks: EnWork[] = [...base, ...added]
   .map((x, i) => ({ rank: i + 1, ...x, f: byKey.get(x.key)! }))
   .filter((x) => x.f && !x.f.mangaOnly)
   .map((x) => ({ ...x, en: contents[x.key]?.title ?? x.en, c: contents[x.key] ?? null }));
