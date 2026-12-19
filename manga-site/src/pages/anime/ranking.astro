@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import { seasonLabel, buttonsOf } from '../../lib/season';
 import { dateText } from '../../lib/official';
+import { pvOf, thumbWebp, thumbJpg } from '../../lib/pv';
 import { rankRows, rankingSeason, activeWeights, rankingUpdatedAt, type Ranked } from '../../lib/ranking';
 
 const s = rankingSeason();
@@ -57,9 +58,23 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
               const r = x.row;
               const n = t.rankOf(x, i);
               const btn = buttonsOf(r)[0];
+              const pvs = pvOf(r.work);
+              const pv = pvs?.[0];
               return (
                 <li class="rk-item">
-                  <span class={`rk-no ${n <= 3 ? `g${n}` : ''}`}>{n}</span>
+                  {pv ? (
+                    <button type="button" class="rk-thumb" data-rk-pv={pv.id} data-rk-title={`${r.title} ${pv.title}`} aria-label={`${r.title} ${pv.title}を再生`}>
+                      <picture>
+                        <source srcset={thumbWebp(pv.id)} type="image/webp" />
+                        <img src={thumbJpg(pv.id)} width="480" height="360" alt="" loading={n <= 3 ? 'eager' : 'lazy'} />
+                      </picture>
+                      <span class={`rk-no ${n <= 3 ? `g${n}` : ''}`}>{n}</span>
+                      <span class="rk-play" aria-hidden="true"></span>
+                      <span class="rk-cap">公式PV</span>
+                    </button>
+                  ) : (
+                    <span class="rk-thumb none"><span class={`rk-no ${n <= 3 ? `g${n}` : ''}`}>{n}</span>{pvs ? 'PVなし' : 'PV準備中'}</span>
+                  )}
                   <div class="rk-body">
                     <h2 class="rk-title">
                       {r.href ? <a href={r.href}>{r.title}</a> : r.title}
@@ -125,8 +140,16 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
   .rk-sc { background: #e7b04a; }
   .rk-site { background: var(--ink); }
   .rk-list { list-style: none; margin: 0; padding: 0; }
-  .rk-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .rk-no { width: 40px; height: 40px; border-radius: var(--radius); background: var(--warm); display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+  .rk-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .rk-thumb { position: relative; width: 128px; height: 72px; border: 0; padding: 0; border-radius: var(--radius); overflow: hidden; background: #3a4452; cursor: pointer; display: grid; place-items: center; font: inherit; font-size: 12px; color: var(--sub); }
+  .rk-thumb.none { background: var(--warm); cursor: default; }
+  .rk-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .rk-play { position: relative; width: 32px; height: 22px; border-radius: 6px; background: rgba(0, 0, 0, 0.7); display: grid; place-items: center; }
+  .rk-play::after { content: ''; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 2px; }
+  .rk-cap { position: absolute; right: 4px; bottom: 4px; background: rgba(0, 0, 0, 0.75); color: #fff; font-size: 10px; padding: 1px 4px; border-radius: 2px; }
+  .rk-no { position: absolute; left: 0; top: 0; min-width: 28px; height: 28px; padding: 0 4px; border-bottom-right-radius: var(--radius); background: var(--warm); color: var(--ink); display: grid; place-items: center; font-size: 16px; font-weight: 800; }
+  .rk-player { grid-column: 1 / -1; position: relative; padding-top: 56.25%; background: #000; border-radius: var(--radius); overflow: hidden; }
+  .rk-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .rk-no.g1 { background: var(--accent); color: #fff; }
   .rk-no.g2 { background: var(--ink); color: #fff; }
   .rk-no.g3 { background: var(--sub); color: #fff; }
@@ -152,6 +175,20 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
 
 <script is:inline>
   (function () {
+    // PVのサムネをタップ → その作品の下でYouTubeの公式プレーヤーを再生（タップするまでは画像だけ読む）
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-rk-pv]');
+      if (!b) return;
+      var li = b.closest('.rk-item');
+      var box = li.querySelector('.rk-player');
+      if (!box) { box = document.createElement('div'); box.className = 'rk-player'; li.appendChild(box); }
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(b.getAttribute('data-rk-pv')) + '?autoplay=1&rel=0';
+      f.title = b.getAttribute('data-rk-title') || 'YouTube';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      box.replaceChildren(f);
+    });
     var tabs = document.querySelectorAll('.rk-tabs button');
     tabs.forEach(function (b) {
       b.addEventListener('click', function () {
