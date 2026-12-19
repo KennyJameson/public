@@ -797,6 +797,7 @@ html.pvm-open { overflow: hidden; }
 }
 .menu-nav a::after { content: "›"; font-size: 20px; color: var(--sub); }
 .menu-nav a.hot { font-weight: 700; }
+.menu-nav .menu-sub { display: block; font-size: 12px; font-weight: 400; color: var(--sub); line-height: 1.4; }
 .site-footer .footer-src { margin-bottom: 16px; border-bottom: 1px solid #646b73; }
 .site-footer .footer-src summary { padding: 0 0 12px; font-size: 14px; font-weight: 700; color: #fff; cursor: pointer; }
 .site-footer .footer-src-body { padding-bottom: 16px; }

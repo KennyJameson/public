@@ -1,0 +1,35 @@
+{
+ "_note": "無料イッキ見カレンダー（/anime/ikkimi/）の設定と手入力分。channels は毎日3時のビルドで YouTube の公式RSS（無料・キー不要）を読み、動画タイトルに「期間限定」と終了日がある動画を自動で拾う公式チャンネル。items は RSS で拾えない公式の無料公開（ニュース・プレスリリースで告知されたもの）を手で書く欄。載せてよいのはアニメ会社・製作委員会・公式配信チャンネルの公開だけ（違法アップロードは載せない）。end は日本時間で必須、sources も必須。手順は OFFICIAL_GUIDE.md §10。",
+ "channels": [
+  { "name": "フル☆アニメTV", "id": "UCnBj9CULLD4Zbk_uZh2hnZQ", "url": "https://www.youtube.com/@FullAnimeTV" }
+ ],
+ "items": [
+  {
+   "key": "granblue-fantasy-2026-12",
+   "title": "GRANBLUE FANTASY The Animation（1期・2期）",
+   "episodes": "1期・2期 全話",
+   "channel": "グランブルーファンタジー公式",
+   "channelUrl": "https://www.youtube.com/channel/UCtPyU9cJgvvgH03PQKgaucA",
+   "videos": [],
+   "start": null,
+   "end": "2026-12-31T23:59:00+09:00",
+   "checkedAt": "2026-12-19",
+   "sources": [{ "name": "ファミ通.com（2026年12月15日）", "url": "https://www.famitsu.com/article/202612/97498" }]
+  },
+  {
+   "key": "sister-princess-2026-12",
+   "title": "シスター・プリンセス／シスター・プリンセス Re Pure",
+   "episodes": "全39話（26話＋13話）",
+   "channel": "KING AMUSEMENT CREATIVE",
+   "channelUrl": "https://www.youtube.com/@KAC_official",
+   "videos": [
+    { "id": "9Zs7TipM1nk", "label": "シスター・プリンセス 全26話" },
+    { "id": "1266EMFrv30", "label": "シスター・プリンセス Re Pure 全13話" }
+   ],
+   "start": "2026-12-04T21:00:00+09:00",
+   "end": "2027-01-04T20:59:00+09:00",
+   "checkedAt": "2026-12-19",
+   "sources": [{ "name": "電ファミニコゲーマー（2026年12月4日）", "url": "https://news.denfaminicogamer.jp/news/2612043q" }]
+  }
+ ]
+}
