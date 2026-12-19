@@ -45,6 +45,9 @@ const newsRows = news(12).map((n) => ({ date: n.date, title: n.work.title, text:
 const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
 ---
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" />
   <div class="container">
     <h1>X予約投稿の文面</h1>
     <p class="muted">明日から3日分 × 朝・夜の2本です。データは公式情報（1日2回更新）から自動で作っています。気になる所は直接書き換えてからコピーしてください。</p>
@@ -56,11 +59,16 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
           <li>「② Xの投稿画面を開く」を押す（スマホは<b>アプリではなくブラウザ</b>で。アプリには予約機能がありません）</li>
           <li>「① 文面をコピー」→ 投稿欄に貼り付け</li>
           <li>投稿欄の下の<b>カレンダーのアイコン</b>で、各カードに書いた日付・時刻にして「確認する」→「予約設定」</li>
+          <li>画像があるカードは「③ 画像を保存」→ 投稿欄の画像アイコンから添付</li>
           <li>6本くり返す（予約した投稿は、カレンダーのアイコン →「予約済みポスト」で確認・修正できます）</li>
         </ol>
       </div>
     </section>
 
+    <p class="xp-bgsel">今夜の背景：
+      <label><input type="radio" name="xp-bg" value="1" checked /> 1（夜の街とテレビ）</label>
+      <label><input type="radio" name="xp-bg" value="2" /> 2（星空と瓦屋根）</label>
+    </p>
     <div id="xp-posts"></div>
 
     <section class="section">
@@ -75,6 +83,10 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         <p class="muted xp-label"></p>
         <textarea rows="8" class="xp-text" aria-label="投稿文"></textarea>
         <p class="muted xp-count"></p>
+        <div class="xp-img" hidden>
+          <canvas width="1200" height="675" class="xp-canvas"></canvas>
+          <button type="button" class="xp-btn xp-save">③ 画像を保存（投稿に添付）</button>
+        </div>
         <div class="xp-row">
           <button type="button" class="xp-btn xp-copy">① 文面をコピー</button>
           <a class="xp-btn xp-open" href="https://x.com/compose/post" target="_blank" rel="noopener">② Xの投稿画面を開く</a>
@@ -93,6 +105,10 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
   .xp-open { background: #000; color: #fff; }
   .xp-steps { margin: 0; padding-left: 1.4em; line-height: 1.9; }
   .xp-over { color: #c00; font-weight: 700; }
+  .xp-img { display: grid; gap: 8px; }
+  .xp-canvas { width: 100%; height: auto; border-radius: 4px; display: block; }
+  .xp-save { background: var(--accent); color: #fff; }
+  .xp-bgsel { display: flex; gap: 8px; align-items: center; }
 </style>
 
 <script is:inline>
@@ -146,6 +162,10 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
     var datedS = function (r) { return md(r.start) + ' ' + r.title; };
     var titleOnly = function (r) { return '・' + r.title; };
     var DATED = [dated, datedS, titleOnly];
+    // 画像の行：時刻（または日付）・NEW・作品名・配信
+    var smd = function (s) { var p = parts(s); return p[1] + '/' + p[2]; };
+    var rowT = function (d) { return function (r) { return { left: r.time || '', isNew: r.start === d, title: r.title, right: r.via }; }; };
+    var rowD = function (r) { return { left: smd(r.start), isNew: false, title: r.title, right: r.via }; };
 
     // 朝7:19：その日スタートの新作 → 開幕カウントダウン → もうすぐ始まる新作
     var morning = function (d, used) {
@@ -154,9 +174,9 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         var head = '🆕 ' + md(d) + ' 今日スタートの新作アニメ';
         if (starts.length === 1) {
           var r = starts[0];
-          return { label: '今日スタートの新作 1本', text: [head, r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
+          return { img: { kind: 'list', title: '今日スタートの新作', date: d, rows: starts.map(rowT(d)) }, label: '今日スタートの新作 1本', text: [head, r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
         }
-        return { label: '今日スタートの新作 ' + starts.length + '本', text: fit(head, starts, [function (r) { return '・' + r.title + tm(r) + via(r); }, function (r) { return '・' + r.title + tm(r); }, titleOnly], footer(d, 'どの配信で見れる？👇')) };
+        return { img: { kind: 'list', title: '今日スタートの新作', date: d, rows: starts.map(rowT(d)) }, label: '今日スタートの新作 ' + starts.length + '本', text: fit(head, starts, [function (r) { return '・' + r.title + tm(r) + via(r); }, function (r) { return '・' + r.title + tm(r); }, titleOnly], footer(d, 'どの配信で見れる？👇')) };
       }
       var next = D.upcoming.filter(function (r) { return r.start > d; });
       if (!next.length) return { label: 'これから始まる新作がありません（手で書いてください）', text: '' };
@@ -171,9 +191,9 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       if ((nq.y !== cur.y || nq.q !== cur.q) && left > 0) {
         var t = fit('⏳ ' + SEASON[nq.q] + 'アニメ開幕まであと' + left + '日（' + md(d) + '）', pick, DATED,
           function () { return ['', SEASON[nq.q] + 'アニメの配信先まとめ👇', D.url, tag(open)]; });
-        return { label: '開幕カウントダウン（' + SEASON[nq.q] + 'アニメは ' + md(open) + ' 開幕）', text: t, used: pick };
+        return { img: { kind: 'countdown', season: SEASON[nq.q], left: left, date: d, rows: pick.map(rowD) }, label: '開幕カウントダウン（' + SEASON[nq.q] + 'アニメは ' + md(open) + ' 開幕）', text: t, used: pick };
       }
-      return { label: 'もうすぐ始まる新作', text: fit('📅 ' + md(d) + ' もうすぐ始まる新作アニメ', pick, DATED, footer(d, 'どの配信で見れる？👇')), used: pick };
+      return { img: { kind: 'list', title: 'もうすぐ始まる新作', date: d, rows: pick.map(rowD) }, label: 'もうすぐ始まる新作', text: fit('📅 ' + md(d) + ' もうすぐ始まる新作アニメ', pick, DATED, footer(d, 'どの配信で見れる？👇')), used: pick };
     };
 
     // 夜19:19：今夜のアニメ（時刻順）→ 無ければ新着ニュース → 注目の新作
@@ -185,10 +205,10 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       var head = '🌙 ' + md(d) + ' 今夜のアニメ';
       if (tonight.length === 1) {
         var r = tonight[0];
-        return { label: '今夜のアニメ 1本', text: [head, (r.start === d ? '🆕' : '') + r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
+        return { img: { kind: 'list', title: '今夜のアニメ', date: d, rows: tonight.map(rowT(d)) }, label: '今夜のアニメ 1本', text: [head, (r.start === d ? '🆕' : '') + r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
       }
       if (tonight.length) {
-        return { label: '今夜のアニメ ' + tonight.length + '本', text: fit(head, tonight, [function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r) + via(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title; }], footer(d, 'どの配信で見れる？👇')) };
+        return { img: { kind: 'list', title: '今夜のアニメ', date: d, rows: tonight.map(rowT(d)) }, label: '今夜のアニメ ' + tonight.length + '本', text: fit(head, tonight, [function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r) + via(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title; }], footer(d, 'どの配信で見れる？👇')) };
       }
       var ns = newsLeft.splice(0, 3);
       if (ns.length) {
@@ -198,8 +218,120 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         return { label: '今夜の放送が無いので新着ニュース', text: lines.concat(foot).join('\n') };
       }
       var pop = D.upcoming.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 3);
-      return { label: '今夜の放送・ニュースが無いので注目の新作', text: fit('🔥 ' + md(d) + ' 注目の新作アニメ', pop, DATED, footer(d, '配信先まとめ👇')) };
+      return { img: { kind: 'list', title: '注目の新作アニメ', date: d, rows: pop.map(rowD) }, label: '今夜の放送・ニュースが無いので注目の新作', text: fit('🔥 ' + md(d) + ' 注目の新作アニメ', pop, DATED, footer(d, '配信先まとめ👇')) };
     };
+
+    // ---- 画像（1200×675）。背景はCodexの画像生成、文字はここで載せる ----
+    var renders = [];
+    var FONT = '"Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif';
+    // 色はサイトのCSS変数から取る（ロゴ・キーカラーを変えたら画像も自動で変わる）
+    var css = getComputedStyle(document.documentElement);
+    var cv_ = function (k, d) { return (css.getPropertyValue(k) || '').trim() || d; };
+    var C = { ink: cv_('--ink', '#303841'), accent: cv_('--accent', '#ff5722'), cream: cv_('--cream', '#efe8dd'), teal: cv_('--teal', '#76abae'), time: '#ff8a65' };
+    var imgs = {};
+    var load = function (src) {
+      if (!imgs[src]) imgs[src] = new Promise(function (ok, ng) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = ng; im.src = src; });
+      return imgs[src];
+    };
+    var bgNight = function () { var v = (document.querySelector('input[name="xp-bg"]:checked') || {}).value || '1'; return '/images/x/tonight-bg-' + v + '.webp'; };
+    var rr = function (ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
+    // 幅に入らない文字は小さくし、それでも入らなければ「…」
+    var fitText = function (ctx, t, x, y, maxW, size, min, weight) {
+      for (var s = size; s >= min; s -= 2) { ctx.font = weight + ' ' + s + 'px ' + FONT; if (ctx.measureText(t).width <= maxW) { ctx.fillText(t, x, y); return; } }
+      while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+      ctx.fillText(t + '…', x, y);
+    };
+    var shadow = function (ctx, on) { ctx.shadowColor = on ? 'rgba(0,0,0,.55)' : 'transparent'; ctx.shadowBlur = on ? 12 : 0; };
+    var foot = function (ctx, logo, text) {
+      ctx.fillStyle = C.cream; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; shadow(ctx, true);
+      ctx.font = '700 24px ' + FONT; ctx.fillText(text, 56, 632);
+      shadow(ctx, false);
+      var h = 40, w = logo.width / logo.height * h; ctx.drawImage(logo, 1144 - w, 612, w, h);
+    };
+    var head = function (ctx, title, date) {
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; shadow(ctx, true);
+      ctx.fillStyle = '#fff'; ctx.font = '900 60px ' + FONT; ctx.fillText(title, 56, 108);
+      var w = ctx.measureText(title).width;
+      ctx.fillStyle = C.accent; ctx.font = '900 36px ' + FONT; ctx.fillText(md(date), 56 + w + 24, 106);
+      shadow(ctx, false);
+      // 見出しの下に再生バー
+      ctx.fillStyle = 'rgba(239,232,221,.35)'; rr(ctx, 56, 128, 420, 6, 3); ctx.fill();
+      ctx.fillStyle = C.accent; rr(ctx, 56, 128, 260, 6, 3); ctx.fill();
+      ctx.beginPath(); ctx.arc(316, 131, 10, 0, Math.PI * 2); ctx.fill();
+    };
+    var drawList = function (ctx, spec, bg, logo) {
+      ctx.drawImage(bg, 0, 0, 1200, 675);
+      head(ctx, spec.title, spec.date);
+      var rows = spec.rows.slice(0, 8);
+      var top = 160, avail = 420, gap = 8;
+      var rh = Math.min(72, Math.floor((avail - gap * (rows.length - 1)) / rows.length));
+      var fs = Math.max(22, Math.min(32, Math.round(rh * 0.46)));
+      rows.forEach(function (r, i) {
+        var y = top + i * (rh + gap);
+        ctx.fillStyle = 'rgba(36,42,50,.82)'; rr(ctx, 40, y, 1120, rh, 8); ctx.fill();
+        ctx.fillStyle = C.accent; ctx.fillRect(40, y + 10, 4, rh - 20);
+        var cy = y + rh / 2;
+        ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+        var x = 64;
+        if (r.left) { ctx.fillStyle = C.time; ctx.font = '900 ' + fs + 'px ' + FONT; ctx.fillText(r.left, x, cy); x += Math.round(fs * 3.4); }
+        if (r.isNew) {
+          var bs = Math.round(fs * 0.6);
+          ctx.font = '900 ' + bs + 'px ' + FONT; var bw = ctx.measureText('NEW').width + 16;
+          ctx.fillStyle = C.accent; rr(ctx, x, cy - bs * 0.8, bw, bs * 1.6, 4); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.fillText('NEW', x + 8, cy + 1); x += bw + 12;
+        }
+        var rightW = 0;
+        if (r.right) {
+          ctx.textAlign = 'right'; ctx.fillStyle = C.cream; ctx.font = '700 ' + Math.round(fs * 0.68) + 'px ' + FONT;
+          var rt = r.right; while (rt.length > 1 && ctx.measureText(rt).width > 330) rt = rt.slice(0, -1);
+          ctx.fillText(rt, 1136, cy); rightW = ctx.measureText(rt).width + 24; ctx.textAlign = 'left';
+        }
+        ctx.fillStyle = '#fff';
+        fitText(ctx, r.title, x, cy, 1136 - rightW - x, fs, 20, '700');
+      });
+      foot(ctx, logo, 'どの配信で見れる？ 配信先はサイトで');
+    };
+    var drawCountdown = function (ctx, spec, bg, logo) {
+      ctx.drawImage(bg, 0, 0, 1200, 675);
+      // 左：あと◯日（下の電車と街が見えるよう、パネルは上だけ）
+      ctx.fillStyle = 'rgba(36,42,50,.74)'; rr(ctx, 40, 40, 540, 460, 8); ctx.fill();
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      ctx.fillStyle = '#fff'; ctx.font = '900 44px ' + FONT; ctx.fillText(spec.season + 'アニメ開幕まで', 80, 112);
+      ctx.fillStyle = C.cream; ctx.font = '700 26px ' + FONT; ctx.fillText(md(spec.date), 80, 154);
+      ctx.fillStyle = '#fff'; ctx.font = '900 56px ' + FONT; ctx.fillText('あと', 80, 340);
+      var aw = ctx.measureText('あと').width;
+      ctx.fillStyle = C.accent; ctx.font = '900 200px ' + FONT; var n = String(spec.left); ctx.fillText(n, 80 + aw + 8, 350);
+      var nw = ctx.measureText(n).width;
+      ctx.fillStyle = '#fff'; ctx.font = '900 64px ' + FONT; ctx.fillText('日', 80 + aw + 8 + nw + 8, 340);
+      // 再生バー：開幕までの進み具合（30日を1本として）
+      var prog = Math.max(0.05, Math.min(1, 1 - spec.left / 30));
+      ctx.fillStyle = 'rgba(239,232,221,.35)'; rr(ctx, 80, 404, 460, 8, 4); ctx.fill();
+      ctx.fillStyle = C.accent; rr(ctx, 80, 404, 460 * prog, 8, 4); ctx.fill();
+      ctx.beginPath(); ctx.arc(80 + 460 * prog, 408, 13, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = C.cream; ctx.font = '700 22px ' + FONT; ctx.textAlign = 'right'; ctx.fillText('▶ 開幕', 540, 458); ctx.textAlign = 'left';
+      // 右：もうすぐ始まる作品
+      ctx.fillStyle = 'rgba(36,42,50,.74)'; rr(ctx, 620, 40, 540, 460, 8); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.font = '900 30px ' + FONT; ctx.fillText('もうすぐスタート', 652, 92);
+      var rows = spec.rows.slice(0, 4), rh = Math.min(120, Math.floor(372 / rows.length));
+      rows.forEach(function (r, i) {
+        var y = 112 + i * rh;
+        if (i) { ctx.fillStyle = 'rgba(239,232,221,.2)'; ctx.fillRect(652, y, 476, 1); }
+        ctx.fillStyle = C.time; ctx.font = '900 24px ' + FONT; ctx.fillText(r.left, 652, y + 34);
+        ctx.fillStyle = '#fff'; fitText(ctx, r.title, 652, y + 66, 476, 26, 20, '700');
+        if (r.right) { ctx.fillStyle = C.cream; ctx.font = '500 18px ' + FONT; ctx.fillText(r.right, 652, y + 89); }
+      });
+      foot(ctx, logo, spec.season + 'アニメの配信先まとめはサイトで');
+    };
+    var drawImg = function (cv, spec) {
+      var bg = spec.kind === 'countdown' ? '/images/x/countdown-bg-1.webp' : bgNight();
+      return Promise.all([load(bg), load('/logo-white.svg'), document.fonts ? document.fonts.load('900 60px "Noto Sans JP"') : null]).then(function (a) {
+        var ctx = cv.getContext('2d');
+        ctx.clearRect(0, 0, 1200, 675);
+        (spec.kind === 'countdown' ? drawCountdown : drawList)(ctx, spec, a[0], a[1]);
+      });
+    };
+    var redraw = function () { renders.forEach(function (f) { f(); }); };
+    document.querySelectorAll('input[name="xp-bg"]').forEach(function (el) { el.addEventListener('change', redraw); });
 
     var tpl = document.getElementById('xp-card');
     var card = function (box, when, p) {
@@ -216,6 +348,18 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       };
       area.value = p.text || '';
       show();
+      if (p.img && p.img.rows.length) {
+        var wrap = el.querySelector('.xp-img');
+        var cv = el.querySelector('.xp-canvas');
+        wrap.hidden = false;
+        renders.push(function () { return drawImg(cv, p.img); });
+        el.querySelector('.xp-save').addEventListener('click', function () {
+          var a = document.createElement('a');
+          a.download = 'anime-net-' + p.img.date + '-' + (p.img.kind === 'countdown' ? 'countdown' : p.img.title === '今夜のアニメ' ? 'night' : 'new') + '.png';
+          a.href = cv.toDataURL('image/png');
+          a.click();
+        });
+      }
       area.addEventListener('input', show);
       btn.addEventListener('click', function () {
         var done = function () { btn.textContent = 'コピーしました'; setTimeout(function () { btn.textContent = '① 文面をコピー'; }, 2000); };
@@ -235,6 +379,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       card(box, md(d) + ' 朝 7:19', m);
       card(box, md(d) + ' 夜 19:19', night(d, newsLeft));
     }
+    redraw();
     // ニュース：まだ使っていない新着を1本ずつ
     var nb = document.getElementById('xp-news');
     var left = newsLeft.slice(0, 3);

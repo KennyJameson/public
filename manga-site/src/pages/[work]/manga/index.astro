@@ -10,6 +10,8 @@ import BuyRoute from '../../../components/BuyRoute.astro';
 import MangaValue from '../../../components/MangaValue.astro';
 import Awards from '../../../components/Awards.astro';
 import { activeFree, dateLabel } from '../../../lib/offers';
+import AmazonLinks from '../../../components/AmazonLinks.astro';
+import { amazonPaper, amazonKindle, amazonSearch } from '../../../lib/amazon';
 import {
   franchises, kanaOf, richData, mangaOf, hasMangaPage, latestVolumeNo, indexableManga, type Franchise,
 } from '../../../lib/franchise';
@@ -83,6 +85,22 @@ const toc = [
           <p>{work.facts.find((x: any) => x.label === '単行本')?.value ?? `全${work.totalVolumes}巻`}</p>
         )}
         <p class="muted">U-NEXTの無料体験でもらえるポイントは電子書籍の購入にも使えます（対象作品・条件は公式ページでご確認ください）。</p>
+      </div>
+    </section>
+
+    <section class="section" id="amazon">
+      <div class="card stack">
+        <p class="amz-title">まずは1巻から</p>
+        <p class="muted">{vol ? `${complete ? '全' : '最新刊は'}${vol}巻${complete ? 'で完結' : ''}。` : ''}気になったら1巻だけ買って試すのがおすすめです。</p>
+        <AmazonLinks
+          label={false}
+          items={[
+            { label: 'Amazonで1巻（紙）', href: amazonPaper(T, 1), primary: true },
+            { label: 'Kindle版で1巻', href: amazonKindle(T, 1), primary: true },
+            { label: '全巻セットを探す（Amazon）', href: amazonSearch(`${T} 全巻セット`, 'stripbooks'), wide: true },
+          ]}
+          note="Amazonの検索結果ページが開きます。価格はリンク先でご確認ください。"
+        />
       </div>
     </section>
 
