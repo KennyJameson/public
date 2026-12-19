@@ -3,6 +3,7 @@
 // 放送日・配信先は公式サイトで確認した official.json・availability.json を使い、毎日のビルドで自動更新。
 // 公式でまだ確認していない作品は「確認中」と出し、配信サービスの数には入れない。
 import Base from '../../layouts/Base.astro';
+import { ctaLabel } from '../../lib/anime';
 import { seasonPages, seasonLabel, seasonMonths, serviceCounts, currentQuarter, wdNames, buttonsOf, type SeasonRow } from '../../lib/season';
 import { dateText, news, officialOf } from '../../lib/official';
 
@@ -47,7 +48,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
         <div class="card ss-answer">
           <p class="muted">配信される作品の数（公式サイトで確認済みの{confirmed.length}作品のうち）</p>
           <p class="ss-best">{best.name} <em>{best.n}作品</em></p>
-          <a class="btn btn-free" href={best.url} rel="sponsored nofollow noopener" target="_blank">{best.name}で{isNow ? '今期' : label}アニメを見る{best.trial ? `（${best.trial}）` : ''}</a>
+          <a class="btn btn-free" href={best.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(best.k, `${best.name}で${isNow ? '今期' : label}アニメを見る${best.trial ? `（${best.trial}）` : ''}`)}</a>
           {second && <a class="btn btn-outline" href={second.url} rel="sponsored nofollow noopener" target="_blank">{second.name}（{second.n}作品）も見る</a>}
           <p class="note">各作品の公式サイトで確認した数です。まだ確認できていない作品は数えていません。</p>
         </div>
