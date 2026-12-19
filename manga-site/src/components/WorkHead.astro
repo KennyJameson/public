@@ -1,6 +1,7 @@
 ---
 // 作品ページの共通部分（アニメ・漫画どちらのタブでも同じ）：タイトル・PV・紹介・作品データ
 import PvBlock from './PvBlock.astro';
+import IntroSections from './IntroSections.astro';
 import { pvOf } from '../lib/pv';
 import { studioHref } from '../lib/studios';
 import { awardsOf } from '../lib/extras';
@@ -39,7 +40,7 @@ const pvList = works
   <h1>{h1}</h1>
   {sub.length > 0 && <p class="head-sub">{sub.map((s) => <span>{s}</span>)}</p>}
   {pvList.length > 0 && <PvBlock videos={pvList} title={T} />}
-  {lead.map((p) => <p class="head-lead">{p}</p>)}
+  {intro?.sections?.length ? <IntroSections sections={intro.sections} title={T} /> : lead.map((p) => <p class="head-lead">{p}</p>)}
   <dl class="facts">
     {facts.filter(([, v]) => v).map(([k, v]) => (
       <>

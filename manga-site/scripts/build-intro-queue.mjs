@@ -57,6 +57,23 @@ await mkdir('public/data', { recursive: true });
 await writeFile('public/data/intro-queue.txt', [head, ...rows].join('\n') + '\n');
 console.log(`紹介文の作業リスト ${rows.length}件（紹介文あり ${Object.keys(intros).length}件）`);
 
+// ---- 紹介文の書き直しリスト（public/data/intro-rewrite-queue.txt）----
+// 2026-12-19 紹介文を「5パート・見出しつき（sections）」に変更。古い形式（text だけ）の紹介文がある作品を人気順に並べる。
+// 毎日の定期実行（10:17の担当1〜4）が上から書き直す。書き直すと sections ができてリストから消える。
+const legacyKeys = new Set(Object.keys((await read('src/data/intros.json', { works: {} })).works));
+const withSections = new Set();
+for (const f of await readdir('src/data/intros').catch(() => [])) {
+  if (!f.endsWith('.json')) continue;
+  if ((await read(`src/data/intros/${f}`, {})).sections?.length) withSections.add(f.slice(0, -5));
+}
+const rw = fr
+  .filter((g) => intros[g.key] && !withSections.has(g.key))
+  .map((g) => ({ g, s: score(g) }))
+  .sort((a, b) => b.s - a.s || a.g.key.localeCompare(b.g.key))
+  .map(({ g, s }) => [g.key, g.slug, clean(g.title), s, legacyKeys.has(g.key) ? 'intros.json' : 'file'].join('\t'));
+await writeFile('public/data/intro-rewrite-queue.txt', ['# 5パート形式に書き直す作品（人気順）。列: key\tslug\ttitle\tscore\twhere（今の紹介文の場所）', ...rw].join('\n') + '\n');
+console.log(`紹介文の書き直しリスト ${rw.length}件（5パート済み ${withSections.size}件）`);
+
 // ---- Xの感想の追い足しリスト（public/data/x-extra-queue.txt）----
 // 紹介文がある作品のうち、アニメの感想・漫画の感想（原作漫画がある作品だけ）のどちらかが6件未満の作品を
 // 「足りない件数が多い順 → 人気順」に並べる。追い足し担当の定期実行が上から順に感想を足す（手順は X_EXTRA_GUIDE.md）。
