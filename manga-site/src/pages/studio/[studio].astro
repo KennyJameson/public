@@ -2,7 +2,7 @@
 // 制作会社ページ：/studio/<名前>/「MAPPAのアニメ一覧｜新作・放送予定と配信先」
 // Wikidata の制作会社（P272）から自動で作る。作品が増えれば毎日のビルドで自動更新。
 import Base from '../../layouts/Base.astro';
-import { studios, indexableStudio, recentCutoff, isUpcoming, isVodChecked, type Studio } from '../../lib/studios';
+import { studios, indexableStudio, recentCutoff, isUpcoming, isVodChecked, studioPicks, studioVodRank, relatedStudios, studioIntroOf, vodLabel, type Studio } from '../../lib/studios';
 import { startLabel, ym } from '../../lib/franchise';
 import { availability } from '../../lib/catalog';
 import { vodInfo, vodOrder } from '../../lib/anime';
@@ -24,16 +24,53 @@ const svc = (id: string) => {
   const keys = vodOrder.filter((k) => a.services[k]?.includes('見放題'));
   return keys.length ? `見放題 ${keys.slice(0, 2).map((k) => vodInfo[k].name).join('・')}${keys.length > 2 ? 'ほか' : ''}` : null;
 };
-const others = studios.filter((o) => o.slug !== s.slug && indexableStudio(o)).slice(0, 8);
-const title = `${N}のアニメ一覧｜新作・放送予定と配信先【${ym()}】`;
-const description = `アニメ制作会社「${N}」が手がけたアニメ${s.works.length}作品を新しい順にまとめました。${next ? `次の新作は『${next.w.title}』（${startLabel(next.w)}）。` : ''}放送予定と配信サービスもわかります。`;
+const intro = studioIntroOf(s);
+const top = studioPicks(s).filter((p) => !p.upcoming).slice(0, 5);
+const rank = studioVodRank(s).slice(0, 3);
+const showRank = rank.length > 0 && rank[0].n >= 3;
+const related = relatedStudios(s);
+const others = studios.filter((o) => o.slug !== s.slug && indexableStudio(o) && !related.includes(o)).slice(0, 8);
+const title = `${N}の作品一覧｜おすすめアニメ・新作と配信先【${ym()}】`;
+const description = `アニメ制作会社「${N}」が手がけたアニメ${s.works.length}作品をまとめました。${top[0] ? `まず見るなら『${top[0].f.title}』。` : ''}${next ? `次の新作は『${next.w.title}』（${startLabel(next.w)}）。` : ''}${showRank ? `${N}作品がいちばん見れるサブスクは${rank[0].name}です。` : '放送予定と配信サービスもわかります。'}`;
 ---
-<Base title={title} description={description} noindex={!indexableStudio(s)} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: N }]}>
+<Base title={title} description={description} noindex={!indexableStudio(s)} breadcrumbs={[{ name: 'アニメ制作会社一覧', href: '/studio/' }, { name: N }]}>
   <div class="container">
     <section class="section card page-head">
-      <h1>{N}のアニメ一覧｜新作・放送予定と配信先</h1>
+      <h1>{N}の作品一覧｜おすすめアニメ・新作と配信先</h1>
       <p class="checked">{s.works.length}作品</p>
     </section>
+
+    {intro && (
+      <section class="section">
+        <div class="studio-about">
+          <b>{N}ってどんな会社？</b>
+          {intro.text.split(/\n{2,}/).map((t) => <p>{t}</p>)}
+          <p class="note">出典：{intro.sources.map((x, i) => <>{i > 0 && '・'}<a href={x.url} rel="nofollow noopener" target="_blank">{x.name}</a></>)}（{intro.checkedAt}確認）</p>
+        </div>
+      </section>
+    )}
+
+    {top.length >= 3 && (
+      <section class="section" id="top">
+        <h2 class="section-title">{N}のアニメ、まず見るならこの{top.length}本</h2>
+        <ol class="studio-top">
+          {top.map((p) => <li><a href={p.href}>{p.f.title}</a>{p.year && <span class="yr">{p.year}</span>}{vodLabel(p.vod) && <em class="studio-tag">{vodLabel(p.vod)}</em>}</li>)}
+        </ol>
+        <p class="note">知名度（Wikipediaの言語版の数）と、最近よく見られている順に自動で選んでいます。</p>
+      </section>
+    )}
+
+    {showRank && (
+      <div class="answer section" id="vod">
+        <p class="q">{N}作品がいちばん見れるサブスクは？</p>
+        <p class="a">{rank[0].name}：見放題 {rank[0].n}作品</p>
+        <ul class="vod-rank">
+          {rank.map((r) => <li><div class="row">{r.name}<i>{r.n}作品</i></div><div class="meter"><span style={`width:${Math.round((r.n / rank[0].n) * 100)}%`}></span></div></li>)}
+        </ul>
+        <a class="btn btn-free" href={rank[0].url} rel="sponsored nofollow noopener" target="_blank">{rank[0].trial ? `${rank[0].name}を無料体験で見る` : `${rank[0].name}の公式ページ`}</a>
+        <p class="note">公式サイトで配信サービスを確認できた作品だけを数えています（作品単位、見放題のみ）。</p>
+      </div>
+    )}
 
     {next && (
       <div class="answer section">
@@ -69,10 +106,19 @@ const description = `アニメ制作会社「${N}」が手がけたアニメ${s.
       </section>
     )}
 
+    {related.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">{N}が好きな人におすすめの制作会社</h2>
+        <div class="studio-chips">{related.map((o) => <a href={`/studio/${o.slug}/`}>{o.name}</a>)}</div>
+        <p class="note">作品のジャンルの傾向が近い制作会社です。</p>
+      </section>
+    )}
+
     {others.length > 0 && (
       <section class="section">
         <h2 class="section-title">ほかの制作会社</h2>
-        <ul class="new-list">{others.map((o) => <li><a href={`/studio/${o.slug}/`}>{o.name}のアニメ一覧</a></li>)}</ul>
+        <ul class="new-list">{others.map((o) => <li><a href={`/studio/${o.slug}/`}>{o.name}の作品一覧</a></li>)}</ul>
+        <a class="answer-more" href="/studio/">制作会社一覧から探す</a>
       </section>
     )}
 
