@@ -622,6 +622,34 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .rank-badge a { color: var(--ink); text-decoration: none; display: block; }
 .rank-badge b { color: var(--accent-text); }
 
+/* お問い合わせフォーム（/contact/） */
+.contact-note { margin: 16px 0 0; padding: 8px 16px 8px 32px; background: var(--warm); border: 1px solid var(--line); border-radius: var(--radius); font-size: 14px; }
+.contact-form { margin-top: 24px; }
+.cf-field { margin-bottom: 24px; }
+.cf-label { display: block; margin-bottom: 8px; font-weight: 700; }
+.cf-req { display: inline-block; margin-left: 8px; padding: 0 8px; font-size: 12px; line-height: 20px; font-weight: 700; color: #fff; background: var(--ink); border: 1px solid var(--ink); border-radius: var(--radius); vertical-align: 2px; }
+.cf-opt { color: var(--ink); background: #fff; }
+.contact-form input[type="text"], .contact-form input[type="email"], .contact-form input[type="url"], .contact-form select, .contact-form textarea {
+  display: block; width: 100%; height: 48px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink);
+  background: #fff; border: 1px solid #9aa0a6; border-radius: var(--radius); -webkit-appearance: none; appearance: none;
+}
+.contact-form select { background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
+.contact-form textarea { height: auto; min-height: 192px; padding: 8px 16px; line-height: 1.7; resize: vertical; }
+.contact-form :is(input, select, textarea):focus { border-color: var(--ink); outline: 2px solid var(--accent); outline-offset: 0; }
+.cf-hint { margin: 8px 0 0; font-size: 14px; color: var(--sub); }
+.cf-check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; line-height: 24px; cursor: pointer; }
+.cf-check input { flex: 0 0 24px; width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
+.cf-check a { color: var(--accent-text); }
+.cf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cf-error { margin: 0 0 16px; padding: 8px 16px; font-size: 14px; font-weight: 700; color: #b3261e; background: #fdecea; border: 1px solid #f3b9b3; border-radius: var(--radius); }
+.btn.cf-submit, .contact-done .btn { width: 100%; background: var(--ink); border-color: var(--ink); cursor: pointer; font-family: inherit; }
+.cf-submit:disabled { opacity: .6; cursor: wait; }
+.contact-done { padding: 32px 0 8px; text-align: center; outline: none; }
+.contact-done p { text-align: left; }
+.contact-done .contact-done-mark { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto 16px; font-size: 33px; line-height: 1; text-align: center; border: 2px solid var(--ink); border-radius: 50%; }
+.contact-done h2 { margin-bottom: 16px; font-size: 20px; }
+.contact-done .btn { margin-top: 24px; }
+
 /* 作品の入口ページ：アニメ・漫画の2択（サイト内リンクなのでボタンは黒） */
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .choice { display: grid; gap: 16px; }
