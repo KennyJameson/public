@@ -4,7 +4,7 @@ import { catalog, availability, type CatalogWork } from './catalog';
 import { officialOf, isFuture, isOnAir, type Season, type Stream } from './official';
 import { franchiseOfAnime } from './franchise';
 import { recentViewsOf } from './extras';
-import { vodInfo, vodOrder } from './anime';
+import { vodInfo, vodOrder, vodUrl } from './anime';
 
 export const wdNames = ['日', '月', '火', '水', '木', '金', '土'];
 const seasonNames = ['冬', '春', '夏', '秋'];
@@ -78,7 +78,7 @@ const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[] } =
   const svc = av?.services ?? {};
   const services = vodOrder
     .filter((k) => svc[k])
-    .map((k) => ({ k, name: vodInfo[k].name, url: vodInfo[k].url, status: String(svc[k]), trial: !!vodInfo[k].trial }));
+    .map((k) => ({ k, name: vodInfo[k].name, url: vodUrl(k, w.title), status: String(svc[k]), trial: !!vodInfo[k].trial }));
   return { services, others: av?.others ?? [] };
 };
 
@@ -91,7 +91,7 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
   const slots: Slot[] = streams
     .map((x) => {
       const k = svcKeyOf(x.service);
-      return { service: k ? vodInfo[k].name : x.service, day: dayOf(x.day), time: x.time, tag: x.tag, url: k ? vodInfo[k].url : undefined };
+      return { service: k ? vodInfo[k].name : x.service, day: dayOf(x.day), time: x.time, tag: x.tag, url: k ? vodUrl(k, w.title) : undefined };
     })
     .filter((x) => x.day >= 0);
   const fromBc = slotFromBroadcast(s?.broadcast);

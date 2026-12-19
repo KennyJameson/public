@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import { catalog, listedYears as years, yearOf, isIndexable, exclusiveService } from '../../lib/catalog';
-import { vodInfo } from '../../lib/anime';
+import { vodInfo, vodUrl } from '../../lib/anime';
 import { franchiseOfAnime } from '../../lib/franchise';
 import { seasonPages, seasonLabel } from '../../lib/season';
 import PvThumb from '../../components/PvThumb.astro';
@@ -23,7 +23,7 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
         <div class="stack">
           {exclusives.map((w) => (
             <div class="card with-pvt">
-              <PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} cta={vodInfo[exclusiveService(w)!] ? { name: vodInfo[exclusiveService(w)!].name, url: vodInfo[exclusiveService(w)!].url } : null} fallback="PV準備中" />
+              <PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} cta={vodInfo[exclusiveService(w)!] ? { name: vodInfo[exclusiveService(w)!].name, url: vodUrl(exclusiveService(w)!, w.title) } : null} fallback="PV準備中" />
               <p class="pvt-body"><a href={href(w)}>{w.title}</a><span class="muted">（{vodInfo[exclusiveService(w)!]?.name}で独占配信）</span></p>
             </div>
           ))}

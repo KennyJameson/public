@@ -4,7 +4,7 @@
 import { animeOf, type Franchise } from '../lib/franchise';
 import { availability } from '../lib/catalog';
 import { officialOf, dateText } from '../lib/official';
-import { vodInfo, vodOrder } from '../lib/anime';
+import { vodInfo, vodOrder, vodUrl } from '../lib/anime';
 import { dateLabel } from '../lib/offers';
 interface Props { f: Franchise }
 const { f } = Astro.props;
@@ -65,7 +65,7 @@ const people = items.find((x) => (x.o!.staff?.length ?? 0) > 0);
           )}
           {!av && <p class="muted">配信サービスは公式発表を確認中です。</p>}
           {cta && (
-            <a class="btn btn-free" href={vodInfo[cta].url} rel="sponsored nofollow noopener" target="_blank">{vodInfo[cta].name}で無料で見る（{vodInfo[cta].trial}）</a>
+            <a class="btn btn-free" href={vodUrl(cta, f.title)} rel="sponsored nofollow noopener" target="_blank">{vodInfo[cta].name}で無料で見る（{vodInfo[cta].trial}）</a>
           )}
           {last && <p class="official-update"><b>最新の更新</b>　{dateLabel(last.date)} {last.text}</p>}
           <p class="note">

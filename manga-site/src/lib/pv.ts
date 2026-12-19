@@ -27,7 +27,7 @@ export const embedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/
 
 // ── サイト全体のサムネイル用（2026-12-19） ──
 import { animeOf, bestVodOf, type Franchise } from './franchise';
-import { vodInfo, vodOrder } from './anime';
+import { vodInfo, vodOrder, vodUrl } from './anime';
 /** 16:9 のサムネイル（一覧用・黒帯なし） */
 export const thumbMqWebp = (id: string) => `https://i.ytimg.com/vi_webp/${id}/mqdefault.webp`;
 export const thumbMqJpg = (id: string) => `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
@@ -39,7 +39,7 @@ export const pvOfFranchise = (f: Franchise): Pv | null => newest(animeOf(f).flat
 /** PVを見たあとのボタン：全シリーズ見放題で無料体験があるサービス */
 export const ctaOfFranchise = (f: Franchise): { name: string; url: string } | null => {
   const k = bestVodOf(f, vodOrder)[0];
-  return k ? { name: vodInfo[k].name, url: vodInfo[k].url } : null;
+  return k ? { name: vodInfo[k].name, url: vodUrl(k, f.title) } : null;
 };
 /** シリーズ全体のPV（作品名つき・新しい順）。PvBlock に渡す */
 export const pvListOfFranchise = (f: Franchise) =>
