@@ -7,6 +7,7 @@ import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
 import Timeline from '../../components/Timeline.astro';
 import Similar from '../../components/Similar.astro';
+import StudioWorks from '../../components/StudioWorks.astro';
 import AuthorWorks from '../../components/AuthorWorks.astro';
 import Popularity from '../../components/Popularity.astro';
 import WatchTime from '../../components/WatchTime.astro';
@@ -16,6 +17,7 @@ import Awards from '../../components/Awards.astro';
 import WhereBox from '../../components/WhereBox.astro';
 import OfficialInfo from '../../components/OfficialInfo.astro';
 import { officialOf } from '../../lib/official';
+import { studioHref, sameStudioOf } from '../../lib/studios';
 import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
@@ -91,6 +93,7 @@ const description = paragraphs[0]
 
 // 自動で作る独自コンテンツ（データがあるものだけ目次に出す）
 const extras = [
+  sameStudioOf(f).length > 0 && { id: 'studio', label: '同じ制作会社の作品' },
   watchTimeOf(f).total > 0 && { id: 'watchtime', label: 'アニメ全話の視聴時間' },
   buyRouteOf(f) && { id: 'buy', label: '全巻そろえるといくら？' },
   valueOf(f) && { id: 'value', label: '1時間あたりいくら？' },
@@ -120,7 +123,7 @@ const toc = (mw ? [
   { id: 'source', label: '情報の出典' },
 ]).filter(Boolean) as { id: string; label: string }[];
 import { ogPathOf } from '../../lib/og-cards';
-import { studioHref } from '../../lib/studios';
+
 ---
 <Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]}>
   <div class="container">
@@ -211,6 +214,7 @@ import { studioHref } from '../../lib/studios';
       </section>
     )}
 
+    <StudioWorks f={f} />
     <WatchTime f={f} />
     <BuyRoute f={f} />
     <MangaValue f={f} />

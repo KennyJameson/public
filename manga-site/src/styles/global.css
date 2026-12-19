@@ -533,3 +533,31 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .studio-grid { display: grid; grid-template-columns: 1fr 72px 72px; font-size: 14px; }
 .studio-grid > div { padding: 8px; border-bottom: 1px solid var(--line); }
 .studio-grid .gh { background: var(--panel-head); font-size: 12px; font-weight: 700; }
+/* 同じ制作会社の作品（作品ページ）・制作会社ページの強化 */
+.studio-more + .studio-more { margin-top: var(--gap); }
+.studio-scroll { display: flex; gap: 8px; overflow-x: auto; margin: 12px 0; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+.studio-mini { flex: 0 0 148px; scroll-snap-align: start; display: block; padding: 12px; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--card); text-decoration: none; color: var(--ink); }
+.studio-mini b { display: block; font-size: 14px; line-height: 1.4; }
+.studio-mini span { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
+.btn.studio-all { display: flex; width: 100%; height: auto; min-height: 48px; padding: 8px 16px; white-space: normal; text-align: center; line-height: 1.4; }
+.studio-about { background: var(--warm); border-radius: var(--radius-row); padding: var(--pad); line-height: 1.8; }
+.studio-top { list-style: none; padding: 0; margin: 0; counter-reset: st; }
+.studio-top li { counter-increment: st; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.studio-top li::before { content: counter(st) "."; font-weight: 700; }
+.studio-top a { font-weight: 700; }
+.studio-top .studio-tag { margin-top: 0; }
+.vod-rank { list-style: none; padding: 0; margin: 8px 0 0; }
+.vod-rank li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.vod-rank .row { display: flex; justify-content: space-between; }
+.vod-rank i { font-style: normal; font-weight: 700; color: var(--accent-text); }
+.vod-rank .meter { height: 6px; background: var(--gray); border-radius: 3px; margin-top: 4px; }
+.vod-rank .meter span { display: block; height: 6px; border-radius: 3px; background: var(--teal); }
+.studio-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.studio-chips a { padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font-size: 14px; }
+.studio-dir { list-style: none; padding: 0; margin: 0; }
+.studio-dir li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.studio-dir .name { font-size: 16px; font-weight: 700; }
+.studio-dir .cnt { font-size: 12px; color: var(--sub); margin-left: 8px; }
+.studio-dir .rep { display: flex; flex-wrap: wrap; gap: 4px 8px; margin-top: 6px; font-size: 12px; color: var(--sub); }
+.studio-top .yr { font-size: 12px; color: var(--sub); }
+.studio-lead { font-size: 14px; color: var(--sub); line-height: 1.7; margin: 0; }
