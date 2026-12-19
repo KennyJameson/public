@@ -72,7 +72,8 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
           {g.rows.map((r) => (
             <div class="sc-slot">
               <b class="sc-time">{r.time ?? '－'}</b>
-              <div>
+              <PvThumb pv={pvOfWork(r.work)} work={r.title} href={r.href} cta={ctaOfRow(r)} fallback="PV準備中" />
+              <div class="sc-body">
                 <p class="sc-name">{r.href ? <a href={r.href}>{r.title}</a> : r.title}{r.start! > today && <span class="muted">（{md(r.start!)}から）</span>}</p>
                 <p class="sc-s">{r.slots[0] ? `${r.slots[0].service} ${r.slots[0].tag ?? ''}` : r.broadcast ? '放送時間' : ''}{r.services.length ? `／配信：${r.services.slice(0, 3).map((s) => s.name).join('・')}${r.services.length > 3 ? 'ほか' : ''}` : '／配信先は未発表'}</p>
                 {buttonsOf(r)[0] && <a class="btn btn-free sc-mini" href={buttonsOf(r)[0].url} rel="sponsored nofollow noopener" target="_blank">{buttonsOf(r)[0].name}で見る</a>}
@@ -107,8 +108,9 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
   .sc-tabs button { height: 40px; border: 0; border-right: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
   .sc-tabs button:last-child { border-right: 0; }
   .sc-tabs button[aria-selected='true'] { background: var(--ink); color: #fff; font-weight: 700; }
-  .sc-slot { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .sc-slot { display: grid; grid-template-columns: 48px 96px minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); }
   .sc-time { font-size: 16px; }
+  .sc-slot :global(.pvt-none) { font-size: 10px; }
   .sc-name { margin: 0; font-size: 14px; font-weight: 700; }
   .sc-name .muted { font-weight: 400; font-size: 12px; }
   .sc-s { margin: 0; font-size: 12px; color: var(--teal-text); }
