@@ -13,7 +13,8 @@ const items = animeOf(f)
   .map((w) => ({ w, o: officialOf(w), av: availability[w.id] }))
   .filter((x) => x.o)
   .reverse();
-const people = items.find((x) => (x.o!.cast?.length ?? 0) + (x.o!.staff?.length ?? 0) > 0);
+// キャストは「キャスト（声優）」（CastList）に出すので、ここはスタッフだけ
+const people = items.find((x) => (x.o!.staff?.length ?? 0) > 0);
 ---
 {items.length > 0 && (
   <section class="section" id="onair">
@@ -77,11 +78,10 @@ const people = items.find((x) => (x.o!.cast?.length ?? 0) + (x.o!.staff?.length 
 )}
 {people && (
   <section class="section" id="cast">
-    <h2 class="section-title">キャスト・スタッフ</h2>
+    <h2 class="section-title">スタッフ</h2>
     <div class="card">
       {items.length > 1 && <p class="official-work">{people.w.title}</p>}
       <dl class="facts facts-wide" style="margin-top:0">
-        {(people.o!.cast ?? []).map((c) => <><dt>{c.role}</dt><dd>{c.name}</dd></>)}
         {(people.o!.staff ?? []).map((c) => <><dt>{c.role}</dt><dd>{c.name}</dd></>)}
       </dl>
       <p class="note" style="margin-top:12px">アニメ公式サイトで確認（{dateLabel(people.o!.checkedAt)}）</p>

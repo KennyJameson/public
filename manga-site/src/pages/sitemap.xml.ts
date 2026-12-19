@@ -5,6 +5,7 @@ import { seasonPages } from '../lib/season';
 import { hasLatestPage } from '../lib/latest';
 import { sequelOf } from '../lib/sequels';
 import { studios, indexableStudio } from '../lib/studios';
+import { seiyuList, seiyuHref, indexableSeiyu } from '../lib/cast';
 import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import { franchises, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
@@ -34,6 +35,8 @@ export const GET: APIRoute = ({ site }) => {
   }
   for (const s of studios) if (indexableStudio(s)) add(`/studio/${encodeURIComponent(s.slug)}/`);
   add('/studio/');
+  for (const s of seiyuList) if (indexableSeiyu(s)) add(seiyuHref(s));
+  if (seiyuList.filter(indexableSeiyu).length >= 10) add('/seiyu/');
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...mods]
     .map(([p, mod]) => `  <url><loc>${new URL(p, site).href}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`)
     .join('\n')}\n</urlset>\n`;

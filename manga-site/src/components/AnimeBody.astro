@@ -13,6 +13,10 @@ import Timeline from './Timeline.astro';
 import Popularity from './Popularity.astro';
 import OfficialInfo from './OfficialInfo.astro';
 import Awards from './Awards.astro';
+import ThemeSongs from './ThemeSongs.astro';
+import NextOnAir from './NextOnAir.astro';
+import CastList from './CastList.astro';
+import EpisodeList from './EpisodeList.astro';
 import { officialOf } from '../lib/official';
 import { studioHref, sameStudioOf } from '../lib/studios';
 import { timelineOf, pageviewsOf, watchTimeOf } from '../lib/extras';
@@ -199,6 +203,14 @@ import { hm } from '../lib/extras';
         <div class="acc-body"><VodCampaigns /></div>
       </details>
     </div>
+
+    <NextOnAir f={f} />
+
+    <ThemeSongs f={f} />
+
+    <CastList f={f} />
+
+    <EpisodeList f={f} />
 
     <OfficialInfo f={f} />
 
