@@ -6,6 +6,8 @@ export type CatalogWork = {
   id: string;
   slug: string;
   title: string;
+  /** 英語名（Wikidata） */
+  en?: string | null;
   kana: string | null;
   type: string;
   start: string | null;

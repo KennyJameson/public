@@ -1,0 +1,605 @@
+{
+ "about": "英語版(/en/)に載せる作品。並びは英語版Wikipediaの月間閲覧数(2025/12〜2026/11の中央値)の多い順。2026-12-20 試算版",
+ "works": [
+  {
+   "key": "Q55522899",
+   "slug": "jujutsu-kaisen",
+   "en": "Jujutsu Kaisen",
+   "views": 164085
+  },
+  {
+   "key": "Q28667972",
+   "slug": "one-piece",
+   "en": "One Piece",
+   "views": 147012
+  },
+  {
+   "key": "Q586025",
+   "slug": "attack-on-titan",
+   "en": "Attack on Titan",
+   "views": 110954
+  },
+  {
+   "key": "Q65551313",
+   "slug": "solo-leveling",
+   "en": "Solo Leveling",
+   "views": 101455
+  },
+  {
+   "key": "Q155653",
+   "slug": "spirited-away",
+   "en": "Spirited Away",
+   "views": 94356
+  },
+  {
+   "key": "Q98642652",
+   "slug": "frieren",
+   "en": "Frieren",
+   "views": 93845
+  },
+  {
+   "key": "Q662",
+   "slug": "neon-genesis-evangelion",
+   "en": "Neon Genesis Evangelion",
+   "views": 92446
+  },
+  {
+   "key": "Q24862683",
+   "slug": "demon-slayer-kimetsu-no-yaiba",
+   "en": "Demon Slayer: Kimetsu no Yaiba",
+   "views": 91981
+  },
+  {
+   "key": "Q111944796",
+   "slug": "daemons-of-the-shadow-realm",
+   "en": "Daemons of the Shadow Realm",
+   "views": 88733
+  },
+  {
+   "key": "Q48751907",
+   "slug": "the-apothecary-diaries",
+   "en": "The Apothecary Diaries",
+   "views": 88251
+  },
+  {
+   "key": "Q696918",
+   "slug": "jojos-bizarre-adventure",
+   "en": "JoJo's Bizarre Adventure",
+   "views": 85740
+  },
+  {
+   "key": "Q65240543",
+   "slug": "chainsaw-man",
+   "en": "Chainsaw Man",
+   "views": 77954
+  },
+  {
+   "key": "Q1834",
+   "slug": "death-note",
+   "en": "Death Note",
+   "views": 74533
+  },
+  {
+   "key": "Q18558978",
+   "slug": "berserk",
+   "en": "Berserk",
+   "views": 72578
+  },
+  {
+   "key": "Q112874546",
+   "slug": "gachiakuta",
+   "en": "Gachiakuta",
+   "views": 71708
+  },
+  {
+   "key": "Q47482560",
+   "slug": "the-boy-and-the-heron",
+   "en": "The Boy and the Heron",
+   "views": 69583
+  },
+  {
+   "key": "Q18047903",
+   "slug": "my-hero-academia",
+   "en": "My Hero Academia",
+   "views": 65845
+  },
+  {
+   "key": "Q186572",
+   "slug": "princess-mononoke",
+   "en": "Princess Mononoke",
+   "views": 63891
+  },
+  {
+   "key": "Q56346242",
+   "slug": "witch-hat-atelier",
+   "en": "Witch Hat Atelier",
+   "views": 62258
+  },
+  {
+   "key": "Q39571",
+   "slug": "my-neighbor-totoro",
+   "en": "My Neighbor Totoro",
+   "views": 60281
+  },
+  {
+   "key": "Q696071",
+   "slug": "hunter-hunter",
+   "en": "Hunter x Hunter",
+   "views": 59283
+  },
+  {
+   "key": "Q1205051",
+   "slug": "perfect-blue",
+   "en": "Perfect Blue",
+   "views": 57436
+  },
+  {
+   "key": "Q21697406",
+   "slug": "your-name",
+   "en": "Your Name",
+   "views": 57352
+  },
+  {
+   "key": "Q189562",
+   "slug": "fullmetal-alchemist",
+   "en": "Fullmetal Alchemist",
+   "views": 47765
+  },
+  {
+   "key": "Q22100530",
+   "slug": "that-time-i-got-reincarnated-as-a-slime",
+   "en": "That Time I Got Reincarnated as a Slime",
+   "views": 47720
+  },
+  {
+   "key": "Q113450307",
+   "slug": "you-and-i-are-polar-opposites",
+   "en": "You and I Are Polar Opposites",
+   "views": 46741
+  },
+  {
+   "key": "Q1643098",
+   "slug": "sailor-moon",
+   "en": "Sailor Moon",
+   "views": 46155
+  },
+  {
+   "key": "Q114494831",
+   "slug": "the-summer-hikaru-died",
+   "en": "The Summer Hikaru Died",
+   "views": 46087
+  },
+  {
+   "key": "Q19840456",
+   "slug": "mushoku-tensei",
+   "en": "Mushoku Tensei",
+   "views": 46074
+  },
+  {
+   "key": "Q20718351",
+   "slug": "re-zero",
+   "en": "Re:Zero",
+   "views": 45417
+  },
+  {
+   "key": "Q65231576",
+   "slug": "spy-family",
+   "en": "Spy x Family",
+   "views": 44886
+  },
+  {
+   "key": "Q20638503",
+   "slug": "black-clover",
+   "en": "Black Clover",
+   "views": 44883
+  },
+  {
+   "key": "Q20016948",
+   "slug": "delicious-in-dungeon",
+   "en": "Delicious in Dungeon",
+   "views": 44204
+  },
+  {
+   "key": "Q53353",
+   "slug": "puella-magi-madoka-magica",
+   "en": "Puella Magi Madoka Magica",
+   "views": 43987
+  },
+  {
+   "key": "Q235311",
+   "slug": "doraemon",
+   "en": "Doraemon",
+   "views": 42510
+  },
+  {
+   "key": "Q65235036",
+   "slug": "my-dress-up-darling",
+   "en": "My Dress-Up Darling",
+   "views": 40769
+  },
+  {
+   "key": "Q108069627",
+   "slug": "dandadan",
+   "en": "Dandadan",
+   "views": 39862
+  },
+  {
+   "key": "Q27863",
+   "slug": "sword-art-online",
+   "en": "Sword Art Online",
+   "views": 39646
+  },
+  {
+   "key": "Q117005561",
+   "slug": "the-fragrant-flower-blooms-with-dignity",
+   "en": "The Fragrant Flower Blooms with Dignity",
+   "views": 38820
+  },
+  {
+   "key": "Q498577",
+   "slug": "castle-in-the-sky",
+   "en": "Castle in the Sky",
+   "views": 37222
+  },
+  {
+   "key": "Q106093778",
+   "slug": "chiikawa",
+   "en": "Chiikawa",
+   "views": 36462
+  },
+  {
+   "key": "Q124048215",
+   "slug": "the-ramparts-of-ice",
+   "en": "The Ramparts of Ice",
+   "views": 36105
+  },
+  {
+   "key": "Q18335422",
+   "slug": "made-in-abyss",
+   "en": "Made in Abyss",
+   "views": 35221
+  },
+  {
+   "key": "Q1197213",
+   "slug": "baki-the-grappler",
+   "en": "Baki the Grappler",
+   "views": 34384
+  },
+  {
+   "key": "Q62414782",
+   "slug": "blue-lock",
+   "en": "Blue Lock",
+   "views": 33551
+  },
+  {
+   "key": "Q858384",
+   "slug": "monster",
+   "en": "Monster",
+   "views": 33518
+  },
+  {
+   "key": "Q97310775",
+   "slug": "oshi-no-ko",
+   "en": "Oshi no Ko",
+   "views": 32843
+  },
+  {
+   "key": "Q326642",
+   "slug": "haikyu",
+   "en": "Haikyu!!",
+   "views": 31516
+  },
+  {
+   "key": "Q3853685",
+   "slug": "case-closed",
+   "en": "Case Closed",
+   "views": 31210
+  },
+  {
+   "key": "Q930990",
+   "slug": "vinland-saga",
+   "en": "Vinland Saga",
+   "views": 30402
+  },
+  {
+   "key": "Q110126272",
+   "slug": "suzume",
+   "en": "Suzume",
+   "views": 30361
+  },
+  {
+   "key": "Q120300",
+   "slug": "crayon-shin-chan",
+   "en": "Crayon Shin-chan",
+   "views": 30239
+  },
+  {
+   "key": "Q55695988",
+   "slug": "rent-a-girlfriend",
+   "en": "Rent-A-Girlfriend",
+   "views": 29825
+  },
+  {
+   "key": "Q124496885",
+   "slug": "chainsmoker-cat",
+   "en": "Chainsmoker Cat",
+   "views": 29461
+  },
+  {
+   "key": "Q38275959",
+   "slug": "dr-stone",
+   "en": "Dr. Stone",
+   "views": 29155
+  },
+  {
+   "key": "Q107122312",
+   "slug": "alya-sometimes-hides-her-feelings-in-russian",
+   "en": "Alya Sometimes Hides Her Feelings in Russian",
+   "views": 29009
+  },
+  {
+   "key": "Q11102941",
+   "slug": "tokyo-ghoul",
+   "en": "Tokyo Ghoul",
+   "views": 28920
+  },
+  {
+   "key": "Q17502190",
+   "slug": "rascal-does-not-dream",
+   "en": "Rascal Does Not Dream",
+   "views": 28901
+  },
+  {
+   "key": "Q216439",
+   "slug": "rurouni-kenshin",
+   "en": "Rurouni Kenshin",
+   "views": 28810
+  },
+  {
+   "key": "Q105087026",
+   "slug": "sakamoto-days",
+   "en": "Sakamoto Days",
+   "views": 28572
+  },
+  {
+   "key": "Q733498",
+   "slug": "fist-of-the-north-star",
+   "en": "Fist of the North Star",
+   "views": 28432
+  },
+  {
+   "key": "Q97350479",
+   "slug": "the-eminence-in-shadow",
+   "en": "The Eminence in Shadow",
+   "views": 28151
+  },
+  {
+   "key": "Q272015",
+   "slug": "ranma-1-2",
+   "en": "Ranma 1/2",
+   "views": 28047
+  },
+  {
+   "key": "Q100774936",
+   "slug": "boruto",
+   "en": "Boruto",
+   "views": 27885
+  },
+  {
+   "key": "Q113945900",
+   "slug": "smoking-behind-the-supermarket-with-you",
+   "en": "Smoking Behind the Supermarket with You",
+   "views": 27709
+  },
+  {
+   "key": "Q164883",
+   "slug": "initial-d",
+   "en": "Initial D",
+   "views": 27084
+  },
+  {
+   "key": "Q715193",
+   "slug": "hajime-no-ippo",
+   "en": "Hajime no Ippo",
+   "views": 26773
+  },
+  {
+   "key": "Q106575066",
+   "slug": "orb-on-the-movements-of-the-earth",
+   "en": "Orb: On the Movements of the Earth",
+   "views": 26692
+  },
+  {
+   "key": "Q1134906",
+   "slug": "mobile-suit-gundam",
+   "en": "Mobile Suit Gundam",
+   "views": 26174
+  },
+  {
+   "key": "Q85337200",
+   "slug": "chained-soldier",
+   "en": "Chained Soldier",
+   "views": 26013
+  },
+  {
+   "key": "Q24037335",
+   "slug": "the-saga-of-tanya-the-evil",
+   "en": "The Saga of Tanya the Evil",
+   "views": 26012
+  },
+  {
+   "key": "Q4773554",
+   "slug": "monogatari",
+   "en": "Monogatari",
+   "views": 25890
+  },
+  {
+   "key": "Q122713274",
+   "slug": "kagurabachi",
+   "en": "Kagurabachi",
+   "views": 25877
+  },
+  {
+   "key": "Q22101190",
+   "slug": "violet-evergarden",
+   "en": "Violet Evergarden",
+   "views": 25726
+  },
+  {
+   "key": "Q65256469",
+   "slug": "hells-paradise",
+   "en": "Hell's Paradise: Jigokuraku",
+   "views": 25414
+  },
+  {
+   "key": "Q19750843",
+   "slug": "konosuba",
+   "en": "KonoSuba",
+   "views": 25147
+  },
+  {
+   "key": "Q103888159",
+   "slug": "kaiju-no-8",
+   "en": "Kaiju No. 8",
+   "views": 24807
+  },
+  {
+   "key": "Q92554",
+   "slug": "dorohedoro",
+   "en": "Dorohedoro",
+   "views": 24687
+  },
+  {
+   "key": "Q63981675",
+   "slug": "tokyo-revengers",
+   "en": "Tokyo Revengers",
+   "views": 23972
+  },
+  {
+   "key": "Q17215635",
+   "slug": "bungo-stray-dogs",
+   "en": "Bungo Stray Dogs",
+   "views": 23962
+  },
+  {
+   "key": "Q24874162",
+   "slug": "classroom-of-the-elite",
+   "en": "Classroom of the Elite",
+   "views": 23807
+  },
+  {
+   "key": "Q24636973",
+   "slug": "fire-force",
+   "en": "Fire Force",
+   "views": 23743
+  },
+  {
+   "key": "Q423658",
+   "slug": "nana",
+   "en": "Nana",
+   "views": 23281
+  },
+  {
+   "key": "Q764135",
+   "slug": "gintama",
+   "en": "Gintama",
+   "views": 22675
+  },
+  {
+   "key": "Q11419997",
+   "slug": "your-lie-in-april",
+   "en": "Your Lie in April",
+   "views": 22536
+  },
+  {
+   "key": "Q701383",
+   "slug": "legend-of-the-galactic-heroes",
+   "en": "Legend of the Galactic Heroes",
+   "views": 22448
+  },
+  {
+   "key": "Q19781419",
+   "slug": "golden-kamuy",
+   "en": "Golden Kamuy",
+   "views": 22435
+  },
+  {
+   "key": "Q498992",
+   "slug": "haruhi-suzumiya",
+   "en": "Haruhi Suzumiya",
+   "views": 22320
+  },
+  {
+   "key": "Q876182",
+   "slug": "lupin-iii",
+   "en": "Lupin the Third",
+   "views": 21992
+  },
+  {
+   "key": "Q18796",
+   "slug": "fairy-tail",
+   "en": "Fairy Tail",
+   "views": 21301
+  },
+  {
+   "key": "Q28682687",
+   "slug": "the-promised-neverland",
+   "en": "The Promised Neverland",
+   "views": 21047
+  },
+  {
+   "key": "Q29413107",
+   "slug": "to-your-eternity",
+   "en": "To Your Eternity",
+   "views": 20990
+  },
+  {
+   "key": "Q24867647",
+   "slug": "kaguya-sama-love-is-war",
+   "en": "Kaguya-sama: Love Is War",
+   "views": 20845
+  },
+  {
+   "key": "Q3277067",
+   "slug": "assassination-classroom",
+   "en": "Assassination Classroom",
+   "views": 20827
+  },
+  {
+   "key": "Q38277250",
+   "slug": "the-quintessential-quintuplets",
+   "en": "The Quintessential Quintuplets",
+   "views": 20790
+  },
+  {
+   "key": "Q43238003",
+   "slug": "welcome-to-demon-school-iruma-kun",
+   "en": "Welcome to Demon School! Iruma-kun",
+   "views": 20762
+  },
+  {
+   "key": "Q537389",
+   "slug": "soul-eater",
+   "en": "Soul Eater",
+   "views": 20443
+  },
+  {
+   "key": "Q49182",
+   "slug": "cardcaptor-sakura",
+   "en": "Cardcaptor Sakura",
+   "views": 20422
+  },
+  {
+   "key": "Q22130305",
+   "slug": "ascendance-of-a-bookworm",
+   "en": "Ascendance of a Bookworm",
+   "views": 20381
+  },
+  {
+   "key": "Q19839121",
+   "slug": "dragon-ball-super",
+   "en": "Dragon Ball Super",
+   "views": 20140
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+---
+// 英語版トップ。動画ヒーローは日本語版と同じ部品（HeroPv）。並びは英語圏の人気順（英語版Wikipediaの閲覧数）
+import BaseEn from '../../layouts/BaseEn.astro';
+import HeroPv from '../../components/HeroPv.astro';
+import { enWorks, enHref, pvOfEn, studiosOfEn, enStudios, indexableEn } from '../../lib/en';
+
+const heroPv = enWorks
+  .map((w) => ({ w, pv: pvOfEn(w) }))
+  .filter((x) => x.pv)
+  .slice(0, 10)
+  .map(({ w, pv }) => ({ rank: w.rank, title: w.en, href: enHref(w), pv: pv!, no: `#${w.rank}` }));
+const anyIndexable = enWorks.some(indexableEn);
+---
+<BaseEn
+  bodyClass="home"
+  title="Everything about the anime you love: where to watch, watch order, studio"
+  description="Where to watch, watch order, studio, cast and theme songs for popular anime, checked against Japanese and English official sources."
+  jaPath="/"
+  noindex={!anyIndexable}
+>
+  <section class="hero">
+    {heroPv.length > 0 && (
+      <HeroPv
+        items={heroPv}
+        label="Most popular anime"
+        unit=""
+        moreHref="#all"
+        moreText="See all ›"
+        nextTitle="Up next"
+        thumbLabel="Official trailer"
+        goText="Explore this anime ›"
+        soundOnText="Sound on"
+        soundOffText="Mute"
+        playText=" – play"
+        subOf={(_t, c) => `Official trailer · YouTube: ${c}`}
+      />
+    )}
+    <svg class="hero-play" viewBox="0 0 172 194" aria-hidden="true"><path d="M0 0L172 97L0 194Z" /></svg>
+    <div class="container hero-in">
+      <div class="hero-top">
+        <div>
+          <p class="hero-live"><i></i><b>Straight from Japan</b>{enWorks.length} anime in English</p>
+          <h1><span>Everything about</span> <span>the anime <em>you love.</em></span></h1>
+          <p class="hero-lead">Where to watch, watch order, studio, cast and theme songs.</p>
+        </div>
+        <div>
+          <form class="search-form hero-search" action="/en/" role="search" data-en-search>
+            <input type="search" name="q" placeholder="Search anime (e.g. Frieren)" aria-label="Search anime" autocomplete="off" enterkeyhint="search" />
+            <button type="submit"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true"><circle cx="7" cy="7" r="5" /><path d="M11 11l4 4" /></svg>Search</button>
+            <ul class="search-results" hidden></ul>
+          </form>
+          <p class="hero-tags"><span>Popular:</span>{enWorks.slice(0, 4).map((w) => <a href={enHref(w)}>{w.en}</a>)}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="all">
+    <div class="container">
+      <h2 class="ttl">Popular anime</h2>
+      <ol class="en-list">
+        {enWorks.map((w) => {
+          const st = studiosOfEn(w.f)[0];
+          return (
+            <li><a href={enHref(w)} data-en-item={w.en}><span class="n">{w.rank}</span><span class="t">{w.en}{st && <small>{st}</small>}</span><span class="go">›</span></a></li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-warm" id="studios">
+    <div class="container">
+      <h2 class="ttl">Find by studio</h2>
+      <div class="en-studios">
+        {enStudios.map(([s, ws]) => (
+          <details>
+            <summary>{s}<small>{ws.length} anime ›</small></summary>
+            <ul>{ws.map((w) => <li><a href={enHref(w)}>{w.en}</a></li>)}</ul>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseEn>
