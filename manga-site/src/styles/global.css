@@ -596,3 +596,8 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .answer .amz .btn { margin-top: 0; }
 .footer-amz { color: #fff; font-size: 12px; line-height: 1.7; margin-bottom: 8px; }
 .amz-title { font-size: 20px; font-weight: 700; line-height: 1.45; }
+
+/* 作品ページ：今期アニメランキングの順位 */
+.rank-badge { margin: 16px 0 0; font-size: 14px; }
+.rank-badge a { color: var(--ink); text-decoration: none; display: block; }
+.rank-badge b { color: var(--accent-text); }

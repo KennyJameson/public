@@ -62,5 +62,10 @@ npm run build    # dist/ に出力
 3. Pages の「デプロイフック」を作成し、URLを控える
 4. Workers を1つ作り、`cloudflare/daily-rebuild-worker.js` を貼り付け、シークレット `DEPLOY_HOOK_URL` に3のURLを登録、Cron `0 18 * * *`（日本時間 3:00）を追加
 
+5. 今期アニメランキング（/anime/ranking/）用の環境変数（どれも任意。無い数字は外して、ある数字だけで100点にする）
+   - `YOUTUBE_API_KEY`：Google Cloud で YouTube Data API v3 を有効にして作ったAPIキー（無料枠 1日1万ユニット。1日数ユニットしか使わない）
+   - `GA4_SA_KEY`：サービスアカウントのJSONキー（中身をそのまま）。GA4の「閲覧者」とSearch Consoleの「ユーザー（制限付き）」にこのアカウントのメールを追加
+   - `GA4_PROPERTY_ID`：GA4のプロパティID（数字）／`SC_SITE_URL`：Search Consoleのプロパティ（既定 `sc-domain:anime-net.com`）
+
 配信状況の確認待ちリストは手元で `npm run fetch && npm run queue` を実行すると `review-queue.csv` に出ます。
 公式ページで確認した作品は `src/data/availability.json` に追記してください。
