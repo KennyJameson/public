@@ -2827,6 +2827,847 @@
      "url": "https://zero-believers-anime.com/#onair"
     }
    ]
+  },
+  "Q136523468": {
+   "officialSite": "https://isshikisan-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-07",
+     "broadcast": "TOKYO MX 毎週木曜22時30分、AT-X 毎週木曜21時30分、BS11 毎週木曜24時、カンテレ 毎週木曜25時45分",
+     "streamStart": "ABEMA・dアニメストアで1月7日（木）22時から地上波先行・最速配信。ほかのサービスは1月12日（火）22時から順次配信",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "木",
+       "time": "22:00",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "22:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "一式リンナ･ミルフォード",
+     "name": "明智璃子"
+    },
+    {
+     "role": "六反田メイシ",
+     "name": "梅田修一朗"
+    },
+    {
+     "role": "岩田団十郎",
+     "name": "石谷春貴"
+    },
+    {
+     "role": "中谷真斗",
+     "name": "永塚拓馬"
+    },
+    {
+     "role": "松元誓",
+     "name": "石橋陽彩"
+    },
+    {
+     "role": "山河れな",
+     "name": "和久井優"
+    },
+    {
+     "role": "羽下ねね",
+     "name": "えなこ"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "あららぎあゆね"
+    },
+    {
+     "role": "監督",
+     "name": "駒井一也"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "赤尾でこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "濱口頌平"
+    },
+    {
+     "role": "音楽",
+     "name": "未知瑠"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "作楽クリエイト"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「一式さんは恋を知りたい。」公式サイト ON AIR",
+     "url": "https://isshikisan-anime.com/onair/index.html"
+    },
+    {
+     "name": "TVアニメ「一式さんは恋を知りたい。」公式サイト STAFF&CAST",
+     "url": "https://isshikisan-anime.com/staffcast/index.html"
+    }
+   ]
+  },
+  "Q139390978": {
+   "officialSite": "https://pentowappa-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-09",
+     "broadcast": "TOKYO MX・BS11 毎週土曜25時、AT-X 1月11日から毎週月曜23時30分",
+     "streamStart": "アニメタイムズで1月4日（月）24時から地上波先行配信、dアニメストアで1月9日（土）25時から地上波同時配信。ほかのサービスは1月12日（火）24時から",
+     "stream": [
+      {
+       "service": "アニメタイムズ",
+       "day": "月",
+       "time": "24:00",
+       "tag": "先行"
+      },
+      {
+       "service": "danime",
+       "day": "土",
+       "time": "25:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "切鮫鋭二",
+     "name": "前野智昭"
+    },
+    {
+     "role": "梔子鶫",
+     "name": "水瀬いのり"
+    },
+    {
+     "role": "賢島渡",
+     "name": "小林裕介"
+    },
+    {
+     "role": "晴山日撫",
+     "name": "諸星すみれ"
+    },
+    {
+     "role": "石室明日香",
+     "name": "雨宮天"
+    },
+    {
+     "role": "ナレーション",
+     "name": "沢城みゆき"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "椹木伸一（作画：ガス山タンク）"
+    },
+    {
+     "role": "監督",
+     "name": "石山タカ明"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "村越繁"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中村深雪"
+    },
+    {
+     "role": "音楽",
+     "name": "橋口佳奈"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "EMTスクエアード"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「ペンと手錠と事実婚」公式サイト ON AIR&STREAMING",
+     "url": "https://pentowappa-anime.com/"
+    }
+   ]
+  },
+  "Q124407941": {
+   "officialSite": "https://zom-ore.com/",
+   "seasons": [
+    {
+     "start": "2027-01-01",
+     "broadcast": "AT-X 毎週金曜25時（1月1日から）",
+     "streamStart": "健全版はアニメタイムズ・dアニメストアで1月1日（金）25時から、ほかのサービスは1月4日（月）24時から毎週配信。限界突破版・ギリ見せ版はAnimeFestaほかで配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "金",
+       "time": "25:00"
+      },
+      {
+       "service": "AnimeFesta",
+       "day": "金",
+       "time": "25:30"
+      },
+      {
+       "service": "unext",
+       "day": "月",
+       "time": "24:00"
+      },
+      {
+       "service": "abema",
+       "day": "月",
+       "time": "24:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "武村雄介",
+     "name": "加藤渉"
+    },
+    {
+     "role": "藤野深月",
+     "name": "東ゆの"
+    },
+    {
+     "role": "黒瀬時子",
+     "name": "伊藤りかこ"
+    },
+    {
+     "role": "牧浦さやか",
+     "name": "三宅麻理恵"
+    },
+    {
+     "role": "藤野隆司",
+     "name": "栗林美月"
+    },
+    {
+     "role": "藤野優",
+     "name": "松田利冴"
+    },
+    {
+     "role": "小椋霧子",
+     "name": "ブリドカットセーラ恵美"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "裏地ろくろ"
+    },
+    {
+     "role": "監督",
+     "name": "藤代和也"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "平野靖士"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "石原恵"
+    },
+    {
+     "role": "音楽",
+     "name": "ISAO"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「ゾンビのあふれた世界で俺だけが襲われない」公式サイト ON AIR",
+     "url": "https://zom-ore.com/onair/"
+    },
+    {
+     "name": "映画.com アニメ 作品情報",
+     "url": "https://anime.eiga.com/program/112042/"
+    }
+   ]
+  },
+  "Q133571046": {
+   "officialSite": "https://anime.bang-dream.com/mygo-avemujica/",
+   "seasons": [
+    {
+     "start": "2027-01-08",
+     "broadcast": "日本テレビ系 フラアニ枠 毎週金曜23時30分（全国同時放送）"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ブシロード"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "放送日・放送枠が決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "ブシロード プレスリリース（2026年10月25日）",
+     "url": "https://animeanime.jp/release/prtimes/20261025/322155.html"
+    },
+    {
+     "name": "アニメ！アニメ！（2026年10月26日）",
+     "url": "https://animeanime.jp/article/2026/10/26/104205.html"
+    }
+   ]
+  },
+  "Q141576973": {
+   "officialSite": "https://anime.monster-strike.com/meradeath/",
+   "seasons": [
+    {
+     "start": "2027-01-05",
+     "broadcast": "TOKYO MX 毎週火曜22時、BS11 毎週火曜24時、チバテレ・テレビ神奈川・テレビ埼玉・関西テレビほか全10局",
+     "streamStart": "1月5日（火）22時30分から各サービスで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "燎メラ",
+     "name": "石川界人"
+    },
+    {
+     "role": "サーティーン",
+     "name": "若山詩音"
+    },
+    {
+     "role": "燎ミズキ",
+     "name": "菱川花菜"
+    },
+    {
+     "role": "レンゲ",
+     "name": "久野美咲"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "モンスターストライク"
+    },
+    {
+     "role": "監督",
+     "name": "櫛谷健太"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大東大介"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "坂﨑忠"
+    },
+    {
+     "role": "音楽",
+     "name": "横山克、橋口佳奈、濱田菜月"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Qzil.la・studio keel"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "放送局・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「メラ×デス 死神と僕の異常な恋」公式サイト ON AIR",
+     "url": "https://anime.monster-strike.com/meradeath/onair/"
+    },
+    {
+     "name": "映画.com アニメ 作品情報",
+     "url": "https://anime.eiga.com/program/113357/"
+    }
+   ]
+  },
+  "Q136834183": {
+   "officialSite": "https://tenseielf.asmik-ace.co.jp/",
+   "seasons": [
+    {
+     "start": "2027-01-06",
+     "broadcast": "TOKYO MX 毎週水曜24時、BSフジ 毎週水曜24時30分ほか全国7局",
+     "streamStart": "ABEMA・dアニメストアで2026年12月30日（水）24時から地上波1週間先行・見放題独占配信。ほかのサービスは2027年1月13日（水）24時から",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "水",
+       "time": "24:00",
+       "tag": "独占"
+      },
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "24:00",
+       "tag": "独占"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "リース",
+     "name": "山下大輝"
+    },
+    {
+     "role": "ミノリ",
+     "name": "菱川花菜"
+    },
+    {
+     "role": "ラハブ",
+     "name": "照井春佳"
+    },
+    {
+     "role": "グリレット",
+     "name": "檜山修之"
+    },
+    {
+     "role": "ガリウス",
+     "name": "下野紘"
+    },
+    {
+     "role": "シルファ",
+     "name": "緒方恵美"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "榊原モンショー（作画：kanco）"
+    },
+    {
+     "role": "監督",
+     "name": "稲葉友紀"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "吉川佳織"
+    },
+    {
+     "role": "音楽",
+     "name": "高野健一、市川淳"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "studioぱれっと"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "ABEMA・dアニメで1週間先行配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「魔術を極めて旅に出た転生エルフ」公式サイト ON AIR",
+     "url": "https://tenseielf.asmik-ace.co.jp/onair/"
+    },
+    {
+     "name": "映画.com アニメ 作品情報",
+     "url": "https://anime.eiga.com/program/112970/"
+    }
+   ]
+  },
+  "Q140529296": {
+   "officialSite": "https://houtaidoumei.com/",
+   "seasons": [
+    {
+     "start": "2027-01-09",
+     "broadcast": "ABCテレビ・テレビ朝日系 ANiMAZiNG!!!枠 毎週土曜26時、AT-X 毎週土曜23時（先行放送）",
+     "streamStart": "ABEMAで1月9日（土）26時30分から最速配信。ほかのサービスは1月11日（月）26時30分から順次",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "26:30",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "月",
+       "time": "26:30"
+      },
+      {
+       "service": "unext",
+       "day": "月",
+       "time": "26:30"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "鷲巣理世",
+     "name": "金元寿子"
+    },
+    {
+     "role": "切谷剛",
+     "name": "小林親弘"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "七井海星"
+    },
+    {
+     "role": "監督",
+     "name": "石田美由紀"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "大山夏輝"
+    },
+    {
+     "role": "音楽",
+     "name": "KOHTA YAMAMOTO、馬瀬みさき"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "J.C.STAFF"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「傷口と包帯」公式サイト ON AIR",
+     "url": "https://houtaidoumei.com/onair/"
+    },
+    {
+     "name": "映画.com アニメ 作品情報",
+     "url": "https://anime.eiga.com/program/113268/"
+    }
+   ]
+  },
+  "Q142066756": {
+   "officialSite": "https://hagureidol.deregula.com/",
+   "seasons": [
+    {
+     "start": "2027-01-03",
+     "broadcast": "BS11 毎週日曜25時5分、TOKYO MX 1月5日から毎週火曜25時",
+     "streamStart": "AnimeFesta（完全版は独占）・DMM TVで1月3日（日）25時5分から地上波同時配信。ほかのサービスは1月6日（水）25時5分から",
+     "stream": [
+      {
+       "service": "AnimeFesta",
+       "day": "日",
+       "time": "25:05",
+       "tag": "独占"
+      },
+      {
+       "service": "dmmtv",
+       "day": "日",
+       "time": "25:05"
+      },
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "25:05"
+      },
+      {
+       "service": "unext",
+       "day": "水",
+       "time": "25:05"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "南風原海空",
+     "name": "東城日沙子"
+    },
+    {
+     "role": "豪島セーラ",
+     "name": "白城なお"
+    },
+    {
+     "role": "チェ・ユニ",
+     "name": "村上奈津実"
+    },
+    {
+     "role": "桑折嶺音",
+     "name": "飯田ヒカル"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "高遠るい"
+    },
+    {
+     "role": "監督",
+     "name": "安ドウタカシ"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "黒崎エーヨ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "岩田竜治"
+    },
+    {
+     "role": "音楽",
+     "name": "ZincP"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Raiose"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「はぐれアイドル地獄変」公式サイト ON AIR",
+     "url": "https://hagureidol.deregula.com/onair/"
+    }
+   ]
+  },
+  "Q140985423": {
+   "officialSite": "https://akazukin-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-11",
+     "broadcast": "TOKYO MX・BS日テレ 毎週月曜23時、読売テレビ 毎週月曜26時29分"
+    }
+   ],
+   "cast": [
+    {
+     "role": "赤ずきん",
+     "name": "宮本侑芽"
+    },
+    {
+     "role": "ピノキオ",
+     "name": "関根明良"
+    },
+    {
+     "role": "ジル",
+     "name": "佐藤拓也"
+    },
+    {
+     "role": "アントニオ",
+     "name": "田丸篤志"
+    },
+    {
+     "role": "ロドリゴ",
+     "name": "くまいもとこ"
+    },
+    {
+     "role": "パオロ",
+     "name": "西山宏太朗"
+    },
+    {
+     "role": "親指姫",
+     "name": "雨蘭咲木子"
+    },
+    {
+     "role": "ヘンゼル",
+     "name": "諸星すみれ"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "青柳碧人"
+    },
+    {
+     "role": "監督",
+     "name": "川崎逸朗"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "南方麻奈美、八尋裕子"
+    },
+    {
+     "role": "音楽",
+     "name": "市川淳"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "BENTEN Film"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "放送日が1月11日に決定"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年12月）",
+     "url": "https://dengekionline.com/article/202612/96281"
+    },
+    {
+     "name": "映画.com アニメ 作品情報",
+     "url": "https://anime.eiga.com/program/113303/"
+    }
+   ]
+  },
+  "Q142442347": {
+   "officialSite": "https://tsumiki-ogami.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "尾守つみき",
+     "name": "橘めい"
+    },
+    {
+     "role": "真層友孝",
+     "name": "梅田修一朗"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "森下みゆ"
+    },
+    {
+     "role": "監督",
+     "name": "柴田裕介"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "米内山陽子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "森田莉奈"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "A-1 Pictures"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-10",
+     "text": "2027年のTVアニメ化が発表"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「尾守つみきと奇日常。」公式サイト",
+     "url": "https://tsumiki-ogami.com/"
+    },
+    {
+     "name": "電撃オンライン（2026年12月10日）",
+     "url": "https://dengekionline.com/article/202612/96785"
+    }
+   ]
+  },
+  "Q142464049": {
+   "officialSite": "https://blacknightparade.jp/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "日野三春",
+     "name": "浦和希"
+    },
+    {
+     "role": "クネヒト",
+     "name": "中村悠一"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "中村光"
+    },
+    {
+     "role": "監督",
+     "name": "浜名孝行"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "志茂文彦"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "安彦英二"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ライデンフィルム"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "2027年のTVアニメ化が発表"
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "TVアニメ「ブラックナイトパレード」公式サイト",
+     "url": "https://blacknightparade.jp/"
+    },
+    {
+     "name": "電撃オンライン（2026年12月11日）",
+     "url": "https://dengekionline.com/article/202612/97072"
+    }
+   ]
   }
  }
 }
