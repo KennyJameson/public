@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import { studios, indexableStudio, recentCutoff, isUpcoming, isVodChecked, studioPicks, studioVodRank, relatedStudios, studioIntroOf, vodLabel, type Studio } from '../../lib/studios';
 import { startLabel, ym } from '../../lib/franchise';
 import { availability } from '../../lib/catalog';
-import { vodInfo, vodOrder } from '../../lib/anime';
+import { vodInfo, vodOrder, ctaLabel } from '../../lib/anime';
 
 export function getStaticPaths() {
   return studios.map((s) => ({ params: { studio: s.slug }, props: { s } }));
@@ -67,7 +67,7 @@ const description = `アニメ制作会社「${N}」が手がけたアニメ${s.
         <ul class="vod-rank">
           {rank.map((r) => <li><div class="row">{r.name}<i>{r.n}作品</i></div><div class="meter"><span style={`width:${Math.round((r.n / rank[0].n) * 100)}%`}></span></div></li>)}
         </ul>
-        <a class="btn btn-free" href={rank[0].url} rel="sponsored nofollow noopener" target="_blank">{rank[0].trial ? `${rank[0].name}を無料体験で見る` : `${rank[0].name}の公式ページ`}</a>
+        <a class="btn btn-free" href={rank[0].url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(rank[0].k, rank[0].trial ? `${rank[0].name}を無料体験で見る` : `${rank[0].name}の公式ページ`)}</a>
         <p class="note">公式サイトで配信サービスを確認できた作品だけを数えています（作品単位、見放題のみ）。</p>
       </div>
     )}
