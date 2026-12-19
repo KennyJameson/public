@@ -56,3 +56,49 @@ const head = '# 紹介文がまだ無い作品（人気順）。列: key\tslug\t
 await mkdir('public/data', { recursive: true });
 await writeFile('public/data/intro-queue.txt', [head, ...rows].join('\n') + '\n');
 console.log(`紹介文の作業リスト ${rows.length}件（紹介文あり ${Object.keys(intros).length}件）`);
+
+// ---- Xの感想の追い足しリスト（public/data/x-extra-queue.txt）----
+// 紹介文がある作品のうち、アニメの感想・漫画の感想（原作漫画がある作品だけ）のどちらかが6件未満の作品を
+// 「足りない件数が多い順 → 人気順」に並べる。追い足し担当の定期実行が上から順に感想を足す（手順は X_EXTRA_GUIDE.md）。
+// 追い足しで確認した作品（src/data/x-extra/<key>.json の checkedAt）は30日間リストから外す。
+const legacyX = (await read('src/data/x-posts.json', { works: {} })).works;
+const MAX_X = 6;
+const today = new Date();
+const xs = {};
+const recent = new Set();
+const sid = (u) => String(u).match(/status\/(\d+)/)?.[1] ?? u;
+const addX = (key, list) => {
+  xs[key] ??= { anime: new Set(), manga: new Set() };
+  for (const x of list ?? []) xs[key][x.media === 'manga' ? 'manga' : 'anime'].add(sid(x.url));
+};
+for (const [k, v] of Object.entries(legacyX)) addX(k, v);
+for (const f of await readdir('src/data/intros').catch(() => [])) {
+  if (!f.endsWith('.json')) continue;
+  addX(f.slice(0, -5), (await read(`src/data/intros/${f}`, {})).xPosts);
+}
+for (const f of await readdir('src/data/x-extra').catch(() => [])) {
+  if (!f.endsWith('.json')) continue;
+  const d = await read(`src/data/x-extra/${f}`, {});
+  addX(f.slice(0, -5), d.xPosts);
+  if (d.checkedAt && (today - new Date(d.checkedAt)) / 86400000 < 30) recent.add(f.slice(0, -5));
+}
+// 原作が漫画か（漫画のみの作品、または原作に漫画がある作品）
+const hasManga = (g) => g.mangaOnly || (g.originals ?? []).some((o) => mangaWorks.has(o.id));
+const hasAnime = (g) => !g.mangaOnly && (g.anime ?? []).length > 0;
+const XN = Number(process.env.X_EXTRA_QUEUE_SIZE ?? 300);
+const xRows = fr
+  .filter((g) => intros[g.key] && !recent.has(g.key))
+  .map((g) => {
+    const a = xs[g.key]?.anime.size ?? 0;
+    const m = xs[g.key]?.manga.size ?? 0;
+    // まず各3件までを埋める作品を優先（足りない件数が多いほど上）
+    const need = (hasAnime(g) ? Math.max(0, 3 - a) : 0) + (hasManga(g) ? Math.max(0, 3 - m) : 0);
+    const room = (hasAnime(g) ? MAX_X - a : 0) + (hasManga(g) ? MAX_X - m : 0);
+    return { g, a, m, need, room, s: score(g) };
+  })
+  .filter(({ room }) => room > 0)
+  .sort((x, y) => y.need - x.need || y.s - x.s || x.g.key.localeCompare(y.g.key))
+  .slice(0, XN)
+  .map(({ g, a, m }) => [g.key, g.slug, clean(g.title), a, hasManga(g) ? m : '-', hasAnime(g) ? 'アニメあり' : 'アニメなし'].join('\t'));
+await writeFile('public/data/x-extra-queue.txt', ['# Xの感想を追い足す作品（足りない順→人気順）。列: key\tslug\ttitle\tアニメの感想数\t漫画の感想数(-は原作漫画なし)\tアニメの有無', ...xRows].join('\n') + '\n');
+console.log(`Xの感想の追い足しリスト ${xRows.length}件`);
