@@ -6,6 +6,11 @@ import { franchiseOfAnime } from './franchise';
 import { recentViewsOf } from './extras';
 import { vodInfo, vodOrder, vodUrl } from './anime';
 import remakeData from '../data/remakes.json';
+import rankingData from '../data/catalog/ranking.json';
+
+/** Annictの季節一覧（scripts/fetch-ranking.mjs が毎日集める）。Wikidataで続編が別作品になっていない「第3期」「第2クール」などをここで拾う */
+type AnnictEntry = { title: string; season: string; start?: string; workId?: string; label?: string };
+const annictEntries = Object.values(((rankingData as { annict?: Record<string, AnnictEntry> }).annict ?? {}) as Record<string, AnnictEntry>);
 
 export const wdNames = ['日', '月', '火', '水', '木', '金', '土'];
 const seasonNames = ['冬', '春', '夏', '秋'];
@@ -142,8 +147,21 @@ export const seasonRows = (y: number, q: number): SeasonRow[] => {
       if (x && x.y === y && x.q === q && w.type !== 'アニメ映画') rows.push(makeRow(w, null, false));
     }
   }
+  // 公式情報・Wikidataに無いが、Annictではこの季節に放送される作品（続編・第2クールなど）。「未確認」として入れる
+  const slug = seasonSlug(y, q);
+  const have = new Set(rows.map((r) => r.work.id));
+  for (const a of annictEntries) {
+    if (a.season !== slug || !a.workId || have.has(a.workId)) continue;
+    const w = catalogById.get(a.workId);
+    if (!w || w.type === 'アニメ映画') continue;
+    const aq = quarterOf(a.start);
+    const start = a.start && aq && aq.y === y && aq.q === q ? a.start : `${y}-${String(q * 3 + 1).padStart(2, '0')}`;
+    rows.push(makeRow(w, { label: a.label, start }, false));
+    have.add(a.workId);
+  }
   return rows.sort((a, b) => (a.start ?? '9999').localeCompare(b.start ?? '9999') || b.views - a.views);
 };
+const catalogById = new Map(catalog.map((w) => [w.id, w]));
 
 /** ページを作る季節：前の季節〜2つ先まで、確認済みの作品が3つ以上ある季節 */
 export const seasonPages = () => {
