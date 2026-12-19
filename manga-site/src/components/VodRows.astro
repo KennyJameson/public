@@ -1,13 +1,15 @@
 ---
 // 配信サービスの行（サービス｜配信状況｜無料期間＋ボタン）。シリーズが複数あるときはタブで切り替える
-import { vodInfo, vodOrder, ctaLabel } from '../lib/anime';
+import { vodInfo, vodOrder, ctaLabel, vodUrl } from '../lib/anime';
 interface Props {
   /** シリーズ（期・映画など）ごとの配信状況。status は vod.json のキー → 「見放題」など */
   groups: { label: string; status: Record<string, string | undefined> }[];
   /** 確認できていないサービスも行として出すか */
   showUnknown?: boolean;
+  /** 作品名（あれば作品ごとのページへ飛ばせるサービスはそこへ） */
+  title?: string;
 }
-const { groups, showUnknown = true } = Astro.props;
+const { groups, showUnknown = true, title } = Astro.props;
 type Level = 3 | 2 | 1 | 0; // 3=見放題 2=一部見放題 1=レンタルなど 0=確認できず
 const levelOf = (ss: (string | undefined)[]): { level: Level; label: string } => {
   const subs = ss.filter((s) => s && s.includes('見放題')).length;
@@ -38,13 +40,11 @@ const uid = `vod${Math.random().toString(36).slice(2, 8)}`;
   )}
   {tabs.map((t, i) => {
     const rows = rowsFor(t.idx);
-    const topKey = rows.find((r) => r.level >= 2 && r.v.trial)?.k;
     return (
       <div class="vod-rows" role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${uid}-p${i}`} aria-labelledby={tabs.length > 1 ? `${uid}-t${i}` : undefined} hidden={i > 0}>
         {rows.map((r) => (
-          <div class={`vod-row${r.k === topKey ? ' is-top' : ''}`}>
+          <div class="vod-row">
             <div>
-              {r.k === topKey && <span class="tag tag-ink">おすすめ</span>}
               <p class="name">{r.v.name}</p>
             </div>
             <div>
@@ -57,7 +57,7 @@ const uid = `vod${Math.random().toString(36).slice(2, 8)}`;
             <div>
               <p class="trial">{r.v.trial ?? r.v.trialNote ?? '公式で確認'}</p>
               {r.v.price && <p class="price">{r.v.price}</p>}
-              <a class={`btn ${r.v.trial && r.level >= 2 ? 'btn-free' : 'btn-outline'}`} href={r.v.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(r.k, r.v.trial && r.level >= 2 ? '無料で見る' : '公式ページ')}</a>
+              <a class={`btn ${r.v.trial && r.level >= 2 ? 'btn-free' : 'btn-outline'}`} href={vodUrl(r.k, title)} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(r.k, r.v.trial && r.level >= 2 ? '無料で見る' : '公式ページ')}</a>
             </div>
           </div>
         ))}

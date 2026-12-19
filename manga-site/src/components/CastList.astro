@@ -1,0 +1,36 @@
+---
+// アニメタブの「キャスト（声優）」。声優ページがある人は名前から声優ページへ。
+import { castOf, seiyuHref } from '../lib/cast';
+import type { Franchise } from '../lib/franchise';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+const rows = castOf(f);
+const SHOW = 6;
+const first = rows.slice(0, SHOW);
+const rest = rows.slice(SHOW, 40);
+---
+{rows.length > 0 && (
+  <details class="acc" id="cast-list">
+    <summary>『{f.title}』のキャスト（声優）</summary>
+    <div class="acc-body">
+    {[first, rest].map((list, i) => {
+      const ul = (
+        <ul class="cast-list">
+          {list.map((r) => r.seiyu ? (
+            <li><a href={seiyuHref(r.seiyu)}><span class="cast-role">{r.role ?? '—'}</span><b>{r.name}</b></a></li>
+          ) : (
+            <li><span class="cast-row"><span class="cast-role">{r.role ?? '—'}</span><b>{r.name}</b></span></li>
+          ))}
+        </ul>
+      );
+      return i === 0 ? ul : list.length > 0 && (
+        <details class="acc">
+          <summary>ほかのキャスト（あと{list.length}人）</summary>
+          <div class="acc-body">{ul}</div>
+        </details>
+      );
+    })}
+    <p class="note">出典：Wikidata（CC0）・アニメ公式サイト。声優名を押すとその声優の出演アニメ一覧を見られます。</p>
+    </div>
+  </details>
+)}

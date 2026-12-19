@@ -1,0 +1,52 @@
+---
+// 作品ページの共通部分（アニメ・漫画どちらのタブでも同じ）：タイトル・PV・紹介・作品データ
+import PvBlock from './PvBlock.astro';
+import { pvOf } from '../lib/pv';
+import { studioHref } from '../lib/studios';
+import { awardsOf } from '../lib/extras';
+import { animeOf, kanaOf, richOf, introOf, latestVolumeNo, startLabel, type Franchise } from '../lib/franchise';
+interface Props { f: Franchise; h1: string; sub?: string[] }
+const { f, h1, sub = [] } = Astro.props;
+const T = f.title;
+const works = animeOf(f);
+const rich = richOf(f);
+const vol = latestVolumeNo(f);
+const intro = introOf(f);
+const paragraphs = intro ? intro.text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean) : [];
+// 自動の紹介文（段落あり）を優先。無い作品だけ手作りの短い紹介文
+const lead = paragraphs.length ? paragraphs : rich?.intro ? [rich.intro] : [];
+const studios = [...new Set(works.flatMap((w) => w.studios))].slice(0, 4);
+const official = works.find((w) => w.officialSite)?.officialSite;
+const count = (t: string) => works.filter((w) => w.type === t).length;
+const kinds = ['TVアニメ', 'アニメ映画', 'OVA', 'Webアニメ'].filter(count).map((t) => `${t} ${count(t)}作品`).join('・');
+const awards = awardsOf(f);
+const awardNames = [...new Set(awards.map((a) => a.award))];
+const facts: [string, string | null][] = [
+  ['原作', rich ? `${rich.author}（${rich.publisher}）` : f.originals.map((o) => o.title).join('、') || 'オリジナルアニメ'],
+  ['漫画', rich ? `全${rich.totalVolumes}巻（${rich.status}）` : vol ? `既刊${vol}巻` : null],
+  ['アニメ', kinds || null],
+  ['アニメ化', works[0] ? startLabel(works[0]) : null],
+  ['アニメ制作', studios.length ? 'studio' : null],
+  ['受賞', awardNames.length ? `${awardNames[0]}${awardNames.length > 1 ? `ほか 計${awardNames.length}つ` : ''}` : null],
+];
+// 公式PV：新しいシリーズのPVを先に
+const pvList = works
+  .flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title })))
+  .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+---
+<section class="section card page-head work-head-common" id="intro">
+  {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
+  <h1>{h1}</h1>
+  {sub.length > 0 && <p class="head-sub">{sub.map((s) => <span>{s}</span>)}</p>}
+  {pvList.length > 0 && <PvBlock videos={pvList} title={T} />}
+  {lead.map((p) => <p class="head-lead">{p}</p>)}
+  <dl class="facts">
+    {facts.filter(([, v]) => v).map(([k, v]) => (
+      <>
+        <dt>{k}</dt>
+        <dd>{k === 'アニメ制作' ? studios.map((n, i) => (<>{i > 0 && '、'}{studioHref(n) ? <a href={studioHref(n)!}>{n}</a> : n}</>)) : v}</dd>
+      </>
+    ))}
+  </dl>
+  {official && <p class="head-official"><a href={official} target="_blank" rel="noopener">アニメ公式サイト</a></p>}
+</section>

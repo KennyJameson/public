@@ -1,0 +1,122 @@
+{
+ "fetchedAt": "2026-12-19T12:00:00Z",
+ "items": [
+  {
+   "key": "UCnBj9CULLD4Zbk_uZh2hnZQ:もやしもんリターンズ (2期)",
+   "title": "もやしもんリターンズ (2期)",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "iCI-94UXGqQ",
+     "label": "1～6話",
+     "published": "2026-12-18T08:00:30+00:00"
+    }
+   ],
+   "start": "2026-12-18T08:00:30+00:00",
+   "end": "2027-01-08T16:59:00+09:00",
+   "auto": true
+  },
+  {
+   "key": "UCnBj9CULLD4Zbk_uZh2hnZQ:逆境無頼カイジ Ultimate Survivor",
+   "title": "逆境無頼カイジ Ultimate Survivor",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "TzgNiRSyUZc",
+     "label": "全26話",
+     "published": "2026-12-18T08:00:17+00:00"
+    }
+   ],
+   "start": "2026-12-18T08:00:17+00:00",
+   "end": "2027-01-29T16:59:00+09:00",
+   "auto": true
+  },
+  {
+   "key": "UCnBj9CULLD4Zbk_uZh2hnZQ:もやしもん 1期",
+   "title": "もやしもん 1期",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "ltyDb3UXA1U",
+     "label": "1～6話",
+     "published": "2026-12-04T08:00:39+00:00"
+    },
+    {
+     "id": "gwxggldkzi8",
+     "label": "7～11話",
+     "published": "2026-12-11T08:00:27+00:00"
+    }
+   ],
+   "start": "2026-12-04T08:00:39+00:00",
+   "end": "2027-01-08T16:59:00+09:00",
+   "auto": true
+  },
+  {
+   "key": "UCnBj9CULLD4Zbk_uZh2hnZQ:神の雫",
+   "title": "神の雫",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "_4LN-azmlgM",
+     "label": "13話～18話",
+     "published": "2026-12-11T08:00:23+00:00"
+    }
+   ],
+   "start": "2026-12-11T08:00:23+00:00",
+   "end": "2026-12-25T16:59:00+09:00",
+   "auto": true
+  },
+  {
+   "key": "UCnBj9CULLD4Zbk_uZh2hnZQ:ゆびさきと恋々",
+   "title": "ゆびさきと恋々",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "9c6VvWhyQdc",
+     "label": "全12話",
+     "published": "2026-12-11T08:00:01+00:00"
+    }
+   ],
+   "start": "2026-12-11T08:00:01+00:00",
+   "end": "2026-12-25T16:59:00+09:00",
+   "auto": true
+  },
+  {
+   "key": "UCnBj9CULLD4Zbk_uZh2hnZQ:ワンダンス",
+   "title": "ワンダンス",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "11WXIU1sR7s",
+     "label": "7～9話",
+     "published": "2026-12-10T15:00:31+00:00"
+    }
+   ],
+   "start": "2026-12-10T15:00:31+00:00",
+   "end": "2026-12-24T23:59:00+09:00",
+   "auto": true
+  },
+  {
+   "key": "UCnBj9CULLD4Zbk_uZh2hnZQ:Pumpkin Scissors",
+   "title": "Pumpkin Scissors",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "NqKiHnN6MgU",
+     "label": "全24話",
+     "published": "2026-11-20T08:00:07+00:00"
+    }
+   ],
+   "start": "2026-11-20T08:00:07+00:00",
+   "end": "2026-12-25T16:59:00+09:00",
+   "auto": true
+  }
+ ]
+}

@@ -183,7 +183,7 @@ export const recommendPool = (n = 600) =>
     .filter((x) => x.genres.length)
     .sort((a, b) => b.pop - a.pop)
     .slice(0, n)
-    .map((x) => ({ t: x.f.title, h: hrefOf(x.f), g: x.genres, a: x.f.anime.length > 0, m: !!x.f.mangaOnly || x.f.originals.length > 0 }));
+    .map((x) => ({ t: x.f.title, h: hrefOf(x.f), g: x.genres, a: x.f.anime.length > 0, m: !!x.f.mangaOnly || x.f.originals.length > 0, f: x.f }));
 
 // ---- 受賞歴・ランキング（日本語版Wikipediaの各賞の記事から） ----
 const aw = awardsData as { awards: Record<string, { url: string }>; byTitle: Record<string, [string, number | null, string][]> };

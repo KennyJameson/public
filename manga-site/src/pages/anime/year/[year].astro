@@ -1,7 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { catalog, years, yearOf } from '../../../lib/catalog';
+import { catalog, listedYears as years, yearOf } from '../../../lib/catalog';
 import { franchiseOfAnime, indexableYearList } from '../../../lib/franchise';
+import PvThumb from '../../../components/PvThumb.astro';
+import { pvOfWork } from '../../../lib/pv';
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/anime/#${w.id}` : '/anime/'; };
 export function getStaticPaths() {
   return years.map((y) => ({ params: { year: String(y) }, props: { year: y } }));
@@ -9,11 +11,11 @@ export function getStaticPaths() {
 const { year } = Astro.props as { year: number };
 const list = catalog.filter((w) => yearOf(w) === year);
 ---
-<Base title={`${year}年のアニメ一覧｜どこで見れるかまとめ`} description={`${year}年に放送・配信が始まったアニメ${list.length}作品の一覧です。`} noindex={!indexableYearList(list)} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${year}年` }]}>
+<Base title={`${year}年のアニメ一覧【${list.length}作品】あらすじ・制作会社・声優`} description={`${year}年に放送・配信が始まったアニメ${list.length}作品の一覧です。`} noindex={!indexableYearList(list)} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${year}年` }]}>
   <div class="container">
     <h1>{year}年のアニメ（{list.length}作品）</h1>
-    <ul class="section">
-      {list.map((w) => <li><a href={href(w)}>{w.title}</a><span class="muted">（{w.type}）</span></li>)}
+    <ul class="section pvl">
+      {list.map((w) => <li><PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} fallback="PV準備中" /><p><a href={href(w)}>{w.title}</a><span class="muted">（{w.type}）</span></p></li>)}
     </ul>
   </div>
 </Base>

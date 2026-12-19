@@ -2339,6 +2339,494 @@
      "url": "https://murcielago-anime.com/onair/index.html"
     }
    ]
+  },
+  "Q126958206": {
+   "officialSite": "https://rayearth-anime.com/",
+   "seasons": [
+    {
+     "label": "第2クール",
+     "start": "2027-01-06",
+     "broadcast": "テレビ朝日系全国ネット「IMAnimation W」毎週水曜23時45分ほか",
+     "streamStart": "2027年1月7日（木）0時15分から順次配信"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「魔法騎士レイアース」公式サイト ON AIR",
+     "url": "https://rayearth-anime.com/onair/"
+    }
+   ]
+  },
+  "Q134168762": {
+   "officialSite": "https://nama-anaru.com/",
+   "seasons": [
+    {
+     "start": "2026-10-03",
+     "broadcast": "TOKYO MX・BS11ほか 毎週土曜24時30分",
+     "streamStart": "2026年10月3日（土）24時30分から毎週配信",
+     "free": [
+      "ニコニコ生放送"
+     ],
+     "stream": [
+      {
+       "service": "danime",
+       "day": "土",
+       "time": "24:30",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "火",
+       "time": "12:00"
+      },
+      {
+       "service": "dmmtv",
+       "day": "火",
+       "time": "12:00"
+      },
+      {
+       "service": "netflix",
+       "day": "火",
+       "time": "12:00"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「生徒会にも穴はある!」公式サイト 放送/配信情報",
+     "url": "https://nama-anaru.com/onair/"
+    }
+   ]
+  },
+  "Q137917221": {
+   "officialSite": "https://kyoranreijo-pr.com",
+   "seasons": [
+    {
+     "start": "2026-10-06",
+     "broadcast": "TOKYO MX 毎週火曜21時25分、BS日テレ 毎週火曜24時30分ほか（連続2クール）",
+     "streamStart": "2026年10月6日（火）21時55分から毎週配信",
+     "free": [
+      "TVer",
+      "ニコニコ"
+     ],
+     "stream": [
+      {
+       "service": "abema",
+       "day": "火",
+       "time": "21:55",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "火",
+       "time": "21:55",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "金",
+       "time": "21:55",
+       "tag": "先行"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「凶乱令嬢ニア・リストン」公式サイト",
+     "url": "https://kyoranreijo-pr.com"
+    }
+   ]
+  },
+  "Q137759805": {
+   "officialSite": "https://hotaru-anime.com/",
+   "seasons": [
+    {
+     "start": "2026-10-09",
+     "broadcast": "フジテレビ系ノイタミナ 毎週金曜23時30分ほか",
+     "streamStart": "2026年10月9日（金）24時から順次配信",
+     "free": [
+      "ABEMA",
+      "TVer",
+      "ニコニコ生放送"
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「ホタルの嫁入り」公式サイト 放送・配信情報",
+     "url": "https://hotaru-anime.com/onair/"
+    }
+   ]
+  },
+  "Q130270243": {
+   "officialSite": "https://romelia-senki.com/",
+   "seasons": [
+    {
+     "start": "2026-10-05",
+     "broadcast": "TOKYO MX・BS11・サンテレビ 毎週月曜23時30分ほか（2クール）",
+     "streamStart": "2026年10月3日（土）21時から国内独占・地上波先行配信"
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「ロメリア戦記」公式サイト 放送・配信情報",
+     "url": "https://romelia-senki.com/onair/"
+    }
+   ]
+  },
+  "Q132449749": {
+   "officialSite": "https://toaru-project.com/item/",
+   "seasons": [
+    {
+     "start": "2026-10-09",
+     "broadcast": "TOKYO MX・BS11 毎週金曜24時30分、AT-X 毎週金曜22時30分",
+     "streamStart": "2026年10月8日（木）24時30分からABEMAプレミアムで配信",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "木",
+       "time": "24:30"
+      },
+      {
+       "service": "unext",
+       "day": "金",
+       "time": "12:00"
+      },
+      {
+       "service": "dmmtv",
+       "day": "金",
+       "time": "12:00"
+      },
+      {
+       "service": "danime",
+       "day": "金",
+       "time": "12:00"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「とある暗部の少女共棲」公式サイト OnAir",
+     "url": "https://toaru-project.com/item/onair/index.html"
+    }
+   ]
+  },
+  "Q133075860": {
+   "officialSite": "https://daiseijo-anime.com/",
+   "seasons": [
+    {
+     "start": "2026-10-03",
+     "broadcast": "TOKYO MX・BS11 毎週土曜22時ほか",
+     "streamStart": "2026年10月3日（土）22時からABEMA・Prime Videoで地上波1週間先行・最速配信",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "22:00",
+       "tag": "最速"
+      },
+      {
+       "service": "prime",
+       "day": "土",
+       "time": "22:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「転生した大聖女は、聖女であることをひた隠す」公式サイト ON AIR",
+     "url": "https://daiseijo-anime.com/onair/index.html"
+    }
+   ]
+  },
+  "Q137351587": {
+   "officialSite": "https://psyren-anime.com/",
+   "seasons": [
+    {
+     "start": "2026-10-05",
+     "broadcast": "TOKYO MX・BS11 毎週月曜23時ほか",
+     "streamStart": "2026年10月5日（月）23時30分から順次配信",
+     "free": [
+      "ABEMA",
+      "TVer",
+      "ニコニコ生放送"
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「PSYREN -サイレン-」公式サイト ON AIR",
+     "url": "https://psyren-anime.com/on-air"
+    }
+   ]
+  },
+  "Q138530504": {
+   "officialSite": "https://mahoiku.com/anime/restart",
+   "seasons": [
+    {
+     "start": "2026-10-05",
+     "broadcast": "テレビ東京 毎週月曜深夜2時、BSフジ 毎週水曜深夜24時ほか",
+     "streamStart": "2026年10月5日（月）深夜2時30分からU-NEXT・アニメ放題で独占先行配信",
+     "stream": [
+      {
+       "service": "unext",
+       "day": "月",
+       "time": "26:30",
+       "tag": "独占"
+      },
+      {
+       "service": "abema",
+       "day": "木",
+       "time": "26:30"
+      },
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "26:30"
+      },
+      {
+       "service": "dmmtv",
+       "day": "木",
+       "time": "26:30"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「魔法少女育成計画restart」公式サイト ON AIR",
+     "url": "https://mahoiku.com/anime/restart#onair"
+    }
+   ]
+  },
+  "Q132153995": {
+   "officialSite": "https://saikyosoubi.com",
+   "seasons": [
+    {
+     "start": "2026-10-04",
+     "broadcast": "TOKYO MX 毎週日曜21時30分、BS11 毎週日曜23時ほか",
+     "streamStart": "2026年10月4日（日）21時30分からdアニメストア・ABEMAで地上波同時・最速配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "日",
+       "time": "21:30",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "日",
+       "time": "21:30",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "金",
+       "time": "21:30"
+      },
+      {
+       "service": "dmmtv",
+       "day": "金",
+       "time": "21:30"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「目覚めたら最強装備と宇宙船持ちだったので…」公式サイト ONAIR",
+     "url": "https://saikyosoubi.com/onair/"
+    }
+   ]
+  },
+  "Q135218705": {
+   "officialSite": "https://the-vermilion-mask.com/",
+   "seasons": [
+    {
+     "start": "2026-10-10",
+     "broadcast": "読売テレビ・日本テレビ系全国ネット 毎週土曜17時30分（夕方5時30分）",
+     "free": [
+      "TVer"
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「朱色の仮面」公式サイト",
+     "url": "https://the-vermilion-mask.com/"
+    }
+   ]
+  },
+  "Q136484403": {
+   "officialSite": "https://chojun-anime.com/",
+   "seasons": [
+    {
+     "start": "2026-10-06",
+     "broadcast": "カンテレ・フジテレビ系全国ネット「火アニバル!!」毎週火曜23時ほか",
+     "streamStart": "2026年10月6日から毎週火曜23時30分に配信",
+     "free": [
+      "TVer"
+     ],
+     "stream": [
+      {
+       "service": "abema",
+       "day": "火",
+       "time": "23:30"
+      },
+      {
+       "service": "prime",
+       "day": "火",
+       "time": "23:30"
+      },
+      {
+       "service": "danime",
+       "day": "火",
+       "time": "23:30"
+      },
+      {
+       "service": "unext",
+       "day": "火",
+       "time": "23:30"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「超巡！超条先輩」公式サイト ON AIR",
+     "url": "https://chojun-anime.com/onair/"
+    }
+   ]
+  },
+  "Q137883816": {
+   "officialSite": "https://dragonball-super.com",
+   "seasons": [
+    {
+     "start": "2026-10-11",
+     "broadcast": "フジテレビ系全国ネット 毎週日曜23時15分",
+     "streamStart": "2026年10月12日（月）0時15分からPrime Video・U-NEXTで最速配信",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "日",
+       "time": "24:15",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "24:15",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "水",
+       "time": "24:15"
+      },
+      {
+       "service": "netflix",
+       "day": "水",
+       "time": "24:15"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「ドラゴンボール超 ビルス」公式サイト ON AIR",
+     "url": "https://dragonball-super.com/"
+    }
+   ]
+  },
+  "Q137993799": {
+   "officialSite": "https://horemajo-anime.com",
+   "seasons": [
+    {
+     "start": "2026-10-05",
+     "broadcast": "AT-X 毎週月曜21時30分、TOKYO MX 毎週月曜22時30分ほか",
+     "streamStart": "2026年10月5日（月）22時からdアニメストア・U-NEXT・アニメ放題で地上波先行・最速配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "月",
+       "time": "22:00",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "月",
+       "time": "22:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「どうも、好きな人に惚れ薬を依頼された魔女です。」公式サイト ON AIR",
+     "url": "https://horemajo-anime.com/onair/index.html"
+    }
+   ]
+  },
+  "Q137759469": {
+   "officialSite": "https://zero-believers-anime.com/",
+   "seasons": [
+    {
+     "start": "2026-10-11",
+     "broadcast": "BS朝日 毎週日曜23時30分、TOKYO MX 毎週月曜24時ほか",
+     "streamStart": "2026年10月11日（日）23時30分から放送同時・見放題最速配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "日",
+       "time": "23:30",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "23:30",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "23:30"
+      },
+      {
+       "service": "dmmtv",
+       "day": "土",
+       "time": "23:30"
+      }
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-19",
+   "sources": [
+    {
+     "name": "アニメ「信者ゼロの女神サマと始める異世界攻略」公式サイト ON AIR",
+     "url": "https://zero-believers-anime.com/#onair"
+    }
+   ]
   }
  }
 }

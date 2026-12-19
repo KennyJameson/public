@@ -1,0 +1,79 @@
+---
+// 声優ページ：/seiyu/<名前>/「榎木淳弥の出演アニメ一覧」
+// Wikidata の声優データ（cast.json）から自動で作る。当サイトに出演作が3作品以上ある声優だけ。
+import Base from '../../layouts/Base.astro';
+import { seiyuList, seiyuHref, coStarsOf, indexableSeiyu, type Seiyu } from '../../lib/cast';
+import { animeOf } from '../../lib/franchise';
+import { pvOf, thumbWebp, thumbJpg } from '../../lib/pv';
+
+export function getStaticPaths() {
+  return seiyuList.map((s) => ({ params: { seiyu: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Seiyu };
+const N = s.name;
+const SHOW = 20;
+const rows = s.works.map((x) => {
+  const pv = animeOf(x.f).flatMap((w) => pvOf(w) ?? [])[0] ?? null;
+  const y1 = x.first?.slice(0, 4), y2 = x.start?.slice(0, 4);
+  return { ...x, pv, year: y1 && y2 && y1 !== y2 ? `${y1}〜${y2}` : y2 ?? null };
+});
+const top = rows.slice(0, SHOW);
+const more = rows.slice(SHOW);
+const co = coStarsOf(s);
+const title = `${N}の出演アニメ・キャラ一覧【${s.works.length}作品】`;
+const description = `声優・${N}${s.kana ? `（${s.kana}）` : ''}さんが出演したアニメ${s.works.length}作品を新しい順にまとめました。${s.works[0] ? `最新は『${s.works[0].f.title}』。` : ''}役名と配信先も確認できます。`;
+---
+<Base title={title} description={description} noindex={!indexableSeiyu(s)} breadcrumbs={[{ name: '声優一覧', href: '/seiyu/' }, { name: N }]}>
+  <div class="container">
+    <section class="section card page-head">
+      {s.kana && <p class="kana">{s.kana}</p>}
+      <h1>{N}の出演アニメ一覧</h1>
+      <div class="head-sub"><span>出演 {s.works.length}作品</span>{s.famous && <span>代表作 {s.famous.title}</span>}</div>
+      <p class="muted" style="margin-top:12px">当サイトに載っているアニメのうち、{N}さんが声を担当した作品を新しい順に並べています。</p>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">出演作品（新しい順）</h2>
+      {[top, more].map((list, i) => {
+        const ul = (
+          <ul class="sw-list">
+            {list.map((x) => (
+              <li>
+                <a href={`/${x.f.slug}/anime/`} class="sw-row">
+                  {x.pv ? (
+                    <span class="sw-th"><picture><source srcset={thumbWebp(x.pv.id)} type="image/webp" /><img src={thumbJpg(x.pv.id)} width="480" height="360" alt="" loading="lazy" /></picture></span>
+                  ) : (
+                    <span class="sw-th sw-none">PV準備中</span>
+                  )}
+                  <span class="sw-text">
+                    <strong>{x.f.title}</strong>
+                    <span class="sw-sub">{x.roles.length > 0 && `${x.roles.slice(0, 2).join('・')} 役`}{x.year && <span class="sw-year">{x.year}年</span>}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        );
+        return i === 0 ? ul : list.length > 0 && (
+          <details class="acc">
+            <summary>もっと見る（あと{list.length}作品）</summary>
+            <div class="acc-body">{ul}</div>
+          </details>
+        );
+      })}
+    </section>
+
+    {co.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">{N}さんとよく共演している声優</h2>
+        <ul class="cast-list">
+          {co.map(({ s: o, n }) => <li><a href={seiyuHref(o)}><span class="cast-role">共演 {n}作品</span><b>{o.name}</b></a></li>)}
+        </ul>
+      </section>
+    )}
+
+  </div>
+  <Fragment slot="sources">
+        <p class="note">出演情報：<a href={`https://www.wikidata.org/wiki/${s.id}`} target="_blank" rel="noopener">Wikidata（{N}）</a>（CC0）。当サイトに載っている作品だけを表示しています。PVは各アニメの公式YouTubeチャンネルの動画です。</p>
+  </Fragment>
+</Base>

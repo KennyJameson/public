@@ -4,7 +4,7 @@
 // 画像・価格は出さない（API なしで Amazon の画像・価格を使うのは規約上できないため）
 export const AMAZON_TAG = 'animenetcom-22';
 
-export type AmazonIndex = 'stripbooks' | 'digital-text' | 'dvd';
+export type AmazonIndex = 'stripbooks' | 'digital-text' | 'dvd' | 'instant-video';
 
 export const amazonSearch = (q: string, index: AmazonIndex) =>
   `https://www.amazon.co.jp/s?k=${encodeURIComponent(q)}&i=${index}&tag=${AMAZON_TAG}`;

@@ -58,3 +58,6 @@ export const exclusiveService = (w: CatalogWork) =>
 
 export const yearOf = (w: CatalogWork) => (w.start ? Number(w.start.slice(0, 4)) : null);
 export const years = [...new Set(catalog.map(yearOf).filter((y): y is number => !!y))].sort((a, b) => b - a);
+/** 年代一覧に出す年：来年まで。それより先（公開年だけ発表された劇場版など）は放送予定ページ /anime/upcoming/ にまとめる */
+export const lastListedYear = new Date(Date.now() + 9 * 3600e3).getUTCFullYear() + 1;
+export const listedYears = years.filter((y) => y <= lastListedYear);

@@ -2,7 +2,7 @@
 // 作品の親ページの1画面目に出す「どこで見れる？」の結論ボックス。
 // 配信を公式で確認できた作品は、全作品を見放題で見られて無料体験があるサービスをすすめる。
 // まだ確認できていない作品は「配信中」とは書かず、無料体験のあるサービスで探せることだけ案内する。
-import { vodInfo, vodOrder } from '../lib/anime';
+import { vodInfo, vodOrder, vodUrl } from '../lib/anime';
 import { bestVodOf, vodGroupsOf, noVodCheckedAt, type Franchise } from '../lib/franchise';
 interface Props { f: Franchise }
 const { f } = Astro.props;
@@ -28,7 +28,7 @@ const keys = best.length ? best : verified || noneAt ? [] : fallback;
     <p class="a">配信状況は確認中です。無料体験のある配信サービスで、見られるか確かめられます。</p>
   )}
   {keys.map((k, i) => (
-    <a class={`btn ${i === 0 ? 'btn-free' : 'btn-outline'}`} href={vodInfo[k].url} rel="sponsored nofollow noopener" target="_blank">
+    <a class={`btn ${i === 0 ? 'btn-free' : 'btn-outline'}`} href={vodUrl(k, T)} rel="sponsored nofollow noopener" target="_blank">
       {best.length ? `${vodInfo[k].name}で無料で見る（${vodInfo[k].trial}）` : `${vodInfo[k].name}で探す（${vodInfo[k].trial}）`}
     </a>
   ))}

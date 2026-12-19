@@ -2,9 +2,10 @@
 import ShareButtons from '../../components/ShareButtons.astro';
 // 作品の親ページ：/<slug>/ → アニメ /<slug>/anime/ ・漫画 /<slug>/manga/
 import Base from '../../layouts/Base.astro';
-import RawNotice from '../../components/RawNotice.astro';
+import AnimeBody from '../../components/AnimeBody.astro';
 import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
+import MangaBuyBox from '../../components/MangaBuyBox.astro';
 import Timeline from '../../components/Timeline.astro';
 import Similar from '../../components/Similar.astro';
 import AuthorWorks from '../../components/AuthorWorks.astro';
@@ -109,7 +110,6 @@ const toc = (mw ? [
   { id: 'manga', label: `${T}の漫画を読む` },
   latest && { id: 'latest', label: `${T}の最新刊` },
   ...extras,
-  { id: 'source', label: '情報の出典' },
 ] : [
   { id: 'anime', label: `${T}のアニメ` },
   hasOnair && { id: 'onair', label: '放送・配信情報' },
@@ -118,15 +118,16 @@ const toc = (mw ? [
   latest && { id: 'latest', label: `${T}の最新刊` },
   sequel && { id: 'sequel', label: `${T} ${sequelLabel(sequel)}はいつ？` },
   ...extras,
-  { id: 'source', label: '情報の出典' },
 ]).filter(Boolean) as { id: string; label: string }[];
 import { ogPathOf } from '../../lib/og-cards';
+
 import { currentRankOf } from '../../lib/ranking';
 // アニメのカードに出す公式PV（いちばん新しいもの1本。タップでその場で再生）
 const pvTop = works.flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title }))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null;
 const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).sort((a, b) => a!.rank - b!.rank)[0] ?? null;
 ---
-<Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]}>
+{!mw ? <AnimeBody f={f} parent /> : (
+<Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">
       {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
@@ -218,20 +219,19 @@ const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).
         <AuthorWorks f={f} />
         <Similar f={f} />
         <XPosts ids={[f.key]} title={T} max={3} />
+        <MangaBuyBox title={T} slug={f.slug} vol={vol} complete={rich?.status === '完結'} />
       </>
     )}
 
     <ShareButtons title={T} />
 
-    <RawNotice title={T} />
-
-    <section class="section" id="source">
-      <h2 class="section-title">情報の出典</h2>
+  </div>
+  <Fragment slot="sources">
       <p class="note">作品情報：{mw && <a href={`https://www.wikidata.org/wiki/${mw.id}`} target="_blank" rel="noopener">Wikidata（{mw.title}）</a>}{works.filter((w) => !w.manual).map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
         {rich && rich.factSources.map((s: any) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
         {intro && intro.sources.map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
         {officials.flatMap((o) => o!.sources).map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
       {intro && <p class="note">紹介文は上記の情報をもとに当サイトが作成しました（{intro.updatedAt}更新）。</p>}
-    </section>
-  </div>
+  </Fragment>
 </Base>
+)}

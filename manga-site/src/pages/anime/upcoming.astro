@@ -5,15 +5,18 @@
 import Base from '../../layouts/Base.astro';
 import { franchiseOfAnime } from '../../lib/franchise';
 import { schedule, news, seasonKey, dateText, type ScheduleRow } from '../../lib/official';
-import { vodInfo, vodOrder } from '../../lib/anime';
+import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import { seasonPages, seasonLabel } from '../../lib/season';
+import { lastListedYear } from '../../lib/catalog';
 const seasonLinks = seasonPages();
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/` : '/anime/'; };
 const { upcoming, onAir } = schedule();
 const groups: { key: string; label: string; rows: ScheduleRow[] }[] = [];
 for (const r of upcoming) {
-  const s = seasonKey(r.start);
+  // 再来年以降（年だけ発表の劇場版など）は1つにまとめる。年代一覧（/anime/year/）には出さない
+  const far = Number(r.start?.slice(0, 4)) > lastListedYear;
+  const s = far ? { key: '9000', label: `${lastListedYear + 1}年以降の公開予定` } : seasonKey(r.start);
   const g = groups.find((x) => x.key === s.key) ?? (groups.push({ ...s, rows: [] }), groups[groups.length - 1]);
   g.rows.push(r);
 }
@@ -26,6 +29,9 @@ const svcText = (keys: string[]) => {
 const now = new Date(Date.now() + 9 * 3600 * 1000);
 const ymNow = `${now.getUTCFullYear()}年${now.getUTCMonth() + 1}月`;
 const years = [...new Set(upcoming.map((r) => r.start?.slice(0, 4)).filter(Boolean))].slice(0, 2);
+import PvThumb from '../../components/PvThumb.astro';
+import { pvOfWork } from '../../lib/pv';
+const ctaOfKeys = (keys: string[], title?: string) => { const k = keys.find((x) => vodInfo[x]?.trial); return k ? { name: vodInfo[k].name, url: vodUrl(k, title) } : null; };
 ---
 <Base title={`放送・公開予定のアニメ一覧【${ymNow}更新】${years.map((y) => `${y}年`).join('・')}`} description={`これから放送・公開されるアニメ${upcoming.length}作品を時期順にまとめました。放送日・放送局・配信サービスは公式サイトで確認して毎日更新しています。`} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '放送・公開予定' }]}>
   <div class="container">
@@ -49,10 +55,13 @@ const years = [...new Set(upcoming.map((r) => r.start?.slice(0, 4)).filter(Boole
         <h2 class="section-title">いま放送中</h2>
         <div class="card">
           {onAir.map((r) => (
-            <div class="schedule-row">
+            <div class="schedule-row with-pvt">
+              <PvThumb pv={pvOfWork(r.work)} work={r.title} href={href(r.work)} cta={ctaOfKeys(r.services, r.work.title)} fallback="PV準備中" />
+              <div class="pvt-body">
               {r.isNew && <span class="badge-new">NEW</span>}<a href={href(r.work)}>{r.title}</a>
               <p>{dateText(r.start)}放送開始{r.broadcast ? `／${r.broadcast}` : ''}</p>
               <p class="muted">配信：{svcText(r.services)}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -64,10 +73,13 @@ const years = [...new Set(upcoming.map((r) => r.start?.slice(0, 4)).filter(Boole
         <h2 class="section-title">{g.label}</h2>
         <div class="card">
           {g.rows.map((r) => (
-            <div class="schedule-row">
+            <div class="schedule-row with-pvt">
+              <PvThumb pv={pvOfWork(r.work)} work={r.title} href={href(r.work)} cta={ctaOfKeys(r.services, r.work.title)} fallback="PV準備中" />
+              <div class="pvt-body">
               {r.isNew && <span class="badge-new">NEW</span>}<a href={href(r.work)}>{r.title}</a>
               <p>{!r.start ? '放送時期は未発表' : r.start.length >= 10 ? `${dateText(r.start)}放送・公開開始` : `${dateText(r.start)}放送・公開予定（日付は未発表）`}{r.broadcast ? `／${r.broadcast}` : ''}<span class="muted">（{r.work.type}）</span></p>
               <p class="muted">配信：{svcText(r.services)}</p>
+              </div>
             </div>
           ))}
         </div>

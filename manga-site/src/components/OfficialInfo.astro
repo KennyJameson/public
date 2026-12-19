@@ -4,7 +4,7 @@
 import { animeOf, type Franchise } from '../lib/franchise';
 import { availability } from '../lib/catalog';
 import { officialOf, dateText } from '../lib/official';
-import { vodInfo, vodOrder } from '../lib/anime';
+import { vodInfo, vodOrder, vodUrl } from '../lib/anime';
 import { dateLabel } from '../lib/offers';
 interface Props { f: Franchise }
 const { f } = Astro.props;
@@ -13,11 +13,13 @@ const items = animeOf(f)
   .map((w) => ({ w, o: officialOf(w), av: availability[w.id] }))
   .filter((x) => x.o)
   .reverse();
-const people = items.find((x) => (x.o!.cast?.length ?? 0) + (x.o!.staff?.length ?? 0) > 0);
+// キャストは「キャスト（声優）」（CastList）に出すので、ここはスタッフだけ
+const people = items.find((x) => (x.o!.staff?.length ?? 0) > 0);
 ---
 {items.length > 0 && (
-  <section class="section" id="onair">
-    <h2 class="section-title">放送・配信情報</h2>
+  <details class="acc" id="onair">
+    <summary>放送・配信情報</summary>
+    <div class="acc-body">
     {items.map(({ w, o, av }) => {
       const seasons = [...(o!.seasons ?? [])].reverse();
       const svc = av ? vodOrder.filter((k) => av.services[k]?.includes('見放題')) : [];
@@ -63,7 +65,7 @@ const people = items.find((x) => (x.o!.cast?.length ?? 0) + (x.o!.staff?.length 
           )}
           {!av && <p class="muted">配信サービスは公式発表を確認中です。</p>}
           {cta && (
-            <a class="btn btn-free" href={vodInfo[cta].url} rel="sponsored nofollow noopener" target="_blank">{vodInfo[cta].name}で無料で見る（{vodInfo[cta].trial}）</a>
+            <a class="btn btn-free" href={vodUrl(cta, f.title)} rel="sponsored nofollow noopener" target="_blank">{vodInfo[cta].name}で無料で見る（{vodInfo[cta].trial}）</a>
           )}
           {last && <p class="official-update"><b>最新の更新</b>　{dateLabel(last.date)} {last.text}</p>}
           <p class="note">
@@ -73,18 +75,20 @@ const people = items.find((x) => (x.o!.cast?.length ?? 0) + (x.o!.staff?.length 
         </div>
       );
     })}
-  </section>
+    </div>
+  </details>
 )}
 {people && (
-  <section class="section" id="cast">
-    <h2 class="section-title">キャスト・スタッフ</h2>
+  <details class="acc" id="cast">
+    <summary>スタッフ</summary>
+    <div class="acc-body">
     <div class="card">
       {items.length > 1 && <p class="official-work">{people.w.title}</p>}
       <dl class="facts facts-wide" style="margin-top:0">
-        {(people.o!.cast ?? []).map((c) => <><dt>{c.role}</dt><dd>{c.name}</dd></>)}
         {(people.o!.staff ?? []).map((c) => <><dt>{c.role}</dt><dd>{c.name}</dd></>)}
       </dl>
       <p class="note" style="margin-top:12px">アニメ公式サイトで確認（{dateLabel(people.o!.checkedAt)}）</p>
     </div>
-  </section>
+    </div>
+  </details>
 )}

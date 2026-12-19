@@ -21,6 +21,9 @@ const cur = currentQuarter();
 const curPage = pages.find((p) => p.y === cur.y && p.q === cur.q);
 const nextPage = pages.find((p) => p.y * 4 + p.q === cur.y * 4 + cur.q + 1);
 const label = seasonLabel(cur.y, cur.q);
+import PvThumb from '../../components/PvThumb.astro';
+import { pvOfWork } from '../../lib/pv';
+const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[] }) => { const s = r.services.find((x) => x.trial); return s ? { name: s.name, url: s.url } : null; };
 ---
 <Base title={`今日のアニメ（${md(today)}）・曜日別の配信スケジュール【${label}】`} description="今日放送・配信のアニメと、曜日ごとの配信スケジュールを毎日更新。どの配信サービスでいつから見られるかを、各作品の公式サイトで確認してまとめています。" breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '今日のアニメ・配信スケジュール' }]}>
   <div class="container">
@@ -31,17 +34,20 @@ const label = seasonLabel(cur.y, cur.q);
       <h2 class="section-title">今日放送・配信</h2>
       <div class="stack" id="sc-today">
         {rows.map((r) => (
-          <article class="card sc-item" data-start={r.start} data-wd={r.day} hidden={where(r) !== 'today'}>
+          <article class="card sc-item with-pvt" data-start={r.start} data-wd={r.day} hidden={where(r) !== 'today'}>
+            <PvThumb pv={pvOfWork(r.work)} work={r.title} href={r.href} cta={ctaOfRow(r)} fallback="PV準備中" />
+            <div class="pvt-body">
             <p class="sc-when"><span class="sc-label">{r.start! < today && r.day >= 0 ? `毎週${wdNames[r.day]}曜${r.time ? ` ${r.time}` : ''}` : `${md(r.start!)}スタート`}</span>{r.exclusive && <span class="sc-ex">独占</span>}</p>
             <h3 class="sc-title">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
             {r.broadcast && <p class="muted sc-bc">{r.broadcast}</p>}
             {r.slots[0] && <p class="sc-bc">{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} {r.slots[0].service}</p>}
+            </div>
             {r.services.length > 0 ? (
-              <div class="sc-svc">
+              <div class="sc-svc pvt-full">
                 {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
               </div>
             ) : (
-              <p class="muted">{r.others.length ? `配信：${r.others.join('・')}` : '配信サービスは未発表です。'}</p>
+              <p class="muted pvt-full">{r.others.length ? `配信：${r.others.join('・')}` : '配信サービスは未発表です。'}</p>
             )}
           </article>
         ))}
@@ -66,7 +72,8 @@ const label = seasonLabel(cur.y, cur.q);
           {g.rows.map((r) => (
             <div class="sc-slot">
               <b class="sc-time">{r.time ?? '－'}</b>
-              <div>
+              <PvThumb pv={pvOfWork(r.work)} work={r.title} href={r.href} cta={ctaOfRow(r)} fallback="PV準備中" />
+              <div class="sc-body">
                 <p class="sc-name">{r.href ? <a href={r.href}>{r.title}</a> : r.title}{r.start! > today && <span class="muted">（{md(r.start!)}から）</span>}</p>
                 <p class="sc-s">{r.slots[0] ? `${r.slots[0].service} ${r.slots[0].tag ?? ''}` : r.broadcast ? '放送時間' : ''}{r.services.length ? `／配信：${r.services.slice(0, 3).map((s) => s.name).join('・')}${r.services.length > 3 ? 'ほか' : ''}` : '／配信先は未発表'}</p>
                 {buttonsOf(r)[0] && <a class="btn btn-free sc-mini" href={buttonsOf(r)[0].url} rel="sponsored nofollow noopener" target="_blank">{buttonsOf(r)[0].name}で見る</a>}
@@ -89,6 +96,7 @@ const label = seasonLabel(cur.y, cur.q);
 
 <style>
   .sc-item { display: grid; gap: 4px; }
+  .sc-item[hidden] { display: none; }
   .sc-when { margin: 0; }
   .sc-label { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; background: var(--accent); border-radius: 4px; padding: 2px 8px; }
   .sc-ex { display: inline-block; font-size: 12px; color: var(--accent-text); border: 1px solid var(--accent); border-radius: 2px; padding: 1px 6px; margin-left: 4px; }
@@ -101,8 +109,9 @@ const label = seasonLabel(cur.y, cur.q);
   .sc-tabs button { height: 40px; border: 0; border-right: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
   .sc-tabs button:last-child { border-right: 0; }
   .sc-tabs button[aria-selected='true'] { background: var(--ink); color: #fff; font-weight: 700; }
-  .sc-slot { display: grid; grid-template-columns: 56px 1fr; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .sc-slot { display: grid; grid-template-columns: 48px 96px minmax(0, 1fr); gap: 8px; align-items: start; padding: 8px 0; border-bottom: 1px solid var(--line); }
   .sc-time { font-size: 16px; }
+  .sc-slot :global(.pvt-none) { font-size: 10px; }
   .sc-name { margin: 0; font-size: 14px; font-weight: 700; }
   .sc-name .muted { font-weight: 400; font-size: 12px; }
   .sc-s { margin: 0; font-size: 12px; color: var(--teal-text); }
