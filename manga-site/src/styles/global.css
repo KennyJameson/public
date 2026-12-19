@@ -614,3 +614,8 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .hero-pv-t small { display: block; overflow: hidden; font-size: 12px; font-weight: 400; color: var(--hero-sub); white-space: nowrap; text-overflow: ellipsis; }
 .hero-pv-go { padding: 8px; border: 1px solid #fff; color: #fff; font-size: 12px; font-weight: 700; line-height: 1; text-decoration: none; white-space: nowrap; }
 @media (min-width: 768px) { .hero-pv { margin-top: -64px; } }
+
+/* 作品ページ：今期アニメランキングの順位 */
+.rank-badge { margin: 16px 0 0; font-size: 14px; }
+.rank-badge a { color: var(--ink); text-decoration: none; display: block; }
+.rank-badge b { color: var(--accent-text); }
