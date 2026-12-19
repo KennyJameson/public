@@ -1,0 +1,127 @@
+---
+// トップのヒーロー：人気順に公式PVを流す（2026-12-19 ユーザー選択「C 画像で開いて→動画に切替」）
+// 1) 最初はPVのサムネイル画像だけ（表示が速い）
+// 2) ページを読み込み終えて、枠が画面に半分以上見えているときだけ、無音の動画を自動再生（YouTubeの規約どおり）
+// 3) 8秒ごとに次の作品のPVへ。音を出した・一時停止した・画面から外れたら、自動で次へ進むのを止める
+// プレーヤーの上には何も重ねない（規約）。作品名とボタンはプレーヤーの下に置く。
+import { thumbJpg, thumbWebp, type Pv } from '../lib/pv';
+interface Item { rank: number; title: string; href: string; pv: Pv }
+interface Props { items: Item[]; label: string }
+const { items, label } = Astro.props;
+const first = items[0];
+const data = JSON.stringify(items.map((x) => ({ rank: x.rank, title: x.title, href: x.href, id: x.pv.id, pvTitle: x.pv.title, channel: x.pv.channel })));
+---
+{first && (
+  <div class="hero-pv" data-hero-pv data-items={data} data-label={label}>
+    <div class="hero-pv-stage">
+      <div class="hero-pv-player" data-hp-player>
+        <button type="button" class="hero-pv-thumb" data-hp-start aria-label={`${first.title} ${first.pv.title}を再生`}>
+          <picture>
+            <source srcset={thumbWebp(first.pv.id)} type="image/webp" />
+            <img src={thumbJpg(first.pv.id)} width="480" height="360" alt={`${first.title} ${first.pv.title}`} fetchpriority="high" data-hp-img />
+          </picture>
+          <span class="pv-label">公式PV</span>
+          <span class="pv-play" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+    {items.length > 1 && (
+      <div class="hero-pv-bar" aria-hidden="true">
+        {items.map((_, i) => <i class={i === 0 ? 'on' : undefined}></i>)}
+      </div>
+    )}
+    <div class="hero-pv-info">
+      <span class="hero-pv-no" data-hp-no>{first.rank}位</span>
+      <p class="hero-pv-t"><span data-hp-title>{first.title}</span><small data-hp-sub>{label}・{first.pv.title}（YouTube {first.pv.channel}）</small></p>
+      <a class="hero-pv-go" href={first.href} data-hp-href>作品を見る ›</a>
+    </div>
+  </div>
+)}
+<script>
+  type It = { rank: number; title: string; href: string; id: string; pvTitle: string; channel: string };
+  const root = document.querySelector<HTMLElement>('[data-hero-pv]');
+  if (root) {
+    const items: It[] = JSON.parse(root.dataset.items || '[]');
+    const label = root.dataset.label || '';
+    const box = root.querySelector<HTMLElement>('[data-hp-player]')!;
+    const bars = [...root.querySelectorAll('.hero-pv-bar i')];
+    const STEP = 8000;
+    let idx = 0;
+    let player: any = null;
+    let timer = 0;
+    let auto = true; // 自動で次へ進むか
+    let visible = false;
+
+    const show = (i: number) => {
+      const it = items[i];
+      root.querySelector('[data-hp-no]')!.textContent = `${it.rank}位`;
+      root.querySelector('[data-hp-title]')!.textContent = it.title;
+      root.querySelector('[data-hp-sub]')!.textContent = `${label}・${it.pvTitle}（YouTube ${it.channel}）`;
+      root.querySelector<HTMLAnchorElement>('[data-hp-href]')!.href = it.href;
+      bars.forEach((b, j) => b.classList.toggle('on', j === i));
+    };
+    const stopAuto = () => { auto = false; clearTimeout(timer); };
+    const schedule = () => {
+      clearTimeout(timer);
+      if (!auto || items.length < 2) return;
+      timer = window.setTimeout(() => {
+        if (!player || !visible) return;
+        // 音を出した人は見ているので、次へ進まない
+        if (typeof player.isMuted === 'function' && !player.isMuted()) return stopAuto();
+        idx = (idx + 1) % items.length;
+        player.loadVideoById({ videoId: items[idx].id, startSeconds: 10 });
+      }, STEP);
+    };
+
+    // YouTube の公式プレーヤー（IFrame Player API）を読み込む
+    const loadApi = () => new Promise<void>((resolve) => {
+      const w = window as any;
+      if (w.YT?.Player) return resolve();
+      const prev = w.onYouTubeIframeAPIReady;
+      w.onYouTubeIframeAPIReady = () => { prev?.(); resolve(); };
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.append(s);
+    });
+    const start = async (muted: boolean) => {
+      if (player) return;
+      await loadApi();
+      const mount = document.createElement('div');
+      box.replaceChildren(mount);
+      player = new (window as any).YT.Player(mount, {
+        host: 'https://www.youtube-nocookie.com',
+        videoId: items[idx].id,
+        playerVars: { autoplay: 1, mute: muted ? 1 : 0, playsinline: 1, rel: 0, start: muted ? 10 : 0 },
+        events: {
+          onReady: (e: any) => { if (muted) e.target.mute(); e.target.playVideo(); },
+          onStateChange: (e: any) => {
+            const S = (window as any).YT.PlayerState;
+            if (e.data === S.PLAYING) { show(idx); schedule(); } // 動画が映ってから作品名を切り替える
+            // 見ている人が一時停止したら止めたまま
+            if (e.data === S.PAUSED && visible) stopAuto();
+            if (e.data === S.ENDED && auto) schedule();
+          },
+        },
+      });
+    };
+
+    // タップで再生（音あり・自動で次へ進まない）
+    root.querySelector('[data-hp-start]')?.addEventListener('click', () => { stopAuto(); start(false); });
+
+    // 表示が遅い回線・動きを減らす設定の人には動画を自動で始めない
+    const conn = (navigator as any).connection;
+    const lite = conn?.saveData || /2g/.test(conn?.effectiveType || '') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const io = new IntersectionObserver(([e]) => {
+      visible = e.intersectionRatio >= 0.5;
+      if (!player) {
+        if (visible && !lite && auto) start(true);
+        return;
+      }
+      if (!visible && auto) { player.pauseVideo?.(); clearTimeout(timer); }
+      if (visible && auto) player.playVideo?.();
+    }, { threshold: [0, 0.5, 1] });
+    const begin = () => setTimeout(() => io.observe(root.querySelector('.hero-pv-stage')!), 1500);
+    if (document.readyState === 'complete') begin(); else addEventListener('load', begin, { once: true });
+  }
+</script>

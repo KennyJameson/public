@@ -78,6 +78,56 @@
     },
     "hulu": {
       "candidates": []
+    },
+    "dmmbooks": {
+      "_note": "漫画ストア用（DMMブックス）。まだサイトに表示する場所は無い（置き場所は見本→許可で決める）。A8の素材は3つあり、どれも同じ広告（新規購入1,200円）でトップページ行き",
+      "candidates": [
+        {
+          "asp": "a8",
+          "reward": 1200,
+          "status": "承認済",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3SXWUQ",
+          "note": "A8 テキスト素材001「いつでもどこでも漫画が読める！！【DMMブックス】」（EPC3.63で一番成績が良い、12/19確認）。ほかの素材: 3SY4KI、3T1RQQ。作品別の商品リンクも作成可",
+          "ngWords": [],
+          "program": "s00000000842023"
+        }
+      ]
+    },
+    "audiobook": {
+      "_note": "audiobook.jp（オーディオブック）。まだサイトに表示する場所は無い（置き場所は見本→許可で決める）",
+      "candidates": [
+        {
+          "asp": "a8",
+          "reward": 0,
+          "status": "承認済",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4NATRM+3CJQ+5YRHE",
+          "note": "A8 テキスト素材「オーディオブック聴き放題なら - audiobook.jp」（12/19ユーザー提供）。ほかの素材: 64RJ6「オーディオブック配信サービス - audiobook.jp」。報酬単価は未確認（A8管理画面で確認してrewardを更新）",
+          "ngWords": []
+        }
+      ]
+    },
+    "itsudemo": {
+      "_note": "いつでも書店（電子書籍の読み放題）。同じサービスの2プラン。まだサイトに表示する場所は無い",
+      "candidates": [
+        {
+          "asp": "a8",
+          "program": "s00000027950001",
+          "reward": 1500,
+          "status": "承認済",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4DRW36+5ZNW+5YJRM",
+          "note": "2,200円プラン・新規無料体験。素材001",
+          "ngWords": []
+        },
+        {
+          "asp": "a8",
+          "program": "s00000027950002",
+          "reward": 700,
+          "status": "承認済",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4IJCXE+5ZNW+BWVTE",
+          "note": "1,100円プラン・新規無料体験。素材001",
+          "ngWords": []
+        }
+      ]
     }
   }
 }
