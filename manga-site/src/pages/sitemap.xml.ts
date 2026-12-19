@@ -21,6 +21,8 @@ export const GET: APIRoute = ({ site }) => {
   add('/anime/upcoming/', siteLastmod);
   add('/anime/schedule/', siteLastmod);
   add('/anime/ranking/', siteLastmod);
+  add('/anime/ikkimi/', siteLastmod);
+  add('/muryo/', siteLastmod);
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
   // /manga/list/<行>/ はnoindexの漫画の名前が並ぶだけなので入れない
   for (const f of franchises) {

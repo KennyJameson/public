@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import { catalog } from '../lib/catalog';
 import { officialOf, news } from '../lib/official';
 import { makeRow, weekRows, jstToday, wdNames } from '../lib/season';
+import { ikkimiItems, endText } from '../lib/ikkimi';
 
 const site = 'https://anime-net.com';
 const today = jstToday();
@@ -42,6 +43,19 @@ for (const w of catalog) {
 }
 upcoming.sort((a, b) => a.start.localeCompare(b.start) || b.views - a.views);
 const newsRows = news(12).map((n) => ({ date: n.date, title: n.work.title, text: n.text }));
+// 無料イッキ見（公式YouTubeの期間限定公開）の投稿文：新着（公開から3日以内）と終了間近（3日以内）
+const ik = ikkimiItems();
+const shortEnd = (iso: string) => endText(iso).replace(/（.）/, ' ').replace(/^\d+年/, '');
+const ikLine = (x: (typeof ik)[number]) => `▶ ${x.title}${x.episodes ? ` ${x.episodes}` : ''}（〜${shortEnd(x.end)}）`;
+const dayMs = 86400e3;
+const ikNew = ik.filter((x) => x.start && Date.now() - new Date(x.start).getTime() < 3 * dayMs);
+const ikEnding = ik.filter((x) => new Date(x.end).getTime() - Date.now() < 3 * dayMs);
+const ikUrl = `${site}/anime/ikkimi/`;
+const ikPosts = [
+  ikNew.length && { label: '新着（朝7:19のおすすめ）', text: `【無料イッキ見】公式YouTubeで期間限定の無料公開が始まりました🎉\n${ikNew.slice(0, 4).map(ikLine).join('\n')}\n\nいま無料で見られる${ik.length}作品のまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
+  ikEnding.length && { label: '終了間近（夜19:19のおすすめ）', text: `⏰【無料公開もうすぐ終了】\n${ikEnding.slice(0, 4).map(ikLine).join('\n')}\n\n公式YouTubeで全話無料のアニメまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
+  ik.length && { label: '週末まとめ（金曜のおすすめ）', text: `【週末は無料でイッキ見】公式YouTubeで無料公開中のアニメ${ik.length}作品\n${ik.slice(0, 5).map(ikLine).join('\n')}${ik.length > 5 ? '\n…ほか全部はこちら' : ''}\n👉 ${ikUrl}\n#アニメ #無料公開` },
+].filter(Boolean) as { label: string; text: string }[];
 const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
 ---
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
@@ -70,6 +84,22 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       <label><input type="radio" name="xp-bg" value="2" /> 2（星空と瓦屋根）</label>
     </p>
     <div id="xp-posts"></div>
+
+    <section class="section">
+      <h2 class="section-title">無料イッキ見（公式YouTubeの期間限定公開・任意）</h2>
+      <p class="muted">公式チャンネルの無料公開から自動で作っています。新着がある日・終了間近の日・金曜に1本どうぞ。リンク先は <a href="/anime/ikkimi/">/anime/ikkimi/</a>。</p>
+      {ikPosts.length === 0 && <p class="card muted">いま投稿に使える無料公開はありません。</p>}
+      {ikPosts.map((p) => (
+        <div class="card stack" style="margin-top:12px">
+          <p class="muted">{p.label}</p>
+          <textarea rows="8" class="xp-text xp-ik-text" aria-label="投稿文">{p.text}</textarea>
+          <div class="xp-row">
+            <button type="button" class="xp-btn xp-copy xp-ik-copy">① 文面をコピー</button>
+            <a class="xp-btn xp-open xp-ik-open" href={`https://x.com/intent/post?text=${encodeURIComponent(p.text)}`} target="_blank" rel="noopener">② 文面入りでXを開く</a>
+          </div>
+        </div>
+      ))}
+    </section>
 
     <section class="section">
       <h2 class="section-title">ニュース（大きな発表があった日の追加投稿用・任意）</h2>
@@ -110,6 +140,19 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
   .xp-save { background: var(--ink); color: #fff; }
   .xp-bgsel { display: flex; gap: 8px; align-items: center; }
 </style>
+
+<script is:inline>
+  // 無料イッキ見の投稿カード：書き換えた文面をコピー・Xの投稿リンクに反映する
+  document.querySelectorAll('.xp-ik-text').forEach(function (t) {
+    var card = t.closest('.card');
+    var open = card.querySelector('.xp-ik-open');
+    var sync = function () { open.href = 'https://x.com/intent/post?text=' + encodeURIComponent(t.value); };
+    t.addEventListener('input', sync);
+    card.querySelector('.xp-ik-copy').addEventListener('click', function (e) {
+      navigator.clipboard.writeText(t.value).then(function () { e.target.textContent = 'コピーしました'; setTimeout(function () { e.target.textContent = '① 文面をコピー'; }, 1500); });
+    });
+  });
+</script>
 
 <script is:inline>
   (function () {
