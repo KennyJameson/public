@@ -5,6 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import { seasonPages, seasonLabel, seasonMonths, serviceCounts, currentQuarter, wdNames, buttonsOf, type SeasonRow } from '../../lib/season';
 import { dateText, news, officialOf } from '../../lib/official';
+import { rankRows, rankingSeason } from '../../lib/ranking';
 
 export function getStaticPaths() {
   return seasonPages().map((p) => ({ params: { season: p.slug }, props: p }));
@@ -19,7 +20,10 @@ const counts = serviceCounts(confirmed);
 const max = counts[0]?.n ?? 1;
 const best = counts.find((c) => c.trial);
 const second = counts.find((c) => c.trial && c.k !== best?.k);
-const featured = [...rows].filter((r) => r.views > 0).sort((a, b) => b.views - a.views).slice(0, 10);
+// 注目作品はランキング（/anime/ranking/）と同じ順位。ランキングのデータがまだ無いときは原作のWikipedia閲覧数で
+const ranked = rankRows(rows);
+const featured = ranked.length >= 5 ? ranked.slice(0, 10).map((x) => x.row) : [...rows].filter((r) => r.views > 0).sort((a, b) => b.views - a.views).slice(0, 10);
+const rankingHere = rankingSeason()?.slug === Astro.props.slug && ranked.length >= 5;
 const exclusive = rows.filter((r) => r.exclusive);
 const dated = rows.filter((r) => r.start && r.start.length >= 10);
 const undated = rows.filter((r) => !r.start || r.start.length < 10);
@@ -80,7 +84,8 @@ const usedSvc = counts.slice(0, 4);
         <ol class="ss-rank">
           {featured.map((r) => <li>{r.href ? <a href={r.href}>{r.title}</a> : r.title}<span class="muted">　{md(r.start)}〜</span></li>)}
         </ol>
-        <p class="note">人気は日本語版Wikipediaの直近3か月の閲覧数で並べています。</p>
+        {ranked.length >= 5 ? <p class="note">Wikipediaの閲覧数・公式PVの再生数などから毎日自動で計算した順位です。</p> : <p class="note">人気は日本語版Wikipediaの直近3か月の閲覧数で並べています。</p>}
+        {rankingHere && <a class="btn btn-outline ss-wide" href="/anime/ranking/">{label}アニメ ランキングをもっと見る（急上昇・新作だけ）</a>}
       </section>
     )}
 

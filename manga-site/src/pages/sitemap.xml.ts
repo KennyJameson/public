@@ -19,6 +19,7 @@ export const GET: APIRoute = ({ site }) => {
   for (const y of years) if (indexableYearList(catalog.filter((w) => yearOf(w) === y))) add(`/anime/year/${y}/`);
   add('/anime/upcoming/', siteLastmod);
   add('/anime/schedule/', siteLastmod);
+  add('/anime/ranking/', siteLastmod);
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
   for (const r of kanaRows) if (mangaFranchises.some((f) => rowOf(f) === r.key)) add(`/manga/list/${r.key}/`);
   for (const f of franchises) {

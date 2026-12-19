@@ -556,3 +556,8 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .anime-order.with-pv { padding-left: 0; list-style: none; }
 .order-pv { display: grid; grid-template-columns: 128px 1fr; gap: 12px; align-items: start; }
 .order-pv .pv-nopv { display: flex; align-items: center; justify-content: center; aspect-ratio: 16 / 9; border-radius: var(--radius); background: var(--gray); color: var(--sub); font-size: 12px; }
+
+/* 作品ページ：今期アニメランキングの順位 */
+.rank-badge { margin: 16px 0 0; font-size: 14px; }
+.rank-badge a { color: var(--ink); text-decoration: none; display: block; }
+.rank-badge b { color: var(--accent-text); }

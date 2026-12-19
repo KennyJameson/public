@@ -1,0 +1,164 @@
+---
+// 今期アニメ人気ランキング（/anime/ranking/）。「今期アニメ ランキング」「アニメ 人気ランキング」で探す人向け。
+// 順位は自動計算：Wikipedia閲覧数・公式PVの再生数・Google検索での表示回数・サイト内の閲覧数（lib/ranking.ts）。毎日のビルドで更新。
+// 季節の最後の月（12・3・6・9月）は、次の季節の「期待度ランキング」を出す。
+import Base from '../../layouts/Base.astro';
+import { seasonLabel, buttonsOf } from '../../lib/season';
+import { dateText } from '../../lib/official';
+import { rankRows, rankingSeason, activeWeights, rankingUpdatedAt, type Ranked } from '../../lib/ranking';
+
+const s = rankingSeason();
+const list: Ranked[] = s ? rankRows(s.rows) : [];
+const label = s ? seasonLabel(s.y, s.q) : '';
+const rising = list.filter((x) => x.growth !== null && x.growth > 0).sort((a, b) => (b.growth ?? 0) - (a.growth ?? 0)).slice(0, 20);
+const fresh = list.filter((x) => !x.row.sequel);
+const weights = activeWeights(list);
+const wName = { wiki: 'Wikipedia閲覧数', yt: '公式PVの再生数', sc: 'Google検索での表示回数', site: 'サイト内の閲覧数' } as const;
+const wDesc = {
+  wiki: '日本語版Wikipediaの作品の記事が、直近7日に見られた回数（Wikimedia公式の公開データ）',
+  yt: '公式YouTubeチャンネルのPVの再生数が、直近7日で増えた回数（YouTube Data API）',
+  sc: 'Google検索でアニメネットの作品ページが表示された回数（直近7日・Google Search Console）',
+  site: 'アニメネットで作品ページが見られた回数（直近7日・Googleアナリティクス）',
+} as const;
+const md = (d?: string) => (d ? dateText(d).replace(/^\d+年/, '') : '');
+const upd = rankingUpdatedAt ? new Date(new Date(rankingUpdatedAt).getTime() + 9 * 3600e3) : null;
+const updText = upd ? `${upd.getUTCMonth() + 1}月${upd.getUTCDate()}日` : '';
+const kind = s?.preview ? '期待度ランキング' : '人気ランキング';
+const title = `今期アニメランキング【${label}アニメ ${kind}】毎日更新`;
+const description = `${label}アニメの${kind}。Wikipediaの閲覧数や公式PVの再生数など、公開されている数字から毎日自動で順位をつけています。急上昇・新作だけのランキングも。`;
+const pct = (g: number | null) => (g === null ? '' : `+${Math.round(g * 100)}%`);
+const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
+---
+<Base title={title} description={description} noindex={list.length < 5} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(s ? [{ name: `${label}アニメ`, href: `/anime/${s.slug}/` }] : []), { name: 'ランキング' }]}>
+  <div class="container">
+    <h1>今期アニメランキング【{label}アニメ {kind}・毎日更新】</h1>
+    <p class="muted">{updText && `${updText}更新｜`}{s?.preview ? `${label}アニメはまだ放送前なので、放送前の注目度で並べた「期待度」の順位です。放送が始まると、放送中の盛り上がりで毎日入れ替わります。` : `${label}アニメを、いま話題になっている順に並べています。毎日自動で入れ替わります。`}</p>
+
+    {list.length === 0 ? (
+      <p class="card">ランキングのデータを集めています。明日以降にもう一度ご覧ください。</p>
+    ) : (
+      <>
+        <div class="rk-tabs" role="tablist">
+          <button type="button" role="tab" class="on" data-tab="all">総合</button>
+          {rising.length > 0 && <button type="button" role="tab" data-tab="up">急上昇</button>}
+          {fresh.length > 0 && <button type="button" role="tab" data-tab="new">新作だけ</button>}
+        </div>
+        <p class="rk-legend">
+          {weights.map((w) => <span><i class={`rk-${w.k}`}></i>{wName[w.k]}</span>)}
+        </p>
+
+        {[
+          { id: 'all', items: list, rankOf: (x: Ranked, i: number) => x.rank },
+          { id: 'up', items: rising, rankOf: (_: Ranked, i: number) => i + 1 },
+          { id: 'new', items: fresh, rankOf: (_: Ranked, i: number) => i + 1 },
+        ].map((t) => (
+          <ol class="rk-list" data-panel={t.id} hidden={t.id !== 'all'}>
+            {t.items.map((x, i) => {
+              const r = x.row;
+              const n = t.rankOf(x, i);
+              const btn = buttonsOf(r)[0];
+              return (
+                <li class="rk-item">
+                  <span class={`rk-no ${n <= 3 ? `g${n}` : ''}`}>{n}</span>
+                  <div class="rk-body">
+                    <h2 class="rk-title">
+                      {r.href ? <a href={r.href}>{r.title}</a> : r.title}
+                      {r.sequel ? <span class="rk-tag seq">続編</span> : <span class="rk-tag new">新作</span>}
+                      {x.growth !== null && x.growth >= 0.3 && <span class="rk-tag up">急上昇 {pct(x.growth)}</span>}
+                    </h2>
+                    <p class="rk-meta">{r.start && r.start.length >= 10 ? `${md(r.start)}〜` : r.start ? `${dateText(r.start)}予定` : ''}</p>
+                    <div class="rk-stack" aria-hidden="true">
+                      {weights.map((w) => <span class={`rk-${w.k}`} style={`width:${x.parts[w.k].toFixed(1)}%`}></span>)}
+                    </div>
+                    <p class="rk-score">
+                      {t.id === 'up' ? <b>{pct(x.growth)}</b> : <b>{Math.round(x.score)}<small>点</small></b>}
+                      <span class="muted">　Wikipedia 7日 {num(x.wiki7)}回{x.yt7 > 0 ? `・PV再生 +${num(x.yt7)}回` : ''}</span>
+                    </p>
+                    {btn ? (
+                      <a class="rk-vod" href={btn.url} rel="sponsored nofollow noopener" target="_blank">{btn.name}で見る{btn.label ? `（${btn.label}）` : ''}</a>
+                    ) : r.href ? (
+                      <a class="rk-vod" href={r.href}>どこで見れる？配信先を見る</a>
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        ))}
+      </>
+    )}
+
+    <section class="section" id="how">
+      <h2 class="section-title">順位の決め方</h2>
+      <div class="card stack">
+        <p>下の数字を<b>100点満点</b>にして合計しています。それぞれ「いちばん多い作品＝満点」で、ほかの作品はその割合で点が決まります。毎日3時ごろに自動で計算し直します。</p>
+      </div>
+      <ul class="rk-how">
+        {(['wiki', 'yt', 'sc', 'site'] as (keyof typeof wName)[]).map((k) => {
+          const w = weights.find((x) => x.k === k);
+          return (
+            <li>
+              <p class="rk-how-h"><span><i class={`rk-${k}`}></i>{wName[k]}</span><b>{w ? `${w.pt}点` : '準備中'}</b></p>
+              <p class="rk-how-d">{wDesc[k]}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="note">急上昇は、Wikipedia閲覧数の「前の7日」からの伸び率で並べています（閲覧数が少ない作品は除外）。Google検索での表示回数は、アニメネットに作品ページがある作品ほど数字が出やすい点にご注意ください。</p>
+      <p class="note">順位は公開されている数字からの自動計算で、アニメネットの評価やおすすめではありません。Xの投稿数は公式APIが有料のため、Googleトレンドは公式APIが申請制のため、今は使っていません。</p>
+    </section>
+
+    {s && <p class="section"><a class="btn btn-outline rk-wide" href={`/anime/${s.slug}/`}>{label}アニメ 全作品一覧（配信サービス・放送日）</a></p>}
+    <p><a class="btn btn-outline rk-wide" href="/anime/schedule/">今日のアニメ・曜日別の配信スケジュール</a></p>
+  </div>
+</Base>
+
+<style>
+  .rk-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--ink); border-radius: var(--radius); overflow: hidden; margin: 16px 0 8px; }
+  .rk-tabs button { height: 48px; border: 0; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .rk-tabs button + button { border-left: 1px solid var(--ink); }
+  .rk-tabs button.on { background: var(--ink); color: #fff; }
+  .rk-legend { font-size: 12px; color: var(--sub); margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+  .rk-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
+  .rk-wiki { background: var(--accent); }
+  .rk-yt { background: var(--teal); }
+  .rk-sc { background: #e7b04a; }
+  .rk-site { background: var(--ink); }
+  .rk-list { list-style: none; margin: 0; padding: 0; }
+  .rk-item { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .rk-no { width: 40px; height: 40px; border-radius: var(--radius); background: var(--warm); display: grid; place-items: center; font-size: 20px; font-weight: 800; }
+  .rk-no.g1 { background: var(--accent); color: #fff; }
+  .rk-no.g2 { background: var(--ink); color: #fff; }
+  .rk-no.g3 { background: var(--sub); color: #fff; }
+  .rk-title { font-size: 16px; margin: 0; line-height: 1.4; overflow-wrap: anywhere; }
+  .rk-tag { display: inline-block; font-size: 12px; font-weight: 700; line-height: 1; padding: 4px 6px; border-radius: 2px; margin-left: 4px; vertical-align: 2px; }
+  .rk-tag.seq { background: var(--warm); color: var(--sub); }
+  .rk-tag.new { background: var(--teal-soft); color: var(--teal-text); }
+  .rk-tag.up { background: var(--free-soft); color: var(--accent-text); }
+  .rk-meta { font-size: 12px; color: var(--sub); margin: 4px 0 0; }
+  .rk-stack { display: flex; height: 8px; border-radius: 4px; overflow: hidden; background: var(--warm); margin: 8px 0 4px; }
+  .rk-score { margin: 0; font-size: 12px; }
+  .rk-score b { font-size: 16px; color: var(--accent-text); }
+  .rk-score small { font-size: 12px; }
+  .rk-vod { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--accent-text); }
+  .rk-how { list-style: none; margin: 8px 0; padding: 0; }
+  .rk-how li { border-bottom: 1px solid var(--line); padding: 8px 0; }
+  .rk-how-h { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 14px; font-weight: 700; }
+  .rk-how-h i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 8px; }
+  .rk-how-h b { color: var(--accent-text); white-space: nowrap; }
+  .rk-how-d { margin: 4px 0 0; font-size: 12px; color: var(--sub); }
+  .rk-wide { width: 100%; margin-top: 8px; height: auto; min-height: 48px; white-space: normal; text-align: center; }
+</style>
+
+<script is:inline>
+  (function () {
+    var tabs = document.querySelectorAll('.rk-tabs button');
+    tabs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var id = b.getAttribute('data-tab');
+        tabs.forEach(function (x) { x.classList.toggle('on', x === b); });
+        document.querySelectorAll('.rk-list').forEach(function (l) { l.hidden = l.getAttribute('data-panel') !== id; });
+      });
+    });
+  })();
+</script>
