@@ -146,6 +146,7 @@ import { hm } from '../lib/extras';
           })}
         </ol>
         {wt.total > 0 && <p class="watch-total"><span>全部見ると{wt.complete ? '' : '（わかる分だけ）'}</span><b>約{hm(Math.round(wt.total / 60) * 60)}</b></p>}
+        {wt.total > 0 && <p class="watch-days">1日1時間ずつ見ると約{Math.ceil(wt.total / 60)}日で見終わります</p>}
       </div>
     </section>
 
