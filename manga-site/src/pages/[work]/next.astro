@@ -53,8 +53,9 @@ const faqLd = JSON.stringify({
   '@type': 'FAQPage',
   mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
 });
+import { ogPathOf } from '../../lib/og-cards';
 ---
-<Base title={title} description={description} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: `${L}はいつ？` }]}>
+<Base title={title} description={description} ogImage={ogPathOf(f, 'next')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: `${L}はいつ？` }]}>
   <div class="container">
     <section class="section card page-head" id="intro">
       <h1>{T} {L}はいつ？{s.status === 'dated' ? '放送日' : '発表状況'}と原作の続き</h1>

@@ -47,8 +47,9 @@ const faqLd = JSON.stringify({
   '@type': 'FAQPage',
   mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })),
 });
+import { ogPathOf } from '../../lib/og-cards';
 ---
-<Base title={title} description={description} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: '最新刊' }]}>
+<Base title={title} description={description} ogImage={ogPathOf(f, 'saishinkan')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: '最新刊' }]}>
   <div class="container">
     <section class="section card page-head" id="intro">
       <h1>{T}の最新刊は何巻？発売日と次巻の予定</h1>
