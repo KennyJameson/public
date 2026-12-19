@@ -77,6 +77,11 @@ async function postThreads(env, text) {
 }
 
 export default {
+  // ブラウザで Worker のURLを開くと、今日の投稿文を表示するだけ（投稿はしない）。確認用
+  async fetch() {
+    const data = await fetch('https://anime-net.com/data/social.json').then((r) => r.json());
+    return new Response(buildText(data, 300) ?? '今日の投稿はありません', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+  },
   async scheduled(_event, env) {
     const data = await fetch('https://anime-net.com/data/social.json').then((r) => r.json());
     if (env.BSKY_HANDLE && env.BSKY_APP_PASSWORD) {
