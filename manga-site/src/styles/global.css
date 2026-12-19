@@ -281,6 +281,10 @@ td.cta { width: 1%; }
 .toc ol { margin: 4px 0 0; padding-left: 1.4em; font-size: 14px; }
 .toc li { padding: 6px 0; }
 .toc a { display: block; text-decoration: none; }
+/* 作品ページの短い目次（横並び） */
+.stoc { margin-top: 16px; }
+.stoc ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.stoc a { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; font-size: 14px; color: var(--ink); text-decoration: none; }
 [id] { scroll-margin-top: 16px; }
 .page-head { margin-top: 0; }
 
