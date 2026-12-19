@@ -1,0 +1,83 @@
+{
+  "_how": "配信サービスごとのアフィリエイト候補。status が「承認済」で url があるものの中から reward（円）が一番高いリンクを、サイト全体の配信ボタンに自動で使う。どれも無ければ vod.json の公式URLのまま。lock: true のサービスは自動で切り替えない。承認されたら status と url を書き換えるだけでOK。案件に指定のボタン文言があれば buttonText、使ってはいけない言葉があれば ngWords（例: [\"無料\"]）に書くと、そのリンクを使うボタンの文言が自動で切り替わる",
+  "updatedAt": "2026-12-19",
+  "services": {
+    "dmmtv": {
+      "candidates": [
+        {
+          "asp": "nains",
+          "program": "2168414",
+          "reward": 1672,
+          "status": "審査中",
+          "url": null
+        },
+        {
+          "asp": "a8",
+          "program": "s00000024593001",
+          "reward": 1503,
+          "status": "審査中",
+          "url": null,
+          "note": "リンク先は tv.dmm.com/vod/ 内のみ。アプリ経由・LP以外の入会は否認"
+        }
+      ]
+    },
+    "abema": {
+      "candidates": [
+        {
+          "asp": "nains",
+          "program": "2162226",
+          "reward": 1673,
+          "status": "審査中",
+          "url": null
+        },
+        {
+          "asp": "a8",
+          "program": "s00000020550001",
+          "reward": 902,
+          "status": "承認済",
+          "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+3ITCMQ+4EKC+60WN6",
+          "note": "A8 素材ID 012（テキスト）。文言の指定なし（12/19確認）。否認：広告付きプラン・クーポン利用・アプリ内ブラウザからの申込・解約後の再契約。掲載後に広告掲載URL管理へURL提出",
+          "ngWords": []
+        }
+      ]
+    },
+    "danime": {
+      "candidates": [
+        {
+          "asp": "a8",
+          "program": "s00000017962001",
+          "reward": 625,
+          "status": "審査中",
+          "url": null,
+          "note": "月の件数で単価アップ（30件〜750円）"
+        }
+      ]
+    },
+    "prime": {
+      "lock": true,
+      "lockNote": "Amazonアソシエイト（animenetcom-22）を使用中。ASPへ切り替えるかはユーザー判断",
+      "candidates": [
+        {
+          "asp": "nains",
+          "program": "2173215",
+          "reward": 836,
+          "status": "未提携",
+          "url": null
+        },
+        {
+          "asp": "a8",
+          "program": "s00000026427001",
+          "reward": 500,
+          "status": "審査中",
+          "url": null
+        }
+      ]
+    },
+    "unext": {
+      "candidates": []
+    },
+    "hulu": {
+      "candidates": []
+    }
+  }
+}

@@ -2,7 +2,7 @@
 // トップページ（デザイン v3）：配信サービス → 注目のアニメ → 探す → 安全に楽しむ
 // 作品やキャンペーンはデータから自動で並ぶ（手で書き換える場所はない）
 import Base from '../layouts/Base.astro';
-import { vodInfo } from '../lib/anime';
+import { vodInfo, ctaLabel } from '../lib/anime';
 import { catalog, years, yearOf, availability } from '../lib/catalog';
 import { dateLabel } from '../lib/offers';
 import { campaignsCheckedAt } from '../lib/anime';
@@ -152,7 +152,7 @@ const topStudios = allStudios.filter(indexableStudio).sort((a, b) => studioScore
               </div>
               <div>
                 <p class="price">{bonus ? `${bonus}付き` : '初回のみ'}</p>
-                <a class="btn" href={v.url} rel="sponsored nofollow noopener" target="_blank">無料で試す</a>
+                <a class="btn" href={v.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(k, '無料で試す')}</a>
               </div>
             </div>
           );
