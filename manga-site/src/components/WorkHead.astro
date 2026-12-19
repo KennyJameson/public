@@ -13,7 +13,8 @@ const rich = richOf(f);
 const vol = latestVolumeNo(f);
 const intro = introOf(f);
 const paragraphs = intro ? intro.text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean) : [];
-const lead = rich?.intro ? [rich.intro] : paragraphs;
+// 自動の紹介文（段落あり）を優先。無い作品だけ手作りの短い紹介文
+const lead = paragraphs.length ? paragraphs : rich?.intro ? [rich.intro] : [];
 const studios = [...new Set(works.flatMap((w) => w.studios))].slice(0, 4);
 const official = works.find((w) => w.officialSite)?.officialSite;
 const count = (t: string) => works.filter((w) => w.type === t).length;
@@ -38,13 +39,7 @@ const pvList = works
   <h1>{h1}</h1>
   {sub.length > 0 && <p class="head-sub">{sub.map((s) => <span>{s}</span>)}</p>}
   {pvList.length > 0 && <PvBlock videos={pvList} title={T} />}
-  {lead[0] && <p class="head-lead">{lead[0]}</p>}
-  {lead.length > 1 && (
-    <details class="acc acc-plain">
-      <summary>紹介文の続きを読む</summary>
-      <div class="acc-body stack">{lead.slice(1).map((p) => <p>{p}</p>)}</div>
-    </details>
-  )}
+  {lead.map((p) => <p class="head-lead">{p}</p>)}
   <dl class="facts">
     {facts.filter(([, v]) => v).map(([k, v]) => (
       <>
