@@ -81,7 +81,7 @@ export async function onRequestPost({ request, env }) {
     body: JSON.stringify({
       to: env.CONTACT_TO || 'animenet.japan@gmail.com',
       from: env.CONTACT_FROM || 'contact@anime-net.com',
-      replyTo: email,
+      reply_to: email,
       subject: `【アニメネット】${type}（${name} 様）`.slice(0, 150),
       text,
     }),
