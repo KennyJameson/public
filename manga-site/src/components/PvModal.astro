@@ -1,0 +1,58 @@
+---
+// サムネイル（data-pv-modal）をタップしたときに、画面の下から出る公式PVのプレーヤー。全ページ共通（Base.astro）。
+---
+<div class="pvm" data-pvm hidden>
+  <div class="pvm-bg" data-pvm-close></div>
+  <div class="pvm-sheet" role="dialog" aria-modal="true" aria-label="公式PV">
+    <button type="button" class="pvm-x" data-pvm-close aria-label="閉じる">×</button>
+    <div class="pvm-player" data-pvm-player></div>
+    <p class="pvm-t" data-pvm-title></p>
+    <p class="pvm-src" data-pvm-src></p>
+    <div class="pvm-btns">
+      <a class="btn btn-outline" data-pvm-href href="#">作品ページを見る</a>
+      <a class="btn btn-free" data-pvm-cta href="#" rel="sponsored nofollow noopener" target="_blank"></a>
+    </div>
+  </div>
+</div>
+<script>
+  const m = document.querySelector<HTMLElement>('[data-pvm]');
+  if (m) {
+    const player = m.querySelector<HTMLElement>('[data-pvm-player]')!;
+    const href = m.querySelector<HTMLAnchorElement>('[data-pvm-href]')!;
+    const cta = m.querySelector<HTMLAnchorElement>('[data-pvm-cta]')!;
+    let last: HTMLElement | null = null;
+    const close = () => {
+      player.replaceChildren();
+      m.hidden = true;
+      document.documentElement.classList.remove('pvm-open');
+      last?.focus();
+    };
+    document.addEventListener('click', (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest('[data-pvm-close]')) return close();
+      const b = t.closest<HTMLElement>('[data-pv-modal]');
+      if (!b) return;
+      e.preventDefault();
+      last = b;
+      const d = b.dataset;
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(d.id!)}?autoplay=1&playsinline=1&rel=0`;
+      f.title = d.title || 'YouTube';
+      f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      f.allowFullscreen = true;
+      player.replaceChildren(f);
+      m.querySelector('[data-pvm-title]')!.textContent = d.title || '';
+      m.querySelector('[data-pvm-src]')!.textContent = `YouTube（${d.channel || '公式チャンネル'}）`;
+      href.hidden = !d.href;
+      if (d.href) href.href = d.href;
+      cta.hidden = !d.ctaUrl;
+      if (d.ctaUrl) { cta.href = d.ctaUrl; cta.textContent = `${d.ctaName}で見る`; }
+      m.querySelector('.pvm-btns')!.toggleAttribute('hidden', !d.href && !d.ctaUrl);
+      m.hidden = false;
+      document.documentElement.classList.add('pvm-open');
+      document.dispatchEvent(new CustomEvent('pv-modal-open'));
+      m.querySelector<HTMLElement>('.pvm-x')!.focus();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !m.hidden) close(); });
+  }
+</script>

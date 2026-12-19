@@ -1,7 +1,9 @@
 ---
 // 次に見る・読むならこれ（ジャンル・作者・制作会社が近い作品）
 import { similarOf } from '../lib/extras';
-import type { Franchise } from '../lib/franchise';
+import { animeOf, type Franchise } from '../lib/franchise';
+import PvThumb from './PvThumb.astro';
+import { pvOfFranchise, ctaOfFranchise } from '../lib/pv';
 const { f } = Astro.props as { f: Franchise };
 const list = similarOf(f);
 ---
@@ -10,7 +12,7 @@ const list = similarOf(f);
     <h2 class="section-title">『{f.title}』が好きな人に。次に見る・読むならこれ</h2>
     <ul class="similar-list">
       {list.map((s) => (
-        <li class="card"><a href={s.href}>{s.f.title}</a><span class="tags">{s.reasons.map((r) => <span class="tag">{r}</span>)}</span></li>
+        <li class={`card ${animeOf(s.f).length ? 'with-pvt' : ''}`}>{animeOf(s.f).length > 0 && <PvThumb pv={pvOfFranchise(s.f)} work={s.f.title} href={s.href} cta={ctaOfFranchise(s.f)} fallback="PV準備中" />}<div class="pvt-body"><a href={s.href}>{s.f.title}</a><span class="tags">{s.reasons.map((r) => <span class="tag">{r}</span>)}</span></div></li>
       ))}
     </ul>
     <p class="note">ジャンル・作者・制作会社が近い作品を自動で選んでいます。<a href="/recommend/">好みから診断する</a></p>

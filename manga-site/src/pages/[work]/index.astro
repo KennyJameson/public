@@ -122,6 +122,7 @@ const toc = (mw ? [
   { id: 'source', label: '情報の出典' },
 ]).filter(Boolean) as { id: string; label: string }[];
 import { ogPathOf } from '../../lib/og-cards';
+
 import { currentRankOf } from '../../lib/ranking';
 // アニメのカードに出す公式PV（いちばん新しいもの1本。タップでその場で再生）
 const pvTop = works.flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title }))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null;

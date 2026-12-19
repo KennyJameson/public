@@ -50,6 +50,7 @@ const breadcrumbLd = breadcrumbs.length
       })),
     })
   : null;
+import PvModal from '../components/PvModal.astro';
 ---
 <!doctype html>
 <html lang="ja">
@@ -253,5 +254,6 @@ const breadcrumbLd = breadcrumbs.length
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) set(false); });
       })();
     </script>
+    <PvModal />
   </body>
 </html>

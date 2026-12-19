@@ -4,6 +4,8 @@ import { catalog, listedYears as years, yearOf, isIndexable, exclusiveService } 
 import { vodInfo } from '../../lib/anime';
 import { franchiseOfAnime } from '../../lib/franchise';
 import { seasonPages, seasonLabel } from '../../lib/season';
+import PvThumb from '../../components/PvThumb.astro';
+import { pvOfWork } from '../../lib/pv';
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/anime/#${w.id}` : '/anime/'; };
 const checked = catalog.filter(isIndexable);
 const exclusives = checked.filter((w) => exclusiveService(w));
@@ -19,7 +21,12 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
       <section class="section">
         <h2 class="section-title">独占配信の作品</h2>
         <div class="stack">
-          {exclusives.map((w) => (<a class="card" href={href(w)}>{w.title}<span class="muted">（{vodInfo[exclusiveService(w)!]?.name}で独占配信）</span></a>))}
+          {exclusives.map((w) => (
+            <div class="card with-pvt">
+              <PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} cta={vodInfo[exclusiveService(w)!] ? { name: vodInfo[exclusiveService(w)!].name, url: vodInfo[exclusiveService(w)!].url } : null} fallback="PV準備中" />
+              <p class="pvt-body"><a href={href(w)}>{w.title}</a><span class="muted">（{vodInfo[exclusiveService(w)!]?.name}で独占配信）</span></p>
+            </div>
+          ))}
         </div>
       </section>
     )}
@@ -27,7 +34,7 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
     {checked.length > 0 && (
       <section class="section">
         <h2 class="section-title">配信状況を確認済みの作品</h2>
-        <ul>{checked.map((w) => <li><a href={href(w)}>{w.title}</a></li>)}</ul>
+        <ul class="pvl">{checked.map((w) => <li><PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} fallback="PV準備中" /><a href={href(w)}>{w.title}</a></li>)}</ul>
       </section>
     )}
 
