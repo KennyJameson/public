@@ -2,6 +2,7 @@
 import ShareButtons from '../../components/ShareButtons.astro';
 // 作品の親ページ：/<slug>/ → アニメ /<slug>/anime/ ・漫画 /<slug>/manga/
 import Base from '../../layouts/Base.astro';
+import AnimeBody from '../../components/AnimeBody.astro';
 import RawNotice from '../../components/RawNotice.astro';
 import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
@@ -126,6 +127,7 @@ import { currentRankOf } from '../../lib/ranking';
 const pvTop = works.flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title }))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null;
 const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).sort((a, b) => a!.rank - b!.rank)[0] ?? null;
 ---
+{!mw ? <AnimeBody f={f} parent /> : (
 <Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]}>
   <div class="container">
     <section class="section card page-head" id="intro">
@@ -235,3 +237,4 @@ const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).
     </section>
   </div>
 </Base>
+)}

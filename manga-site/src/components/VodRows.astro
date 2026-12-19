@@ -38,13 +38,11 @@ const uid = `vod${Math.random().toString(36).slice(2, 8)}`;
   )}
   {tabs.map((t, i) => {
     const rows = rowsFor(t.idx);
-    const topKey = rows.find((r) => r.level >= 2 && r.v.trial)?.k;
     return (
       <div class="vod-rows" role={tabs.length > 1 ? 'tabpanel' : undefined} id={`${uid}-p${i}`} aria-labelledby={tabs.length > 1 ? `${uid}-t${i}` : undefined} hidden={i > 0}>
         {rows.map((r) => (
-          <div class={`vod-row${r.k === topKey ? ' is-top' : ''}`}>
+          <div class="vod-row">
             <div>
-              {r.k === topKey && <span class="tag tag-ink">おすすめ</span>}
               <p class="name">{r.v.name}</p>
             </div>
             <div>
