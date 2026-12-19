@@ -1,0 +1,4 @@
+{
+ "_note": "制作会社ページ（/studio/<slug>/）の「どんな会社？」紹介文。キーは studioSlug（URLの名前）。公式サイト・Wikipedia等の事実だけをもとにオリジナル文章で2〜3文。定期実行が OFFICIAL_GUIDE.md 6章で追加する。",
+ "studios": {}
+}

@@ -32,6 +32,7 @@ export const GET: APIRoute = ({ site }) => {
     if (rich) for (const v of rich.volumes) if ((rich.work.volumeEditorial as any)?.[String(v.no)]) add(`/${f.slug}/manga/${v.no}/`);
   }
   for (const s of studios) if (indexableStudio(s)) add(`/studio/${encodeURIComponent(s.slug)}/`);
+  add('/studio/');
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...mods]
     .map(([p, mod]) => `  <url><loc>${new URL(p, site).href}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`)
     .join('\n')}\n</urlset>\n`;
