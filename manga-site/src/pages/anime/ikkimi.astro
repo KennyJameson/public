@@ -5,6 +5,8 @@
 import Base from '../../layouts/Base.astro';
 import { ikkimiItems, endText, videoUrl, ikkimiFetchedAt } from '../../lib/ikkimi';
 import { hm } from '../../lib/extras';
+import PvThumb from '../../components/PvThumb.astro';
+import HeroPv from '../../components/HeroPv.astro';
 
 const items = ikkimiItems();
 const now = new Date(Date.now() + 9 * 3600e3);
@@ -12,20 +14,28 @@ const ymd = `${now.getUTCMonth() + 1}月${now.getUTCDate()}日`;
 const title = `無料イッキ見カレンダー【${ymd}更新】公式YouTubeで全話無料のアニメ`;
 const description = `アニメ会社の公式YouTubeチャンネルが期間限定で全話無料公開しているアニメを、終了が近い順にまとめました。いま${items.length}作品。いつまで見られるか・全部見るのに何時間かも毎日自動で更新しています。`;
 const isFuture = (s: string | null) => !!s && new Date(s).getTime() > Date.now();
+// ヒーロー：サムネイルのある作品を終了が近い順に（数字は残り日数。毎日3時の更新時点）
+const daysLeft = (iso: string) => Math.max(0, Math.floor((new Date(iso).getTime() - Date.now()) / 86400e3));
+const hero = items.filter((x) => x.thumb && !isFuture(x.start)).map((x, i) => {
+  const d = daysLeft(x.end);
+  return { rank: i + 1, title: x.title, href: videoUrl(x, x.videos[x.videos.length - 1]), pv: x.thumb!, big: String(d).padStart(2, '0'), no: d < 1 ? '今日まで' : `あと${d}日` };
+});
 const data = JSON.stringify(items.map((x) => ({ key: x.key, end: x.end, start: x.start }))).replace(/</g, '\\u003c');
 ---
 <Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '無料イッキ見カレンダー' }]}>
+  {hero.length > 0 && <HeroPv items={hero} label="公式YouTubeで無料公開中・のこり日数" unit="日" thumbLabel="公式・無料公開" nextTitle="いま無料で見られるアニメ" moreHref="#list" moreText="一覧で見る ›" goText="公式YouTubeで見る（無料）›" goExternal={true} />}
   <div class="container">
     <h1>無料イッキ見カレンダー</h1>
     <p class="ik-lead">公式YouTubeの「期間限定 全話無料」まとめ</p>
     <p class="muted">アニメ会社・公式配信チャンネルが<b>期間限定で無料公開している作品だけ</b>を、終了が近い順に載せています。毎日3時に自動で更新（最終確認：{ikkimiFetchedAt ? endText(ikkimiFetchedAt).replace(/^.*?(\d+月)/, '$1') : ymd}）。違法アップロードは載せません。</p>
 
-    <section class="section">
+    <section class="section" id="list">
       <h2 class="section-title">いま無料で見られる（<span data-ik-count>{items.filter((x) => !isFuture(x.start)).length}</span>作品）</h2>
       {items.length === 0 && <p class="card">いま見つかっている無料公開はありません。新しい公開は毎日自動で追加されます。</p>}
       <div class="stack">
         {items.map((x) => (
           <article class="card ik-card" data-ik={x.key} data-end={x.end} data-start={x.start ?? ''}>
+            <PvThumb pv={x.thumb} work={x.title} href={x.href} fallback="サムネイル準備中" />
             <p class="ik-tags"><span class="ik-left" data-ik-left></span><span class="tag tag-ink">{x.channel}</span>{isFuture(x.start) && <span class="ik-soon">これから公開</span>}</p>
             <h3 class="ik-title">{x.href ? <a href={x.href}>{x.title}</a> : x.title}</h3>
             <p class="ik-end"><b>{endText(x.end)}</b>まで{x.episodes && <>　｜　{x.episodes}</>}</p>

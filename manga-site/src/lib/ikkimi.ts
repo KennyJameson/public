@@ -5,6 +5,7 @@ import extraData from '../data/catalog/extra.json';
 import { catalog, availability, type CatalogWork } from './catalog';
 import { franchiseOfAnime } from './franchise';
 import { vodInfo } from './anime';
+import { pvOfWork, type Pv } from './pv';
 
 export type IkkimiVideo = { id: string; label: string; published?: string };
 export type IkkimiItem = {
@@ -23,14 +24,19 @@ export type IkkimiItem = {
   href?: string | null;
   /** 全話の分数の目安（「全12話」のように全話がわかるときだけ） */
   minutes?: number | null;
+  /** サムネイル：無料公開の動画（最新）→ 作品の公式PV の順 */
+  thumb?: Pv | null;
 };
 
 const norm = (s: string) => s.replace(/[\s　・\-‐－〜～!！?？「」『』（）()]/g, '').toLowerCase();
 const titled = catalog.filter((w) => norm(w.title).length >= 3).sort((a, b) => b.title.length - a.title.length);
 /** タイトルに作品名が入っている一番長い作品の親ページ */
-const hrefOf = (title: string) => {
+const workOf = (title: string) => {
   const t = norm(title);
-  const w = titled.find((x) => t.includes(norm(x.title)) && franchiseOfAnime.get(x.id));
+  return titled.find((x) => t.includes(norm(x.title)) && franchiseOfAnime.get(x.id)) ?? null;
+};
+const hrefOf = (title: string) => {
+  const w = workOf(title);
   return w ? `/${franchiseOfAnime.get(w.id)!.slug}/` : null;
 };
 const fullEpisodes = (s: string) => {
@@ -48,6 +54,9 @@ const all: IkkimiItem[] = [
     episodes: x.episodes ?? x.videos.map((v) => v.label).join('・'),
     href: hrefOf(x.title),
     minutes: eps ? eps * 24 : null,
+    thumb: x.videos.length
+      ? { id: x.videos[x.videos.length - 1].id, title: `無料公開 ${x.videos[x.videos.length - 1].label}`, channel: x.channel }
+      : (() => { const w = workOf(x.title); return w ? pvOfWork(w) : null; })(),
   };
 });
 
