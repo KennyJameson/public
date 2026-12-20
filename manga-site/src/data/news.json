@@ -2,6 +2,154 @@
  "_note": "アニメのニュース記事（/news/<slug>/）。公式サイト・公式X・公式YouTubeで確かめた事実だけを自分の言葉で書く。公式の文章・画像は写さない（画像は公式YouTubeのサムネイルだけ）。video は必ず公式チャンネルの動画、links に公式サイト・公式Xを入れる。franchise は作品ページのslug（/<slug>/）。新しい記事は items の先頭に足す。 subject（何の作品の話か）と short（20字前後の一言）は「放送・公開予定」ページの新着ニュースに使う。 officialPost は公式Xの発表ポスト（記事の上の方に埋め込み）、xPosts はXの反応（公式埋め込み・最大6件、ネタバレ・誹謗中傷・転載画像のポストは選ばない）。",
  "items": [
   {
+   "slug": "2026-12-20-one-piece-film-god-valley",
+   "date": "2026-12-20",
+   "tag": "新作映画",
+   "franchise": "one-piece",
+   "title": "『ONE PIECE FILM GOD VALLEY』2027年8月6日公開決定！特報映像とティザービジュアルが解禁",
+   "headline": "『ONE PIECE FILM GOD VALLEY』2027年8月6日（金）公開決定",
+   "subject": "ONE PIECE FILM GOD VALLEY",
+   "short": "2027年8月6日公開決定・特報解禁",
+   "description": "ワンピースの新作映画『ONE PIECE FILM GOD VALLEY』が2027年8月6日（金）に公開されることが、ジャンプフェスタ2027で発表されました。特報映像とティザービジュアルも解禁。わかっていること・描かれる「ゴッドバレー事件」・これまでのFILMシリーズをまとめました。",
+   "officialPost": "https://x.com/Eiichiro_Staff/status/2134571153197084764",
+   "officialTop": true,
+   "video": {
+    "id": "cywJXkBtHMY",
+    "title": "【FILM GOD VALLEY】特報 Teaser Trailer",
+    "channel": "ONE PIECE公式YouTubeチャンネル",
+    "date": "2026-12-20"
+   },
+   "lead": [
+    "2026年12月20日、幕張メッセで開かれた「ジャンプフェスタ2027」の『ONE PIECE』スーパーステージのフィナーレで、新作映画『ONE PIECE FILM GOD VALLEY』の公開日が2027年8月6日（金）に決まったと発表されました。同時に特報映像とティザービジュアルも公開されています。",
+    "ワンピースの映画は2022年の『ONE PIECE FILM RED』以来、5年ぶり。2027年7月22日に連載30周年を迎えるので、記念の年の夏休みに公開される1本になります。"
+   ],
+   "factsTitle": "わかっていること",
+   "facts": [
+    [
+     "題名",
+     "ONE PIECE FILM GOD VALLEY"
+    ],
+    [
+     "公開日",
+     "2027年8月6日（金）全国公開"
+    ],
+    [
+     "シリーズ",
+     "「FILMシリーズ」第5弾"
+    ],
+    [
+     "原作・総合プロデューサー",
+     "尾田栄一郎"
+    ],
+    [
+     "監督",
+     "小山保徳"
+    ],
+    [
+     "脚本",
+     "中山智博"
+    ],
+    [
+     "アニメーション制作",
+     "まだ発表されていません"
+    ],
+    [
+     "声の出演",
+     "まだ発表されていません"
+    ]
+   ],
+   "links": [
+    {
+     "name": "映画 公式サイト",
+     "url": "https://www.onepiece-film.jp/"
+    },
+    {
+     "name": "映画 公式X",
+     "url": "https://x.com/OP_FILMGV"
+    }
+   ],
+   "sections": [
+    {
+     "h": "舞台は歴史から消された「ゴッドバレー」",
+     "p": [
+      "公式サイトによると、物語の舞台は歴史の闇に葬られた謎の島「ゴッドバレー」。38年前、のちに“海賊王”と呼ばれるゴール・D・ロジャーをはじめ、伝説になる怪物たちが一か所に集まった、表に出ていない大事件が描かれます。",
+      "なぜ世界はこの島ごと歴史から消さなければならなかったのか。その日の真実がスクリーンで明かされる、と紹介されています。"
+     ]
+    },
+    {
+     "h": "特報に映ったもの",
+     "p": [
+      "特報映像では、ロジャー、ガープ、ロックスといった“伝説”の顔が次々に映り、終盤にはこの映画のために尾田栄一郎さんが描き下ろしたスケッチが登場します。公式Xは「誰も知らないさらなる未知の片鱗」と紹介していて、ファンの間では原作で描かれなかった場面が加わるのでは、と話題になっています（追加シーンの中身はまだ発表されていません）。"
+     ]
+    },
+    {
+     "h": "これまでのFILMシリーズ",
+     "p": [
+      "尾田さんが総合プロデューサーなどで深く関わる「FILMシリーズ」は今回で5作目です。"
+     ],
+     "ol": [
+      "ONE PIECE FILM STRONG WORLD（2009年）",
+      "ONE PIECE FILM Z（2012年）",
+      "ONE PIECE FILM GOLD（2016年）",
+      "ONE PIECE FILM RED（2022年）",
+      "ONE PIECE FILM GOD VALLEY（2027年8月6日公開）"
+     ]
+    },
+    {
+     "h": "2029年には『FILM BAAD』も",
+     "p": [
+      "映画の公式Xでは、2026年8月の時点で『ONE PIECE FILM GOD VALLEY』（2027年夏）とあわせて、2029年に『ONE PIECE FILM BAAD』を公開することも発表されています。"
+     ]
+    },
+    {
+     "h": "公開までにアニメを見返す",
+     "p": [
+      "TVアニメ『ONE PIECE』は放送中です。どこで見られるか、これまでの映画やシリーズの見る順番はこちらにまとめています。"
+     ],
+     "cta": {
+      "name": "ワンピースのアニメまとめを見る",
+      "href": "/one-piece/anime/"
+     }
+    }
+   ],
+   "xPosts": [
+    "https://x.com/BUSHI37272836/status/2134579862245662820",
+    "https://x.com/onepiece_buhi/status/2134574060256530822",
+    "https://x.com/Rarutan_beta/status/2134576380738408956",
+    "https://x.com/tairanokohei/status/2134586567197102412",
+    "https://x.com/L007ABC/status/2134573086720893295",
+    "https://x.com/kiki_matte/status/2134572608113045549"
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "『ONE PIECE FILM GOD VALLEY』公式サイト",
+     "url": "https://www.onepiece-film.jp/"
+    },
+    {
+     "name": "ONE PIECE.com ニュース（2026/12/20）",
+     "url": "https://one-piece.com/news/84228/index.html"
+    },
+    {
+     "name": "ONE PIECE スタッフ【公式】X",
+     "url": "https://x.com/Eiichiro_Staff/status/2134571153197084764"
+    },
+    {
+     "name": "『ONE PIECE FILM GOD VALLEY』【公式】X",
+     "url": "https://x.com/OP_FILMGV/status/2134570740720808041"
+    },
+    {
+     "name": "ONE PIECE公式YouTubeチャンネル",
+     "url": "https://www.youtube.com/watch?v=cywJXkBtHMY"
+    },
+    {
+     "name": "映画.com",
+     "url": "https://eiga.com/news/20261220/14/"
+    }
+   ],
+   "credit": "©尾田栄一郎／2027「ワンピース」製作委員会"
+  },
+  {
    "slug": "2026-12-20-dandadan-movie",
    "date": "2026-12-20",
    "tag": "新作映画",
