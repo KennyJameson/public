@@ -12,8 +12,16 @@
    "short": "2028年公開・ズマ篇を映画化",
    "description": "『ダンダダン』初の劇場版が2028年に公開されることが、ジャンプフェスタ2027で発表されました。描かれるのは原作の「ズマ篇」。監督は山代風我、制作はサイエンスSARU。同じ日に発表されたTVアニメ第3期（2027年7月）の情報とXの反応もまとめました。",
    "officialPost": "https://x.com/anime_dandadan/status/2134514136268898327",
+   "officialTop": true,
+   "video": {
+    "id": "MlcKOmZ_6rI",
+    "title": "TVアニメ第2期 クライマックスPV",
+    "channel": "MBS Animation 公式チャンネル",
+    "date": "2025-08-22"
+   },
    "lead": [
-    "2026年12月20日、幕張メッセで開かれた「ジャンプフェスタ2027」のダンダダン スーパーステージで、『ダンダダン』初の劇場版の制作が発表されました。公開は2028年。原作でも人気の高いエピソード「ズマ篇」が映画になります。"
+    "2026年12月20日、幕張メッセで開かれた「ジャンプフェスタ2027」のダンダダン スーパーステージで、『ダンダダン』初の劇場版の制作が発表されました。公開は2028年。原作でも人気の高いエピソード「ズマ篇」が映画になります。",
+    "劇場版の映像はまだ公開されていないため、上の動画はTVアニメ第2期の公式PVです。劇場版の特報が出たら差しかえます。"
    ],
    "factsTitle": "わかっていること",
    "facts": [
@@ -117,6 +125,10 @@
      "url": "https://x.com/anime_dandadan/status/2134514136268898327"
     },
     {
+     "name": "MBS Animation 公式チャンネル（YouTube）",
+     "url": "https://www.youtube.com/watch?v=MlcKOmZ_6rI"
+    },
+    {
      "name": "TVアニメ『ダンダダン』公式サイト",
      "url": "https://anime-dandadan.com/"
     },
@@ -136,8 +148,7 @@
     "https://x.com/toriaezukorokke/status/2134515674299195590",
     "https://x.com/Mrt232974238897/status/2134522862547443739",
     "https://x.com/akkunhaakk47665/status/2134507778026942808"
-   ],
-   "officialTop": true
+   ]
   },
   {
    "slug": "2026-12-19-my-hero-academia-movie",
