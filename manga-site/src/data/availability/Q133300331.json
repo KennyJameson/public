@@ -1,0 +1,35 @@
+{
+ "title": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～",
+ "checkedAt": "2026-12-21",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "netflix": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "Disney+",
+  "FOD",
+  "J:COM STREAM",
+  "milplus",
+  "TELASA",
+  "WOWOWオンデマンド",
+  "アニメ放題",
+  "ニコニコチャンネル",
+  "バンダイチャンネル",
+  "dアニメストア for Prime Video",
+  "dアニメストア ニコニコ支店",
+  "dアニメストア for LINEマンガ"
+ ],
+ "sources": [
+  {
+   "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
+   "url": "https://futsutsuka.net/onair/"
+  }
+ ],
+ "note": "第1クールの配信先です（第2クールは2027年1月11日から順次配信と公式発表）。"
+}

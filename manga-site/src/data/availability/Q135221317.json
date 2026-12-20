@@ -1,0 +1,35 @@
+{
+ "title": "黄泉のツガイ",
+ "checkedAt": "2026-12-21",
+ "services": {
+  "unext": "配信中",
+  "dmmtv": "配信中",
+  "danime": "配信中",
+  "prime": "配信中",
+  "lemino": "配信中",
+  "netflix": "配信中",
+  "hulu": "配信中",
+  "abema": "配信中"
+ },
+ "others": [
+  "Disney+",
+  "FOD",
+  "TELASA",
+  "J:COM STREAM",
+  "milplus",
+  "AnimeFesta",
+  "アニメ放題",
+  "アニメタイムズ",
+  "バンダイチャンネル",
+  "ニコニコチャンネル",
+  "dアニメストア for Prime Video",
+  "dアニメストア ニコニコ支店"
+ ],
+ "sources": [
+  {
+   "name": "TVアニメ「黄泉のツガイ」公式サイト OnAir",
+   "url": "https://yominotsugai.com/onair/"
+  }
+ ],
+ "note": "公式サイトの配信一覧より。"
+}
