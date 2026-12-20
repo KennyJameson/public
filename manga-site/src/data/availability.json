@@ -1420,6 +1420,307 @@
     }
    ],
    "note": "第3期の配信先です。"
+  },
+  "Q140041688": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "prime": "配信（地上波先行・最速）",
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "danime": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "netflix": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "Disney+",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメタイムズ",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "Video Market",
+    "ニコニコチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「テムパル～アイテムの力～」公式サイト ON AIR",
+     "url": "https://tempal-anime.net/onair/index.html"
+    }
+   ]
+  },
+  "Q141745911": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "見放題",
+    "abema": "見放題",
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題",
+    "netflix": "見放題"
+   },
+   "others": [
+    "niconico",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "カンテレドーガ",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「パンどろぼう」公式サイト オンエアー",
+     "url": "https://pandorobo-anime.com/onair/"
+    }
+   ]
+  },
+  "Q132916278": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "prime": "配信",
+    "unext": "配信",
+    "abema": "配信",
+    "lemino": "配信",
+    "hulu": "配信",
+    "danime": "配信",
+    "dmmtv": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "WOWOWオンデマンド",
+    "dアニメストア for Prime Video",
+    "dアニメストア ニコニコ支店",
+    "dアニメストア for LINEマンガ",
+    "バンダイチャンネル",
+    "J:COM STREAM",
+    "TELASA",
+    "milplus",
+    "ニコニコ動画",
+    "AnimeFesta",
+    "TVer",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ",
+    "HAPPY!動画"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「幻想水滸伝」公式サイト ON AIR",
+     "url": "https://suikoden-anime.com/onair/"
+    }
+   ]
+  },
+  "Q136332630": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "abema": "配信（最速）",
+    "danime": "配信（最速）"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「#ゾンビさがしてます」公式サイト ON AIR",
+     "url": "https://zommasu.com/onair/"
+    }
+   ]
+  },
+  "Q137554653": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "hulu": "見放題（先行）",
+    "unext": "見放題（先行）",
+    "abema": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "prime": "都度課金"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "J:COM STREAM",
+    "TELASA",
+    "ディズニープラス スター",
+    "バンダイチャンネル",
+    "milplus",
+    "ケロロファンクラブ",
+    "カンテレドーガ",
+    "ニコニコチャンネル",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "YouTube（レンタル）",
+    "TVer"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ケロロ軍曹☆」公式サイト 配信情報",
+     "url": "https://www.bn-pictures.co.jp/keroro-anime/tv/streaming"
+    }
+   ]
+  },
+  "Q138745503": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "unext": "配信（最速）",
+    "danime": "配信（最速）",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "prime": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "dアニメストア ニコニコ支店",
+    "dアニメストア for Prime Video",
+    "dアニメストア for LINEマンガ",
+    "AnimeFesta",
+    "FOD",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "TVer",
+    "ニコニコ生放送",
+    "ニコニコチャンネル",
+    "バンダイチャンネル",
+    "ふらっと動画"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「バーテックスフォース」公式サイト ON AIR",
+     "url": "https://vertexforce.jp/onair/"
+    }
+   ]
+  },
+  "Q136498579": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "配信（最速）",
+    "hulu": "配信（最速）",
+    "unext": "配信（最速）",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "lemino": "配信",
+    "prime": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "AnimeFesta",
+    "FOD",
+    "HAPPY!動画",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "ムービーフルPlus"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった」公式サイト ON AIR",
+     "url": "https://yowaki-max-anime.com/onair/"
+    }
+   ]
+  },
+  "Q136735011": {
+   "checkedAt": "2026-12-21",
+   "others": [
+    "FOD"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「おじさんはカワイイものがお好き。」公式サイト ON AIR",
+     "url": "https://ojikawa.com/onair/"
+    }
+   ],
+   "services": {},
+   "note": "FODで独占見放題配信です。"
+  },
+  "Q140008075": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "prime": "独占配信"
+   },
+   "sources": [
+    {
+     "name": "Prime Video プレスリリース（PR TIMES、2026年9月7日）",
+     "url": "https://www.gamespark.jp/release/prtimes/20260907/312337.html"
+    }
+   ]
+  },
+  "Q122794848": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "見放題（1週間先行）",
+    "abema": "見放題（1週間先行）",
+    "netflix": "配信",
+    "unext": "配信",
+    "prime": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "ディズニープラス",
+    "アニメ放題",
+    "FOD",
+    "AnimeFesta",
+    "アニメタイムズ",
+    "ニコニコ生放送",
+    "ニコニコチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "TVer",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「マジカル★エクスプローラー」公式サイト ON AIR",
+     "url": "https://majieku.com/#onair"
+    }
+   ]
+  },
+  "Q137821917": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "配信（最速先行）",
+    "abema": "配信（最速先行）",
+    "unext": "配信（最速先行）",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "netflix": "配信",
+    "prime": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "AnimeFesta",
+    "FOD",
+    "HAPPY!動画",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "TVer",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "ムービーフルPlus"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「FX戦士くるみちゃん」公式サイト ONAIR",
+     "url": "https://fxkurumi-info.com/onair/"
+    }
+   ]
   }
  }
 }
