@@ -1140,6 +1140,201 @@
      "url": "https://hagureidol.deregula.com/onair/"
     }
    ]
+  },
+  "Q137808881": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "dmmtv": "配信",
+    "unext": "配信",
+    "danime": "配信",
+    "prime": "配信"
+   },
+   "others": [
+    "AnimeFesta",
+    "ふらっと動画",
+    "FOD",
+    "ニコニコチャンネル",
+    "J:COM STREAM",
+    "TELASA",
+    "みるplus",
+    "アニメ放題",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「同居している剣聖の女師匠が可愛すぎて毎日幸せです」公式サイト",
+     "url": "https://onnashisho.deregula.com/"
+    }
+   ]
+  },
+  "Q138659521": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "danime": "独占見放題（地上波1週間先行）",
+    "abema": "独占見放題（地上波1週間先行）",
+    "unext": "独占見放題（地上波1週間先行）"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「異世界転生騒動記」公式サイト ON AIR",
+     "url": "https://www.soudouki.com/onair/index.html"
+    }
+   ]
+  },
+  "Q132449638": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "danime": "配信（最速）"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「姫騎士様のヒモ」公式サイト ONAIR",
+     "url": "https://himehimo.jp/onair/index.html"
+    }
+   ]
+  },
+  "Q140354983": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "danime": "配信（先行）",
+    "prime": "見放題",
+    "abema": "見放題",
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "J:COM STREAM",
+    "みるプラス",
+    "TELASA",
+    "FOD",
+    "ニコニコチャンネル",
+    "TVer",
+    "ytvMyDo!"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「鍋に弾丸を受けながら」公式サイト ONAIR",
+     "url": "https://nabetama.asmik-ace.co.jp/#onair"
+    }
+   ]
+  },
+  "Q138006524": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "unext": "配信（先行）",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "danime": "配信",
+    "hulu": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "Disney+",
+    "バンダイチャンネル",
+    "FOD",
+    "J:COM STREAM",
+    "みるプラス",
+    "TELASA"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「魔入りました！入間くん if Episode of 魔フィア」NHK公式サイト",
+     "url": "https://www.nhk-character.com/chara/irumafia/"
+    }
+   ]
+  },
+  "Q140546578": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "danime": "配信",
+    "unext": "配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「虎鶫 －TSUGUMI PROJECT－」公式サイト ONAIR",
+     "url": "https://toratsugumi.jp/#onair"
+    }
+   ]
+  },
+  "Q138643962": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "abema": "配信（最速）",
+    "danime": "配信",
+    "prime": "配信",
+    "unext": "配信",
+    "dmmtv": "配信",
+    "lemino": "配信",
+    "hulu": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "アニメタイムズ",
+    "FOD",
+    "ニコニコチャンネル",
+    "バンダイチャンネル",
+    "TVer",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ゲーム世界転生〈ダン活〉」公式サイト ONAIR",
+     "url": "https://dankatsu.com/onair/"
+    }
+   ]
+  },
+  "Q140677570": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "danime": "見放題（先行）",
+    "unext": "見放題（先行）"
+   },
+   "others": [
+    "アニメ放題"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「真の聖女である私は追放されました。」公式サイト ON AIR",
+     "url": "https://www.shinnoseijo-anime.com/onair/"
+    }
+   ]
+  },
+  "Q141467137": {
+   "checkedAt": "2026-12-20",
+   "services": {
+    "danime": "配信",
+    "unext": "配信",
+    "prime": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "TVer",
+    "FOD",
+    "AnimeFesta",
+    "J:COM STREAM",
+    "milplus",
+    "Rチャンネル",
+    "TELASA",
+    "アニメ放題",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ハルとゲン」公式サイト On Air / Staff&Cast",
+     "url": "https://animationid.com/haruandgen/#onair"
+    }
+   ]
   }
  }
 }
