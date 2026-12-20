@@ -1,0 +1,83 @@
+{
+ "title": "盾の勇者の成り上がり",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "裏切られた盾の勇者",
+   "text": "大学生の岩谷尚文は、異世界の国に「盾の勇者」として召喚されます。しかし攻撃力のない盾は人気がなく、仲間には裏切られ、無実の罪まで着せられてしまいます。すべてを失った尚文は、奴隷の少女ラフタリアを仲間に迎え、ふたりで旅を始めます。"
+  },
+  {
+   "type": "creators",
+   "heading": "なろう発の大ヒット",
+   "text": "原作はアネコユサギさんが「小説家になろう」で2012年から連載し、MFブックスから書籍化された小説です。シリーズ累計は電子版を含め1300万部を突破（2024年10月時点）。藍屋球さんによるコミカライズもあります。アニメはKinema Citrusが制作し、Season 4の監督は垪和等さんが務めました。",
+   "visuals": [
+    {
+     "kind": "numbers",
+     "items": [
+      {
+       "value": "1300",
+       "unit": "万部",
+       "label": "シリーズ累計（2024年10月）"
+      }
+     ]
+    },
+    {
+     "kind": "staff",
+     "rows": [
+      {
+       "role": "原作",
+       "name": "アネコユサギ"
+      },
+      {
+       "role": "キャラ原案",
+       "name": "弥南せいら"
+      },
+      {
+       "role": "制作",
+       "name": "Kinema Citrus"
+      },
+      {
+       "role": "監督（S4）",
+       "name": "垪和等"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "history",
+   "heading": "Season 5は2027年",
+   "text": "アニメはSeason 1が2019年、Season 2が2022年、Season 3が2023年、Season 4が2025年7月から9月に放送されました。Season 4の最終話放送後にはSeason 5の製作が発表され、2027年の放送が決まっています。"
+  },
+  {
+   "type": "cast",
+   "heading": "尚文役は石川界人",
+   "text": "尚文を石川界人さん、ラフタリアを瀬戸麻沙美さん、フィーロを日高里菜さん、メルティを内田真礼さんが演じます。Season 4のオープニングはMADKIDの「Resolution」、エンディングは藤川千愛さんの「永遠に一回の」でした。"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia「盾の勇者の成り上がり」",
+   "url": "https://ja.wikipedia.org/wiki/盾の勇者の成り上がり"
+  },
+  {
+   "name": "アニメハック「盾の勇者の成り上がり Season4」",
+   "url": "https://anime.eiga.com/program/112011/"
+  },
+  {
+   "name": "アニメハック「盾の勇者」シーズン5製作決定",
+   "url": "https://anime.eiga.com/news/124749/"
+  }
+ ],
+ "xPosts": [
+  {
+   "url": "https://x.com/masa68k/status/1979070766764429745",
+   "media": "anime"
+  },
+  {
+   "url": "https://x.com/danboard36/status/1948380507638583342",
+   "media": "anime"
+  }
+ ],
+ "updatedAt": "2026-12-20"
+}
