@@ -5330,6 +5330,1037 @@
     }
    ],
    "checkedAt": "2026-12-19"
+  },
+  "Q140041688": {
+   "officialSite": "https://tempal-anime.net/",
+   "seasons": [
+    {
+     "start": "2026-10-02",
+     "broadcast": "TOKYO MX・BS11 毎週金曜23時30分、AT-X 毎週月曜22時30分",
+     "streamStart": "Prime Videoで2026年9月27日（日）23時30分から地上波先行・最速配信。ほかのサービスは10月4日（日）23時30分から毎週配信",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "日",
+       "time": "23:30",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "23:30"
+      },
+      {
+       "service": "danime",
+       "day": "日",
+       "time": "23:30"
+      },
+      {
+       "service": "netflix",
+       "day": "日",
+       "time": "23:30"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "グリード",
+     "name": "橘龍丸"
+    },
+    {
+     "role": "ユラ",
+     "name": "瀬戸麻沙美"
+    },
+    {
+     "role": "ユーフェミア",
+     "name": "福積沙耶"
+    },
+    {
+     "role": "フロイ",
+     "name": "高山俊太朗"
+    },
+    {
+     "role": "ジシュカ",
+     "name": "杉山里穂"
+    },
+    {
+     "role": "トヴァン",
+     "name": "水中雅章"
+    },
+    {
+     "role": "レガス",
+     "name": "盆子原康"
+    },
+    {
+     "role": "ベントナー",
+     "name": "福西勝也"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "作画 Team Argo、脚色 Monohumbug（REDICE STUDIO）、小説 Saenal（MAYA&MARU）"
+    },
+    {
+     "role": "監督",
+     "name": "河野亜矢子"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "猪原健太"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "谷川亮介"
+    },
+    {
+     "role": "音楽",
+     "name": "藤澤慶昌"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "J.C.STAFF"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「テムパル～アイテムの力～」公式サイト ON AIR",
+     "url": "https://tempal-anime.net/onair/index.html"
+    },
+    {
+     "name": "TVアニメ「テムパル～アイテムの力～」公式サイト STAFF&CAST",
+     "url": "https://tempal-anime.net/staffcast/index.html"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q141745911": {
+   "officialSite": "https://pandorobo-anime.com/",
+   "seasons": [
+    {
+     "start": "2026-10-02",
+     "broadcast": "NHK Eテレ 毎週金曜午後6時40分（再放送 毎週土曜午後5時45分）",
+     "streamStart": "2026年10月5日（月）から毎週月曜12時に各配信サイトで順次配信。NHK ONEで同時・見逃し配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "月",
+       "time": "12:00"
+      },
+      {
+       "service": "unext",
+       "day": "月",
+       "time": "12:00"
+      },
+      {
+       "service": "prime",
+       "day": "月",
+       "time": "12:00"
+      },
+      {
+       "service": "netflix",
+       "day": "月",
+       "time": "12:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "パンどろぼう",
+     "name": "朝井彩加"
+    },
+    {
+     "role": "パンやのおじさん",
+     "name": "諏訪部順一"
+    },
+    {
+     "role": "にせパンどろぼう",
+     "name": "豊崎愛生"
+    },
+    {
+     "role": "なぞのフランスパン",
+     "name": "種﨑敦美"
+    },
+    {
+     "role": "ナレーション",
+     "name": "花澤香菜"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "柴田ケイコ"
+    },
+    {
+     "role": "監督",
+     "name": "京極尚彦"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "望月真里子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "みやこまこ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "シンエイ動画"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「パンどろぼう」公式サイト オンエアー",
+     "url": "https://pandorobo-anime.com/onair/"
+    },
+    {
+     "name": "TVアニメ「パンどろぼう」公式サイト",
+     "url": "https://pandorobo-anime.com/"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q132916278": {
+   "officialSite": "https://suikoden-anime.com/",
+   "seasons": [
+    {
+     "start": "2026-10-03",
+     "broadcast": "TOKYO MX 毎週火曜23時30分（第1話は10月3日（土）20時・60分拡大）、関西テレビ 毎週火曜25時19分、BS朝日 毎週金曜23時30分ほか全国32局",
+     "streamStart": "2026年10月3日（土）20時から各配信サービスで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "リオウ",
+     "name": "熊谷俊輝"
+    },
+    {
+     "role": "ジョウイ",
+     "name": "土屋神葉"
+    },
+    {
+     "role": "ナナミ",
+     "name": "日野原あゆみ"
+    },
+    {
+     "role": "ビクトール",
+     "name": "小西克幸"
+    },
+    {
+     "role": "フリック",
+     "name": "中村悠一"
+    },
+    {
+     "role": "ルカ・ブライト",
+     "name": "八代拓"
+    },
+    {
+     "role": "ジル・ブライト",
+     "name": "安済知佳"
+    },
+    {
+     "role": "アガレス・ブライト",
+     "name": "山野井仁"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "コナミデジタルエンタテインメント"
+    },
+    {
+     "role": "監督",
+     "name": "YUZO（総監督）"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "土屋理敬"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "山内遼"
+    },
+    {
+     "role": "音楽",
+     "name": "中村浩二"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "KONAMI animation"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「幻想水滸伝」公式サイト ON AIR",
+     "url": "https://suikoden-anime.com/onair/"
+    },
+    {
+     "name": "TVアニメ「幻想水滸伝」公式サイト STAFF&CAST",
+     "url": "https://suikoden-anime.com/en/#staffcast"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q136332630": {
+   "officialSite": "https://zommasu.com/",
+   "seasons": [
+    {
+     "start": "2026-10-03",
+     "broadcast": "テレビ朝日系全国24局ネット「IMAnimation」枠 毎週土曜夜11時30分、BS朝日 毎週土曜深夜1時、AT-X 毎週月曜夜9時",
+     "streamStart": "ABEMA・dアニメストアで2026年10月3日（土）24時から最速配信。ほかのサービスは10月8日（木）24時から毎週順次配信",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "土",
+       "time": "24:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "アキ",
+     "name": "根本京里"
+    },
+    {
+     "role": "ナツキ",
+     "name": "Lynn"
+    },
+    {
+     "role": "ハル",
+     "name": "宮田俊哉"
+    },
+    {
+     "role": "ユウ",
+     "name": "山村響"
+    },
+    {
+     "role": "サクラ",
+     "name": "貫井柚佳"
+    },
+    {
+     "role": "ゾン子",
+     "name": "乾夏寧"
+    },
+    {
+     "role": "ミカヅキ",
+     "name": "日笠陽子"
+    },
+    {
+     "role": "トウカ",
+     "name": "小市眞琴"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "カツヲ"
+    },
+    {
+     "role": "監督",
+     "name": "宇根信也"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "山下憲一、伊丹あき"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "下地なるみ"
+    },
+    {
+     "role": "音楽",
+     "name": "東大路憲太"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオコメット"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「#ゾンビさがしてます」公式サイト ON AIR",
+     "url": "https://zommasu.com/onair/"
+    },
+    {
+     "name": "TVアニメ「#ゾンビさがしてます」公式サイト",
+     "url": "https://zommasu.com/"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q137554653": {
+   "officialSite": "https://www.bn-pictures.co.jp/keroro-anime/tv/",
+   "seasons": [
+    {
+     "start": "2026-10-03",
+     "broadcast": "テレ東系列6局ネット 毎週土曜あさ9時30分",
+     "streamStart": "Hulu・U-NEXT・アニメ放題で2026年10月3日（土）10時から先行配信。ほかの見放題サービスは10月6日（火）10時から毎週順次配信",
+     "stream": [
+      {
+       "service": "hulu",
+       "day": "土",
+       "time": "10:00",
+       "tag": "先行"
+      },
+      {
+       "service": "unext",
+       "day": "土",
+       "time": "10:00",
+       "tag": "先行"
+      },
+      {
+       "service": "abema",
+       "day": "火",
+       "time": "10:00"
+      },
+      {
+       "service": "danime",
+       "day": "火",
+       "time": "10:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "ケロロ軍曹",
+     "name": "小市眞琴"
+    },
+    {
+     "role": "タママ二等兵",
+     "name": "長江里加"
+    },
+    {
+     "role": "ギロロ伍長",
+     "name": "増田俊樹"
+    },
+    {
+     "role": "クルル曹長",
+     "name": "越後屋コースケ"
+    },
+    {
+     "role": "ドロロ兵長",
+     "name": "猪股慧士"
+    },
+    {
+     "role": "日向冬樹",
+     "name": "榊原優希"
+    },
+    {
+     "role": "日向夏美",
+     "name": "藤寺美徳"
+    },
+    {
+     "role": "西澤桃華",
+     "name": "諸星すみれ"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ケロロ軍曹☆」公式サイト",
+     "url": "https://www.bn-pictures.co.jp/keroro-anime/tv/"
+    },
+    {
+     "name": "TVアニメ「ケロロ軍曹☆」公式サイト 配信情報",
+     "url": "https://www.bn-pictures.co.jp/keroro-anime/tv/streaming"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q138745503": {
+   "officialSite": "https://vertexforce.jp/",
+   "seasons": [
+    {
+     "start": "2026-10-03",
+     "broadcast": "TOKYO MX・BS11 毎週土曜23時30分、メ～テレ 毎週土曜26時30分、ABCテレビ 毎週水曜27時15分ほか",
+     "streamStart": "U-NEXT・アニメ放題・dアニメストアなどで2026年10月3日（土）23時30分から地上波同時・最速配信。ほかのサービスは10月10日（土）0時から順次配信",
+     "stream": [
+      {
+       "service": "unext",
+       "day": "土",
+       "time": "23:30",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "土",
+       "time": "23:30",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "東道明",
+     "name": "小市眞琴"
+    },
+    {
+     "role": "東道晴香",
+     "name": "本渡楓"
+    },
+    {
+     "role": "エレノア・ノースブルック",
+     "name": "小清水亜美"
+    },
+    {
+     "role": "ララ・ズーデンシュタイン",
+     "name": "潘めぐみ"
+    },
+    {
+     "role": "仁科陽子",
+     "name": "高橋李依"
+    },
+    {
+     "role": "アラン",
+     "name": "浦和希"
+    },
+    {
+     "role": "EDVA",
+     "name": "水樹奈々"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "高村和宏"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "高村和宏、鈴木雅詞"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "高村和宏"
+    },
+    {
+     "role": "音楽",
+     "name": "信澤宣明"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "SMDE"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「バーテックスフォース」公式サイト ON AIR",
+     "url": "https://vertexforce.jp/onair/"
+    },
+    {
+     "name": "TVアニメ「バーテックスフォース」公式サイト",
+     "url": "https://vertexforce.jp/"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q136498579": {
+   "officialSite": "https://yowaki-max-anime.com/",
+   "seasons": [
+    {
+     "start": "2026-10-04",
+     "broadcast": "AT-X 毎週日曜23時30分、TOKYO MX・サンテレビ 毎週日曜24時30分、BS朝日 毎週日曜25時30分ほか全国23局",
+     "streamStart": "dアニメストア・Hulu・U-NEXT・アニメ放題で2026年10月4日（日）24時から地上波先行・最速配信。ほかのサービスは10月9日（金）24時から順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "日",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "hulu",
+       "day": "日",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "24:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "ピア・ロックウェル",
+     "name": "伊藤美来"
+    },
+    {
+     "role": "ルーファス・スタン",
+     "name": "逢坂良太"
+    },
+    {
+     "role": "キャロライン・ラムゼー",
+     "name": "日高里菜"
+    },
+    {
+     "role": "エリン・ホワイト",
+     "name": "雨宮天"
+    },
+    {
+     "role": "ヘンリー・コックス",
+     "name": "石谷春貴"
+    },
+    {
+     "role": "アメリア・キース",
+     "name": "白石晴香"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "小田ヒロ"
+    },
+    {
+     "role": "監督",
+     "name": "中西伸彰"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "福田裕子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "崔炫植"
+    },
+    {
+     "role": "音楽",
+     "name": "日向萌、濱田菜月"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "寿門堂"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「弱気MAX令嬢なのに、辣腕婚約者様の賭けに乗ってしまった」公式サイト ON AIR",
+     "url": "https://yowaki-max-anime.com/onair/"
+    },
+    {
+     "name": "同 公式サイト",
+     "url": "https://yowaki-max-anime.com/"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q136735011": {
+   "officialSite": "https://ojikawa.com/",
+   "seasons": [
+    {
+     "start": "2026-10-04",
+     "broadcast": "TOKYO MX 毎週日曜22時、BS朝日 毎週日曜26時、読売テレビ 毎週月曜26時29分、AT-X 毎週木曜21時",
+     "streamStart": "FODで独占見放題配信。TVer・ytv MyDo!で見逃し配信",
+     "free": [
+      "TVer"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "小路三貴",
+     "name": "興津和幸"
+    },
+    {
+     "role": "河合ケンタ",
+     "name": "江口拓也"
+    },
+    {
+     "role": "鳴戸渡",
+     "name": "梶裕貴"
+    },
+    {
+     "role": "仁井真純",
+     "name": "村瀬歩"
+    },
+    {
+     "role": "茂科莉央",
+     "name": "前田佳織里"
+    },
+    {
+     "role": "臼間未來",
+     "name": "花井美春"
+    },
+    {
+     "role": "木庭春生",
+     "name": "丹羽哲士"
+    },
+    {
+     "role": "武林穂歩",
+     "name": "園崎未恵"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ツトム"
+    },
+    {
+     "role": "監督",
+     "name": "牧野友映"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "佐藤裕"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "木村友美"
+    },
+    {
+     "role": "音楽",
+     "name": "桶狭間ありさ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ライデンフィルム"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「おじさんはカワイイものがお好き。」公式サイト ON AIR",
+     "url": "https://ojikawa.com/onair/"
+    },
+    {
+     "name": "同 公式サイト",
+     "url": "https://ojikawa.com/"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q140008075": {
+   "officialSite": "https://www.nhk-character.com/chara/marronnier/",
+   "seasons": [
+    {
+     "start": "2026-10-03",
+     "broadcast": "NHK Eテレ 毎週土曜午後6時25分",
+     "streamStart": "Prime Videoで2026年10月4日（日）午前0時から毎週日曜に世界独占配信",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "日",
+       "time": "24:00",
+       "tag": "独占"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "眠くない",
+     "name": "高梨謙吾"
+    },
+    {
+     "role": "博愛",
+     "name": "谷川誠"
+    },
+    {
+     "role": "暑がりや",
+     "name": "石谷春貴"
+    },
+    {
+     "role": "寒がりや",
+     "name": "猪股慧士"
+    },
+    {
+     "role": "獣使い",
+     "name": "水野清人"
+    },
+    {
+     "role": "剣自慢",
+     "name": "村田太志"
+    },
+    {
+     "role": "ハラペコ",
+     "name": "川島零士"
+    },
+    {
+     "role": "ナレーション",
+     "name": "速水奨"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "岩本ナオ"
+    },
+    {
+     "role": "監督",
+     "name": "佐山聖子"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "藤田伸三"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "前田ゆり子"
+    },
+    {
+     "role": "音楽",
+     "name": "藤澤慶昌"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "J.C.STAFF"
+    }
+   ],
+   "sources": [
+    {
+     "name": "NHKキャラクター「マロニエ王国の七人の騎士」",
+     "url": "https://www.nhk-character.com/chara/marronnier/"
+    },
+    {
+     "name": "Prime Video プレスリリース（PR TIMES、2026年9月7日）",
+     "url": "https://www.gamespark.jp/release/prtimes/20260907/312337.html"
+    },
+    {
+     "name": "映画.com アニメ 作品情報",
+     "url": "https://anime.eiga.com/program/113199/"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q122794848": {
+   "officialSite": "https://majieku.com/",
+   "seasons": [
+    {
+     "start": "2026-10-03",
+     "broadcast": "TOKYO MX・BS11 毎週土曜24時、テレビ愛知 毎週土曜26時25分、読売テレビ 毎週月曜25時59分、AT-X 毎週月曜23時ほか",
+     "streamStart": "dアニメストア・ABEMAで2026年10月3日（土）24時から地上波1週間先行・見放題最速配信。ほかのサービスも同日24時から配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "土",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "netflix",
+       "day": "土",
+       "time": "24:00"
+      },
+      {
+       "service": "unext",
+       "day": "土",
+       "time": "24:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "瀧音幸助",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "リュディ",
+     "name": "加隈亜衣"
+    },
+    {
+     "role": "水守雪音",
+     "name": "大西沙織"
+    },
+    {
+     "role": "ななみ",
+     "name": "M・A・O"
+    },
+    {
+     "role": "花邑毬乃",
+     "name": "渕上舞"
+    },
+    {
+     "role": "花邑はつみ",
+     "name": "津田美波"
+    },
+    {
+     "role": "クラリス",
+     "name": "紡木吏佐"
+    },
+    {
+     "role": "聖伊織",
+     "name": "結川あさき"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "入栖"
+    },
+    {
+     "role": "監督",
+     "name": "大橋一輝"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "関根聡子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "木宮亮介"
+    },
+    {
+     "role": "音楽",
+     "name": "末廣健一郎"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "WHITE FOX"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「マジカル★エクスプローラー」公式サイト ON AIR",
+     "url": "https://majieku.com/#onair"
+    },
+    {
+     "name": "映画.com アニメ 作品情報",
+     "url": "https://anime.eiga.com/program/111710/"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q137821917": {
+   "officialSite": "https://fxkurumi-info.com/",
+   "seasons": [
+    {
+     "start": "2026-10-01",
+     "broadcast": "AT-X 毎週木曜21時30分、TOKYO MX 毎週木曜22時30分、BS11 毎週木曜24時、カンテレ 毎週木曜25時45分",
+     "streamStart": "dアニメストア・ABEMA・U-NEXT・アニメ放題で2026年10月1日（木）22時から最速先行配信。ほかのサービスは10月6日（火）22時から順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "22:00",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "木",
+       "time": "22:00",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "木",
+       "time": "22:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "福賀くるみ",
+     "name": "鈴木愛奈"
+    },
+    {
+     "role": "小金萌智子",
+     "name": "瀬戸麻沙美"
+    },
+    {
+     "role": "山師芽吹",
+     "name": "伊藤彩沙"
+    },
+    {
+     "role": "高根やす子",
+     "name": "岡咲美保"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "でむにゃん、炭酸だいすき"
+    },
+    {
+     "role": "監督",
+     "name": "小川優樹"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "猪原健太"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "植田和幸"
+    },
+    {
+     "role": "音楽",
+     "name": "伊賀拓郎"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "パッショーネ"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「FX戦士くるみちゃん」公式サイト ONAIR",
+     "url": "https://fxkurumi-info.com/onair/"
+    },
+    {
+     "name": "映画.com アニメ 作品情報",
+     "url": "https://anime.eiga.com/program/113057/"
+    }
+   ],
+   "checkedAt": "2026-12-21"
+  },
+  "Q142247648": {
+   "officialSite": "https://cf-vanguard.com/anime-ghost_meets_gal/",
+   "seasons": [
+    {
+     "start": "2026-09-05",
+     "broadcast": "毎週土曜 朝8時枠"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ブシロード、カエルDX"
+    },
+    {
+     "role": "監督",
+     "name": "森井ケンシロウ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "月海充"
+    },
+    {
+     "role": "音楽",
+     "name": "帆足圭吾"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "AtoriE"
+    }
+   ],
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年9月）",
+     "url": "https://dengekionline.com/article/202609/86809"
+    }
+   ],
+   "checkedAt": "2026-12-21"
   }
  }
 }
