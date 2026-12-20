@@ -1,0 +1,110 @@
+// ニュース記事（src/data/news/<slug>.json と英語版 src/data/news-en/<slug>.json）が NEWS_GUIDE.md のルールどおりか確かめる。
+// 定期実行は push する前に必ず実行し、NG の記事は出さない（直せないなら消して次の回に回す）。
+// 使い方: node scripts/check-news.mjs   → 問題があれば一覧を出して終了コード1
+import { readFile, readdir } from 'node:fs/promises';
+
+const DIR = 'src/data/news';
+const EN_DIR = 'src/data/news-en';
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const SLUG = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const CJK = /[\u3040-\u30ff\u3400-\u9fff\uff66-\uff9f]/;
+const TWEET = /^https:\/\/x\.com\/[A-Za-z0-9_]+\/status\/\d+$/;
+const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
+const str = (v) => typeof v === 'string' && v.trim().length > 0;
+const len = (v) => [...String(v ?? '')].length;
+const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', 'その他'];
+const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'lead', 'factsTitle', 'facts', 'links', 'sections', 'xPosts', 'checkedAt', 'sources', 'credit'];
+const EN_KEYS = ['slug', 'work', 'tag', 'title', 'headline', 'description', 'videoTitle', 'videoChannel', 'lead', 'factsTitle', 'facts', 'linkNames', 'sections', 'sourceNames', 'checkedAt'];
+
+const errors = [];
+const readJson = async (path, err) => {
+  try { return JSON.parse(await readFile(path, 'utf8')); } catch (e) { err(`JSONが読めない: ${e.message}`); return null; }
+};
+
+// 手書きの news.json（slug と Xの反応の重複チェックにだけ使う）
+const legacy = (JSON.parse(await readFile('src/data/news.json', 'utf8')).items ?? []);
+const files = (await readdir(DIR).catch(() => [])).filter((f) => f.endsWith('.json'));
+const enFiles = new Set((await readdir(EN_DIR).catch(() => [])).filter((f) => f.endsWith('.json')));
+
+const seenPost = new Map(); // ポストID → 記事slug
+const postId = (u) => (String(u).match(/status\/(\d+)/) ?? [])[1];
+for (const n of legacy) for (const u of n.xPosts ?? []) if (postId(u)) seenPost.set(postId(u), n.slug);
+
+for (const f of files) {
+  const err = (m) => errors.push(`news/${f}: ${m}`);
+  const n = await readJson(`${DIR}/${f}`, err);
+  if (!n) continue;
+  const slug = f.replace(/\.json$/, '');
+  for (const k of Object.keys(n)) if (!ITEM_KEYS.includes(k)) err(`知らない項目: ${k}`);
+  if (n.slug !== slug) err(`slug（${n.slug}）とファイル名が違う`);
+  if (!SLUG.test(slug)) err('slug は「YYYY-MM-DD-英小文字とハイフン」（例 2026-12-20-dandadan-movie）');
+  if (legacy.some((x) => x.slug === slug)) err('同じ slug が news.json にもある');
+  if (!DATE.test(n.date ?? '') || n.date > todayJst) err('date は発表日 YYYY-MM-DD（未来の日付は不可）');
+  if (DATE.test(n.date ?? '') && !slug.startsWith(n.date)) err('slug の先頭は date と同じ日付');
+  if (!TAGS.includes(n.tag)) err(`tag は ${TAGS.join('／')} のどれか（今 ${n.tag}）`);
+  if (!/^[a-z0-9-]+$/.test(n.franchise ?? '')) err('franchise は作品ページのslug（/<slug>/ の部分）');
+  if (!str(n.title) || len(n.title) < 20 || len(n.title) > 70) err(`title は20〜70字（今 ${len(n.title)}字）`);
+  if (!str(n.headline) || len(n.headline) > 45) err(`headline は45字以内（今 ${len(n.headline)}字）`);
+  if (!str(n.subject) || len(n.subject) > 30) err('subject（何の作品の話か）は30字以内');
+  if (!str(n.short) || len(n.short) > 25) err(`short は25字以内の一言（今 ${len(n.short)}字）`);
+  if (!str(n.description) || len(n.description) < 60 || len(n.description) > 200) err(`description は60〜200字（今 ${len(n.description)}字）`);
+  // 3点セット：公式PV・公式ツイート・Xの感想
+  const v = n.video ?? {};
+  if (!/^[A-Za-z0-9_-]{11}$/.test(v.id ?? '')) err('video.id（公式YouTubeの動画ID 11文字）が無い');
+  if (!str(v.title) || !str(v.channel)) err('video.title と video.channel（公式チャンネル名）が必要');
+  if (v.date !== undefined && !DATE.test(v.date)) err('video.date は YYYY-MM-DD');
+  if (!TWEET.test(n.officialPost ?? '')) err('officialPost（公式Xの発表ポスト https://x.com/<id>/status/<数字>）が無い');
+  const xp = n.xPosts ?? [];
+  if (!Array.isArray(xp) || xp.length < 1 || xp.length > 6) err(`xPosts（Xの反応）は1〜6件（今 ${Array.isArray(xp) ? xp.length : '?'}件）`);
+  for (const u of Array.isArray(xp) ? xp : []) {
+    if (!TWEET.test(u)) err(`xPosts のURLの形がおかしい: ${u}`);
+    if (postId(u) && postId(u) === postId(n.officialPost)) err('xPosts に公式の発表ポストが入っている');
+    const prev = seenPost.get(postId(u));
+    if (prev && prev !== slug) err(`xPosts のポストが別の記事（${prev}）でも使われている: ${u}`);
+    if (postId(u)) seenPost.set(postId(u), slug);
+  }
+  // 本文
+  if (!Array.isArray(n.lead) || n.lead.length < 1 || n.lead.length > 3 || !n.lead.every(str)) err('lead は1〜3段落');
+  if (n.facts !== undefined && (!Array.isArray(n.facts) || n.facts.length < 3 || !n.facts.every((r) => Array.isArray(r) && r.length === 2 && r.every(str)))) err('facts は [項目, 中身] を3つ以上');
+  const secs = n.sections ?? [];
+  if (!Array.isArray(secs) || secs.length < 2 || secs.length > 6) err(`sections は2〜6個（今 ${secs.length}）`);
+  for (const [i, s] of (Array.isArray(secs) ? secs : []).entries()) {
+    if (!str(s?.h) || len(s.h) > 30) err(`sections[${i}].h は30字以内の見出し`);
+    if (!(s?.p?.length || s?.ol?.length)) err(`sections[${i}] に本文（p か ol）が無い`);
+    if (s?.cta && (!str(s.cta.name) || !/^\/[^\s]*$/.test(s.cta.href ?? ''))) err(`sections[${i}].cta はサイト内リンク（/ で始まる href）`);
+  }
+  const body = [...(n.lead ?? []), ...(Array.isArray(secs) ? secs : []).flatMap((s) => [...(s?.p ?? []), ...(s?.ol ?? [])])].join('');
+  if (len(body) < 400) err(`本文（lead＋sections）が短い（今 ${len(body)}字、400字以上）`);
+  if (!(Array.isArray(secs) && secs.some((s) => s?.cta?.href?.startsWith(`/${n.franchise}/`)))) err(`作品ページ（/${n.franchise}/…）へのボタンが本文に無い`);
+  const links = n.links ?? [];
+  if (!Array.isArray(links) || links.length < 1 || !links.every((l) => str(l?.name) && https(l?.url))) err('links に公式サイト・公式Xのボタン（name と https の url）が必要');
+  if (!DATE.test(n.checkedAt ?? '') || n.checkedAt > todayJst) err('checkedAt は確認した日 YYYY-MM-DD');
+  const src = n.sources ?? [];
+  if (!Array.isArray(src) || src.length < 2 || src.length > 8 || !src.every((s) => str(s?.name) && https(s?.url))) err('sources は name と https の url を2〜8件');
+  if (Array.isArray(src) && !src.some((s) => /公式/.test(s?.name ?? ''))) err('sources に公式（名前に「公式」が入るもの）が1件以上必要');
+
+  // 英語版
+  if (!enFiles.has(f)) { err(`英語版 news-en/${f} が無い`); continue; }
+  const eerr = (m) => errors.push(`news-en/${f}: ${m}`);
+  const e = await readJson(`${EN_DIR}/${f}`, eerr);
+  if (!e) continue;
+  for (const k of Object.keys(e)) if (!EN_KEYS.includes(k)) eerr(`知らない項目: ${k}`);
+  if (e.slug !== slug) eerr('slug が日本語版と違う');
+  for (const k of ['work', 'tag', 'title', 'headline', 'description']) if (!str(e[k])) eerr(`${k} が無い`);
+  if (!Array.isArray(e.lead) || !e.lead.length) eerr('lead が無い');
+  if (!Array.isArray(e.sections) || e.sections.length < 2) eerr('sections は2個以上');
+  if (Array.isArray(e.linkNames) && e.linkNames.length !== links.length) eerr('linkNames の数が日本語版 links と違う');
+  if (Array.isArray(e.sourceNames) && e.sourceNames.length !== src.length) eerr('sourceNames の数が日本語版 sources と違う');
+  if (Array.isArray(e.facts) && Array.isArray(n.facts) && e.facts.length < n.facts.length - 1) eerr('facts が日本語版より少なすぎる');
+  const { slug: _s, ...rest } = e;
+  if (CJK.test(JSON.stringify(rest))) eerr('日本語の文字がある（英語かローマ字にする）');
+  if (!DATE.test(e.checkedAt ?? '')) eerr('checkedAt は YYYY-MM-DD');
+}
+
+if (errors.length) {
+  console.log(`NG ${errors.length}件`);
+  for (const e of errors) console.log(`- ${e}`);
+  process.exit(1);
+}
+console.log(`OK（自動ニュース ${files.length}本・英語版も確認）`);

@@ -1,4 +1,7 @@
-// アニメのニュース記事（src/data/news.json）。/news/ 一覧・/news/<slug>/ 記事・作品ページの「最新ニュース」枠で使う。
+// アニメのニュース記事。/news/ 一覧・/news/<slug>/ 記事・作品ページの「最新ニュース」枠で使う。
+// - src/data/news.json … 手で書いた記事（items にまとめて入っている）
+// - src/data/news/<slug>.json … 1記事1ファイル。定期実行（NEWS_GUIDE.md）はこちらに足す（同時に書いてもぶつからないように）
+// 同じ slug が両方にあるときは news/<slug>.json を使う
 import newsData from '../data/news.json';
 import type { Pv } from './pv';
 
@@ -31,8 +34,13 @@ export type NewsItem = {
   credit?: string;
 };
 
-export const newsItems = ((newsData as { items: NewsItem[] }).items ?? [])
-  .slice()
+const newsFiles = import.meta.glob<{ default: NewsItem }>('../data/news/*.json', { eager: true });
+const fileItems = Object.values(newsFiles).map((m) => m.default).filter((n) => n && n.slug);
+const fileSlugs = new Set(fileItems.map((n) => n.slug));
+export const newsItems = [
+  ...fileItems,
+  ...((newsData as { items: NewsItem[] }).items ?? []).filter((n) => !fileSlugs.has(n.slug)),
+]
   .sort((a, b) => b.date.localeCompare(a.date));
 export const newsHref = (n: NewsItem) => `/news/${n.slug}/`;
 
