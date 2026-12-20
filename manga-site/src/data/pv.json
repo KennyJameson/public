@@ -1394,6 +1394,306 @@
   "Q47482560": {
    "checkedAt": "2026-12-20",
    "videos": []
+  },
+  "Q63350570": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "djjdCyxLf1g",
+     "title": "柱稽古編 キービジュアルPV",
+     "channel": "アニプレックス チャンネル"
+    },
+    {
+     "id": "-YlXmzbNuVE",
+     "title": "刀鍛冶の里編 PV第1弾",
+     "channel": "アニプレックス チャンネル"
+    }
+   ]
+  },
+  "Q20668445": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "tiNItUbjNCU",
+     "title": "PV第2弾",
+     "channel": "BandaiChannel / バンダイチャンネル公式"
+    }
+   ]
+  },
+  "Q22126305": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "nQOM_h3RtmM",
+     "title": "完結編（後編）PV第2弾",
+     "channel": "進撃の巨人 - Attack on Titan Official"
+    },
+    {
+     "id": "SlNpRThS9t8",
+     "title": "The Final Season PV",
+     "channel": "ぽにきゃん-Anime PONY CANYON"
+    }
+   ]
+  },
+  "Q104211858": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "jk7QSGwupPA",
+     "title": "PV第3弾",
+     "channel": "MAPPA CHANNEL"
+    },
+    {
+     "id": "q15CRdE5Bv0",
+     "title": "ティザーPV",
+     "channel": "MAPPA CHANNEL"
+    }
+   ]
+  },
+  "Q112631839": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "g2iWIWqJ39s",
+     "title": "禍進譚 メインPV",
+     "channel": "『BLEACH』アニメ公式チャンネル"
+    },
+    {
+     "id": "YnjWqcR0spM",
+     "title": "THE LAST PV",
+     "channel": "『BLEACH』アニメ公式チャンネル"
+    }
+   ]
+  },
+  "Q109333365": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "9-JreaprnO0",
+     "title": "Season 3 本予告",
+     "channel": "TOHO animation チャンネル"
+    },
+    {
+     "id": "mdB4IDEHFYk",
+     "title": "Season 3 PV第1弾",
+     "channel": "TOHO animation チャンネル"
+    }
+   ]
+  },
+  "Q5363072": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "WWNZGCffhj4",
+     "title": "30周年記念「30号殺人事件」PV",
+     "channel": "【アニメ】名探偵コナン公式"
+    }
+   ]
+  },
+  "Q18125913": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "4_QoZJNZ04o",
+     "title": "終戦80年上映 予告",
+     "channel": "東京テアトル公式チャンネル"
+    },
+    {
+     "id": "yoI9Yl60BqU",
+     "title": "本予告",
+     "channel": "東京テアトル公式チャンネル"
+    }
+   ]
+  },
+  "Q42895115": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "jFgvK5BzGck",
+     "title": "PV第2弾",
+     "channel": "KADOKAWAanime"
+    },
+    {
+     "id": "kFByZt2YdYA",
+     "title": "PV",
+     "channel": "KADOKAWAanime"
+    }
+   ]
+  },
+  "Q106452140": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "laGNYidHk9g",
+     "title": "本予告",
+     "channel": "KADOKAWAanime"
+    },
+    {
+     "id": "P5LLhoKfI1E",
+     "title": "特報",
+     "channel": "KADOKAWAanime"
+    }
+   ]
+  },
+  "Q121095142": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "7d2ot3PQBMs",
+     "title": "メインPV",
+     "channel": "MAPPA CHANNEL"
+    }
+   ]
+  },
+  "Q63686324": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "9qOVlrm3_AE",
+     "title": "FINAL SEASON PV",
+     "channel": "TOHO animation チャンネル"
+    },
+    {
+     "id": "ZKKCpQZjjbI",
+     "title": "FINAL SEASON ティザーPV",
+     "channel": "TOHO animation チャンネル"
+    }
+   ]
+  },
+  "Q105965081": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "4sFbCZOHHfc",
+     "title": "PV第3弾",
+     "channel": "オッドタクシーOfficial"
+    },
+    {
+     "id": "rS228HesD9g",
+     "title": "ティザーPV",
+     "channel": "オッドタクシーOfficial"
+    }
+   ]
+  },
+  "Q22341701": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "_4P4P1Q-3k4",
+     "title": "ティザーPV",
+     "channel": "avex pictures"
+    }
+   ]
+  },
+  "Q962161": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "hE3yNu9Vzj4",
+     "title": "20周年スペシャルPV",
+     "channel": "バンダイナムコフィルムワークス チャンネル"
+    }
+   ]
+  },
+  "Q906811": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "kwjWBnWjWbc",
+     "title": "PV",
+     "channel": "mediafactory"
+    }
+   ]
+  },
+  "Q704353": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "LE-t0OhoxlI",
+     "title": "30周年記念映像",
+     "channel": "Pretty Guardian Sailor Moon Official"
+    }
+   ]
+  },
+  "Q711148": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "0iaEZzOkcDw",
+     "title": "30周年記念映像",
+     "channel": "ガンダムチャンネル"
+    }
+   ]
+  },
+  "Q28067774": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "jlveZZd-K7g",
+     "title": "予告",
+     "channel": "東映映画チャンネル"
+    }
+   ]
+  },
+  "Q1416758": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "Bg_PuLROyQI",
+     "title": "Memorial DVD-BOX PV",
+     "channel": "FRONTIERWORKS"
+    }
+   ]
+  },
+  "Q21682689": {
+   "checkedAt": "2026-12-20",
+   "videos": [
+    {
+     "id": "j8r_K80G1bM",
+     "title": "PV第1弾",
+     "channel": "アニプレックス チャンネル"
+    }
+   ]
+  },
+  "Q698745": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q702643": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q590129": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q2416674": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q708513": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q1324552": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q1197198": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q696224": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q60989134": {
+   "checkedAt": "2026-12-20",
+   "videos": []
+  },
+  "Q21566775": {
+   "checkedAt": "2026-12-20",
+   "videos": []
   }
  }
 }
