@@ -15,6 +15,10 @@ export type NewsItem = {
   short: string;
   description: string;
   video?: Pv;
+  /** 公式Xの発表ポスト（記事の上の方に埋め込み） */
+  officialPost?: string;
+  /** Xの反応（公式埋め込み、最大6件） */
+  xPosts?: string[];
   lead: string[];
   factsTitle?: string;
   facts?: [string, string][];
@@ -41,3 +45,8 @@ export const latestNewsOf = (slug: string): NewsItem | null =>
 export const mdLabel = (date: string) => `${Number(date.slice(5, 7))}月${Number(date.slice(8, 10))}日`;
 /** 「2026年12月19日」 */
 export const ymdLabel = (date: string) => `${date.slice(0, 4)}年${mdLabel(date)}`;
+/** 公式の埋め込みコードと同じ形（twitter.com/…/status/ID）にそろえる */
+export const toTweetEmbed = (u: string) => {
+  const m = u.match(/(?:x|twitter)\.com\/([^/]+)\/status\/(\d+)/);
+  return m ? `https://twitter.com/${m[1]}/status/${m[2]}` : null;
+};
