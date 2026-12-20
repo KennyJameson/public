@@ -1,0 +1,114 @@
+---
+// 英語版ニュース記事 /en/news/<slug>/。英文は src/data/news-en/<slug>.json、動画・公式X・Xの反応・URLは日本語版（news.json）と共通
+import BaseEn from '../../../layouts/BaseEn.astro';
+import { newsEnItems, newsEnBySlug, newsEnHref, enDate, ctaOf } from '../../../lib/news-en';
+import { newsHref, toTweetEmbed } from '../../../lib/news';
+import { thumbWebp, thumbJpg, embedUrl } from '../../../lib/pv';
+
+export function getStaticPaths() {
+  return newsEnItems.map((e) => ({ params: { slug: e.slug } }));
+}
+const e = newsEnBySlug.get(Astro.params.slug!)!;
+const n = e.ja;
+const official = n.officialPost ? toTweetEmbed(n.officialPost) : null;
+const reactions = [...new Set((n.xPosts ?? []).map(toTweetEmbed).filter(Boolean) as string[])].slice(0, 6);
+const site = Astro.site!;
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: e.title,
+  description: e.description,
+  inLanguage: 'en',
+  datePublished: `${n.date}T00:00:00+09:00`,
+  dateModified: `${e.checkedAt}T00:00:00+09:00`,
+  image: n.video ? [thumbJpg(n.video.id)] : undefined,
+  mainEntityOfPage: new URL(newsEnHref(e), site).href,
+  author: { '@type': 'Organization', name: 'anime-net', url: new URL('/en/', site).href },
+  publisher: { '@type': 'Organization', name: 'BBQ Corp.' },
+});
+const videoLd = n.video ? JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'VideoObject', name: `${e.work} ${e.videoTitle ?? 'official video'}`,
+  description: `${e.work} ${e.videoTitle ?? 'official video'} (YouTube: ${n.video.channel})`, thumbnailUrl: [thumbJpg(n.video.id)],
+  uploadDate: n.video.date, embedUrl: embedUrl(n.video.id), contentUrl: `https://www.youtube.com/watch?v=${n.video.id}`,
+}) : null;
+const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" data-lang="en"><a href="${u}">Loading the post on X…</a></blockquote>`;
+---
+<BaseEn title={e.title} description={e.description} jaPath={newsHref(n)} noindex={false} breadcrumbs={[{ name: 'News', href: '/en/news/' }, { name: e.work }]}>
+  <script type="application/ld+json" set:html={ld} />
+  {videoLd && <script type="application/ld+json" set:html={videoLd} />}
+  <article class="container article news-article en-news">
+    <section class="section card stack page-head">
+      <p class="news-meta"><span class="news-tag">{e.tag}</span><time datetime={n.date}>{enDate(n.date)}</time></p>
+      <h1>{e.title}</h1>
+      {official && n.officialTop && <div class="news-xpost" set:html={tweet(official)} />}
+      {n.video && (
+        <>
+          <button type="button" class="en-pv" data-en-pv={n.video.id} aria-label={`Play ${e.work} ${e.videoTitle ?? 'official video'}`}>
+            <picture><source srcset={thumbWebp(n.video.id)} type="image/webp" /><img src={thumbJpg(n.video.id)} width="480" height="360" alt={`${e.work} ${e.videoTitle ?? 'official video'}`} /></picture>
+            <span class="pv-play" aria-hidden="true"></span>
+          </button>
+          <p class="en-pvcap">{e.work} {e.videoTitle ?? 'official video'} (YouTube: {n.video.channel})</p>
+        </>
+      )}
+      {e.lead.map((p) => <p>{p}</p>)}
+    </section>
+
+    {official && !n.officialTop && (
+      <section class="section">
+        <h2 class="section-title">The official announcement on X</h2>
+        <div class="x-posts" set:html={tweet(official)} />
+      </section>
+    )}
+
+    {e.facts && e.facts.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">{e.factsTitle ?? 'What we know'}</h2>
+        <dl class="facts facts-wide news-facts">
+          {e.facts.map(([k, v]) => (<><dt>{k}</dt><dd class={/not (yet )?announced|TBA/i.test(v) ? 'news-na' : undefined}>{v}</dd></>))}
+        </dl>
+        {n.links && n.links.length > 0 && (
+          <p class="news-links">{n.links.map((l, i) => <a class="btn btn-outline" href={l.url} target="_blank" rel="noopener">{e.linkNames?.[i] ?? l.name} ↗</a>)}</p>
+        )}
+      </section>
+    )}
+
+    {e.sections.map((s) => (
+      <section class="section">
+        <h2 class="section-title">{s.h}</h2>
+        <div class="stack">
+          {s.p?.map((p) => <p>{p}</p>)}
+          {s.ol && <ol class="list news-ol">{s.ol.map((x) => <li>{x}</li>)}</ol>}
+          {s.cta && (() => { const c = ctaOf(s.cta!); return <a class="btn news-cta" href={c.href} hreflang={c.ja ? 'ja' : undefined}>{c.name}</a>; })()}
+        </div>
+      </section>
+    ))}
+
+    {reactions.length > 0 && (
+      <section class="section" id="voices">
+        <h2 class="section-title">How fans in Japan reacted on X</h2>
+        <p class="muted">Posts are in Japanese, shown with X's official embed.</p>
+        <div class="x-posts" set:html={reactions.map(tweet).join('')} />
+      </section>
+    )}
+    {(official || reactions.length > 0) && <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+
+    <a class="btn btn-outline en-ja" href={newsHref(n)} hreflang="ja" lang="ja">日本語で読む</a>
+    <p class="news-more"><a href="/en/news/">More anime news from Japan ›</a></p>
+
+    <div class="en-src">
+      <p>Sources (checked {enDate(e.checkedAt)}): {n.sources.map((s, i) => (<>{i > 0 && ' / '}<a href={s.url} target="_blank" rel="noopener">{e.sourceNames?.[i] ?? s.name}</a></>))}</p>
+      <p>Written by anime-net from the official announcements and reports above. Videos and posts are shown with YouTube's and X's official embeds.</p>
+      {n.credit && <p>{n.credit}</p>}
+    </div>
+  </article>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-en-pv]').forEach((b) => b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.enPv}?autoplay=1&rel=0&playsinline=1`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.title = b.getAttribute('aria-label') ?? '';
+      b.replaceChildren(f);
+    }, { once: true }));
+  </script>
+</BaseEn>
