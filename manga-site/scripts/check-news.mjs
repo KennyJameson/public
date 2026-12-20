@@ -14,7 +14,7 @@ const str = (v) => typeof v === 'string' && v.trim().length > 0;
 const len = (v) => [...String(v ?? '')].length;
 const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', 'その他'];
-const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'lead', 'factsTitle', 'facts', 'links', 'sections', 'xPosts', 'checkedAt', 'sources', 'credit'];
+const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'xPosts', 'checkedAt', 'sources', 'credit'];
 const EN_KEYS = ['slug', 'work', 'tag', 'title', 'headline', 'description', 'videoTitle', 'videoChannel', 'lead', 'factsTitle', 'facts', 'linkNames', 'sections', 'sourceNames', 'checkedAt'];
 
 const errors = [];
@@ -67,6 +67,7 @@ for (const f of files) {
   // 本文
   if (!Array.isArray(n.lead) || n.lead.length < 1 || n.lead.length > 3 || !n.lead.every(str)) err('lead は1〜3段落');
   if (n.facts !== undefined && (!Array.isArray(n.facts) || n.facts.length < 3 || !n.facts.every((r) => Array.isArray(r) && r.length === 2 && r.every(str)))) err('facts は [項目, 中身] を3つ以上');
+  if (n.studios !== undefined && (!Array.isArray(n.studios) || !n.studios.length || !n.studios.every(str) || n.studios.some((x) => /まだ|未発表|未定/.test(x)))) err('studios は制作会社名（文字列）の配列。未発表なら入れない');
   const secs = n.sections ?? [];
   if (!Array.isArray(secs) || secs.length < 2 || secs.length > 6) err(`sections は2〜6個（今 ${secs.length}）`);
   for (const [i, s] of (Array.isArray(secs) ? secs : []).entries()) {

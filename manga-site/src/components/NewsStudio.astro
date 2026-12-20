@@ -1,0 +1,43 @@
+---
+// ニュース記事の下：「『〇〇』を作ったのは△△」＋同じ制作会社のほかの作品＋その会社のほかのニュース
+// ニュースを読みに来た人を、制作会社ページ（次の1本が見つかる場所）へつなぐ
+import { newsStudioBox } from '../lib/news-studio';
+import { vodLabel } from '../lib/studios';
+import { newsHref, mdLabel, type NewsItem } from '../lib/news';
+import { pvOfFranchise, ctaOfFranchise } from '../lib/pv';
+import PvThumb from './PvThumb.astro';
+const { n, work } = Astro.props as { n: NewsItem; work: string | null };
+const boxes = newsStudioBox(n);
+const firstPara = (t: string) => t.split(/\n{2,}/)[0];
+---
+{boxes.length > 0 && (
+  <section class="section" id="studio">
+    {boxes.map(({ s, basis, intro, picks, total, otherNews }) => (
+      <div class="studio-more news-studio">
+        <p class="news-studio-lbl">この作品を作った制作会社</p>
+        <h2 class="section-title">{work ? `${basis === 'series' ? 'アニメ' : ''}『${work}』を作ったのは${s.name}` : `${s.name}の作品`}</h2>
+        <p class="studio-lead">{intro ? firstPara(intro.text) : `${s.name}が作ったほかのアニメです。同じ制作会社の作品は作画や演出の雰囲気が近く、ハマりやすいですよ。`}</p>
+        {basis === 'series' && <p class="note">この発表のアニメーション制作会社がまだわからないため、これまでのアニメを作った会社を載せています。</p>}
+        <div class="studio-scroll">
+          {picks.map((p) => (
+            <div class="studio-mini">
+              <PvThumb pv={pvOfFranchise(p.f)} work={p.f.title} href={p.href} cta={ctaOfFranchise(p.f)} fallback="PV準備中" />
+              <a class="studio-mini-body" href={p.href}>
+                <b>{p.f.title}</b>
+                <span>{p.year ?? ''}</span>
+                {p.upcoming ? <em class="studio-tag is-soon">放送予定</em> : vodLabel(p.vod) && <em class="studio-tag">{vodLabel(p.vod)}</em>}
+              </a>
+            </div>
+          ))}
+        </div>
+        <a class="btn studio-all" href={`/studio/${s.slug}/`}>{s.name}のアニメをすべて見る（{total}作品）</a>
+        {otherNews.length > 0 && (
+          <div class="news-studio-more">
+            <p class="news-studio-lbl">{s.name}のほかのニュース</p>
+            <ul class="new-list">{otherNews.map((x) => <li><a href={newsHref(x)}>{x.title}</a><span class="yr">{mdLabel(x.date)}</span></li>)}</ul>
+          </div>
+        )}
+      </div>
+    ))}
+  </section>
+)}

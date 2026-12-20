@@ -6,6 +6,8 @@ import { studios, indexableStudio, studioPicks, studioScore } from '../../lib/st
 import { ym } from '../../lib/franchise';
 import PvThumb from '../../components/PvThumb.astro';
 import { pvOfFranchise, ctaOfFranchise } from '../../lib/pv';
+import { studiosWithNews } from '../../lib/news-studio';
+const hot = studiosWithNews().filter(indexableStudio).slice(0, 8);
 
 const list = studios.filter(indexableStudio).sort((a, b) => studioScore(b) - studioScore(a));
 const title = `アニメ制作会社一覧｜代表作から探す【${ym()}】`;
@@ -20,6 +22,12 @@ const description = `アニメ制作会社${list.length}社を、代表作つき
     <section class="section">
       <p>好きなアニメを作った制作会社の、ほかの作品もハマることが多いんです。作画や演出、得意なジャンルが会社ごとに似ているから。代表作から、気になる制作会社を探してみてください。</p>
     </section>
+    {hot.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">最近ニュースがあった制作会社</h2>
+        <div class="studio-chips">{hot.map((o) => <a href={`/studio/${o.slug}/#news`}>{o.name}</a>)}</div>
+      </section>
+    )}
     <section class="section">
       <ul class="studio-dir">
         {list.map((s) => (

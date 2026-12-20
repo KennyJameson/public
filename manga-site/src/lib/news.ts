@@ -27,6 +27,8 @@ export type NewsItem = {
   lead: string[];
   factsTitle?: string;
   facts?: [string, string][];
+  /** 公式発表のアニメーション制作会社（サイトの制作会社ページと同じ表記。例 ["サイエンスSARU"]）。記事の下の制作会社欄・制作会社ページのニュース欄に使う */
+  studios?: string[];
   links?: { name: string; url: string }[];
   sections: { h: string; p?: string[]; ol?: string[]; cta?: { name: string; href: string } }[];
   checkedAt: string;
