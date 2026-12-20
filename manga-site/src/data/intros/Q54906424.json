@@ -1,0 +1,79 @@
+{
+ "title": "SEKIRO: NO DEFEAT",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "忍び・狼と主の物語",
+   "text": "原作は、戦国時代の末期を舞台に忍び「狼」の戦いを描いた、フロム・ソフトウェアのゲーム『SEKIRO: SHADOWS DIE TWICE』。アニメはその世界観を受け継ぎ、プロデューサーが「孤独な主従の物語」と語るテーマのもと、狼と、彼が仕える主・九郎の物語を描きます。"
+  },
+  {
+   "type": "creators",
+   "heading": "全編手描きの2Dアニメ",
+   "text": "2025年8月、ドイツで開かれたgamescom 2025のオープニングイベントで発表されました。監督は沓名健一さん、アニメーション制作はQzil.la、プロデュースはARCH、製作はKADOKAWA。全編を手描きの2Dで作るアニメで、2026年の劇場公開が発表されました。海外展開はCrunchyrollが担当します。",
+   "visuals": [
+    {
+     "kind": "staff",
+     "rows": [
+      {
+       "role": "原作",
+       "name": "フロム・ソフトウェア"
+      },
+      {
+       "role": "監督",
+       "name": "沓名健一"
+      },
+      {
+       "role": "アニメ制作",
+       "name": "Qzil.la"
+      },
+      {
+       "role": "プロデュース",
+       "name": "ARCH"
+      },
+      {
+       "role": "製作",
+       "name": "KADOKAWA"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cast",
+   "heading": "ゲームの声優陣が続投",
+   "text": "狼役の浪川大輔さん、九郎役の佐藤みゆ希さん、葦名弦一郎役の津田健次郎さんなど、原作ゲームのキャストがそのまま続投します。発表時に公開された映像では、狼と弦一郎が刀を打ち合う剣戟も披露され、ゲームの手応えがアニメでどう表現されるのかに注目が集まりました。"
+  },
+  {
+   "type": "recommend",
+   "heading": "原作ゲームを遊んだ人に",
+   "text": "何度も挑んだ強敵との戦いや、戦国の重い空気を、手描きのアニメーションで味わえるのが一番の楽しみです。ゲームを遊んでいない人でも、忍びと主の絆を描く時代劇アクションとして見られます。刀と刀がぶつかり合う殺陣が好きな人にもおすすめです。",
+   "visuals": [
+    {
+     "kind": "tags",
+     "items": [
+      "ゲーム原作",
+      "忍び",
+      "剣戟",
+      "手描きアニメ"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "ファミ通（アニメ化発表）",
+   "url": "https://www.famitsu.com/article/202508/50141"
+  },
+  {
+   "name": "MOVIE WALKER PRESS（劇場公開決定）",
+   "url": "https://press.moviewalker.jp/news/article/1334505/p2/"
+  },
+  {
+   "name": "AUTOMATON（発表と映像）",
+   "url": "https://automaton-media.com/articles/newsjp/sekiro-no-defeat-20250820-354135/"
+  }
+ ],
+ "xPosts": [],
+ "updatedAt": "2026-12-20"
+}
