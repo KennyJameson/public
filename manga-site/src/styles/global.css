@@ -1038,3 +1038,13 @@ html.pvm-open { overflow: hidden; }
 .en-news-noimg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; background: var(--ink); }
 .en-news .en-pv { margin-top: 0; }
 .news-en { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--ink); border: 1px solid var(--ink); border-radius: 12px; padding: 0 10px; line-height: 22px; text-decoration: none; }
+
+/* ===== ニュース×制作会社 2026-12-20 ===== */
+.news-studio { border: 2px solid var(--ink); border-radius: var(--radius-row); padding: 16px 12px; background: var(--card); }
+.news-studio .section-title { margin-top: 4px; }
+.news-studio-lbl { font-size: 12px; font-weight: 700; color: var(--accent-text); line-height: 1.6; }
+.news-studio-more { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.news-studio-more .new-list li { display: flex; justify-content: space-between; gap: 8px; }
+.news-studio-more .yr { flex: none; font-size: 12px; color: var(--sub); }
+.studio-news { margin-top: 0; }
+.news-facts dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

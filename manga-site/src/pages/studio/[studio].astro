@@ -34,6 +34,9 @@ const title = `${N}のアニメ作品一覧【${s.works.length}作品】代表�
 const description = `アニメ制作会社「${N}」が手がけたアニメ${s.works.length}作品をまとめました。${top[0] ? `まず見るなら『${top[0].f.title}』。` : ''}${next ? `次の新作は『${next.w.title}』（${startLabel(next.w)}）。` : ''}${showRank ? `${N}作品がいちばん見れるサブスクは${rank[0].name}です。` : '放送予定と配信サービスもわかります。'}`;
 import PvThumb from '../../components/PvThumb.astro';
 import { pvOfWork } from '../../lib/pv';
+import { newsOfStudio } from '../../lib/news-studio';
+import { newsHref, mdLabel, isNewNews } from '../../lib/news';
+const news = newsOfStudio(s, 3);
 ---
 <Base title={title} description={description} noindex={!indexableStudio(s)} breadcrumbs={[{ name: 'アニメ制作会社一覧', href: '/studio/' }, { name: N }]}>
   <div class="container">
@@ -49,6 +52,24 @@ import { pvOfWork } from '../../lib/pv';
           {intro.text.split(/\n{2,}/).map((t) => <p>{t}</p>)}
           <p class="note">出典：{intro.sources.map((x, i) => <>{i > 0 && '・'}<a href={x.url} rel="nofollow noopener" target="_blank">{x.name}</a></>)}（{intro.checkedAt}確認）</p>
         </div>
+      </section>
+    )}
+
+    {news.length > 0 && (
+      <section class="section" id="news">
+        <h2 class="section-title">{N}の作品のニュース</h2>
+        <div class="news-list studio-news">
+          {news.map((x) => (
+            <div class="news-item with-pvt">
+              <PvThumb pv={x.video ?? null} work={x.headline} href={newsHref(x)} fallback="PV準備中" />
+              <div class="pvt-body">
+                <p class="news-date">{isNewNews(x) && <span class="badge-new">NEW</span>}{mdLabel(x.date)}</p>
+                <a class="news-title" href={newsHref(x)}>{x.title}</a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <a class="answer-more" href="/news/">アニメのニュースをすべて見る</a>
       </section>
     )}
 
