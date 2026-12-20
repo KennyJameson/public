@@ -35,11 +35,14 @@ const ld = JSON.stringify({
     <section class="section card stack page-head">
       <p class="news-meta"><span class="news-tag">{n.tag}</span><time datetime={n.date}>{ymdLabel(n.date)}</time></p>
       <h1>{n.title}</h1>
+      {official && n.officialTop && (
+        <div class="news-xpost"><blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={official}>公式Xのポストを読み込み中…</a></blockquote></div>
+      )}
       {n.video && <PvBlock videos={[{ ...n.video, work: workName ?? '' }]} title={workName ?? ''} />}
       {n.lead.map((p) => <p>{p}</p>)}
     </section>
 
-    {official && (
+    {official && !n.officialTop && (
       <section class="section">
         <h2 class="section-title">公式Xの発表</h2>
         <div class="x-posts"><blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={official}>Xのポストを読み込み中…</a></blockquote></div>
@@ -83,7 +86,7 @@ const ld = JSON.stringify({
   </div>
   <Fragment slot="sources">
     <p class="note">出典（{ymdLabel(n.checkedAt)}確認）：{n.sources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
-    <p class="note">記事は上記の公式発表・報道をもとに当サイトが作成しました。画像は公式YouTubeの埋め込みです。</p>
+    <p class="note">記事は上記の公式発表・報道をもとに当サイトが作成しました。{n.video && '画像は公式YouTubeの埋め込みです。'}{(official || reactions.length > 0) && 'Xのポストは公式の埋め込み機能で表示しています。'}</p>
     {n.credit && <p class="note">{n.credit}</p>}
   </Fragment>
 </Base>
