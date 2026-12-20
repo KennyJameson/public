@@ -2,6 +2,160 @@
  "_note": "アニメのニュース記事（/news/<slug>/）。公式サイト・公式X・公式YouTubeで確かめた事実だけを自分の言葉で書く。公式の文章・画像は写さない（画像は公式YouTubeのサムネイルだけ）。video は必ず公式チャンネルの動画、links に公式サイト・公式Xを入れる。franchise は作品ページのslug（/<slug>/）。新しい記事は items の先頭に足す。 subject（何の作品の話か）と short（20字前後の一言）は「放送・公開予定」ページの新着ニュースに使う。 officialPost は公式Xの発表ポスト（記事の上の方に埋め込み）、xPosts はXの反応（公式埋め込み・最大6件、ネタバレ・誹謗中傷・転載画像のポストは選ばない）。",
  "items": [
   {
+   "slug": "2026-12-20-spy-family-movie-2",
+   "date": "2026-12-20",
+   "tag": "新作映画",
+   "franchise": "spy-family",
+   "title": "劇場版『SPY×FAMILY』第2弾は2027年冬公開！原作者・遠藤達哉が完全監修するオリジナルストーリー",
+   "headline": "劇場版『SPY×FAMILY』第2弾 2027年冬公開",
+   "subject": "劇場版『SPY×FAMILY』第2弾",
+   "short": "2027年冬公開・原作者監修の新作",
+   "description": "劇場版『SPY×FAMILY』第2弾の公開が2027年冬に決まりました。原作者・遠藤達哉が完全監修するオリジナルストーリーで、遠藤先生描き下ろしのスーパーティザービジュアルも公開。監督は古橋一浩。同じ日に発表されたTVアニメSeason 4（2027年10月）の情報とXの反応もまとめました。",
+   "officialPost": "https://x.com/spyfamily_anime/status/2134519908436427121",
+   "officialTop": true,
+   "video": {
+    "id": "9-JreaprnO0",
+    "title": "TVアニメ Season 3 本予告",
+    "channel": "TOHO animation チャンネル",
+    "date": "2025-09-09"
+   },
+   "lead": [
+    "2026年12月20日、幕張メッセで開かれた「ジャンプフェスタ2027」の『SPY×FAMILY』スーパーステージで、劇場版第2弾の公開が2027年冬に決まったと発表されました。お話は原作者・遠藤達哉さんが完全監修するオリジナルストーリー。遠藤さんが描き下ろしたスーパーティザービジュアルも同時に公開されました。",
+    "劇場版第2弾の映像はまだ公開されていないため、上の動画はTVアニメSeason 3の公式予告です。劇場版の特報が出たら差しかえます。"
+   ],
+   "factsTitle": "わかっていること",
+   "facts": [
+    [
+     "題名",
+     "劇場版『SPY×FAMILY』第2弾（正式な題名はまだ発表されていません）"
+    ],
+    [
+     "公開",
+     "2027年冬（公開日はまだ発表されていません）"
+    ],
+    [
+     "お話",
+     "原作者・遠藤達哉の完全監修によるオリジナルストーリー"
+    ],
+    [
+     "キャッチコピー",
+     "2つの国の少女が出会う時、物語が歌いだす。"
+    ],
+    [
+     "新キャラクター",
+     "エルネ（西国ウェスタリスのなぞの少女）"
+    ],
+    [
+     "監督",
+     "古橋一浩（WIT STUDIO公式Xの発表）"
+    ],
+    [
+     "原作",
+     "遠藤達哉（集英社「少年ジャンプ＋」連載）"
+    ],
+    [
+     "TVアニメの制作",
+     "WIT STUDIO × CloverWorks"
+    ],
+    [
+     "TVアニメSeason 4",
+     "2027年10月からテレ東系列ほかで放送"
+    ]
+   ],
+   "links": [
+    {
+     "name": "劇場版第2弾 公式サイト",
+     "url": "https://spy-family.net/movie-2nd/"
+    },
+    {
+     "name": "アニメ公式X",
+     "url": "https://x.com/spyfamily_anime/status/2134519908436427121"
+    }
+   ],
+   "sections": [
+    {
+     "h": "東と西、2つの国の少女が出会う物語",
+     "p": [
+      "遠藤さん描き下ろしのスーパーティザービジュアルには、スポットライトの下で手を取り合うアーニャと、西国（ウェスタリス）から来たなぞの少女・エルネが描かれています。ビジュアルの言葉は「開演―」。",
+      "アーニャが暮らすのは東国（オスタニア）。にらみ合う2つの国の少女がどう出会い、なぜ「物語が歌いだす」のか。エルネの正体もあらすじも、まだ明かされていません。"
+     ]
+    },
+    {
+     "h": "前作『CODE: White』に続く原作者監修のオリジナル",
+     "p": [
+      "劇場版の1作目『劇場版 SPY×FAMILY CODE: White』（2023年12月22日公開）も、遠藤さんが監修したオリジナルストーリーでした。公式サイトによると、前作は全世界の累計動員数が1,400万人を記録しています。",
+      "監督はTVアニメSeason 1・2で監督をつとめた古橋一浩さんと、WIT STUDIOの公式Xが発表しました。"
+     ]
+    },
+    {
+     "h": "TVアニメSeason 4は2027年10月から",
+     "p": [
+      "同じ日に、TVアニメSeason 4が2027年10月からテレ東系列ほかで放送されることも発表されました。キャラクターデザインの門脇聡さんがジャンプフェスタのお祝いイラストを描き下ろしています。秋にSeason 4、冬に劇場版と、2027年はSPY×FAMILYが続く1年になりそうです。"
+     ]
+    },
+    {
+     "h": "アニメを作るのはWIT STUDIOとCloverWorks",
+     "p": [
+      "TVアニメはWIT STUDIOとCloverWorksの共同制作です。WIT STUDIOは『進撃の巨人』（Season 1〜3）や『王様ランキング』、CloverWorksは『ぼっち・ざ・ろっく！』や『その着せ替え人形は恋をする』などを手がけてきました。SPY×FAMILYが好きな人は、同じ会社の別の作品にもハマるかもしれません。"
+     ],
+     "cta": {
+      "name": "CloverWorksの作品一覧を見る",
+      "href": "/studio/CloverWorks/"
+     }
+    },
+    {
+     "h": "公開までにTVアニメを見返す",
+     "p": [
+      "TVアニメはSeason 1〜3が各配信サービスで配信中です。どこで見られるか、見る順番はこちらにまとめています。"
+     ],
+     "cta": {
+      "name": "SPY×FAMILYのアニメまとめを見る",
+      "href": "/spy-family/anime/"
+     }
+    }
+   ],
+   "checkedAt": "2026-12-20",
+   "sources": [
+    {
+     "name": "劇場版『SPY×FAMILY』第2弾 公式サイト",
+     "url": "https://spy-family.net/movie-2nd/"
+    },
+    {
+     "name": "『SPY×FAMILY』アニメ公式X",
+     "url": "https://x.com/spyfamily_anime/status/2134519908436427121"
+    },
+    {
+     "name": "『SPY×FAMILY』アニメ公式X（Season 4）",
+     "url": "https://x.com/spyfamily_anime/status/2134516650535985183"
+    },
+    {
+     "name": "WIT STUDIO公式X",
+     "url": "https://x.com/WIT_STUDIO/status/2134566823597330839"
+    },
+    {
+     "name": "TOHO animation チャンネル（YouTube）",
+     "url": "https://www.youtube.com/watch?v=9-JreaprnO0"
+    },
+    {
+     "name": "マイナビニュース",
+     "url": "https://news.mynavi.jp/article/20261220-5575344/"
+    },
+    {
+     "name": "電ファミニコゲーマー",
+     "url": "https://news.denfaminicogamer.jp/news/261220l"
+    }
+   ],
+   "credit": "©遠藤達哉／集英社 ©2027「劇場版 SPY×FAMILY」製作委員会",
+   "xPosts": [
+    "https://x.com/rr0_4_hrpn/status/2134527940075589789",
+    "https://x.com/sobameshi_eat/status/2134548875176538343",
+    "https://x.com/shin1714640843/status/2134527521379287333",
+    "https://x.com/xxxp_oxxx/status/2134545617057956004",
+    "https://x.com/ni_to_ro/status/2134546614052130846",
+    "https://x.com/nekosuzu4869/status/2134586713372856449"
+   ]
+  },
+  {
    "slug": "2026-12-20-one-piece-film-god-valley",
    "date": "2026-12-20",
    "tag": "新作映画",
