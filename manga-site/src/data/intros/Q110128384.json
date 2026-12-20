@@ -1,0 +1,135 @@
+{
+ "title": "ダーウィン事変",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "人間とチンパンジーの子",
+   "text": "人間とチンパンジーの間に生まれた「ヒューマンジー」のチャーリー。アメリカの田舎町で育ての親に大切に育てられた彼は、高校に通い始め、同級生の少女ルーシーと出会います。普通の生活と権利を望むチャーリーでしたが、過激な動物解放団体「ALA」の存在が、彼を大きな事件へと巻き込んでいきます。"
+  },
+  {
+   "type": "awards",
+   "heading": "マンガ大賞2022を受賞",
+   "text": "うめざわしゅんさんが「月刊アフタヌーン」で2020年から連載している作品で、2022年に「マンガ大賞」を受賞しました。同年は文化庁メディア芸術祭の優秀賞にも選ばれ、2026年には第50回講談社漫画賞の総合部門を受賞。フランスのACBD賞でも評価されています。",
+   "visuals": [
+    {
+     "kind": "award",
+     "icon": "grand-prize",
+     "title": "マンガ大賞2022",
+     "note": "2022年発表"
+    },
+    {
+     "kind": "award",
+     "icon": "category-prize",
+     "title": "講談社漫画賞 総合部門",
+     "note": "第50回（2026年）"
+    }
+   ]
+  },
+  {
+   "type": "creators",
+   "heading": "津田尚克監督がアニメ化",
+   "text": "アニメはベルノックスフィルムズが制作し、監督は津田尚克さん、シリーズディレクターは中山勝一さん、シリーズ構成は猪爪慎一さん、キャラクターデザインは友岡新平さんです。2026年1月から4月までテレビ東京系で全13話が放送されました。",
+   "visuals": [
+    {
+     "kind": "staff",
+     "rows": [
+      {
+       "role": "原作",
+       "name": "うめざわしゅん"
+      },
+      {
+       "role": "制作",
+       "name": "ベルノックスフィルムズ"
+      },
+      {
+       "role": "監督",
+       "name": "津田尚克"
+      },
+      {
+       "role": "シリーズディレクター",
+       "name": "中山勝一"
+      },
+      {
+       "role": "シリーズ構成",
+       "name": "猪爪慎一"
+      },
+      {
+       "role": "キャラデザ",
+       "name": "友岡新平"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cast",
+   "heading": "種﨑敦美のチャーリー",
+   "text": "チャーリー役は種﨑敦美さん、ルーシー役は神戸光歩さん、謎の男リヴェラ役は大塚明夫さん。オープニングはOfficial髭男dismの「Make Me Wonder」が担当しています。言葉少なで感情を表に出さないチャーリーの内面を、種﨑さんが静かな声で表現しています。"
+  },
+  {
+   "type": "recommend",
+   "heading": "考えさせられる社会派",
+   "text": "差別、動物の権利、テロ、メディアのあり方など、現代社会の重いテーマに正面から向き合う作品です。答えを押しつけず、チャーリーのまっすぐな視点から人間の身勝手さを映し出すため、見終わった後に誰かと話したくなります。シリアスな物語や社会派サスペンスが好きな人におすすめです。",
+   "visuals": [
+    {
+     "kind": "tags",
+     "items": [
+      "社会派",
+      "サスペンス",
+      "差別と共生",
+      "考えさせられる"
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "アニメハック「ダーウィン事変」",
+   "url": "https://anime.eiga.com/program/112277/"
+  },
+  {
+   "name": "Wikipedia（英語）「The Darwin Incident」",
+   "url": "https://en.wikipedia.org/wiki/The_Darwin_Incident"
+  }
+ ],
+ "xPosts": [
+  {
+   "url": "https://x.com/la_vie_en_rose1/status/2009073406629826708",
+   "media": "anime"
+  },
+  {
+   "url": "https://x.com/SyunoBOX/status/2039003974733639864",
+   "media": "anime"
+  },
+  {
+   "url": "https://x.com/mortal007/status/2011110364302475297",
+   "media": "anime"
+  },
+  {
+   "url": "https://x.com/cafelattezurba/status/2016190212607799390",
+   "media": "anime"
+  },
+  {
+   "url": "https://x.com/Mrmirkop01/status/2016185918282199524",
+   "media": "anime"
+  },
+  {
+   "url": "https://x.com/hiibuki/status/2039515895983432104",
+   "media": "manga"
+  },
+  {
+   "url": "https://x.com/nikuspray2/status/1395664197246087171",
+   "media": "manga"
+  },
+  {
+   "url": "https://x.com/mangatalk1/status/2020377245442068817",
+   "media": "manga"
+  },
+  {
+   "url": "https://x.com/KenJugemu/status/2012909969881042951",
+   "media": "manga"
+  }
+ ],
+ "updatedAt": "2026-12-20"
+}
