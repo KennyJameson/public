@@ -16,8 +16,10 @@ interface Props {
   canonicalPath?: string;
   /** 作品ページ：フッターに「『作品名』を raw で探している方へ」を出す */
   rawTitle?: string;
+  /** 英語版の同じページのパス（/en/news/…）。あれば hreflang ja↔en を出す */
+  enPath?: string;
 }
-const { title, description, noindex = false, breadcrumbs = [], ogType = 'article', bodyClass, ogImage: ogPath, canonicalPath, rawTitle } = Astro.props;
+const { title, description, noindex = false, breadcrumbs = [], ogType = 'article', bodyClass, ogImage: ogPath, canonicalPath, rawTitle, enPath } = Astro.props;
 // 3本線メニューの「今期アニメ」：今の季節（1〜3月=冬…）のページ
 import { currentQuarter, seasonSlug, seasonLabel } from '../lib/season';
 const cq = currentQuarter();
@@ -61,6 +63,9 @@ import PvModal from '../components/PvModal.astro';
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
+    {enPath && !noindex && <link rel="alternate" hreflang="ja" href={canonical} />}
+    {enPath && !noindex && <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site).href} />}
+    {enPath && !noindex && <link rel="alternate" hreflang="x-default" href={canonical} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

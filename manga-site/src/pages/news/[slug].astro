@@ -5,6 +5,7 @@ import PvBlock from '../../components/PvBlock.astro';
 import { newsItems, newsHref, ymdLabel, toTweetEmbed, type NewsItem } from '../../lib/news';
 import { franchises } from '../../lib/franchise';
 import { thumbJpg } from '../../lib/pv';
+import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
 
 export function getStaticPaths() {
   return newsItems.map((n) => ({ params: { slug: n.slug }, props: { n } }));
@@ -15,6 +16,7 @@ const workName = f?.title ?? null;
 const crumbs = [{ name: 'ニュース', href: '/news/' }, ...(workName ? [{ name: workName }] : [{ name: n.headline }])];
 const official = n.officialPost ? toTweetEmbed(n.officialPost) : null;
 const reactions = [...new Set((n.xPosts ?? []).map(toTweetEmbed).filter(Boolean) as string[])].slice(0, 6);
+const en = newsEnBySlug.get(n.slug);
 const site = Astro.site!;
 const ld = JSON.stringify({
   '@context': 'https://schema.org',
@@ -29,11 +31,11 @@ const ld = JSON.stringify({
   publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
 });
 ---
-<Base title={n.title} description={n.description} breadcrumbs={crumbs} rawTitle={workName ?? undefined}>
+<Base title={n.title} description={n.description} breadcrumbs={crumbs} rawTitle={workName ?? undefined} enPath={en ? newsEnHref(en) : undefined}>
   <script type="application/ld+json" set:html={ld} />
   <div class="container article news-article">
     <section class="section card stack page-head">
-      <p class="news-meta"><span class="news-tag">{n.tag}</span><time datetime={n.date}>{ymdLabel(n.date)}</time></p>
+      <p class="news-meta"><span class="news-tag">{n.tag}</span><time datetime={n.date}>{ymdLabel(n.date)}</time>{en && <a class="news-en" href={newsEnHref(en)} hreflang="en" lang="en">English</a>}</p>
       <h1>{n.title}</h1>
       {official && n.officialTop && (
         <div class="news-xpost"><blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={official}>公式Xのポストを読み込み中…</a></blockquote></div>

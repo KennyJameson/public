@@ -1,0 +1,25 @@
+---
+// 英語版ニュース一覧（新しい順）。データは src/data/news-en/*.json
+import BaseEn from '../../../layouts/BaseEn.astro';
+import { newsEnItems, newsEnHref, enDate } from '../../../lib/news-en';
+import { thumbWebp, thumbJpg } from '../../../lib/pv';
+---
+<BaseEn title="Anime News from Japan" description="New anime, sequels, movies and manga announced in Japan, checked against official sources and written in English." jaPath="/news/" noindex={newsEnItems.length === 0} breadcrumbs={[{ name: 'News' }]}>
+  <div class="container">
+    <h1>Anime News from Japan</h1>
+    <p class="muted">New anime, sequels, movies and manga announced in Japan. Every fact is checked against official sources.</p>
+    <div class="news-list">
+      {newsEnItems.map((e) => (
+        <a class="en-news-item" href={newsEnHref(e)}>
+          {e.ja.video ? (
+            <picture class="en-news-thumb"><source srcset={thumbWebp(e.ja.video.id)} type="image/webp" /><img src={thumbJpg(e.ja.video.id)} width="480" height="360" alt="" loading="lazy" /></picture>
+          ) : <span class="en-news-thumb en-news-noimg">anime-net</span>}
+          <span class="pvt-body">
+            <span class="news-date">{e.tag} · {enDate(e.ja.date)}</span>
+            <span class="news-title">{e.title}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</BaseEn>
