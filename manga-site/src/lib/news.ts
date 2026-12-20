@@ -17,6 +17,8 @@ export type NewsItem = {
   video?: Pv;
   /** 公式Xの発表ポスト（記事の上の方に埋め込み） */
   officialPost?: string;
+  /** true なら公式Xのポストを記事のいちばん上（題名のすぐ下・リード文の前）に出す */
+  officialTop?: boolean;
   /** Xの反応（公式埋め込み、最大6件） */
   xPosts?: string[];
   lead: string[];
