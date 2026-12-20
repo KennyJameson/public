@@ -52,9 +52,11 @@ export const studiosOfNews = (n: NewsItem): NewsStudio[] => {
   let list: NewsStudio[] = studioNamesInNews(n).map(findStudio).filter(hasPage).map((s) => ({ s, basis: 'news' as const }));
   const f = franchiseOf(n);
   if (!list.length && f) {
-    // 記事に制作会社が無い/ページが無い → その作品のアニメの制作会社（新しい作品から）
-    const names = [...new Set([...animeOf(f)].sort((a, b) => (b.start ?? '').localeCompare(a.start ?? '')).flatMap((w) => w.studios ?? []))];
-    list = names.map(studioOf).filter(hasPage).map((s) => ({ s, basis: 'series' as const }));
+    // 記事に制作会社が無い/ページが無い → その作品のアニメをいちばん多く作った制作会社（1社だけ。リメイク等の別会社に引っぱられないように）
+    const count = new Map<string, number>();
+    for (const w of animeOf(f)) for (const name of new Set(w.studios ?? [])) count.set(name, (count.get(name) ?? 0) + 1);
+    const best = [...count.entries()].map(([name, c]) => ({ s: studioOf(name), c })).filter((x) => hasPage(x.s)).sort((a, b) => b.c - a.c)[0];
+    list = best ? [{ s: best.s!, basis: 'series' as const }] : [];
   }
   list = list.filter((x, i, a) => a.findIndex((y) => y.s.slug === x.s.slug) === i).slice(0, 2);
   cache.set(n.slug, list);
