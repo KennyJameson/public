@@ -3,7 +3,9 @@
 import Base from '../../layouts/Base.astro';
 import PvBlock from '../../components/PvBlock.astro';
 import { newsItems, newsHref, ymdLabel, toTweetEmbed, type NewsItem } from '../../lib/news';
-import { franchises } from '../../lib/franchise';
+import { franchises, vodGroupsOf } from '../../lib/franchise';
+import VodBuyBox from '../../components/VodBuyBox.astro';
+import { vodOrder } from '../../lib/anime';
 import { thumbJpg } from '../../lib/pv';
 import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
 
@@ -14,6 +16,10 @@ const { n } = Astro.props as { n: NewsItem };
 const f = n.franchise ? franchises.find((x) => x.slug === n.franchise) : null;
 const workName = f?.title ?? null;
 const crumbs = [{ name: 'ニュース', href: '/news/' }, ...(workName ? [{ name: workName }] : [{ name: n.headline }])];
+// 記事の最後の「『〇〇』を見るなら」箱（作品ページと同じ部品。見放題を確認できたサービス→無ければ承認済みアフィを「公式で探す」）
+const groups = f ? vodGroupsOf(f) : [];
+const svcAll = vodOrder.filter((k) => groups.length > 0 && groups.every((g) => g[k]?.includes('見放題')));
+const svcSome = vodOrder.filter((k) => !svcAll.includes(k) && groups.some((g) => g[k]?.includes('見放題')));
 const official = n.officialPost ? toTweetEmbed(n.officialPost) : null;
 const reactions = [...new Set((n.xPosts ?? []).map(toTweetEmbed).filter(Boolean) as string[])].slice(0, 6);
 const en = newsEnBySlug.get(n.slug);
@@ -83,6 +89,8 @@ const ld = JSON.stringify({
       </section>
     )}
     {(official || reactions.length > 0) && <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+
+    {f && workName && <VodBuyBox title={workName} all={svcAll} some={svcSome} multi={groups.length > 1} />}
 
     <p class="news-more"><a href="/news/">ほかのアニメニュースを見る ›</a></p>
   </div>
