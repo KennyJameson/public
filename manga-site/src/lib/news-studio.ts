@@ -8,6 +8,7 @@
 import { newsItems, type NewsItem } from './news';
 import { studios, studioOf, studioPicks, studioIntroOf, type Studio } from './studios';
 import { franchises, animeOf, type Franchise } from './franchise';
+import { pvOfFranchise } from './pv';
 
 export type NewsStudio = { s: Studio; basis: 'news' | 'series' };
 
@@ -74,7 +75,9 @@ export const newsStudioBox = (n: NewsItem, max = 6) => {
     s,
     basis,
     intro: studioIntroOf(s),
-    picks: studioPicks(s).filter((p) => !f || p.f.key !== f.key).slice(0, max),
+    // 公式PVのある作品を先に（サムネが並ぶほうがタップされやすい）。それ以外は人気順のまま
+    picks: studioPicks(s).filter((p) => !f || p.f.key !== f.key).slice(0, max * 2)
+      .map((p, i) => ({ p, i, pv: pvOfFranchise(p.f) ? 0 : 1 })).sort((a, b) => a.pv - b.pv || a.i - b.i).slice(0, max).map((x) => x.p),
     total: studioPicks(s).length,
     otherNews: newsOfStudio(s, 4).filter((x) => x.slug !== n.slug).slice(0, 3),
   })).filter((x) => x.picks.length > 0);
