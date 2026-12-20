@@ -1,0 +1,60 @@
+{
+ "_how": "DMMブックスの作品別リンク（A8の商品リンク作成＞フリー素材生成で1作品ずつ作ったもの）。キー=作品まとめの slug。ここにある作品は「読んでみたくなったら」箱のDMMブックスボタンが作品の検索ページへ飛ぶ。無い作品は affiliate.json の dmmbooks（トップ行き）のまま。リンクはA8が作ったものをそのまま貼る（変更しない）。手順は DMMBOOKS_GUIDE.md",
+ "links": {
+  "jujutsu-kaisen": {
+   "title": "呪術廻戦",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E5%2591%25AA%25E8%25A1%2593%25E5%25BB%25BB%25E6%2588%25A6",
+   "createdAt": "2026-12-20"
+  },
+  "one-piece": {
+   "title": "ONE PIECE",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3DONE%2520PIECE",
+   "createdAt": "2026-12-20"
+  },
+  "sakamoto-days": {
+   "title": "SAKAMOTO DAYS",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3DSAKAMOTO%2520DAYS",
+   "createdAt": "2026-12-20"
+  },
+  "shangri-la-frontier": {
+   "title": "シャングリラ・フロンティア",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E3%2582%25B7%25E3%2583%25A3%25E3%2583%25B3%25E3%2582%25B0%25E3%2583%25AA%25E3%2583%25A9%25E3%2583%25BB%25E3%2583%2595%25E3%2583%25AD%25E3%2583%25B3%25E3%2583%2586%25E3%2582%25A3%25E3%2582%25A2",
+   "createdAt": "2026-12-20"
+  },
+  "one-punch-man": {
+   "title": "ワンパンマン",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E3%2583%25AF%25E3%2583%25B3%25E3%2583%2591%25E3%2583%25B3%25E3%2583%259E%25E3%2583%25B3",
+   "createdAt": "2026-12-20"
+  },
+  "the-guy-she-was-interested-in-wasnt-a-guy-at-all": {
+   "title": "気になってる人が男じゃなかった",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E6%25B0%2597%25E3%2581%25AB%25E3%2581%25AA%25E3%2581%25A3%25E3%2581%25A6%25E3%2582%258B%25E4%25BA%25BA%25E3%2581%258C%25E7%2594%25B7%25E3%2581%2598%25E3%2582%2583%25E3%2581%25AA%25E3%2581%258B%25E3%2581%25A3%25E3%2581%259F",
+   "createdAt": "2026-12-20"
+  },
+  "the-fable": {
+   "title": "ザ・ファブル",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E3%2582%25B6%25E3%2583%25BB%25E3%2583%2595%25E3%2582%25A1%25E3%2583%2596%25E3%2583%25AB",
+   "createdAt": "2026-12-20"
+  },
+  "akane-banashi": {
+   "title": "あかね噺",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E3%2581%2582%25E3%2581%258B%25E3%2581%25AD%25E5%2599%25BA",
+   "createdAt": "2026-12-20"
+  },
+  "medaka-kuroiwa-is-impervious-to-my-charms": {
+   "title": "黒岩メダカに私の可愛いが通じない",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E9%25BB%2592%25E5%25B2%25A9%25E3%2583%25A1%25E3%2583%2580%25E3%2582%25AB%25E3%2581%25AB%25E7%25A7%2581%25E3%2581%25AE%25E5%258F%25AF%25E6%2584%259B%25E3%2581%2584%25E3%2581%258C%25E9%2580%259A%25E3%2581%2598%25E3%2581%25AA%25E3%2581%2584",
+   "createdAt": "2026-12-20"
+  },
+  "marriagetoxin": {
+   "title": "マリッジトキシン",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E3%2583%259E%25E3%2583%25AA%25E3%2583%2583%25E3%2582%25B8%25E3%2583%2588%25E3%2582%25AD%25E3%2582%25B7%25E3%2583%25B3",
+   "createdAt": "2026-12-20"
+  },
+  "historie": {
+   "title": "ヒストリエ",
+   "url": "https://px.a8.net/svt/ejp?a8mat=4BIUFQ+4P34KY+6HW+3YVE1F&a8ejpredirect=https%3A%2F%2Fbook.dmm.com%2Fsearch%2F%3Fsearchstr%3D%25E3%2583%2592%25E3%2582%25B9%25E3%2583%2588%25E3%2583%25AA%25E3%2582%25A8",
+   "createdAt": "2026-12-20"
+  }
+ }
+}

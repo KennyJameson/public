@@ -1,0 +1,48 @@
+---
+// 紹介文の5パート（見出しつき）。見出しの上に種類ラベル、本文の下に図（スタッフ表・数字・受賞・タグ・公式YouTube）
+// ルールは INTRO_GUIDE.md。図は事実から作る自作の図と、公式YouTubeの埋め込みだけ（画像の転載はしない）
+import PvThumb from './PvThumb.astro';
+import { sectionLabels, officialVideos, type IntroSection } from '../lib/intros';
+import { studioHref } from '../lib/studios';
+interface Props { sections: IntroSection[]; title: string }
+const { sections, title } = Astro.props;
+---
+<div class="isec-list">
+  {sections.map((s) => (
+    <section class="isec">
+      <span class="isec-label">{sectionLabels[s.type] ?? ''}</span>
+      <h2 class="isec-h">{s.heading}</h2>
+      <p class="isec-text">{s.text}</p>
+      {(s.visuals ?? []).map((v) =>
+        v.kind === 'staff' ? (
+          <dl class="isec-staff">
+            {v.rows.map((r) => (
+              <>
+                <dt>{r.role}</dt>
+                <dd>{studioHref(r.name) ? <a href={studioHref(r.name)!}>{r.name} ›</a> : r.name}</dd>
+              </>
+            ))}
+          </dl>
+        ) : v.kind === 'numbers' ? (
+          <div class="isec-nums">
+            {v.items.map((n) => (
+              <div class="isec-num"><b>{n.value}{n.unit && <small>{n.unit}</small>}</b><span>{n.label}</span></div>
+            ))}
+          </div>
+        ) : v.kind === 'award' ? (
+          <div class="isec-award">
+            <img src={`/images/awards/${v.icon}.svg`} width="56" height="56" alt="" />
+            <div><b>{v.title}</b>{v.note && <small>{v.note}</small>}</div>
+          </div>
+        ) : v.kind === 'tags' ? (
+          <ul class="isec-tags">{v.items.map((t) => <li>{t}</li>)}</ul>
+        ) : v.kind === 'youtube' && officialVideos.has(v.id) ? (
+          <div class="isec-yt">
+            <PvThumb pv={{ id: v.id, title: v.title, channel: officialVideos.get(v.id)! }} work={title} class="isec-pvt" />
+            <p class="isec-cap">{v.title}・タップでその場で再生</p>
+          </div>
+        ) : null
+      )}
+    </section>
+  ))}
+</div>

@@ -1,0 +1,117 @@
+---
+// 英語版（/en/）の共通レイアウト。色・ボタンのルールは日本語版と同じ（内部リンク=黒、外部・アフィリエイト=オレンジ）
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  /** 日本語版の同じページ（右上の JP に入れる・hreflang） */
+  jaPath?: string;
+  bodyClass?: string;
+  breadcrumbs?: { name: string; href?: string }[];
+}
+const { title, description, noindex = true, jaPath = '/', bodyClass, breadcrumbs = [] } = Astro.props;
+const siteName = 'anime-net';
+const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const jaUrl = new URL(jaPath, Astro.site).href;
+const fullTitle = `${title} | ${siteName}`;
+const ogImage = new URL('/og-image.png?v=20261219', Astro.site).href;
+const crumbs = [{ name: 'Home', href: '/en/' }, ...breadcrumbs];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
+    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="alternate" hreflang="en" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang="ja" href={jaUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={jaUrl} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {gaId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+        <script is:inline define:vars={{ gaId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', gaId);
+          document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
+            if (a) gtag('event', 'affiliate_click', { link_url: a.href, link_domain: a.hostname, page_type: 'en', transport_type: 'beacon' });
+          });
+        </script>
+      </>
+    )}
+    <link rel="icon" href="/favicon.ico?v=20261219" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=20261219" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261219" />
+    <meta name="theme-color" content="#303841" />
+  </head>
+  <body class={`lang-en ${bodyClass ?? ''}`}>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="logo" href="/en/"><img src="/logo.svg" width="118" height="14" alt={siteName} /></a>
+        <nav class="lang-switch" aria-label="Language">
+          <a href={jaPath} hreflang="ja" lang="ja">JP</a><span aria-current="true">EN</span>
+        </nav>
+      </div>
+    </header>
+    <main>
+      {breadcrumbs.length > 0 && (
+        <nav class="container breadcrumb" aria-label="Breadcrumb">
+          {crumbs.map((c, i) => (<>{i > 0 && ' › '}{c.href && i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span>{c.name}</span>}</>))}
+        </nav>
+      )}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <a class="footer-logo" href="/en/"><img src="/logo-white.svg" width="135" height="16" alt={siteName} /></a>
+        <nav class="footer-nav" aria-label="Site">
+          <a href="/en/">Home</a>
+          <a href="/en/#all">All anime</a>
+          <a href="/en/news/">News</a>
+          <a href="/en/#studios">Studios</a>
+          <a href="/" lang="ja">日本語版</a>
+        </nav>
+        <p class="footer-pr">This site contains affiliate links.</p>
+        <p class="footer-note">anime-net collects facts about anime from Japanese and English official sources. Streaming availability is shown with the date we checked it; please confirm on each service before you subscribe.</p>
+        <p class="copy">Operated by BBQ Corp. (Japan)　© {new Date().getFullYear()} {siteName}</p>
+      </div>
+    </footer>
+    <script is:inline>
+      // 英語版の作品検索：ページ内の作品リスト（data-en-list）から探す
+      (function () {
+        var form = document.querySelector('[data-en-search]');
+        if (!form) return;
+        var input = form.querySelector('input'), list = form.querySelector('.search-results');
+        var items = [].slice.call(document.querySelectorAll('[data-en-item]')).map(function (a) { return { t: a.getAttribute('data-en-item'), h: a.getAttribute('href') }; });
+        var norm = function (s) { return (s || '').toLowerCase().replace(/[^a-z0-9]/g, ''); };
+        var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        var hits = [];
+        var render = function () {
+          var q = norm(input.value);
+          if (!q) { list.hidden = true; return; }
+          hits = items.filter(function (x) { return norm(x.t).indexOf(q) !== -1; }).slice(0, 8);
+          list.innerHTML = hits.length ? hits.map(function (x) { return '<li><a href="' + x.h + '">' + esc(x.t) + '</a></li>'; }).join('') : '<li class="empty">No results</li>';
+          list.hidden = false;
+        };
+        input.addEventListener('input', render);
+        form.addEventListener('submit', function (e) { e.preventDefault(); render(); if (hits[0]) location.href = hits[0].h; });
+        document.addEventListener('click', function (e) { if (!form.contains(e.target)) list.hidden = true; });
+      })();
+    </script>
+  </body>
+</html>

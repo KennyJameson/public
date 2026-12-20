@@ -1,0 +1,80 @@
+---
+// アニメタブの「主題歌」。公式MVのサムネイルをタップするとその場でYouTubeの公式プレーヤーに差し替える。
+// MVが無い曲は「MV準備中」。曲が多い作品は新しい順に6曲だけ見せて、残りはアコーディオン。
+import { themeSongsOf, type SongGroup } from '../lib/themeSongs';
+import { thumbWebp, thumbJpg } from '../lib/pv';
+import { dateLabel } from '../lib/offers';
+import type { Franchise } from '../lib/franchise';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+const { groups, checkedAt } = themeSongsOf(f);
+// 新しい期を上に
+const ordered = [...groups].reverse();
+const SHOW = 6;
+let count = 0;
+const shown: SongGroup[] = [];
+const rest: SongGroup[] = [];
+for (const g of ordered) {
+  if (count < SHOW) shown.push(g); else rest.push(g);
+  count += g.songs.length;
+}
+const restCount = rest.reduce((n, g) => n + g.songs.length, 0);
+const T = f.title;
+---
+{groups.length > 0 && (
+  <section class="section" id="songs">
+    <h2 class="section-title">『{T}』の主題歌</h2>
+    {[shown, rest].map((list, i) => {
+      const body = list.map((g) => (
+        <div class="song-group">
+          <p class="song-series">{g.label}</p>
+          <ul class="song-list">
+            {g.songs.map((s) => (
+              <li class="song">
+                {s.mv ? (
+                  <button type="button" class="song-th" data-song={s.mv.id} data-song-title={`${s.artist}「${s.title}」`} aria-label={`${s.artist}「${s.title}」のMVを再生`}>
+                    <picture>
+                      <source srcset={thumbWebp(s.mv.id)} type="image/webp" />
+                      <img src={thumbJpg(s.mv.id)} width="480" height="360" alt="" loading="lazy" />
+                    </picture>
+                    <span class="pv-play sm" aria-hidden="true"></span>
+                  </button>
+                ) : (
+                  <span class="song-th song-none">MV準備中</span>
+                )}
+                <span class="song-text">
+                  <span class="song-type">{s.type}</span>
+                  <strong>{s.title}</strong>
+                  <span class="song-artist">{s.artist}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ));
+      return i === 0 ? body : list.length > 0 && (
+        <details class="acc">
+          <summary>ほかの主題歌（あと{restCount}曲）</summary>
+          <div class="acc-body">{body}</div>
+        </details>
+      );
+    })}
+    <p class="note">曲名・歌手は公式発表で確認（{checkedAt ? dateLabel(checkedAt) : ''}）。MVは歌手・アニメの公式YouTubeチャンネルの動画です。</p>
+  </section>
+)}
+<script>
+  // サムネイルをタップ → その枠の中でYouTubeの公式プレーヤーを再生
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-song]');
+    if (!b) return;
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.song!)}?autoplay=1&rel=0`;
+    f.title = b.dataset.songTitle || 'YouTube';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    f.allowFullscreen = true;
+    f.className = 'song-frame';
+    const li = b.closest('.song')!;
+    li.classList.add('is-playing');
+    b.replaceWith(f);
+  });
+</script>

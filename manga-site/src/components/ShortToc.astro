@@ -1,0 +1,22 @@
+---
+// 作品ページの短い目次（横並びのボタン）。ページに無い見出しはブラウザで消す
+interface Props { items: { ids: string[]; label: string }[] }
+const { items } = Astro.props;
+---
+<nav class="stoc" aria-label="目次" data-stoc>
+  <ul>
+    {items.map((i) => <li data-stoc-ids={i.ids.join(' ')}><a href={`#${i.ids[0]}`}>{i.label}</a></li>)}
+  </ul>
+</nav>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-stoc]').forEach((nav) => {
+    nav.querySelectorAll<HTMLElement>('[data-stoc-ids]').forEach((li) => {
+      const id = li.dataset.stocIds!.split(' ').find((x) => {
+        const el = document.getElementById(x);
+        return el && !el.hidden;
+      });
+      if (!id) li.remove();
+      else li.querySelector('a')!.setAttribute('href', `#${id}`);
+    });
+  });
+</script>

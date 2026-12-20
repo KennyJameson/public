@@ -1,0 +1,50 @@
+{
+ "title": "GRANBLUE FANTASY The Animation",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "空の果ての島を目指して",
+   "text": "空に浮かぶ島々を騎空艇で旅する世界。小さな島ザンクティンゼルに暮らす主人公は、相棒の小さな竜ビィとともに、帝国から逃げてきた少女ルリアと騎士カタリナに出会います。ここから、伝説の島イスタルシアを目指す空の冒険が始まります。"
+  },
+  {
+   "type": "history",
+   "heading": "人気ゲームのアニメ化",
+   "text": "原作はCygamesが2014年3月に配信を始めたRPG『グランブルーファンタジー』です。テレビアニメ第1期は2017年4月から6月まで、A-1 Picturesが制作。第2期は2019年10月から12月まで放送され、制作はMAPPAに移りました。",
+   "visuals": [
+    {
+     "kind": "numbers",
+     "items": [
+      {
+       "value": "2014",
+       "unit": "年",
+       "label": "原作ゲーム配信開始"
+      },
+      {
+       "value": "2",
+       "unit": "期",
+       "label": "テレビアニメ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cast",
+   "heading": "東山奈央、釘宮理恵ら",
+   "text": "主人公はグランを小野友樹さん、ジータを金元寿子さんが担当。ルリアを東山奈央さん、ビィを釘宮理恵さん、カタリナを沢城みゆきさんが演じ、ゲームと同じ声でキャラクターたちがアニメでも動き出しました。キャラクターデザインの原案は皆葉英夫さんです。"
+  },
+  {
+   "type": "music",
+   "heading": "人気バンドが歌うOP",
+   "text": "第1期のオープニングはBUMP OF CHICKENの「GO」、エンディングはHARUHIさんの「ソラのパレード」です。第2期はSeven Billion Dotsの「Stay With Me」とadieuの「蒼」が使われ、空の旅を彩りました。"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia「GRANBLUE_FANTASY_The_Animation」",
+   "url": "https://ja.wikipedia.org/wiki/GRANBLUE_FANTASY_The_Animation"
+  }
+ ],
+ "xPosts": [],
+ "updatedAt": "2026-12-20"
+}

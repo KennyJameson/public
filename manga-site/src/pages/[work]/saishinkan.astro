@@ -4,7 +4,6 @@
 // データは latest-volumes.json（公式で確認して手で入れる）。楽天APIで新しい巻が見つかれば自動で上書き。
 import Base from '../../layouts/Base.astro';
 import Toc from '../../components/Toc.astro';
-import RawNotice from '../../components/RawNotice.astro';
 import XPosts from '../../components/XPosts.astro';
 import { franchises, hasMangaPage, ym, type Franchise } from '../../lib/franchise';
 import { hasLatestPage, latestOf, jpDate, jpDateW, type Series } from '../../lib/latest';
@@ -44,7 +43,6 @@ const description = series.length > 1
 const toc = [
   ...series.map((s) => ({ id: `s-${s.id}`, label: `${s.name}の最新刊` })),
   { id: 'faq', label: 'よくある質問' },
-  { id: 'source', label: '情報の出典' },
 ];
 const faq = [
   ...series.map((s) => ({
@@ -64,7 +62,7 @@ const faqLd = JSON.stringify({
 });
 import { ogPathOf } from '../../lib/og-cards';
 ---
-<Base title={title} description={description} ogImage={ogPathOf(f, 'saishinkan')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: '最新刊' }]}>
+<Base title={title} description={description} ogImage={ogPathOf(f, 'saishinkan')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: '最新刊' }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">
       <h1>{T}の最新刊は何巻？発売日と次巻の予定</h1>
@@ -142,17 +140,14 @@ import { ogPathOf } from '../../lib/og-cards';
 
     <XPosts ids={[f.key, ...f.anime]} title={T} max={3} />
 
-    <RawNotice title={T} />
-
-    <section class="section" id="source">
-      <h2 class="section-title">情報の出典</h2>
+  </div>
+  <script is:inline type="application/ld+json" set:html={faqLd} />
+  <Fragment slot="sources">
       <p class="note">
         {d.sources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
         <br />{dateLabel(d.checkedAt)}に確認しました。発売日は変わることがあるので、購入前に公式ページもご確認ください。
       </p>
-    </section>
-  </div>
-  <script is:inline type="application/ld+json" set:html={faqLd} />
+  </Fragment>
 </Base>
 
 <style>

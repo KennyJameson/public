@@ -1,0 +1,94 @@
+---
+// ニュース記事。データは src/data/news.json。公式で確かめた事実だけを自分の言葉で。画像は公式YouTubeのサムネイルだけ（タップでその場で再生）
+import Base from '../../layouts/Base.astro';
+import PvBlock from '../../components/PvBlock.astro';
+import { newsItems, newsHref, ymdLabel, toTweetEmbed, type NewsItem } from '../../lib/news';
+import { franchises } from '../../lib/franchise';
+import { thumbJpg } from '../../lib/pv';
+import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
+
+export function getStaticPaths() {
+  return newsItems.map((n) => ({ params: { slug: n.slug }, props: { n } }));
+}
+const { n } = Astro.props as { n: NewsItem };
+const f = n.franchise ? franchises.find((x) => x.slug === n.franchise) : null;
+const workName = f?.title ?? null;
+const crumbs = [{ name: 'ニュース', href: '/news/' }, ...(workName ? [{ name: workName }] : [{ name: n.headline }])];
+const official = n.officialPost ? toTweetEmbed(n.officialPost) : null;
+const reactions = [...new Set((n.xPosts ?? []).map(toTweetEmbed).filter(Boolean) as string[])].slice(0, 6);
+const en = newsEnBySlug.get(n.slug);
+const site = Astro.site!;
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: n.title,
+  description: n.description,
+  datePublished: `${n.date}T00:00:00+09:00`,
+  dateModified: `${n.checkedAt}T00:00:00+09:00`,
+  image: n.video ? [thumbJpg(n.video.id)] : undefined,
+  mainEntityOfPage: new URL(newsHref(n), site).href,
+  author: { '@type': 'Organization', name: 'アニメネット', url: new URL('/about/', site).href },
+  publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
+});
+---
+<Base title={n.title} description={n.description} breadcrumbs={crumbs} rawTitle={workName ?? undefined} enPath={en ? newsEnHref(en) : undefined}>
+  <script type="application/ld+json" set:html={ld} />
+  <div class="container article news-article">
+    <section class="section card stack page-head">
+      <p class="news-meta"><span class="news-tag">{n.tag}</span><time datetime={n.date}>{ymdLabel(n.date)}</time>{en && <a class="news-en" href={newsEnHref(en)} hreflang="en" lang="en">English</a>}</p>
+      <h1>{n.title}</h1>
+      {official && n.officialTop && (
+        <div class="news-xpost"><blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={official}>公式Xのポストを読み込み中…</a></blockquote></div>
+      )}
+      {n.video && <PvBlock videos={[{ ...n.video, work: workName ?? '' }]} title={workName ?? ''} />}
+      {n.lead.map((p) => <p>{p}</p>)}
+    </section>
+
+    {official && !n.officialTop && (
+      <section class="section">
+        <h2 class="section-title">公式Xの発表</h2>
+        <div class="x-posts"><blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={official}>Xのポストを読み込み中…</a></blockquote></div>
+      </section>
+    )}
+
+    {n.facts && n.facts.length > 0 && (
+      <section class="section">
+        <h2 class="section-title">{n.factsTitle ?? 'わかっていること'}</h2>
+        <dl class="facts facts-wide news-facts">
+          {n.facts.map(([k, v]) => (<><dt>{k}</dt><dd class={/まだ|未発表/.test(v) ? 'news-na' : undefined}>{v}</dd></>))}
+        </dl>
+        {n.links && n.links.length > 0 && (
+          <p class="news-links">{n.links.map((l) => <a class="btn btn-outline" href={l.url} target="_blank" rel="noopener">{l.name} ↗</a>)}</p>
+        )}
+      </section>
+    )}
+
+    {n.sections.map((s) => (
+      <section class="section">
+        <h2 class="section-title">{s.h}</h2>
+        <div class="stack">
+          {s.p?.map((p) => <p>{p}</p>)}
+          {s.ol && <ol class="list news-ol">{s.ol.map((x) => <li>{x}</li>)}</ol>}
+          {s.cta && <a class="btn news-cta" href={s.cta.href}>{s.cta.name}</a>}
+        </div>
+      </section>
+    ))}
+
+    {reactions.length > 0 && (
+      <section class="section" id="voices">
+        <h2 class="section-title">Xの反応</h2>
+        <div class="x-posts">
+          {reactions.map((u) => <blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={u}>Xのポストを読み込み中…</a></blockquote>)}
+        </div>
+      </section>
+    )}
+    {(official || reactions.length > 0) && <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+
+    <p class="news-more"><a href="/news/">ほかのアニメニュースを見る ›</a></p>
+  </div>
+  <Fragment slot="sources">
+    <p class="note">出典（{ymdLabel(n.checkedAt)}確認）：{n.sources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
+    <p class="note">記事は上記の公式発表・報道をもとに当サイトが作成しました。{n.video && '画像は公式YouTubeの埋め込みです。'}{(official || reactions.length > 0) && 'Xのポストは公式の埋め込み機能で表示しています。'}</p>
+    {n.credit && <p class="note">{n.credit}</p>}
+  </Fragment>
+</Base>

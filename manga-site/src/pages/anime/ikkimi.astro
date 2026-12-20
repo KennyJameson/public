@@ -1,0 +1,106 @@
+---
+// 無料イッキ見カレンダー：アニメ会社などの公式YouTubeが期間限定で全話（または数話まとめて）を無料公開している作品のまとめ。
+// 自動分は毎日3時のビルドで公式チャンネルのRSSから拾う（scripts/fetch-ikkimi.mjs）。手入力分は src/data/ikkimi.json。
+// 違法アップロードは載せない。終了・残り日数はブラウザでもその場で判定し直す。
+import Base from '../../layouts/Base.astro';
+import { ikkimiItems, endText, videoUrl, ikkimiFetchedAt } from '../../lib/ikkimi';
+import { hm } from '../../lib/extras';
+import PvThumb from '../../components/PvThumb.astro';
+import HeroPv from '../../components/HeroPv.astro';
+
+const items = ikkimiItems();
+const now = new Date(Date.now() + 9 * 3600e3);
+const ymd = `${now.getUTCMonth() + 1}月${now.getUTCDate()}日`;
+const title = `無料イッキ見カレンダー【${ymd}更新】公式YouTubeで全話無料のアニメ`;
+const description = `アニメ会社の公式YouTubeチャンネルが期間限定で全話無料公開しているアニメを、終了が近い順にまとめました。いま${items.length}作品。いつまで見られるか・全部見るのに何時間かも毎日自動で更新しています。`;
+const isFuture = (s: string | null) => !!s && new Date(s).getTime() > Date.now();
+// ヒーロー：サムネイルのある作品を終了が近い順に（数字は残り日数。毎日3時の更新時点）
+const daysLeft = (iso: string) => Math.max(0, Math.floor((new Date(iso).getTime() - Date.now()) / 86400e3));
+const hero = items.filter((x) => x.thumb && !isFuture(x.start)).map((x, i) => {
+  const d = daysLeft(x.end);
+  return { rank: i + 1, title: x.title, href: videoUrl(x, x.videos[x.videos.length - 1]), pv: x.thumb!, big: String(d).padStart(2, '0'), no: d < 1 ? '今日まで' : `あと${d}日` };
+});
+const data = JSON.stringify(items.map((x) => ({ key: x.key, end: x.end, start: x.start }))).replace(/</g, '\\u003c');
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '無料イッキ見カレンダー' }]}>
+  {hero.length > 0 && <HeroPv items={hero} label="公式YouTubeで無料公開中・のこり日数" unit="日" thumbLabel="公式・無料公開" nextTitle="いま無料で見られるアニメ" moreHref="#list" moreText="一覧で見る ›" goText="公式YouTubeで見る（無料）›" goExternal={true} />}
+  <div class="container">
+    <h1>無料イッキ見カレンダー</h1>
+    <p class="ik-lead">公式YouTubeの「期間限定 全話無料」まとめ</p>
+    <p class="muted">アニメ会社・公式配信チャンネルが<b>期間限定で無料公開している作品だけ</b>を、終了が近い順に載せています。毎日3時に自動で更新（最終確認：{ikkimiFetchedAt ? endText(ikkimiFetchedAt).replace(/^.*?(\d+月)/, '$1') : ymd}）。違法アップロードは載せません。</p>
+
+    <section class="section" id="list">
+      <h2 class="section-title">いま無料で見られる（<span data-ik-count>{items.filter((x) => !isFuture(x.start)).length}</span>作品）</h2>
+      {items.length === 0 && <p class="card">いま見つかっている無料公開はありません。新しい公開は毎日自動で追加されます。</p>}
+      <div class="stack">
+        {items.map((x) => (
+          <article class="card ik-card" data-ik={x.key} data-end={x.end} data-start={x.start ?? ''}>
+            <PvThumb pv={x.thumb} work={x.title} href={x.href} fallback="サムネイル準備中" />
+            <p class="ik-tags"><span class="ik-left" data-ik-left></span><span class="tag tag-ink">{x.channel}</span>{isFuture(x.start) && <span class="ik-soon">これから公開</span>}</p>
+            <h3 class="ik-title">{x.href ? <a href={x.href}>{x.title}</a> : x.title}</h3>
+            <p class="ik-end"><b>{endText(x.end)}</b>まで{x.episodes && <>　｜　{x.episodes}</>}</p>
+            {x.minutes && <p class="muted">全部で約{hm(x.minutes)}（1話24分で計算）｜1日1時間なら<b>{Math.ceil(x.minutes / 60)}日</b>で見終わる</p>}
+            <div class="ik-btns">
+              {x.videos.length > 0
+                ? x.videos.map((v, i) => <a class={`btn ${i === x.videos.length - 1 ? 'btn-free' : 'btn-outline'}`} href={videoUrl(x, v)} target="_blank" rel="noopener">{x.videos.length > 1 ? `${v.label}を見る（無料）` : '公式YouTubeで見る（無料）'}</a>)
+                : <a class="btn btn-free" href={videoUrl(x)} target="_blank" rel="noopener">公式YouTubeチャンネルへ（無料）</a>}
+            </div>
+            {x.sources && x.sources.length > 0 && <p class="note">出典：{x.sources.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.name}</a>)}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">無料公開が終わった作品・続きを見たいときは</h2>
+      <div class="card stack">
+        <p>無料公開が終わった作品や続きのシーズンは、動画配信サービスの無料体験で見られることがあります。見たい作品を入れると、どの無料体験を使えば見終わるかを計算できます。</p>
+        <a class="btn btn-outline" href="/muryo/#relay">無料体験リレー計算機で調べる →</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">このページに載せる条件</h2>
+      <ul class="note ik-rules">
+        <li>アニメ会社・製作委員会・公式配信チャンネルが公開しているもの、または公式サイト・ニュースで告知されたものだけを載せています。</li>
+        <li>公開期間は各動画のタイトル・告知に書かれた日時（日本時間）です。予告なく変わることがあるので、最新は各公式チャンネルでご確認ください。</li>
+        <li>個人がアップロードした動画（違法アップロード）は載せません。違法サイトの危険性は<a href="/kaizokuban/">こちら</a>。</li>
+      </ul>
+      <p><a href="/muryo/">アニメを無料で見る方法（無料サイト一覧）</a></p>
+    </section>
+  </div>
+  <script is:inline type="application/json" id="ik-data" set:html={data}></script>
+</Base>
+
+<style>
+  .ik-lead { font-weight: 700; margin: -4px 0 8px; }
+  .ik-card { display: grid; gap: 6px; }
+  .ik-tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0; }
+  .ik-left { font-size: 12px; font-weight: 700; color: var(--accent-text); background: #fff1ec; border-radius: 4px; padding: 1px 6px; }
+  .ik-left:empty { display: none; }
+  .ik-soon { font-size: 12px; font-weight: 700; color: #2f5f62; background: #e3eff0; border-radius: 4px; padding: 1px 6px; }
+  .ik-title { font-size: 17px; line-height: 1.4; margin: 0; }
+  .ik-end { margin: 0; }
+  .ik-btns { display: grid; gap: 8px; margin-top: 4px; }
+  .ik-btns .btn { width: 100%; }
+  .ik-rules { padding-left: 1.2em; line-height: 1.8; }
+  .ik-card.ik-over { display: none; }
+</style>
+
+<script is:inline>
+  (function () {
+    var now = Date.now();
+    var shown = 0;
+    document.querySelectorAll('[data-ik]').forEach(function (el) {
+      var end = new Date(el.getAttribute('data-end')).getTime();
+      if (end <= now) { el.classList.add('ik-over'); return; }
+      var start = el.getAttribute('data-start');
+      if (!start || new Date(start).getTime() <= now) shown++;
+      var days = Math.floor((end - now) / 86400e3);
+      var left = el.querySelector('[data-ik-left]');
+      left.textContent = days < 1 ? '今日で終了' : days <= 7 ? 'あと' + days + '日で終了' : 'あと' + days + '日';
+    });
+    var c = document.querySelector('[data-ik-count]');
+    if (c) c.textContent = shown;
+  })();
+</script>

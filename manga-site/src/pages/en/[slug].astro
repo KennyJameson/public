@@ -1,0 +1,140 @@
+---
+// 英語版の作品ページ /en/<slug>/。英語の文章と米国の配信先は src/data/en/<作品キー>.json（定期実行が追加）
+// それがそろうまでは noindex（データだけの薄いページを検索に出さない）
+import BaseEn from '../../layouts/BaseEn.astro';
+import { enWorks, enBySlug, enHref, pvOfEn, studiosOfEn, watchOrderOf, typeEn, yearOf, indexableEn } from '../../lib/en';
+import { thumbWebp, thumbJpg } from '../../lib/pv';
+
+export function getStaticPaths() {
+  return enWorks.map((w) => ({ params: { slug: w.slug } }));
+}
+const w = enBySlug.get(Astro.params.slug!)!;
+const c = w.c;
+const pv = pvOfEn(w);
+const studios = studiosOfEn(w.f);
+const order = watchOrderOf(w.f);
+const today = new Date().toISOString().slice(0, 10);
+const released = order.filter((x) => x.start! <= today);
+const upcoming = order.filter((x) => x.start! > today);
+const mainStudio = studios[0];
+const sameStudio = mainStudio ? enWorks.filter((x) => x.slug !== w.slug && studiosOfEn(x.f).includes(mainStudio)).slice(0, 8) : [];
+const firstType = released[0]?.type ?? order[0]?.type;
+const hasManga = w.f.originals.length > 0;
+const fmtDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
+const fmtMonth = (d: string) => (d.endsWith('-01-01') ? d.slice(0, 4) : new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' }));
+const us = c?.us ?? [];
+const titleOf = (x: (typeof order)[number]) => x.en || x.title;
+---
+<BaseEn
+  title={`${w.en}: Where to Watch, Watch Order & Guide`}
+  description={`Where to watch ${w.en} in the US, the watch order, the studio behind it and more, checked against official sources.`}
+  jaPath={`/${w.slug}/anime/`}
+  noindex={!indexableEn(w)}
+  breadcrumbs={[{ name: w.en }]}
+>
+  <article class="container en-work">
+    <h1>{w.en}: Where to Watch, Watch Order &amp; Guide</h1>
+    <p class="jp">Japanese title: <span lang="ja">{w.f.title}</span></p>
+    <div class="en-tags">
+      {firstType && <span>{typeEn(firstType)}</span>}
+      {mainStudio && <span>Studio {mainStudio}</span>}
+      {hasManga && <span>Based on manga</span>}
+    </div>
+
+    {pv && (
+      <>
+        <button type="button" class="en-pv" data-en-pv={pv.id} aria-label={`Play the official trailer of ${w.en}`}>
+          <picture><source srcset={thumbWebp(pv.id)} type="image/webp" /><img src={thumbJpg(pv.id)} width="480" height="360" alt={`${w.en} official trailer`} /></picture>
+          <span class="pv-play" aria-hidden="true"></span>
+        </button>
+        <p class="en-pvcap">Official trailer (YouTube: {pv.channel})</p>
+      </>
+    )}
+
+    <div class="en-answer">
+      <p class="q">Where can I watch it in the US?</p>
+      {us.length > 0 ? (
+        <>
+          <p class="a">Streaming on {us.map((x) => x.service).join(', ')}</p>
+          <p class="m">Checked on the official site: {fmtDate(us[0].checkedAt)}</p>
+          <a class="btn btn-free" href={us[0].url} rel="sponsored nofollow noopener" target="_blank">Watch on {us[0].service}</a>
+        </>
+      ) : c?.usNoneCheckedAt ? (
+        <>
+          <p class="a">Not streaming in the US right now</p>
+          <p class="m">Checked: {fmtDate(c.usNoneCheckedAt)}</p>
+        </>
+      ) : (
+        <>
+          <p class="a">We're checking the official sites</p>
+          <p class="m">US streaming info for this title is coming soon.</p>
+        </>
+      )}
+    </div>
+
+    {c?.sections?.map((s) => (
+      <section class="en-sec">
+        <h2>{s.heading}</h2>
+        {s.kind && <p class="kind">{s.kind.toUpperCase()}</p>}
+        {s.text.split(/\n+/).map((p) => <p>{p}</p>)}
+      </section>
+    ))}
+
+    {released.length > 0 && (
+      <section class="en-sec">
+        <h2>Watch order</h2>
+        <ol class="en-order">
+          {released.map((x, i) => (
+            <li><span class="num">{i + 1}</span><div><strong>{titleOf(x)}</strong><small>{[yearOf(x), typeEn(x.type), x.episodes ? `${x.episodes} episodes` : null].filter(Boolean).join(' · ')}</small></div></li>
+          ))}
+        </ol>
+        <p class="en-note">In order of release. Recap movies and spin-offs are included.</p>
+      </section>
+    )}
+
+    {upcoming.length > 0 && (
+      <section class="en-sec">
+        <h2>Coming next</h2>
+        <ol class="en-order">
+          {upcoming.map((x) => (
+            <li><span class="num">›</span><div><strong>{titleOf(x)}</strong><small>{[fmtMonth(x.start!), typeEn(x.type)].join(' · ')}</small></div></li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {mainStudio && (
+      <div class="en-made">
+        <p class="k">MADE BY</p>
+        <b>{mainStudio}</b>
+        {sameStudio.length > 0 ? (
+          <ul>{sameStudio.map((x) => <li><a href={enHref(x)}>{x.en}</a></li>)}</ul>
+        ) : (
+          <p>More {mainStudio} anime coming soon.</p>
+        )}
+      </div>
+    )}
+
+    <a class="btn en-ja" href={`/${w.slug}/anime/`} hreflang="ja" lang="ja">日本語版で見る（{w.f.title}）</a>
+
+    {(c?.sources?.length || us.some((x) => x.source)) && (
+      <details class="en-src">
+        <summary>Sources{c?.updatedAt && ` · Updated ${fmtDate(c.updatedAt)}`}</summary>
+        <ul>
+          {c?.sources?.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a></li>)}
+          {us.filter((x) => x.source).map((x) => <li><a href={x.source} rel="nofollow noopener" target="_blank">{x.service} (US availability)</a></li>)}
+        </ul>
+      </details>
+    )}
+  </article>
+  <script>
+    // 公式PV：サムネイルをタップしたら、その場でYouTubeの公式プレーヤーに置き換えて再生
+    document.querySelectorAll<HTMLButtonElement>('[data-en-pv]').forEach((b) => b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.enPv}?autoplay=1&rel=0&playsinline=1`;
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.title = b.getAttribute('aria-label') || 'Official trailer';
+      b.replaceChildren(f);
+    }, { once: true }));
+  </script>
+</BaseEn>

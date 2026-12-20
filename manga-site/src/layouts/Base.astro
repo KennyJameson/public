@@ -12,15 +12,22 @@ interface Props {
   bodyClass?: string;
   /** OGP画像のパス（/og/<id>.png）。無ければサイト共通の画像 */
   ogImage?: string;
+  /** 検索エンジンに「本体はこちら」と伝えるURLのパス（同じ中身を別URLでも出すとき） */
+  canonicalPath?: string;
+  /** 作品ページ：フッターに「『作品名』を raw で探している方へ」を出す */
+  rawTitle?: string;
+  /** 英語版の同じページのパス（/en/news/…）。あれば hreflang ja↔en を出す */
+  enPath?: string;
 }
-const { title, description, noindex = false, breadcrumbs = [], ogType = 'article', bodyClass, ogImage: ogPath } = Astro.props;
-// ヘッダーのタブ：漫画のページなら「漫画」、それ以外は「アニメ」を選択中にする
-const path = Astro.url.pathname;
-const section = /^\/manga\/|\/manga\//.test(path) ? 'manga' : 'anime';
+const { title, description, noindex = false, breadcrumbs = [], ogType = 'article', bodyClass, ogImage: ogPath, canonicalPath, rawTitle, enPath } = Astro.props;
+// 3本線メニューの「今期アニメ」：今の季節（1〜3月=冬…）のページ
+import { currentQuarter, seasonSlug, seasonLabel } from '../lib/season';
+const cq = currentQuarter();
+const seasonNow = { href: `/anime/${seasonSlug(cq.y, cq.q)}/`, label: `${seasonLabel(cq.y, cq.q)}アニメ一覧` };
 const siteName = 'アニメネット';
 // Googleアナリティクス（GA4）の測定ID。Cloudflare Pagesの環境変数 PUBLIC_GA_ID に入れると有効になる
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href;
 const fullTitle = `${title}｜${siteName}`;
 // ?v= はロゴ変更時に上げる（X・LINE・Facebook は画像URLごとにキャッシュするため）
 const ogImage = new URL(`${ogPath ?? '/og-image.png'}?v=20261219`, Astro.site).href;
@@ -45,6 +52,7 @@ const breadcrumbLd = breadcrumbs.length
       })),
     })
   : null;
+import PvModal from '../components/PvModal.astro';
 ---
 <!doctype html>
 <html lang="ja">
@@ -55,6 +63,9 @@ const breadcrumbLd = breadcrumbs.length
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
+    {enPath && !noindex && <link rel="alternate" hreflang="ja" href={canonical} />}
+    {enPath && !noindex && <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site).href} />}
+    {enPath && !noindex && <link rel="alternate" hreflang="x-default" href={canonical} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -100,26 +111,52 @@ const breadcrumbLd = breadcrumbs.length
     <meta name="theme-color" content="#303841" />
   </head>
   <body class={bodyClass}>
-    <p class="pr-bar">本ページはプロモーション（広告）を含みます</p>
     <header class="site-header">
       <div class="container header-inner">
+        <button type="button" class="hd-icon" data-menu-open aria-controls="site-menu" aria-expanded="false">
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="hd-label">メニュー</span>
+        </button>
         <a class="logo" href="/"><img src="/logo.svg" width="118" height="14" alt={siteName} /><span class="logo-tagline">アニメ漫画PRサイト</span></a>
-        <nav class="header-nav" aria-label="カテゴリー">
-          <a href="/anime/" aria-current={section === 'anime' ? 'page' : undefined}>アニメ</a>
-          <a href="/manga/" aria-current={section === 'manga' ? 'page' : undefined}>漫画</a>
-          <a class="pc" href="/about/">運営者情報</a>
-        </nav>
+        <button type="button" class="hd-icon" data-menu-open data-menu-search aria-controls="site-menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M16 16l6 6" /></svg><span class="hd-label">検索</span>
+        </button>
       </div>
     </header>
-    {bodyClass !== 'home' && (
-      <div class="search-bar">
+    <div class="site-menu" id="site-menu" hidden>
+      <div class="menu-head">
+        <div class="container header-inner">
+          <button type="button" class="hd-icon menu-close" data-menu-close aria-label="メニューを閉じる">×</button>
+          <a class="logo" href="/"><img src="/logo.svg" width="118" height="14" alt={siteName} /></a>
+          <span class="hd-icon" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="menu-search">
         <form class="container search-form" action="/anime/" role="search" data-search>
-          <input type="search" name="q" placeholder="アニメ・漫画を検索" aria-label="作品名で検索" autocomplete="off" enterkeyhint="search" />
+          <input type="search" name="q" placeholder="作品名・制作会社で検索" aria-label="作品名で検索" autocomplete="off" enterkeyhint="search" />
           <button type="submit">検索</button>
           <ul class="search-results" hidden></ul>
         </form>
       </div>
-    )}
+      <nav class="container menu-nav" aria-label="メニュー">
+        <p class="menu-grp">いま見られているもの</p>
+        <a class="hot" href="/anime/ikkimi/"><span>無料イッキ見カレンダー<small class="menu-sub">公式YouTubeの期間限定 全話無料</small></span></a>
+        <a class="hot" href="/anime/ranking/">今期アニメランキング</a>
+        <a class="hot" href={seasonNow.href}>{seasonNow.label}</a>
+        <a href="/anime/schedule/">曜日別 放送・配信スケジュール</a>
+        <a href="/anime/upcoming/">これから放送のアニメ</a>
+        <a href="/news/">アニメのニュース</a>
+        <p class="menu-grp">さがす</p>
+        <a href="/anime/">アニメ一覧（50音・年代別）</a>
+        <a href="/studio/">アニメ制作会社から探す</a>
+        <a href="/seiyu/">声優から探す</a>
+        <a href="/manga/">漫画一覧</a>
+        <a href="/recommend/">好みから作品を診断</a>
+        <a href="/muryo/">アニメを無料で見る方法（無料サイト一覧）</a>
+        <p class="menu-grp">このサイトについて</p>
+        <a href="/about/">運営者情報</a>
+        <a href="/privacy/">プライバシーポリシー・免責事項</a>
+      </nav>
+    </div>
     <main>
       {breadcrumbs.length > 0 && (
         <nav class="container breadcrumb" aria-label="パンくずリスト">
@@ -130,13 +167,25 @@ const breadcrumbLd = breadcrumbs.length
     </main>
     <footer class="site-footer">
       <div class="container">
+        {Astro.slots.has('sources') && (
+          <details class="footer-src" id="source">
+            <summary>このページの情報の出典</summary>
+            <div class="footer-src-body"><slot name="sources" /></div>
+          </details>
+        )}
+        {rawTitle && <a class="footer-raw" href="/kaizokuban/">『{rawTitle}』を「raw」で探している方へ ― 海賊版の危険性と、安全に見る方法 ›</a>}
         <a class="footer-logo" href="/"><img src="/logo-white.svg" width="135" height="16" alt={siteName} /></a>
         <nav class="footer-nav" aria-label="サイト案内">
           <a href="/anime/">アニメ一覧</a>
           <a href="/manga/">漫画一覧</a>
           <a href="/studio/">アニメ制作会社一覧</a>
+          <a href="/seiyu/">声優一覧</a>
+          <a href="/news/">アニメのニュース</a>
+          <a href="/anime/ikkimi/">無料イッキ見カレンダー</a>
+          <a href="/muryo/">アニメを無料で見る方法</a>
           <a href="/kaizokuban/">海賊版（raw）の危険性</a>
           <a href="/about/">運営者情報</a>
+          <a href="/contact/">お問い合わせ</a>
           <a href="/privacy/">プライバシーポリシー・免責事項</a>
         </nav>
         <p class="footer-pr">本ページはプロモーション（広告）を含みます</p>
@@ -167,8 +216,7 @@ const breadcrumbLd = breadcrumbs.length
     <script is:inline>
       // 作品名の検索：入力したときに一覧（/search-index.json）を読み込み、候補を出す
       (function () {
-        var form = document.querySelector('[data-search]');
-        if (!form) return;
+        document.querySelectorAll('[data-search]').forEach(function (form) {
         var input = form.querySelector('input');
         var list = form.querySelector('.search-results');
         var data = null, loading = null;
@@ -179,7 +227,8 @@ const breadcrumbLd = breadcrumbs.length
         };
         var load = function () {
           if (!loading) loading = fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (d) {
-            data = d.map(function (w) { return { t: w[0], k: w[1], h: w[2], m: w[3], n: norm(w[0]) + ' ' + norm(w[1]) }; });
+            // w[1] は読み・別名を | でつないだもの。作品名と読みを別々に持ち、どれかの頭に合う作品を上に出す
+            data = d.map(function (w, i) { return { t: w[0], h: w[2], m: w[3], i: i, s: [norm(w[0])].concat((w[1] || '').split('|').map(norm)).filter(Boolean) }; });
           });
           return loading;
         };
@@ -188,8 +237,20 @@ const breadcrumbLd = breadcrumbs.length
         var render = function () {
           var q = norm(input.value);
           if (!q || !data) { list.hidden = true; return; }
-          hits = data.filter(function (w) { return w.n.indexOf(q) !== -1; })
-            .sort(function (a, b) { return a.n.indexOf(q) - b.n.indexOf(q) || a.t.length - b.t.length; }).slice(0, 8);
+          // 点数：読み・作品名がぴったり＝0、頭から合う＝1、途中に含む＝2。同点なら人気順（一覧の並び順）
+          var score = function (w) {
+            var best = 9;
+            for (var j = 0; j < w.s.length; j++) {
+              var p = w.s[j].indexOf(q);
+              if (p === -1) continue;
+              best = Math.min(best, w.s[j] === q ? 0 : p === 0 ? 1 : 2);
+            }
+            return best;
+          };
+          hits = data.map(function (w) { return { w: w, sc: score(w) }; })
+            .filter(function (x) { return x.sc < 9; })
+            .sort(function (a, b) { return a.sc - b.sc || a.w.i - b.w.i; })
+            .slice(0, 8).map(function (x) { return x.w; });
           list.innerHTML = hits.length
             ? hits.map(function (w) { return '<li><a href="' + w.h + '">' + esc(w.t) + '<small>' + w.m + '</small></a></li>'; }).join('')
             : '<li class="empty">見つかりませんでした</li>';
@@ -202,7 +263,43 @@ const breadcrumbLd = breadcrumbs.length
           load().then(function () { render(); if (hits[0]) location.href = hits[0].h; });
         });
         document.addEventListener('click', function (e) { if (!form.contains(e.target)) list.hidden = true; });
+        });
       })();
     </script>
+    <script is:inline>
+      // 3本線メニュー：開く・閉じる（検索アイコンからは検索欄に入力できる状態で開く）
+      (function () {
+        var menu = document.getElementById('site-menu');
+        if (!menu) return;
+        var openers = document.querySelectorAll('[data-menu-open]');
+        var set = function (open, search) {
+          menu.hidden = !open;
+          document.documentElement.classList.toggle('menu-open', open);
+          openers.forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
+          if (open && search) menu.querySelector('input').focus();
+        };
+        openers.forEach(function (b) { b.addEventListener('click', function () { set(true, b.hasAttribute('data-menu-search')); }); });
+        menu.querySelector('[data-menu-close]').addEventListener('click', function () { set(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) set(false); });
+      })();
+    </script>
+    <button class="to-top" type="button" aria-label="ページの先頭へ戻る" data-to-top hidden>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6" /></svg>TOP
+    </button>
+    <script is:inline>
+      // トップに戻るボタン：1画面ぶん下にスクロールしたら右下に出す
+      (function () {
+        var b = document.querySelector('[data-to-top]');
+        if (!b) return;
+        var update = function () { b.hidden = window.scrollY < window.innerHeight; };
+        window.addEventListener('scroll', update, { passive: true });
+        update();
+        b.addEventListener('click', function () {
+          var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
+    <PvModal />
   </body>
 </html>

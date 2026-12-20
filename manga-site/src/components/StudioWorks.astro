@@ -2,6 +2,8 @@
 // 作品ページ：「〇〇が好きなら｜同じ制作会社の作品」。同じ会社の作品は作画・演出の雰囲気が近くハマりやすい
 import { sameStudioOf, vodLabel } from '../lib/studios';
 import type { Franchise } from '../lib/franchise';
+import PvThumb from './PvThumb.astro';
+import { pvOfFranchise, ctaOfFranchise } from '../lib/pv';
 const { f } = Astro.props as { f: Franchise };
 const list = sameStudioOf(f);
 ---
@@ -13,14 +15,17 @@ const list = sameStudioOf(f);
         <p class="studio-lead">同じ制作会社（{s.name}）が作ったアニメです。作画や演出の雰囲気が近く、ハマりやすいですよ。</p>
         <div class="studio-scroll">
           {picks.map((p) => (
-            <a class="studio-mini" href={p.href}>
-              <b>{p.f.title}</b>
-              <span>{p.year ?? ''}</span>
-              {p.upcoming ? <em class="studio-tag is-soon">放送予定</em> : vodLabel(p.vod) && <em class="studio-tag">{vodLabel(p.vod)}</em>}
-            </a>
+            <div class="studio-mini">
+              <PvThumb pv={pvOfFranchise(p.f)} work={p.f.title} href={p.href} cta={ctaOfFranchise(p.f)} fallback="PV準備中" />
+              <a class="studio-mini-body" href={p.href}>
+                <b>{p.f.title}</b>
+                <span>{p.year ?? ''}</span>
+                {p.upcoming ? <em class="studio-tag is-soon">放送予定</em> : vodLabel(p.vod) && <em class="studio-tag">{vodLabel(p.vod)}</em>}
+              </a>
+            </div>
           ))}
         </div>
-        <a class="btn btn-free studio-all" href={`/studio/${s.slug}/`}>{s.name}のアニメをすべて見る（{total}作品）</a>
+        <a class="btn studio-all" href={`/studio/${s.slug}/`}>{s.name}のアニメをすべて見る（{total}作品）</a>
       </div>
     ))}
   </section>

@@ -2,7 +2,7 @@
 // 紹介文・公式情報・配信確認・最新刊の確認日など、データに書いてある日付だけを使う。
 // ビルド日を全ページに付けると Google に「当てにならない」と判断されるので、中身が変わった日だけを入れる。
 import { intros } from './intros';
-import availData from '../data/availability.json';
+import { availability } from './catalog';
 import latestData from '../data/latest-volumes.json';
 import type { Franchise } from './franchise';
 
@@ -10,7 +10,7 @@ import type { Franchise } from './franchise';
 const officialMods = import.meta.glob('../data/official.json', { eager: true, import: 'default' }) as Record<string, any>;
 const official: Record<string, any> = Object.values(officialMods)[0]?.works ?? {};
 
-const avail = (availData as any).works ?? availData ?? {};
+const avail: Record<string, any> = availability;
 const latest = (latestData as any).works ?? {};
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;

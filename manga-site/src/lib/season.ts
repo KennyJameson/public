@@ -4,7 +4,13 @@ import { catalog, availability, type CatalogWork } from './catalog';
 import { officialOf, isFuture, isOnAir, type Season, type Stream } from './official';
 import { franchiseOfAnime } from './franchise';
 import { recentViewsOf } from './extras';
-import { vodInfo, vodOrder } from './anime';
+import { vodInfo, vodOrder, vodUrl } from './anime';
+import remakeData from '../data/remakes.json';
+import rankingData from '../data/catalog/ranking.json';
+
+/** Annictの季節一覧（scripts/fetch-ranking.mjs が毎日集める）。Wikidataで続編が別作品になっていない「第3期」「第2クール」などをここで拾う */
+type AnnictEntry = { title: string; season: string; start?: string; workId?: string; label?: string };
+const annictEntries = Object.values(((rankingData as { annict?: Record<string, AnnictEntry> }).annict ?? {}) as Record<string, AnnictEntry>);
 
 export const wdNames = ['日', '月', '火', '水', '木', '金', '土'];
 const seasonNames = ['冬', '春', '夏', '秋'];
@@ -37,6 +43,8 @@ export type SeasonRow = {
   broadcast?: string;
   confirmed: boolean;
   sequel: boolean;
+  /** 原作の最初から作り直す新シリーズ（data/remakes.json・期の名前に「リメイク」など） */
+  remake: boolean;
   exclusive: boolean;
   services: SvcLink[];
   others: string[];
@@ -69,14 +77,21 @@ export const slotFromBroadcast = (b?: string) => {
   return { day: wdNames.indexOf(d[1]), time: m ? `${h}:${String(Number(m[3] ?? 0)).padStart(2, '0')}` : undefined };
 };
 
+/** "2027-01-04" → その日の曜日（0=日）。日付まで分からなければ -1 */
+/** Wikidataの「1月1日」は年だけの意味のことが多いので、wikidata=true のときは使わない */
+const startDay = (d?: string, wikidata = false) => (d && d.length >= 10 && !(wikidata && d.endsWith('-01-01')) ? new Date(`${d}T00:00:00Z`).getUTCDay() : -1);
+
 const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[] } => {
   const av = availability[w.id] ?? (w.officialKey ? availability[w.officialKey] : undefined);
   const svc = av?.services ?? {};
   const services = vodOrder
     .filter((k) => svc[k])
-    .map((k) => ({ k, name: vodInfo[k].name, url: vodInfo[k].url, status: String(svc[k]), trial: !!vodInfo[k].trial }));
+    .map((k) => ({ k, name: vodInfo[k].name, url: vodUrl(k, w.title), status: String(svc[k]), trial: !!vodInfo[k].trial }));
   return { services, others: av?.others ?? [] };
 };
+
+const REMAKE = /リメイク|再アニメ化/;
+const remakeTitles = new Set((remakeData as { titles: string[] }).titles);
 
 const SEQUEL = /第\s*[2-9２-９]\s*期|第\s*[一二三四五六七八九十]+\s*期|[2-9](?:nd|rd|th)\s*season|season\s*[2-9]|最終章|其の[二三四五]|第\s*\d+\s*クール/i;
 
@@ -87,7 +102,7 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
   const slots: Slot[] = streams
     .map((x) => {
       const k = svcKeyOf(x.service);
-      return { service: k ? vodInfo[k].name : x.service, day: dayOf(x.day), time: x.time, tag: x.tag, url: k ? vodInfo[k].url : undefined };
+      return { service: k ? vodInfo[k].name : x.service, day: dayOf(x.day), time: x.time, tag: x.tag, url: k ? vodUrl(k, w.title) : undefined };
     })
     .filter((x) => x.day >= 0);
   const fromBc = slotFromBroadcast(s?.broadcast);
@@ -103,11 +118,13 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     broadcast: s?.broadcast,
     confirmed,
     sequel: !!s?.label && SEQUEL.test(s.label) || SEQUEL.test(w.title),
+    remake: remakeTitles.has(w.title) || (!!s?.label && REMAKE.test(s.label)),
     exclusive: streams.some((x) => x.tag === '独占'),
     services,
     others,
     slots,
-    day: first?.day ?? fromBc?.day ?? -1,
+    // 曜日：最速などの配信 → 放送の「毎週◯曜」 → 放送開始日の曜日（毎週の枠が未発表でも、初回の曜日で絞り込めるように）
+    day: first?.day ?? fromBc?.day ?? (s?.start ? startDay(s.start) : startDay(w.start ?? undefined, true)),
     time: first?.time ?? fromBc?.time,
     href: f ? `/${f.slug}/` : null,
     views: f ? recentViewsOf(f) : 0,
@@ -130,8 +147,21 @@ export const seasonRows = (y: number, q: number): SeasonRow[] => {
       if (x && x.y === y && x.q === q && w.type !== 'アニメ映画') rows.push(makeRow(w, null, false));
     }
   }
+  // 公式情報・Wikidataに無いが、Annictではこの季節に放送される作品（続編・第2クールなど）。「未確認」として入れる
+  const slug = seasonSlug(y, q);
+  const have = new Set(rows.map((r) => r.work.id));
+  for (const a of annictEntries) {
+    if (a.season !== slug || !a.workId || have.has(a.workId)) continue;
+    const w = catalogById.get(a.workId);
+    if (!w || w.type === 'アニメ映画') continue;
+    const aq = quarterOf(a.start);
+    const start = a.start && aq && aq.y === y && aq.q === q ? a.start : `${y}-${String(q * 3 + 1).padStart(2, '0')}`;
+    rows.push(makeRow(w, { label: a.label, start }, false));
+    have.add(a.workId);
+  }
   return rows.sort((a, b) => (a.start ?? '9999').localeCompare(b.start ?? '9999') || b.views - a.views);
 };
+const catalogById = new Map(catalog.map((w) => [w.id, w]));
 
 /** ページを作る季節：前の季節〜2つ先まで、確認済みの作品が3つ以上ある季節 */
 export const seasonPages = () => {

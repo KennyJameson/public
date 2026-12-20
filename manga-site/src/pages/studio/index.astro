@@ -4,6 +4,8 @@
 import Base from '../../layouts/Base.astro';
 import { studios, indexableStudio, studioPicks, studioScore } from '../../lib/studios';
 import { ym } from '../../lib/franchise';
+import PvThumb from '../../components/PvThumb.astro';
+import { pvOfFranchise, ctaOfFranchise } from '../../lib/pv';
 
 const list = studios.filter(indexableStudio).sort((a, b) => studioScore(b) - studioScore(a));
 const title = `アニメ制作会社一覧｜代表作から探す【${ym()}】`;
@@ -23,7 +25,10 @@ const description = `アニメ制作会社${list.length}社を、代表作つき
         {list.map((s) => (
           <li>
             <a class="name" href={`/studio/${s.slug}/`}>{s.name}</a><span class="cnt">{s.works.length}作品</span>
-            <div class="rep">代表作：{studioPicks(s).filter((p) => !p.upcoming).slice(0, 3).map((p, i) => <>{i > 0 && '・'}<a href={p.href}>{p.f.title}</a></>)}</div>
+            <p class="rep-h">代表作</p>
+            <div class="rep-grid">{studioPicks(s).filter((p) => !p.upcoming).slice(0, 3).map((p) => (
+              <div class="rep-item"><PvThumb pv={pvOfFranchise(p.f)} work={p.f.title} href={p.href} cta={ctaOfFranchise(p.f)} fallback="PV準備中" /><a href={p.href}>{p.f.title}</a></div>
+            ))}</div>
           </li>
         ))}
       </ul>

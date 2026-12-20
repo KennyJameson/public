@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import { catalog } from '../lib/catalog';
 import { officialOf, news } from '../lib/official';
 import { makeRow, weekRows, jstToday, wdNames } from '../lib/season';
+import { ikkimiItems, endText } from '../lib/ikkimi';
 
 const site = 'https://anime-net.com';
 const today = jstToday();
@@ -42,7 +43,23 @@ for (const w of catalog) {
 }
 upcoming.sort((a, b) => a.start.localeCompare(b.start) || b.views - a.views);
 const newsRows = news(12).map((n) => ({ date: n.date, title: n.work.title, text: n.text }));
-const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
+// 無料イッキ見（公式YouTubeの期間限定公開）の投稿文：新着（公開から3日以内）と終了間近（3日以内）
+const ik = ikkimiItems();
+const shortEnd = (iso: string) => endText(iso).replace(/（.）/, ' ').replace(/^\d+年/, '');
+const ikLine = (x: (typeof ik)[number]) => `▶ ${x.title}${x.episodes ? ` ${x.episodes}` : ''}（〜${shortEnd(x.end)}）`;
+const dayMs = 86400e3;
+const ikNew = ik.filter((x) => x.start && Date.now() - new Date(x.start).getTime() < 3 * dayMs);
+const ikEnding = ik.filter((x) => new Date(x.end).getTime() - Date.now() < 3 * dayMs);
+const ikUrl = `${site}/anime/ikkimi/`;
+const ikDays = (iso: string) => Math.max(0, Math.floor((new Date(iso).getTime() - Date.now()) / dayMs));
+const ikRow = (x: (typeof ik)[number]) => ({ left: ikDays(x.end) < 1 ? '今日まで' : `あと${ikDays(x.end)}日`, isNew: !!x.start && Date.now() - new Date(x.start).getTime() < 3 * dayMs, title: x.title, right: (x.episodes ?? '').replace(/[（(].*$/, '').trim() });
+const ikImg = (title: string, rows: (typeof ik)[number][], bg: string) => ({ kind: 'ikkimi', title, date: today, bg, rows: rows.slice(0, 6).map(ikRow), foot: `すべて公式YouTubeで無料公開中｜${ik.length}作品のまとめはサイトで` });
+const ikPosts = [
+  ikNew.length && { label: '新着（朝7:19のおすすめ）', img: ikImg('YouTubeで無料公開スタート', ikNew, 'night'), text: `【無料イッキ見】公式YouTubeで期間限定の無料公開が始まりました🎉\n${ikNew.slice(0, 4).map(ikLine).join('\n')}\n\nいま無料で見られる${ik.length}作品のまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
+  ikEnding.length && { label: '終了間近（夜19:19のおすすめ）', img: ikImg('YouTube無料公開 もうすぐ終了', ikEnding, 'countdown'), text: `⏰【無料公開もうすぐ終了】\n${ikEnding.slice(0, 4).map(ikLine).join('\n')}\n\n公式YouTubeで全話無料のアニメまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
+  ik.length && { label: '週末まとめ（金曜のおすすめ）', img: ikImg('週末はYouTubeで無料イッキ見', ik, 'night'), text: `【週末は無料でイッキ見】公式YouTubeで無料公開中のアニメ${ik.length}作品\n${ik.slice(0, 5).map(ikLine).join('\n')}${ik.length > 5 ? '\n…ほか全部はこちら' : ''}\n👉 ${ikUrl}\n#アニメ #無料公開` },
+].filter(Boolean);
+const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
 ---
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -70,6 +87,12 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       <label><input type="radio" name="xp-bg" value="2" /> 2（星空と瓦屋根）</label>
     </p>
     <div id="xp-posts"></div>
+
+    <section class="section">
+      <h2 class="section-title">無料イッキ見（公式YouTubeの期間限定公開・任意）</h2>
+      <p class="muted">公式チャンネルの無料公開から自動で作っています。新着がある日・終了間近の日・金曜に1本どうぞ。リンク先は <a href="/anime/ikkimi/">/anime/ikkimi/</a>。</p>
+      <div id="xp-ik"></div>
+    </section>
 
     <section class="section">
       <h2 class="section-title">ニュース（大きな発表があった日の追加投稿用・任意）</h2>
@@ -107,7 +130,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
   .xp-over { color: #c00; font-weight: 700; }
   .xp-img { display: grid; gap: 8px; }
   .xp-canvas { width: 100%; height: auto; border-radius: 4px; display: block; }
-  .xp-save { background: var(--accent); color: #fff; }
+  .xp-save { background: var(--ink); color: #fff; }
   .xp-bgsel { display: flex; gap: 8px; align-items: center; }
 </style>
 
@@ -250,7 +273,9 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
     };
     var head = function (ctx, title, date) {
       ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; shadow(ctx, true);
-      ctx.fillStyle = '#fff'; ctx.font = '900 60px ' + FONT; ctx.fillText(title, 56, 108);
+      ctx.fillStyle = '#fff'; var fs = 60; ctx.font = '900 60px ' + FONT;
+      while (fs > 40 && ctx.measureText(title).width > 1088 - 190) { fs -= 2; ctx.font = '900 ' + fs + 'px ' + FONT; }
+      ctx.fillText(title, 56, 108);
       var w = ctx.measureText(title).width;
       ctx.fillStyle = C.accent; ctx.font = '900 36px ' + FONT; ctx.fillText(md(date), 56 + w + 24, 106);
       shadow(ctx, false);
@@ -266,6 +291,8 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       var top = 160, avail = 420, gap = 8;
       var rh = Math.min(72, Math.floor((avail - gap * (rows.length - 1)) / rows.length));
       var fs = Math.max(22, Math.min(32, Math.round(rh * 0.46)));
+      ctx.font = '900 ' + fs + 'px ' + FONT;
+      var leftW = Math.max(Math.round(fs * 3.4), rows.reduce(function (m, r) { return Math.max(m, r.left ? ctx.measureText(r.left).width + 24 : 0); }, 0));
       rows.forEach(function (r, i) {
         var y = top + i * (rh + gap);
         ctx.fillStyle = 'rgba(36,42,50,.82)'; rr(ctx, 40, y, 1120, rh, 8); ctx.fill();
@@ -273,7 +300,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         var cy = y + rh / 2;
         ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
         var x = 64;
-        if (r.left) { ctx.fillStyle = C.time; ctx.font = '900 ' + fs + 'px ' + FONT; ctx.fillText(r.left, x, cy); x += Math.round(fs * 3.4); }
+        if (r.left) { ctx.fillStyle = C.time; ctx.font = '900 ' + fs + 'px ' + FONT; ctx.fillText(r.left, x, cy); x += leftW; }
         if (r.isNew) {
           var bs = Math.round(fs * 0.6);
           ctx.font = '900 ' + bs + 'px ' + FONT; var bw = ctx.measureText('NEW').width + 16;
@@ -289,7 +316,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         ctx.fillStyle = '#fff';
         fitText(ctx, r.title, x, cy, 1136 - rightW - x, fs, 20, '700');
       });
-      foot(ctx, logo, 'どの配信で見れる？ 配信先はサイトで');
+      foot(ctx, logo, spec.foot || 'どの配信で見れる？ 配信先はサイトで');
     };
     var drawCountdown = function (ctx, spec, bg, logo) {
       ctx.drawImage(bg, 0, 0, 1200, 675);
@@ -323,7 +350,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       foot(ctx, logo, spec.season + 'アニメの配信先まとめはサイトで');
     };
     var drawImg = function (cv, spec) {
-      var bg = spec.kind === 'countdown' ? '/images/x/countdown-bg-1.webp' : bgNight();
+      var bg = spec.kind === 'countdown' || spec.bg === 'countdown' ? '/images/x/countdown-bg-1.webp' : bgNight();
       return Promise.all([load(bg), load('/logo-white.svg'), document.fonts ? document.fonts.load('900 60px "Noto Sans JP"') : null]).then(function (a) {
         var ctx = cv.getContext('2d');
         ctx.clearRect(0, 0, 1200, 675);
@@ -357,7 +384,7 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
         renders.push(function () { return drawImg(cv, p.img); });
         el.querySelector('.xp-save').addEventListener('click', function () {
           var a = document.createElement('a');
-          a.download = 'anime-net-' + p.img.date + '-' + (p.img.kind === 'countdown' ? 'countdown' : p.img.title === '今夜のアニメ' ? 'night' : 'new') + '.png';
+          a.download = 'anime-net-' + p.img.date + '-' + (p.img.kind === 'ikkimi' ? 'ikkimi-' + p.img.bg : p.img.kind === 'countdown' ? 'countdown' : p.img.title === '今夜のアニメ' ? 'night' : 'new') + '.png';
           a.href = cv.toDataURL('image/png');
           a.click();
         });
@@ -381,6 +408,11 @@ const data = JSON.stringify({ weekly, upcoming, news: newsRows, url: `${site}/an
       card(box, md(d) + ' 朝 7:19', m);
       card(box, md(d) + ' 夜 19:19', night(d, newsLeft));
     }
+    redraw();
+    // 無料イッキ見（公式YouTubeの期間限定公開）
+    var ikb = document.getElementById('xp-ik');
+    if (!D.ik.length) { var ip = document.createElement('p'); ip.className = 'card muted'; ip.textContent = 'いま投稿に使える無料公開はありません。'; ikb.appendChild(ip); }
+    D.ik.forEach(function (p) { card(ikb, p.label, p); });
     redraw();
     // ニュース：まだ使っていない新着を1本ずつ
     var nb = document.getElementById('xp-news');

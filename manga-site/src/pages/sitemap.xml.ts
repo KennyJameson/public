@@ -1,10 +1,13 @@
 // 検索エンジンに出すページだけを並べたサイトマップ（noindexのページは入れない）
 import type { APIRoute } from 'astro';
-import { catalog, years, yearOf } from '../lib/catalog';
+import { catalog, listedYears as years, yearOf } from '../lib/catalog';
 import { seasonPages } from '../lib/season';
 import { hasLatestPage } from '../lib/latest';
 import { sequelOf } from '../lib/sequels';
 import { studios, indexableStudio } from '../lib/studios';
+import { seiyuList, seiyuHref, indexableSeiyu } from '../lib/cast';
+import { newsItems, newsHref } from '../lib/news';
+import { newsEnItems, newsEnHref } from '../lib/news-en';
 import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import { franchises, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
@@ -15,11 +18,18 @@ export const GET: APIRoute = ({ site }) => {
     if (!mods.has(p) || (mod && (!mods.get(p) || mod > mods.get(p)!))) mods.set(p, mod);
   };
   add('/', siteLastmod);
-  for (const p of ['/anime/', '/about/', '/privacy/', '/kaizokuban/', '/manga/', '/recommend/']) add(p);
+  for (const p of ['/anime/', '/about/', '/contact/', '/privacy/', '/kaizokuban/', '/manga/', '/recommend/']) add(p);
   for (const y of years) if (indexableYearList(catalog.filter((w) => yearOf(w) === y))) add(`/anime/year/${y}/`);
   add('/anime/upcoming/', siteLastmod);
   add('/anime/schedule/', siteLastmod);
   add('/anime/ranking/', siteLastmod);
+  add('/anime/ikkimi/', siteLastmod);
+  add('/muryo/', siteLastmod);
+  if (newsItems.length) add('/news/', newsItems[0].date);
+  for (const n of newsItems) add(newsHref(n), n.checkedAt > n.date ? n.checkedAt : n.date);
+  // 英語版ニュース（index）
+  if (newsEnItems.length) add('/en/news/', newsEnItems[0].ja.date);
+  for (const e of newsEnItems) add(newsEnHref(e), e.checkedAt > e.ja.date ? e.checkedAt : e.ja.date);
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
   // /manga/list/<行>/ はnoindexの漫画の名前が並ぶだけなので入れない
   for (const f of franchises) {
@@ -34,6 +44,8 @@ export const GET: APIRoute = ({ site }) => {
   }
   for (const s of studios) if (indexableStudio(s)) add(`/studio/${encodeURIComponent(s.slug)}/`);
   add('/studio/');
+  for (const s of seiyuList) if (indexableSeiyu(s)) add(seiyuHref(s));
+  if (seiyuList.filter(indexableSeiyu).length >= 10) add('/seiyu/');
   const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...mods]
     .map(([p, mod]) => `  <url><loc>${new URL(p, site).href}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`)
     .join('\n')}\n</urlset>\n`;

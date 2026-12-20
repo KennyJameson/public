@@ -67,5 +67,11 @@ npm run build    # dist/ に出力
    - `GA4_SA_KEY`：サービスアカウントのJSONキー（中身をそのまま）。GA4の「閲覧者」とSearch Consoleの「ユーザー（制限付き）」にこのアカウントのメールを追加
    - `GA4_PROPERTY_ID`：GA4のプロパティID（数字）／`SC_SITE_URL`：Search Consoleのプロパティ（既定 `sc-domain:anime-net.com`）
 
+6. お問い合わせフォーム（/contact/、`functions/api/contact.js`）。無料：Cloudflare Email Service は無料プランだと「確認済みの宛先」にだけ送れる（自分宛てなのでOK）。Turnstile も無料
+   - Email Service（メール送信）に `anime-net.com` を登録（DNSレコードは自動追加）し、宛先 `animenet.japan@gmail.com` を確認済みにする
+   - Turnstile のウィジェットを作成（ホスト名 `anime-net.com`・`anime-net.pages.dev`）
+   - Pages の環境変数：`PUBLIC_TURNSTILE_SITE_KEY`（サイトキー）、シークレット `TURNSTILE_SECRET`・`CF_ACCOUNT_ID`・`CF_EMAIL_TOKEN`（メール送信の権限を付けたAPIトークン）。任意で `CONTACT_TO`・`CONTACT_FROM`
+   - 未設定のあいだは送信すると「準備中」と表示される
+
 配信状況の確認待ちリストは手元で `npm run fetch && npm run queue` を実行すると `review-queue.csv` に出ます。
 公式ページで確認した作品は `src/data/availability.json` に追記してください。

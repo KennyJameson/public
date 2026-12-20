@@ -1,0 +1,36 @@
+// 配信状況ファイル（src/data/availability/*.json）が正しいか確かめる。配信チェックの定期実行が push する前に必ず実行する。
+// 使い方: node scripts/check-availability.mjs   → 問題があれば一覧を出して終了コード1
+import { readFile, readdir } from 'node:fs/promises';
+
+const dir = 'src/data/availability';
+const vod = JSON.parse(await readFile('src/data/vod.json', 'utf8'));
+const vodKeys = new Set(Object.keys(vod.services ?? vod).filter((k) => !k.startsWith('_')));
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const errors = [];
+let n = 0;
+for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort()) {
+  n++;
+  const key = name.slice(0, -5);
+  const err = (m) => errors.push(`${name}: ${m}`);
+  if (!/^(Q\d+|new-[a-z0-9-]+)$/.test(key)) err('ファイル名はアニメ作品のキー（Q数字）にする');
+  let d;
+  try { d = JSON.parse(await readFile(`${dir}/${name}`, 'utf8')); } catch (e) { err(`JSONが壊れている: ${e.message}`); continue; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.checkedAt ?? '') || d.checkedAt > today) err('checkedAt は今日までの YYYY-MM-DD');
+  if (!d.services || typeof d.services !== 'object' || Array.isArray(d.services)) err('services はオブジェクト（無ければ {}）');
+  for (const [k, v] of Object.entries(d.services ?? {})) {
+    if (!vodKeys.has(k)) err(`services のキーは vod.json のもの（${[...vodKeys].join(' ')}）。${k} は others に書く`);
+    if (typeof v !== 'string' || !v) err(`services.${k} は「見放題」「レンタル」などの文字`);
+  }
+  if (d.others !== undefined && (!Array.isArray(d.others) || d.others.some((x) => typeof x !== 'string'))) err('others は文字の配列');
+  const empty = !Object.keys(d.services ?? {}).length && !(d.others ?? []).length;
+  if (empty && d.none !== true) err('配信が1つも無いときは "none": true を書く');
+  if (!empty && d.none) err('配信があるのに none が付いている');
+  if (!Array.isArray(d.sources) || d.sources.length < 1 || d.sources.length > 8) err('sources は1〜8件');
+  for (const s of d.sources ?? []) if (!s?.name || !/^https:\/\/[^\s]+$/.test(s?.url ?? '')) err(`sources の形がおかしい: ${JSON.stringify(s)}`);
+  for (const k of Object.keys(d)) if (!['title', 'checkedAt', 'services', 'others', 'sources', 'note', 'none'].includes(k)) err(`知らない項目: ${k}`);
+}
+if (errors.length) {
+  console.error(`NG ${errors.length}件\n` + errors.join('\n'));
+  process.exit(1);
+}
+console.log(`OK 配信状況ファイル ${n}件`);

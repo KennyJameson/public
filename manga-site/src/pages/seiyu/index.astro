@@ -1,0 +1,32 @@
+---
+// 声優一覧：/seiyu/「アニメ声優一覧｜代表作から探す」
+// 好きなキャラクターの声優から、次に見るアニメを見つけるための入口。毎日のビルドで自動更新。
+import Base from '../../layouts/Base.astro';
+import { seiyuList, seiyuHref, indexableSeiyu } from '../../lib/cast';
+import { recentViewsOf } from '../../lib/extras';
+import { ym } from '../../lib/franchise';
+
+const score = (s: (typeof seiyuList)[number]) => s.works.reduce((n, x) => n + recentViewsOf(x.f), 0);
+const list = seiyuList.filter(indexableSeiyu).sort((a, b) => score(b) - score(a));
+const title = `アニメ声優一覧｜代表作から探す【${ym()}】`;
+const description = `アニメ声優${list.length}人を、代表作つきでまとめました。好きなキャラクターの声優から、次に見るアニメを見つけられます。${list.slice(0, 3).map((s) => s.name).join('・')}など。`;
+---
+<Base title={title} description={description} noindex={list.length < 10} breadcrumbs={[{ name: '声優一覧' }]}>
+  <div class="container">
+    <section class="section card page-head">
+      <h1>アニメ声優一覧｜代表作から探す</h1>
+      <p class="checked">{list.length}人</p>
+    </section>
+    <section class="section">
+      <ul class="studio-dir">
+        {list.map((s) => (
+          <li>
+            <a class="name" href={seiyuHref(s)}>{s.name}</a><span class="cnt">{s.works.length}作品</span>
+            <div class="rep">代表作：{[...s.works].sort((a, b) => recentViewsOf(b.f) - recentViewsOf(a.f)).slice(0, 3).map((x, i) => <>{i > 0 && '・'}<a href={`/${x.f.slug}/anime/`}>{x.f.title}</a></>)}</div>
+          </li>
+        ))}
+      </ul>
+      <p class="note">当サイトに出演作が3作品以上ある声優を、出演作の人気が高い順に並べています。出典：Wikidata（CC0）・各作品の公式サイト。</p>
+    </section>
+  </div>
+</Base>

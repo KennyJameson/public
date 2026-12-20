@@ -1,0 +1,278 @@
+---
+// 「アニメ 無料 サイト」で探している人向けの記事。合法・公式の無料手段だけを紹介する（違法サイトの名前・URLは書かない）。
+// 主役は2つの独自ツール：公式YouTubeの期間限定無料公開（/anime/ikkimi/ と同じデータ）と、無料体験リレー計算機。
+// 計算機は「配信先を公式で確認した作品」（availability.json）だけを対象にする。毎日の配信確認で対象が増える。
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import { vodInfo, ctaLabel, campaignsCheckedAt } from '../lib/anime';
+import { ikkimiItems, endText, relayWorks, trialDays, trialServices } from '../lib/ikkimi';
+import { dateLabel } from '../lib/offers';
+import PvThumb from '../components/PvThumb.astro';
+
+const now = new Date(Date.now() + 9 * 3600e3);
+const ym = `${now.getUTCFullYear()}年${now.getUTCMonth() + 1}月`;
+const title = `アニメ無料サイト一覧【${ym}】公式・合法でタダで見る方法と無料体験リレー計算機`;
+const description = 'アニメを無料で見られる公式・合法のサイトだけを一覧にしました。公式YouTubeの期間限定全話無料、登録なしの無料配信、見たい作品から「どの無料体験を使えば見終わるか」がわかる計算機つき。違法サイトの見分け方も解説します。';
+const ikkimi = ikkimiItems();
+const works = relayWorks();
+const svc = trialServices.map((k) => ({ key: k, name: vodInfo[k].name, days: trialDays(k), trial: vodInfo[k].trial, price: vodInfo[k].price, url: vodInfo[k].url, cta: ctaLabel(k, `${vodInfo[k].name}の無料体験へ`), aff: vodInfo[k].affiliate?.reward ?? 0, source: vodInfo[k].campaigns.find((c) => c.source)?.source ?? null }));
+const noTrial = Object.keys(vodInfo).filter((k) => !trialServices.includes(k)).map((k) => vodInfo[k]);
+const data = JSON.stringify({ works, svc }).replace(/</g, '\\u003c');
+const toc = [
+  { id: 'answer', label: '結論：目的別の早見表' },
+  { id: 'ikkimi', label: '公式YouTubeの期間限定 全話無料' },
+  { id: 'relay', label: '無料体験リレー計算機' },
+  { id: 'trial', label: '無料体験の比較' },
+  { id: 'free', label: '登録なしで無料の公式サービス' },
+  { id: 'safe', label: '安全なサイトの見分け方' },
+  { id: 'faq', label: 'よくある質問' },
+];
+const faq = [
+  { q: '無料でアニメが見られるサイトは違法ですか？', a: '公式（アニメ会社・テレビ局・配信サービス）が無料で公開しているものは合法です。一方、公式ではない人がアップロードした動画を集めたサイトは海賊版で、違法なものを違法と知りながらダウンロードすると犯罪になることがあります。' },
+  { q: 'YouTubeのアニメは全部見て大丈夫？', a: '公式チャンネル（アニメ会社や製作委員会）が公開しているものなら大丈夫です。チャンネル名と、公式サイト・公式Xで告知されているかを確認しましょう。このページと「無料イッキ見カレンダー」には公式の公開だけを載せています。' },
+  { q: '無料体験のあとはお金がかかりますか？', a: '無料期間が終わると月額料金がかかります。続けるか迷う場合は、各サービスのアカウント画面で無料期間の終了日を確認しておくと安心です。無料体験は初めて登録する人だけが対象です。' },
+  { q: 'スマホのアプリから登録しても同じ？', a: 'サービスによっては、App Store／Google Play経由だと月額が高くなったり無料期間が短くなったりします（例：dアニメストアのアプリ経由は無料14日間）。Webブラウザから登録するのが基本です。' },
+];
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: 'アニメを無料で見る方法' }]}>
+  <div class="container">
+    <h1>アニメ無料サイト一覧【{ym}】<br /><span class="mu-sub">見たい作品から「タダで見切る方法」がわかる</span></h1>
+    <p class="muted">公式・合法の方法だけを紹介します。無料公開と配信先は毎日自動で更新しています。</p>
+
+    <section class="section" id="answer">
+      <h2 class="section-title">結論：目的別の早見表</h2>
+      <div class="card">
+        <dl class="mu-answer">
+          <div><dt>今すぐ・登録なしで全話タダで見たい</dt><dd>公式YouTubeの期間限定公開 → <a href="/anime/ikkimi/">無料イッキ見カレンダー</a>（いま{ikkimi.length}作品）</dd></div>
+          <div><dt>見たい作品が決まっている</dt><dd>配信サービスの無料体験 → <a href="#relay">リレー計算機</a>で、どれを使えば見終わるか調べる</dd></div>
+          <div><dt>放送中の最新話だけ見たい</dt><dd>テレビ局の見逃し配信（TVer）や、ABEMAの無料配信 → <a href="#free">登録なしの公式サービス</a></dd></div>
+          <div><dt>違法サイトかどうか心配</dt><dd><a href="#safe">見分け方</a>と<a href="/kaizokuban/">海賊版の危険性</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <Toc items={toc} />
+
+    <section class="section" id="ikkimi">
+      <h2 class="section-title">公式YouTubeの期間限定 全話無料（いま{ikkimi.length}作品）</h2>
+      <div class="stack">
+        <p>アニメ会社の公式チャンネルは、ときどき<b>期間限定で全話を無料公開</b>しています。登録もお金もいらない、いちばん手軽な方法です。終了が近い順に並べています。</p>
+        <div class="card">
+          <ul class="pvl">
+            {ikkimi.slice(0, 5).map((x) => (
+              <li><PvThumb pv={x.thumb} work={x.title} href={x.href} fallback="準備中" /><p class="mu-ik"><b>{x.title}</b><br /><span class="muted">{endText(x.end)}まで｜{x.channel}</span></p></li>
+            ))}
+          </ul>
+          {ikkimi.length === 0 && <p class="muted">いま見つかっている無料公開はありません。</p>}
+        </div>
+        <a class="btn btn-free" href="/anime/ikkimi/">無料イッキ見カレンダーを全部見る →</a>
+      </div>
+    </section>
+
+    <section class="section" id="relay">
+      <h2 class="section-title">無料体験リレー計算機</h2>
+      <div class="stack">
+        <p>配信サービスの無料体験は、サービスごとに1回ずつ使えます。見たいアニメを入れると、<b>どの無料体験をどの順番で使えば、無料期間のうちに見終わるか</b>の目安を出します。</p>
+        <div class="card mu-calc">
+          <label class="mu-lb" for="mu-q">見たいアニメ（最大5作品）</label>
+          <div class="mu-add">
+            <input id="mu-q" list="mu-list" placeholder="作品名を入れて選ぶ" autocomplete="off" />
+            <button type="button" id="mu-add">追加</button>
+          </div>
+          <datalist id="mu-list">{works.map((w) => <option value={w.title} />)}</datalist>
+          <ul id="mu-picked" class="mu-picked"></ul>
+          <p class="mu-lb">1日にどれくらい見る？</p>
+          <div class="mu-seg" role="radiogroup" aria-label="1日に見る時間">
+            {[30, 60, 120, 180].map((m) => <label><input type="radio" name="mu-pace" value={m} checked={m === 60} /><span>{m < 60 ? `${m}分` : `${m / 60}時間`}</span></label>)}
+          </div>
+          <div id="mu-result" class="mu-result" aria-live="polite"><p class="muted">作品を選ぶと、ここに結果が出ます。</p></div>
+          <p class="note">対象は、配信先を公式サイトで確認した{works.length}作品です（毎日増えます）。見放題で配信されているサービスだけで計算し、話数×1話24分（長さがわかる作品はその長さ）で時間を出しています。無料体験は各サービス初回のみ、条件は下の比較表の通りです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trial">
+      <h2 class="section-title">無料体験の比較</h2>
+      <div class="stack">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>サービス</th><th>無料体験</th><th>その後の月額</th><th></th></tr></thead>
+            <tbody>
+              {svc.map((v) => (
+                <tr>
+                  <td class="store">{v.name}{v.source && <small><a href={v.source} target="_blank" rel="noopener">公式の条件</a></small>}</td>
+                  <td>{v.trial}</td>
+                  <td>{v.price}</td>
+                  <td class="cta"><a class="btn btn-free" href={v.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(v.key, '無料体験')}</a></td>
+                </tr>
+              ))}
+              {noTrial.map((v) => (<tr><td class="store">{v.name}</td><td colspan="3" class="muted">{v.trialNote ?? '無料体験なし'}</td></tr>))}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">各サービスの公式ページで{dateLabel(campaignsCheckedAt)}に確認した内容です（公式の条件リンクがないものは、登録前に公式でご確認ください）。無料体験は初めて登録する人だけが対象で、無料期間が終わると月額料金がかかります。</p>
+      </div>
+    </section>
+
+    <section class="section" id="free">
+      <h2 class="section-title">登録なしで無料の公式サービス</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>サービス</th><th>無料で見られるもの</th></tr></thead>
+          <tbody>
+            <tr><td class="store">公式YouTube</td><td>アニメ会社のチャンネルの期間限定公開・第1話無料など。<a href="/anime/ikkimi/">いま公開中の作品</a></td></tr>
+            <tr><td class="store">TVer</td><td>テレビ局が放送したアニメの見逃し配信（放送後しばらくの期間）。放送していない作品はありません</td></tr>
+            <tr><td class="store">ABEMA</td><td>無料で見られる番組・アニメの無料放送（作品や話数によって違います）</td></tr>
+            <tr><td class="store">ニコニコ</td><td>公式チャンネルの第1話無料など（作品によって違います）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">どの話が無料かは作品ごとに変わります。見たい作品の配信先は、<a href="/anime/">各作品のページ</a>でまとめています。</p>
+    </section>
+
+    <section class="section" id="safe">
+      <h2 class="section-title">安全なサイトの見分け方</h2>
+      <div class="card stack">
+        <p>「無料で全話見放題」とうたうのに運営会社が書いていないサイトは、海賊版の可能性が高いです。見るだけでも、偽のウイルス警告や詐欺広告に誘導されることがあります。</p>
+        <ul class="mu-check">
+          <li>運営会社の名前と連絡先が書いてある</li>
+          <li>アニメの公式サイトの「配信情報」に名前が載っている</li>
+          <li>YouTubeなら、チャンネルがアニメ会社・製作委員会の公式</li>
+        </ul>
+        <p>くわしくは<a href="/kaizokuban/">海賊版（raw）の危険性と、実際の摘発例</a>で出典つきで解説しています。</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <h2 class="section-title">よくある質問</h2>
+      <div class="stack">
+        {faq.map((f) => (<div class="card"><h3 class="faq-q">Q. {f.q}</h3><p style="margin-top:8px">{f.a}</p></div>))}
+      </div>
+      <p class="box-note">当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用で運営者が報酬を受け取ることがあります。運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
+    </section>
+  </div>
+  <script is:inline type="application/json" id="mu-data" set:html={data}></script>
+</Base>
+
+<style is:global>
+  .mu-sub { display: block; font-size: .62em; line-height: 1.5; margin-top: 4px; }
+  .mu-answer { margin: 0; }
+  .mu-answer div { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .mu-answer div:first-child { padding-top: 0; }
+  .mu-answer div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .mu-answer dt { font-weight: 700; font-size: 14px; }
+  .mu-answer dd { margin: 2px 0 0; font-size: 14px; line-height: 1.6; }
+  .mu-ik { margin: 0; line-height: 1.5; font-size: 14px; }
+  .mu-lb { display: block; font-weight: 700; font-size: 14px; margin: 0 0 6px; }
+  .mu-add { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .mu-add input { font: inherit; font-size: 16px; height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 4px; min-width: 0; }
+  .mu-add button { height: 48px; padding: 0 16px; font: inherit; font-weight: 700; background: var(--ink); color: #fff; border: 0; border-radius: 4px; cursor: pointer; }
+  .mu-picked { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 6px; }
+  .mu-picked li { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 4px; padding: 8px 12px; font-size: 14px; }
+  .mu-picked button { border: 0; background: none; font-size: 18px; cursor: pointer; color: var(--muted, #646b73); }
+  .mu-seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .mu-seg label { position: relative; }
+  .mu-seg input { position: absolute; opacity: 0; }
+  .mu-seg span { display: block; text-align: center; height: 44px; line-height: 44px; border: 1px solid var(--line); border-radius: 4px; font-size: 14px; cursor: pointer; }
+  .mu-seg input:checked + span { border: 2px solid var(--accent); color: var(--accent-text); font-weight: 700; line-height: 42px; }
+  .mu-seg input:focus-visible + span { outline: 2px solid var(--accent); }
+  .mu-result { margin-top: 16px; }
+  .mu-res { border: 2px solid var(--accent); border-radius: 4px; padding: 12px; }
+  .mu-big { font-size: 18px; font-weight: 800; line-height: 1.5; margin: 0 0 8px; }
+  .mu-ok { color: #2f7d32; }
+  .mu-ng { color: var(--accent-text); }
+  .mu-step { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line); }
+  .mu-n { width: 28px; height: 28px; border-radius: 14px; background: var(--accent); color: #fff; font-weight: 800; text-align: center; line-height: 28px; }
+  .mu-step p { margin: 2px 0 0; font-size: 13px; }
+  .mu-step .btn { width: 100%; margin-top: 8px; }
+  .mu-check { padding-left: 1.2em; line-height: 1.9; }
+</style>
+
+<script is:inline>
+  (function () {
+    var D = JSON.parse(document.getElementById('mu-data').textContent);
+    var byTitle = {}; D.works.forEach(function (w) { byTitle[w.title] = w; });
+    var svc = {}; D.svc.forEach(function (s) { svc[s.key] = s; });
+    var picked = [];
+    var q = document.getElementById('mu-q');
+    var list = document.getElementById('mu-picked');
+    var out = document.getElementById('mu-result');
+    var hm = function (m) { return m >= 60 ? Math.floor(m / 60) + '時間' + (m % 60 ? (m % 60) + '分' : '') : m + '分'; };
+    var esc = function (s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; };
+    var pace = function () { return Number(document.querySelector('input[name="mu-pace"]:checked').value); };
+
+    function add() {
+      var w = byTitle[q.value.trim()];
+      if (!w) { out.innerHTML = '<p class="mu-ng">候補の中から作品を選んでください（配信先を公式で確認した作品だけ選べます）。</p>'; return; }
+      if (picked.indexOf(w) < 0 && picked.length < 5) picked.push(w);
+      q.value = '';
+      render();
+    }
+    document.getElementById('mu-add').addEventListener('click', add);
+    q.addEventListener('change', function () { if (byTitle[q.value.trim()]) add(); });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); add(); } });
+    document.querySelectorAll('input[name="mu-pace"]').forEach(function (r) { r.addEventListener('change', render); });
+
+    // 使うサービスの並び（最大3つ）を全部試して、見終わる中で一番少ない並びを選ぶ
+    function plan(works, perDay) {
+      var keys = Object.keys(svc);
+      var seqs = [];
+      keys.forEach(function (a) { seqs.push([a]); keys.forEach(function (b) { if (b !== a) { seqs.push([a, b]); keys.forEach(function (c) { if (c !== a && c !== b) seqs.push([a, b, c]); }); } }); });
+      var best = null;
+      seqs.forEach(function (seq) {
+        var left = works.map(function (w) { return w.minutes || 0; });
+        var steps = seq.map(function (k) {
+          var cap = svc[k].days * perDay, got = [];
+          works.forEach(function (w, i) {
+            if (cap <= 0 || left[i] <= 0 || w.services.indexOf(k) < 0) return;
+            var take = Math.min(cap, left[i]); cap -= take; left[i] -= take; got.push({ w: w, m: take, done: left[i] <= 0 });
+          });
+          return { k: k, got: got, used: svc[k].days * perDay - cap };
+        });
+        if (steps.some(function (s) { return !s.got.length; })) return;
+        var rest = left.reduce(function (a, b) { return a + b; }, 0);
+        var score = [rest, seq.length, -steps.reduce(function (a, s) { return a + svc[s.k].aff; }, 0)];
+        if (!best || score[0] < best.score[0] || (score[0] === best.score[0] && (score[1] < best.score[1] || (score[1] === best.score[1] && score[2] < best.score[2])))) best = { steps: steps, rest: rest, score: score };
+      });
+      return best;
+    }
+
+    function render() {
+      list.innerHTML = '';
+      picked.forEach(function (w, i) {
+        var li = document.createElement('li');
+        li.innerHTML = '<span>' + esc(w.title) + (w.minutes ? '<small class="muted">　約' + hm(w.minutes) + '</small>' : '<small class="muted">　話数未発表</small>') + '</span>';
+        var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', w.title + 'を外す'); b.textContent = '×';
+        b.addEventListener('click', function () { picked.splice(i, 1); render(); });
+        li.appendChild(b); list.appendChild(li);
+      });
+      if (!picked.length) { out.innerHTML = '<p class="muted">作品を選ぶと、ここに結果が出ます。</p>'; return; }
+      var known = picked.filter(function (w) { return w.minutes; });
+      var unknown = picked.filter(function (w) { return !w.minutes; });
+      var per = pace();
+      var html = '<div class="mu-res">';
+      if (known.length) {
+        var total = known.reduce(function (a, w) { return a + w.minutes; }, 0);
+        var p = plan(known, per);
+        if (!p) { out.innerHTML = '<p class="mu-ng">無料体験があるサービスで、この組み合わせを見られるものが見つかりませんでした。</p>'; return; }
+        html += '<p class="mu-big">' + known.length + '作品・約' + hm(total) + '<br>' + (p.rest <= 0
+          ? '<span class="mu-ok">→ 無料体験' + p.steps.length + 'つで、無料期間のうちに見終わる目安です</span>'
+          : '<span class="mu-ng">→ 無料期間では約' + hm(p.rest) + 'たりません（1日の時間を増やすと届くかも）</span>') + '</p>';
+        p.steps.forEach(function (s, i) {
+          var v = svc[s.k];
+          var days = Math.ceil(s.used / per);
+          html += '<div class="mu-step"><div class="mu-n">' + (i + 1) + '</div><div><b>' + esc(v.name) + '（' + esc(v.trial) + '）</b>' +
+            '<p>' + s.got.map(function (g) { return esc(g.w.title) + (g.done ? '' : '（途中まで）'); }).join('・') + '｜約' + hm(s.used) + ' → ' + days + '日</p>' +
+            '<a class="btn ' + (i === 0 ? 'btn-free' : 'btn-outline') + '" href="' + v.url + '" rel="sponsored nofollow noopener" target="_blank">' + esc(v.cta) + '</a></div></div>';
+        });
+        html += '<p class="note">無料期間が終わると月額料金がかかります（' + p.steps.map(function (s) { return esc(svc[s.k].name) + ' ' + esc(svc[s.k].price || ''); }).join('／') + '）。' + (p.steps.length > 1 ? '2つ目以降は、前のサービスを見終わってから登録すると無料期間をむだなく使えます。' : '') + '</p>';
+      }
+      if (unknown.length) {
+        html += '<p class="note">' + unknown.map(function (w) { return esc(w.title); }).join('・') + 'は話数が未発表のため時間は計算していません。配信先：' +
+          unknown.map(function (w) { return w.services.map(function (k) { return esc(svc[k].name); }).join('・'); }).join('／') + '</p>';
+      }
+      html += '</div>';
+      out.innerHTML = html;
+    }
+  })();
+</script>
