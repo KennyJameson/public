@@ -18,6 +18,8 @@ export type NewsEnFile = {
   linkNames?: string[];
   /** 動画の英語名（日本語版 video.title の代わり） */
   videoTitle?: string;
+  /** YouTubeチャンネルの英語名（日本語のチャンネル名のとき） */
+  videoChannel?: string;
   /** 作品の英語名（「Dandadan」）。PVの説明などに使う */
   work: string;
   sections: { h: string; p?: string[]; ol?: string[]; cta?: { name: string; work?: string; href?: string } }[];

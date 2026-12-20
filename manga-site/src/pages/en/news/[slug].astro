@@ -28,7 +28,7 @@ const ld = JSON.stringify({
 });
 const videoLd = n.video ? JSON.stringify({
   '@context': 'https://schema.org', '@type': 'VideoObject', name: `${e.work} ${e.videoTitle ?? 'official video'}`,
-  description: `${e.work} ${e.videoTitle ?? 'official video'} (YouTube: ${n.video.channel})`, thumbnailUrl: [thumbJpg(n.video.id)],
+  description: `${e.work} ${e.videoTitle ?? 'official video'} (YouTube: ${e.videoChannel ?? n.video.channel})`, thumbnailUrl: [thumbJpg(n.video.id)],
   uploadDate: n.video.date, embedUrl: embedUrl(n.video.id), contentUrl: `https://www.youtube.com/watch?v=${n.video.id}`,
 }) : null;
 const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" data-lang="en"><a href="${u}">Loading the post on X…</a></blockquote>`;
@@ -47,7 +47,7 @@ const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" 
             <picture><source srcset={thumbWebp(n.video.id)} type="image/webp" /><img src={thumbJpg(n.video.id)} width="480" height="360" alt={`${e.work} ${e.videoTitle ?? 'official video'}`} /></picture>
             <span class="pv-play" aria-hidden="true"></span>
           </button>
-          <p class="en-pvcap">{e.work} {e.videoTitle ?? 'official video'} (YouTube: {n.video.channel})</p>
+          <p class="en-pvcap">{e.work} {e.videoTitle ?? 'official video'} (YouTube: {e.videoChannel ?? n.video.channel})</p>
         </>
       )}
       {e.lead.map((p) => <p>{p}</p>)}
