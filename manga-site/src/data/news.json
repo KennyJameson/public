@@ -1,5 +1,5 @@
 {
- "_note": "アニメのニュース記事（/news/<slug>/）。公式サイト・公式X・公式YouTubeで確かめた事実だけを自分の言葉で書く。公式の文章・画像は写さない（画像は公式YouTubeのサムネイルだけ）。video は必ず公式チャンネルの動画、links に公式サイト・公式Xを入れる。franchise は作品ページのslug（/<slug>/）。新しい記事は items の先頭に足す。 subject（何の作品の話か）と short（20字前後の一言）は「放送・公開予定」ページの新着ニュースに使う。",
+ "_note": "アニメのニュース記事（/news/<slug>/）。公式サイト・公式X・公式YouTubeで確かめた事実だけを自分の言葉で書く。公式の文章・画像は写さない（画像は公式YouTubeのサムネイルだけ）。video は必ず公式チャンネルの動画、links に公式サイト・公式Xを入れる。franchise は作品ページのslug（/<slug>/）。新しい記事は items の先頭に足す。 subject（何の作品の話か）と short（20字前後の一言）は「放送・公開予定」ページの新着ニュースに使う。 officialPost は公式Xの発表ポスト（記事の上の方に埋め込み）、xPosts はXの反応（公式埋め込み・最大6件、ネタバレ・誹謗中傷・転載画像のポストは選ばない）。",
  "items": [
   {
    "slug": "2026-12-19-my-hero-academia-movie",
@@ -17,6 +17,7 @@
     "channel": "TOHO animation チャンネル",
     "date": "2026-12-19"
    },
+   "officialPost": "https://x.com/heroaca_anime/status/2134192056969073117",
    "lead": [
     "2026年12月19日、幕張メッセで開かれた「ジャンプフェスタ2027」のジャンプスーパーステージで、ヒロアカの完全新作アニメ映画『劇場版 僕のヒーローアカデミア』の制作が発表されました。劇場版は5作目で、これまでの作品にあった「THE MOVIE」は題名に付きません。"
    ],
@@ -94,6 +95,14 @@
       "href": "/my-hero-academia/anime/"
      }
     }
+   ],
+   "xPosts": [
+    "https://x.com/ok_nobuhiko/status/2134195529475412168",
+    "https://x.com/kosukekuwano/status/2134213824589005265",
+    "https://x.com/zerodarkgalaxy/status/2134193563009417685",
+    "https://x.com/mogu703/status/2134203751439413527",
+    "https://x.com/tmpmpwgmgmqhior/status/2134506489675141452",
+    "https://x.com/dokonjo_c/status/2134355235317620835"
    ],
    "checkedAt": "2026-12-19",
    "sources": [
