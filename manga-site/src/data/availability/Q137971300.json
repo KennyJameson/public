@@ -1,0 +1,40 @@
+{
+ "title": "ヤニねこ",
+ "checkedAt": "2026-12-21",
+ "services": {
+  "unext": "配信中",
+  "dmmtv": "配信中",
+  "danime": "配信中",
+  "prime": "配信中",
+  "lemino": "配信中",
+  "netflix": "配信中",
+  "hulu": "配信中",
+  "abema": "配信中"
+ },
+ "others": [
+  "FOD",
+  "J:COM STREAM",
+  "TELASA",
+  "milplus",
+  "music.jp",
+  "AnimeFesta",
+  "アニメタイムズ",
+  "アニメ放題",
+  "カンテレドーガ",
+  "ニコニコ",
+  "バンダイチャンネル",
+  "ビデオマーケット",
+  "ふらっと動画"
+ ],
+ "sources": [
+  {
+   "name": "TVアニメ「ヤニねこ」公式サイト",
+   "url": "https://yanineko-anime.com/"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://www.video.unext.jp/title/SID0305811"
+  }
+ ],
+ "note": "公式サイトの配信一覧より（オンエア版・邪竜解放版でサービスが分かれます）。"
+}
