@@ -7,6 +7,7 @@ import { sequelOf } from '../lib/sequels';
 import { studios, indexableStudio } from '../lib/studios';
 import { seiyuList, seiyuHref, indexableSeiyu } from '../lib/cast';
 import { newsItems, newsHref } from '../lib/news';
+import { newsEnItems, newsEnHref } from '../lib/news-en';
 import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import { franchises, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
@@ -26,6 +27,9 @@ export const GET: APIRoute = ({ site }) => {
   add('/muryo/', siteLastmod);
   if (newsItems.length) add('/news/', newsItems[0].date);
   for (const n of newsItems) add(newsHref(n), n.checkedAt > n.date ? n.checkedAt : n.date);
+  // 英語版ニュース（index）
+  if (newsEnItems.length) add('/en/news/', newsEnItems[0].ja.date);
+  for (const e of newsEnItems) add(newsEnHref(e), e.checkedAt > e.ja.date ? e.checkedAt : e.ja.date);
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
   // /manga/list/<行>/ はnoindexの漫画の名前が並ぶだけなので入れない
   for (const f of franchises) {

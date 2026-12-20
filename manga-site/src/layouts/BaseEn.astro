@@ -30,6 +30,7 @@ const crumbs = [{ name: 'Home', href: '/en/' }, ...breadcrumbs];
     <link rel="canonical" href={canonical} />
     {!noindex && <link rel="alternate" hreflang="en" href={canonical} />}
     {!noindex && <link rel="alternate" hreflang="ja" href={jaUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={jaUrl} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -81,6 +82,7 @@ const crumbs = [{ name: 'Home', href: '/en/' }, ...breadcrumbs];
         <nav class="footer-nav" aria-label="Site">
           <a href="/en/">Home</a>
           <a href="/en/#all">All anime</a>
+          <a href="/en/news/">News</a>
           <a href="/en/#studios">Studios</a>
           <a href="/" lang="ja">日本語版</a>
         </nav>
