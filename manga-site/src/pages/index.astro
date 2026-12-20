@@ -11,6 +11,7 @@ import { rankRows, rankingSeason } from '../lib/ranking';
 import HeroPv from '../components/HeroPv.astro';
 import { pvOf, pvOfWork, pvOfFranchise, ctaOfFranchise } from '../lib/pv';
 import PvThumb from '../components/PvThumb.astro';
+import { newsItems, newsHref, mdLabel, isNewNews } from '../lib/news';
 import { recentViewsOf } from '../lib/extras';
 import {
   animeOf, richData, verifiedAnime, mangaFranchises, kanaRows, rowOf,
@@ -90,6 +91,7 @@ const heroFind = [
   { href: recentYears[0] ? `/anime/year/${recentYears[0]}/` : '/anime/', label: '年代から', sub: '放送年で探す', icon: '<path d="M4 19h16M6 15V9M10 15V5M14 15v-4M18 15V7"/>' },
   { href: '/recommend/', label: '作品診断', sub: '次の1本を探す', icon: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>' },
 ];
+const homeNews = newsItems.slice(0, 4);
 ---
 <Base
   ogType="website"
@@ -165,6 +167,26 @@ const heroFind = [
       </div>
     )}
   </section>
+
+  {homeNews.length > 0 && (
+    <section class="band" id="news">
+      <div class="container">
+        <h2 class="ttl">アニメのニュース<small>公式の発表を確かめてまとめています</small></h2>
+        <div class="news-list">
+          {homeNews.map((n) => (
+            <div class="news-item with-pvt">
+              <PvThumb pv={n.video ?? null} work={n.headline} href={newsHref(n)} fallback="PV準備中" />
+              <div class="pvt-body">
+                <p class="news-date">{isNewNews(n) && <span class="badge-new">NEW</span>}{mdLabel(n.date)}</p>
+                <a class="news-title" href={newsHref(n)}>{n.title}</a>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="more-wrap"><a class="more" href="/news/">ニュース一覧を見る ›</a></p>
+      </div>
+    </section>
+  )}
 
   <section class="band band-warm" id="trial">
     <div class="container">
