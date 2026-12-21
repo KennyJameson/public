@@ -1,0 +1,19 @@
+{
+ "title": "Dr.STONE",
+ "checkedAt": "2026-12-22",
+ "services": {
+  "unext": "見放題",
+  "netflix": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0041816"
+  },
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/81046193"
+  }
+ ],
+ "note": "第1期の配信先です。Netflixはシリーズ全体（4シーズン）の作品ページです。"
+}

@@ -1,0 +1,19 @@
+{
+ "title": "わたしの幸せな結婚",
+ "checkedAt": "2026-12-22",
+ "services": {
+  "unext": "見放題",
+  "netflix": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0087610"
+  },
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/81564905"
+  }
+ ],
+ "note": "第一期の配信先です。Netflixはシリーズ全体（2シーズン）の作品ページです。"
+}
