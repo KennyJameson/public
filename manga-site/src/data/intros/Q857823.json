@@ -1,0 +1,86 @@
+{
+ "title": "Fate/stay night",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "7騎の英霊が聖杯を争う",
+   "text": "魔術師見習いの少年・衛宮士郎は、ある夜、7人のマスターと7騎のサーヴァントが万能の願望機「聖杯」を奪い合う「聖杯戦争」に巻き込まれます。剣の英霊セイバーと契約した士郎は、「正義の味方」になるという夢を胸に、命がけの戦いへ踏み込んでいきます。"
+  },
+  {
+   "type": "history",
+   "heading": "3つのルートとアニメ化",
+   "text": "原作は2004年にTYPE-MOONが発売したビジュアルノベルで、シナリオは奈須きのこさん。「Fate」「Unlimited Blade Works」「Heaven's Feel」の3ルートがあり、2006年のテレビアニメ、2010年の劇場版など、ルートごとに映像化されてきました。今も続くFateシリーズの原点です。"
+  },
+  {
+   "type": "creators",
+   "heading": "ufotableが描くUBW",
+   "text": "2014年からは、ufotableが『Unlimited Blade Works』をテレビアニメ化しました。監督は三浦貴博さん、音楽は深澤秀行さん。オープニングは綾野ましろさんの「ideal white」、エンディングはKalafinaの「believe」です。",
+   "visuals": [
+    {
+     "kind": "staff",
+     "rows": [
+      {
+       "role": "監督",
+       "name": "三浦貴博"
+      },
+      {
+       "role": "制作",
+       "name": "ufotable"
+      },
+      {
+       "role": "キャラデザ",
+       "name": "須藤友徳 ほか"
+      },
+      {
+       "role": "音楽",
+       "name": "深澤秀行"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "breakout",
+   "heading": "劇場版HFは三部作で完結",
+   "text": "桜のルートを描く劇場版『Heaven's Feel』三部作は、2017年から2020年にかけて公開され、監督は須藤友徳さん。最終章の第三章は興行収入20億円に達し、三部作でいちばんのヒットになりました。",
+   "visuals": [
+    {
+     "kind": "numbers",
+     "items": [
+      {
+       "value": "20",
+       "unit": "億円",
+       "label": "HF第三章 興行収入"
+      },
+      {
+       "value": "3",
+       "unit": "部作",
+       "label": "劇場版Heaven's Feel"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cast",
+   "heading": "士郎とセイバーの声",
+   "text": "士郎役は杉山紀彰さん、セイバー役は川澄綾子さん、遠坂凛役は植田佳奈さん、間桐桜役は下屋則子さん、アーチャー役は諏訪部順一さん。シリーズを通して同じ声優陣が演じ続けているのも、ファンに愛される理由のひとつです。"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia「Fate/stay_night」",
+   "url": "https://ja.wikipedia.org/wiki/Fate/stay_night"
+  },
+  {
+   "name": "アニメハック Fate/stay night [Unlimited Blade Works]",
+   "url": "https://anime.eiga.com/program/103940/"
+  },
+  {
+   "name": "Wikipedia（英語版）Heaven's Feel",
+   "url": "https://en.wikipedia.org/wiki/Fate/stay_night:_Heaven's_Feel"
+  }
+ ],
+ "xPosts": [],
+ "updatedAt": "2026-12-21"
+}
