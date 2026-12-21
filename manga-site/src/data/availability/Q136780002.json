@@ -1,0 +1,31 @@
+{
+ "title": "透明な夜に駆ける君と、目に見えない恋をした。",
+ "checkedAt": "2026-12-22",
+ "services": {
+  "danime": "配信中",
+  "unext": "配信中",
+  "abema": "見放題",
+  "prime": "見放題",
+  "dmmtv": "見放題",
+  "hulu": "見放題",
+  "lemino": "見放題"
+ },
+ "others": [
+  "アニメ放題",
+  "アニメタイムズ",
+  "バンダイチャンネル",
+  "TELASA",
+  "J:COM STREAM",
+  "milplus",
+  "ニコニコ",
+  "FOD",
+  "AnimeFesta",
+  "TVer"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://sh-anime.shochiku.co.jp/kakekoi/#onair"
+  }
+ ]
+}
