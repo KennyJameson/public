@@ -1,0 +1,73 @@
+{
+ "title": "ツバサ・クロニクル",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "記憶の羽根を集める旅",
+   "text": "考古学者を目指す少年・小狼と、玖楼国の姫サクラは幼なじみ。ある日、サクラの記憶が無数の羽根となって異世界へ散らばってしまいます。サクラを救うため、小狼は次元の魔女のもとを訪れ、忍者の黒鋼、魔術師のファイ、不思議な生き物モコナとともに、羽根を探して世界から世界へと旅に出ます。"
+  },
+  {
+   "type": "creators",
+   "heading": "CLAMPのクロスオーバー",
+   "text": "原作はCLAMPの漫画『ツバサ-RESERVoir CHRoNiCLE-』で、「週刊少年マガジン」で2003年から2009年まで連載され、全28巻です。『カードキャプターさくら』と同じ名前のキャラクターが登場し、同時期の『XXXHOLiC』とも物語がつながっているなど、CLAMP作品のファンほど楽しめる仕掛けが詰まっています。"
+  },
+  {
+   "type": "history",
+   "heading": "NHKで2期、劇場版とOVA",
+   "text": "テレビアニメ『ツバサ・クロニクル』はNHK教育テレビで2005年と2006年に2シリーズ全52話が放送されました。制作はビィートレイン、監督は真下耕一さん。2005年には劇場版『鳥カゴの国の姫君』が公開され、その後もProduction I.GによるOVA『東京リベレーションズ』『春雷記』が作られました。",
+   "visuals": [
+    {
+     "kind": "staff",
+     "rows": [
+      {
+       "role": "原作",
+       "name": "CLAMP"
+      },
+      {
+       "role": "制作",
+       "name": "ビィートレイン"
+      },
+      {
+       "role": "監督",
+       "name": "真下耕一"
+      },
+      {
+       "role": "脚本",
+       "name": "川崎ヒロユキ"
+      },
+      {
+       "role": "音楽",
+       "name": "梶浦由記"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "music",
+   "heading": "梶浦由記と坂本真綾",
+   "text": "音楽は梶浦由記さんが担当し、壮大な異世界の旅を印象的なサウンドで彩りました。第1シリーズのオープニングはキンヤさんの「BLAZE」、エンディングは坂本真綾さんの「ループ」です。小狼は入野自由さん、サクラは牧野由依さんが演じています。"
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia「ツバサ-RESERVoir CHRoNiCLE-」",
+   "url": "https://ja.wikipedia.org/wiki/ツバサ-RESERVoir_CHRoNiCLE-"
+  },
+  {
+   "name": "アニメハック「ツバサ・クロニクル（第1シリーズ）」",
+   "url": "https://anime.eiga.com/program/101189/"
+  },
+  {
+   "name": "Wikipedia「Tsubasa: Reservoir Chronicle」",
+   "url": "https://en.wikipedia.org/wiki/Tsubasa:_Reservoir_Chronicle"
+  }
+ ],
+ "xPosts": [
+  {
+   "url": "https://x.com/takki_kindwater/status/1956005278547370050",
+   "media": "anime"
+  }
+ ],
+ "updatedAt": "2026-12-21"
+}
