@@ -1185,8 +1185,9 @@
    "officialSite": "https://kochikame-anime.com/",
    "seasons": [
     {
-     "start": "2027",
-     "broadcast": "フジテレビ（2027年放送）"
+     "start": "2027-04",
+     "broadcast": "フジテレビ（2027年4月放送開始・全12話）",
+     "streamStart": "U-NEXT・アニメタイムズで先行配信"
     }
    ],
    "cast": [
@@ -1229,11 +1230,21 @@
      "name": "ぎゃろっぷ"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「新こちら葛飾区亀有公園前派出所」公式サイト",
      "url": "https://kochikame-anime.com/"
+    },
+    {
+     "name": "プレスリリース（2026年12月）",
+     "url": "https://prtimes.com/main/html/rd/p/000000239.000127482.html"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "2027年4月放送開始と先行配信が決定"
     }
    ]
   },
@@ -7318,6 +7329,1499 @@
     {
      "name": "テレビ東京 アニメ「闇芝居 十八期」ON AIR / STAFF",
      "url": "https://www.tv-tokyo.co.jp/anime/yamishibai18/onair/"
+    }
+   ]
+  },
+  "Q138711766": {
+   "officialSite": "https://www.tankchair-anime.com/",
+   "seasons": [
+    {
+     "label": "第1期",
+     "start": "2026-10-04",
+     "end": "2026-12-20",
+     "broadcast": "TOKYO MX 毎週日曜23時、BS11 毎週日曜24時30分、CBC 毎週月曜25時37分、AT-X 毎週火曜22時、MBS 毎週火曜27時",
+     "streamStart": "Prime Videoで2026年10月4日（日）23時30分から見放題先行配信。ほかのサービスは10月7日（水）23時30分から順次配信",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "日",
+       "time": "23:30",
+       "tag": "先行"
+      }
+     ]
+    },
+    {
+     "label": "Season 2",
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "平良 凪",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "平良 静",
+     "name": "藤寺美徳"
+    },
+    {
+     "role": "黒坂直墨",
+     "name": "梶原岳人"
+    },
+    {
+     "role": "黒坂騰子",
+     "name": "早見沙織"
+    },
+    {
+     "role": "Dr.ラヂオ",
+     "name": "天海由梨奈"
+    },
+    {
+     "role": "渦",
+     "name": "佐藤 元"
+    },
+    {
+     "role": "先生",
+     "name": "緒方恵美"
+    },
+    {
+     "role": "嵐山ゴロー",
+     "name": "檜山修之"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "やしろ学"
+    },
+    {
+     "role": "監督・シリーズ構成",
+     "name": "吉平 \"Tady\" 直弘"
+    },
+    {
+     "role": "監督",
+     "name": "安藤裕章"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "もりやまゆうき"
+    },
+    {
+     "role": "音楽",
+     "name": "横山 克"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ポリゴン・ピクチュアズ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "Season 2の制作が決定、2027年放送予定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「TANK CHAIR-戦車椅子-」公式サイト ON AIR",
+     "url": "https://www.tankchair-anime.com/onair.php"
+    },
+    {
+     "name": "公式サイト STAFF & CAST",
+     "url": "https://www.tankchair-anime.com/caststaff.php"
+    },
+    {
+     "name": "アニメ！アニメ！（Season 2制作決定）",
+     "url": "https://animeanime.jp/article/2026/12/20/105814.html"
+    }
+   ]
+  },
+  "Q138807065": {
+   "officialSite": "https://tanukitsu-anime.jp/",
+   "seasons": [
+    {
+     "start": "2026-10-04",
+     "broadcast": "テレ東系6局ネット「アニもり！」内 毎週日曜あさ7時",
+     "free": [
+      "YouTube",
+      "ネットもテレ東",
+      "TVer"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "タヌキ",
+     "name": "久野美咲"
+    },
+    {
+     "role": "キツネ",
+     "name": "東山奈央"
+    },
+    {
+     "role": "オオカミ",
+     "name": "森川智之"
+    },
+    {
+     "role": "ウサギ",
+     "name": "長縄まりあ、永塚拓馬"
+    },
+    {
+     "role": "クマ",
+     "name": "永塚拓馬"
+    },
+    {
+     "role": "ナレーション",
+     "name": "長縄まりあ"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "アタモト"
+    },
+    {
+     "role": "監督",
+     "name": "日野トミー"
+    },
+    {
+     "role": "シリーズ構成・脚本",
+     "name": "木原梨花"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "アカツキメディアスタジオ"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「タヌキとキツネ」公式サイト",
+     "url": "https://tanukitsu-anime.jp/"
+    }
+   ]
+  },
+  "Q140044362": {
+   "officialSite": "https://gattaishin.com/dandivine/",
+   "seasons": [
+    {
+     "start": "2026-10-07",
+     "broadcast": "TOKYO MX・BS11・群馬テレビ・とちぎテレビ 毎週水曜24時30分、中京テレビ 毎週水曜26時32分、AT-X 毎週金曜20時30分、MBS 毎週土曜26時08分",
+     "streamStart": "dアニメストアで地上波と同時・最速配信。ほかのサービスは順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "24:30",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "静寂戟刃",
+     "name": "寺島拓篤"
+    },
+    {
+     "role": "久住茜",
+     "name": "白石晴香"
+    },
+    {
+     "role": "静寂きれい",
+     "name": "会沢紗弥"
+    },
+    {
+     "role": "ハル",
+     "name": "東山奈央"
+    },
+    {
+     "role": "ナツ",
+     "name": "山根綺"
+    },
+    {
+     "role": "アキ",
+     "name": "久野美咲"
+    },
+    {
+     "role": "世良濠",
+     "name": "泊明日菜"
+    },
+    {
+     "role": "黒岩勇作",
+     "name": "小西克幸"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "グッドスマイルカンパニー・ライデンフィルム"
+    },
+    {
+     "role": "監督",
+     "name": "曹毅"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "井上敏樹"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "robin"
+    },
+    {
+     "role": "音楽",
+     "name": "朝比奈健人"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ライデンフィルム・カヤックアニメーション"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「獣王武神ダンデヴァイン」公式サイト",
+     "url": "https://gattaishin.com/dandivine/"
+    }
+   ]
+  },
+  "Q118444414": {
+   "officialSite": "https://nozomanufushi-anime.jp/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-04",
+     "notes": [
+      "第1期の再放送は、BS日テレで2027年1月2日から毎週土曜24時、TOKYO MXで1月4日から毎週月曜24時"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "レント・ファイナ",
+     "name": "鈴木崚汰"
+    },
+    {
+     "role": "ロレーヌ・ヴィヴィエ",
+     "name": "小松未可子"
+    },
+    {
+     "role": "シェイラ・イバルス",
+     "name": "長谷川育美"
+    },
+    {
+     "role": "リナ・ルパージュ",
+     "name": "鈴代紗弓"
+    },
+    {
+     "role": "アリゼ",
+     "name": "首藤志奈"
+    },
+    {
+     "role": "エーデル",
+     "name": "高岡千紘"
+    },
+    {
+     "role": "ラウラ",
+     "name": "楠木ともり"
+    },
+    {
+     "role": "イザーク",
+     "name": "土岐隼一"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "丘野優"
+    },
+    {
+     "role": "監督",
+     "name": "秋田谷典昭"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "菅原雪絵"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "佐野隆雄"
+    },
+    {
+     "role": "音楽",
+     "name": "成田旬"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "CONNECT"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-12",
+     "text": "第2期が2027年4月から放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「望まぬ不死の冒険者」公式サイト",
+     "url": "https://nozomanufushi-anime.jp/"
+    },
+    {
+     "name": "プレスリリース（Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261212/335458.html"
+    }
+   ]
+  },
+  "Q118442046": {
+   "officialSite": "https://chiyumahou-anime.com/",
+   "seasons": [
+    {
+     "label": "Season2",
+     "start": "2027-07"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ウサト",
+     "name": "坂田将吾"
+    },
+    {
+     "role": "ローズ",
+     "name": "井上喜久子"
+    },
+    {
+     "role": "スズネ",
+     "name": "七瀬彩夏"
+    },
+    {
+     "role": "カズキ",
+     "name": "高梨謙吾"
+    },
+    {
+     "role": "アマコ",
+     "name": "会沢紗弥"
+    },
+    {
+     "role": "アルク",
+     "name": "小松昌平"
+    },
+    {
+     "role": "ブルリン",
+     "name": "渡辺明乃"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "くろかた"
+    },
+    {
+     "role": "監督",
+     "name": "緒方隆秀"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "ヤスカワショウゴ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "田辺謙司、岸智恵美、根津壮志"
+    },
+    {
+     "role": "音楽",
+     "name": "Elements Garden（藤間仁・近藤世真）"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオアド×シンエイ動画"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "Season2が2027年7月から放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「治癒魔法の間違った使い方」公式サイト",
+     "url": "https://chiyumahou-anime.com/"
+    },
+    {
+     "name": "プレスリリース（公募ガイド掲載）",
+     "url": "https://koubo.jp/press-release/prtimes/c90815_r210"
+    }
+   ]
+  },
+  "new-akari-the-final-boss-girl": {
+   "title": "ラスボス少女アカリ ～ワタシより強いやつに会いに現代に行く～",
+   "en": "Akari the Final Boss Girl",
+   "type": "TVアニメ",
+   "officialSite": "https://atfbg-anime.com/",
+   "seasons": [
+    {
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "cast": [
+    {
+     "role": "山本アカリ",
+     "name": "青山吉能"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "岸馬きらく・酒ヶ峰ある"
+    },
+    {
+     "role": "監督",
+     "name": "武市直子"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "横手美智子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "只野和子"
+    },
+    {
+     "role": "音楽",
+     "name": "井内舞子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ライデンフィルム"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "TVアニメ化が発表、アカリ役は青山吉能"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「ラスボス少女アカリ」公式サイト",
+     "url": "https://atfbg-anime.com/"
+    }
+   ]
+  },
+  "new-omatanu": {
+   "title": "お前、タヌキにならねーか？",
+   "type": "TVアニメ",
+   "officialSite": "https://omatanu-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-07"
+    }
+   ],
+   "cast": [
+    {
+     "role": "こがね丸",
+     "name": "矢野奨吾"
+    },
+    {
+     "role": "野々原雪",
+     "name": "鈴代紗弓"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "奈川トモ"
+    },
+    {
+     "role": "監督",
+     "name": "神谷 純"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "和智正喜"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "武本 心"
+    },
+    {
+     "role": "音楽",
+     "name": "関 美奈子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "日本アニメーション"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-17",
+     "text": "2027年7月放送開始とキャストが決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「お前、タヌキにならねーか？」公式サイト",
+     "url": "https://omatanu-anime.com/"
+    },
+    {
+     "name": "ハピネット プレスリリース",
+     "url": "https://www.zaikei.co.jp/releases/3772172/"
+    }
+   ]
+  },
+  "Q109333365": {
+   "officialSite": "https://spy-family.net/",
+   "seasons": [
+    {
+     "label": "Season 4",
+     "start": "2027-10",
+     "broadcast": "テレ東系列ほか",
+     "notes": [
+      "劇場版第2弾は2027年冬に公開"
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "Season 4が2027年10月から放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "「SPY×FAMILY」公式サイト",
+     "url": "https://spy-family.net/"
+    }
+   ]
+  },
+  "Q98836216": {
+   "officialSite": "https://jujutsukaisen.jp/",
+   "seasons": [
+    {
+     "label": "第4期「死滅回游 後編」",
+     "start": "2027-10"
+    }
+   ],
+   "cast": [
+    {
+     "role": "虎杖悠仁",
+     "name": "榎木淳弥"
+    },
+    {
+     "role": "伏黒 恵",
+     "name": "内田雄馬"
+    },
+    {
+     "role": "禪院真希",
+     "name": "小松未可子"
+    },
+    {
+     "role": "秤 金次",
+     "name": "中井和哉"
+    },
+    {
+     "role": "脹相",
+     "name": "浪川大輔"
+    },
+    {
+     "role": "九十九由基",
+     "name": "日髙のり子"
+    },
+    {
+     "role": "羂索",
+     "name": "櫻井孝宏"
+    },
+    {
+     "role": "両面宿儺",
+     "name": "諏訪部順一"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "芥見下々"
+    },
+    {
+     "role": "監督",
+     "name": "佐藤 威"
+    },
+    {
+     "role": "シリーズ構成・脚本",
+     "name": "瀬古浩司"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "矢島陽介、丹羽弘美"
+    },
+    {
+     "role": "音楽",
+     "name": "照井順政"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "MAPPA"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "第4期が2027年10月から放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメ「呪術廻戦」公式サイト 第4期",
+     "url": "https://jujutsukaisen.jp/4th/"
+    },
+    {
+     "name": "公式サイト STAFF&CAST",
+     "url": "https://jujutsukaisen.jp/staffcast/"
+    }
+   ]
+  },
+  "Q123564285": {
+   "officialSite": "https://anime-dandadan.com/",
+   "seasons": [
+    {
+     "label": "第3期",
+     "start": "2027-07",
+     "notes": [
+      "劇場版は2028年公開"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "モモ（綾瀬桃）",
+     "name": "若山詩音"
+    },
+    {
+     "role": "オカルン（高倉健）",
+     "name": "花江夏樹"
+    },
+    {
+     "role": "アイラ（白鳥愛羅）",
+     "name": "佐倉綾音"
+    },
+    {
+     "role": "ジジ（円城寺仁）",
+     "name": "石川界人"
+    },
+    {
+     "role": "バモラ",
+     "name": "小原好美"
+    },
+    {
+     "role": "坂田金太",
+     "name": "藤原大智"
+    },
+    {
+     "role": "星子",
+     "name": "水樹奈々"
+    },
+    {
+     "role": "カシマレイコ",
+     "name": "小林ゆう"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "龍幸伸"
+    },
+    {
+     "role": "監督",
+     "name": "若野哲也"
+    },
+    {
+     "role": "シリーズ構成・脚本",
+     "name": "瀬古浩司"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "石山正修"
+    },
+    {
+     "role": "音楽",
+     "name": "牛尾憲輔"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "サイエンスSARU"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "第3期が2027年7月から放送決定、新キャストも発表"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「ダンダダン」公式サイト",
+     "url": "https://anime-dandadan.com/"
+    },
+    {
+     "name": "公式サイト STAFF&CAST",
+     "url": "https://anime-dandadan.com/staffcast/"
+    }
+   ]
+  },
+  "Q104211858": {
+   "officialSite": "https://chainsawman.dog/assassin/",
+   "seasons": [
+    {
+     "label": "刺客篇",
+     "start": "2027",
+     "broadcast": "2027年夏放送"
+    }
+   ],
+   "cast": [
+    {
+     "role": "デンジ",
+     "name": "戸谷菊之介"
+    },
+    {
+     "role": "マキマ",
+     "name": "楠木ともり"
+    },
+    {
+     "role": "早川アキ",
+     "name": "坂田将吾"
+    },
+    {
+     "role": "パワー",
+     "name": "ファイルーズあい"
+    },
+    {
+     "role": "吉田ヒロフミ",
+     "name": "内田雄馬"
+    },
+    {
+     "role": "師匠",
+     "name": "能登麻美子"
+    },
+    {
+     "role": "クァンシ",
+     "name": "小林ゆう"
+    },
+    {
+     "role": "サンタクロース",
+     "name": "浦山 迅"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "藤本タツキ"
+    },
+    {
+     "role": "監督",
+     "name": "𠮷原達矢"
+    },
+    {
+     "role": "脚本",
+     "name": "瀬古浩司"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "杉山和隆"
+    },
+    {
+     "role": "音楽",
+     "name": "牛尾憲輔"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "MAPPA"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "刺客篇が2027年夏に放送決定、新キャスト5名も発表"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメ「チェンソーマン 刺客篇」公式サイト STAFF/CAST",
+     "url": "https://chainsawman.dog/assassin/staffcast/"
+    },
+    {
+     "name": "電ファミニコゲーマー（放送時期の発表）",
+     "url": "https://news.denfaminicogamer.jp/news/261220f"
+    }
+   ]
+  },
+  "Q139570701": {
+   "officialSite": "https://anime.kagurabachi.jp/",
+   "seasons": [
+    {
+     "start": "2027-04-03",
+     "broadcast": "テレ東系「ドアニ」枠ほか 毎週土曜22時30分",
+     "streamStart": "ABEMAで地上波と同時配信。ほかのサービスでも配信予定"
+    }
+   ],
+   "cast": [
+    {
+     "role": "六平千鉱",
+     "name": "木村太飛"
+    },
+    {
+     "role": "柴登吾",
+     "name": "小西克幸"
+    },
+    {
+     "role": "薊奏士郎",
+     "name": "中村悠一"
+    },
+    {
+     "role": "ヒナオ",
+     "name": "伊藤美来"
+    },
+    {
+     "role": "鏡凪シャル",
+     "name": "根本京里"
+    },
+    {
+     "role": "六平国重",
+     "name": "関智一"
+    },
+    {
+     "role": "双城厳一",
+     "name": "諏訪部順一"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "外薗健"
+    },
+    {
+     "role": "監督",
+     "name": "竹内哲也"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "村山沖"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "佐々木啓悟"
+    },
+    {
+     "role": "音楽",
+     "name": "やまだ豊"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Cypic"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送開始日が4月3日に決定、双城厳一役は諏訪部順一"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「カグラバチ」公式サイト",
+     "url": "https://anime.kagurabachi.jp/"
+    },
+    {
+     "name": "公式サイト STAFF & CAST",
+     "url": "https://anime.kagurabachi.jp/staff-cast/"
+    },
+    {
+     "name": "ファミ通.com（放送日の発表）",
+     "url": "https://www.famitsu.com/article/202612/97934"
+    }
+   ]
+  },
+  "Q136412951": {
+   "officialSite": "https://www.youchienwars.com/",
+   "seasons": [
+    {
+     "start": "2027-04-10",
+     "broadcast": "テレ東系「ドアニ」枠ほか 毎週土曜23時"
+    }
+   ],
+   "cast": [
+    {
+     "role": "リタ",
+     "name": "種﨑敦美"
+    },
+    {
+     "role": "ダグ",
+     "name": "熊谷健太郎"
+    },
+    {
+     "role": "ハナ",
+     "name": "大和田仁美"
+    },
+    {
+     "role": "ルーク",
+     "name": "日野 聡"
+    },
+    {
+     "role": "シルビア",
+     "name": "伊瀬茉莉也"
+    },
+    {
+     "role": "マック",
+     "name": "熊谷海麗"
+    },
+    {
+     "role": "ウーナ",
+     "name": "諸星すみれ"
+    },
+    {
+     "role": "エリナ",
+     "name": "朴 璐美"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "千葉侑生"
+    },
+    {
+     "role": "監督",
+     "name": "五味伸介"
+    },
+    {
+     "role": "シリーズ構成・脚本",
+     "name": "金﨑貴臣"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "山中純子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "サンライズ、FelixFilm"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "放送開始日が4月10日に決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「幼稚園WARS」公式サイト",
+     "url": "https://www.youchienwars.com/"
+    },
+    {
+     "name": "公式サイト NEWS（初回放送日決定）",
+     "url": "https://www.youchienwars.com/news/detail.php?id=30277"
+    }
+   ]
+  },
+  "Q123022452": {
+   "officialSite": "https://www.toei-anim.co.jp/tv/wt/",
+   "seasons": [
+    {
+     "label": "1st SEASON（黒トリガー争奪編）",
+     "start": "2027-10",
+     "broadcast": "テレビ朝日系全国ネット"
+    }
+   ],
+   "cast": [
+    {
+     "role": "空閑遊真",
+     "name": "村中 知"
+    },
+    {
+     "role": "三雲 修",
+     "name": "梶 裕貴"
+    },
+    {
+     "role": "雨取千佳",
+     "name": "田村奈央"
+    },
+    {
+     "role": "迅 悠一",
+     "name": "中村悠一"
+    },
+    {
+     "role": "レプリカ",
+     "name": "田中秀幸"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "葦原大介"
+    },
+    {
+     "role": "シリーズディレクター",
+     "name": "畑野森生"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "吉野弘幸"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "海谷敏久"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "東映アニメーション"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "完全新作の1st SEASONが2027年10月から放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "東映アニメーション プレスリリース",
+     "url": "https://corp.toei-anim.co.jp/ja/press/press815000909226104924857.html"
+    }
+   ]
+  },
+  "Q129264041": {
+   "officialSite": "https://witchwatch-anime.com/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-10",
+     "broadcast": "MBS/TBS系全国28局ネット 毎週日曜17時"
+    }
+   ],
+   "cast": [
+    {
+     "role": "若月ニコ",
+     "name": "川口莉奈"
+    },
+    {
+     "role": "乙木守仁",
+     "name": "鈴木崚汰"
+    },
+    {
+     "role": "風祭監志",
+     "name": "天﨑滉平"
+    },
+    {
+     "role": "真神圭護",
+     "name": "石川界人"
+    },
+    {
+     "role": "霧生見晴",
+     "name": "若井友希"
+    },
+    {
+     "role": "宮尾音夢",
+     "name": "楠木ともり"
+    },
+    {
+     "role": "真桑悠里",
+     "name": "小松未可子"
+    },
+    {
+     "role": "南 伽羅",
+     "name": "高橋李依"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "篠原健太"
+    },
+    {
+     "role": "監督",
+     "name": "博史池畠"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "赤尾でこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "飯塚晴子、杉村价秋、沢 友貴"
+    },
+    {
+     "role": "音楽",
+     "name": "橋本由香利"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "バイブリーアニメーションスタジオ×STUDIO MASSKET"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "第2期が2027年10月から日5枠で放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「ウィッチウォッチ」公式サイト",
+     "url": "https://witchwatch-anime.com/"
+    },
+    {
+     "name": "公式サイト STAFF/CAST",
+     "url": "https://witchwatch-anime.com/staffcast/"
+    }
+   ]
+  },
+  "Q113292158": {
+   "officialSite": "https://darkgathering.jp/",
+   "seasons": [
+    {
+     "label": "第2期「京都・弑逆桔梗編」",
+     "start": "2027-07"
+    }
+   ],
+   "cast": [
+    {
+     "role": "寶月夜宵",
+     "name": "篠原侑"
+    },
+    {
+     "role": "幻燈河螢多朗",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "寶月詠子",
+     "name": "花澤香菜"
+    },
+    {
+     "role": "神代愛依",
+     "name": "川口莉奈"
+    },
+    {
+     "role": "霊群久作",
+     "name": "遊佐浩二"
+    },
+    {
+     "role": "神社のおじさん",
+     "name": "石田彰"
+    },
+    {
+     "role": "ナレーション",
+     "name": "中村義洋"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "近藤憲一"
+    },
+    {
+     "role": "監督",
+     "name": "博史池畠"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "村越繁"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "一ノ瀬結梨"
+    },
+    {
+     "role": "音楽",
+     "name": "KOHTA YAMAMOTO、成田旬、SEO YUSUKE"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "OLM"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "第2期が2027年7月から放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメイトタイムズ（放送時期・スタッフの発表）",
+     "url": "https://www.animatetimes.com/news/details.php?id=1797751109"
+    }
+   ]
+  },
+  "Q63441927": {
+   "officialSite": "https://www.kamuy-anime.com/",
+   "seasons": [
+    {
+     "label": "劇場先行版「暴走列車編」",
+     "start": "2027-03-26",
+     "broadcast": "全国の劇場で公開"
+    },
+    {
+     "label": "TVスペシャル「暴走列車編」",
+     "start": "2027",
+     "broadcast": "2027年夏放送"
+    }
+   ],
+   "cast": [
+    {
+     "role": "杉元佐一",
+     "name": "小林親弘"
+    },
+    {
+     "role": "アシㇼパ",
+     "name": "白石晴香"
+    },
+    {
+     "role": "白石由竹",
+     "name": "野島裕史（代役）"
+    },
+    {
+     "role": "鶴見中尉",
+     "name": "大塚芳忠"
+    },
+    {
+     "role": "土方歳三",
+     "name": "中田譲治"
+    },
+    {
+     "role": "尾形百之助",
+     "name": "津田健次郎"
+    },
+    {
+     "role": "月島軍曹",
+     "name": "竹本英史"
+    },
+    {
+     "role": "鯉登少尉",
+     "name": "小西克幸"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "野田サトル"
+    },
+    {
+     "role": "チーフディレクター",
+     "name": "すがはらしずたか"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "高木登"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "山川拓己"
+    },
+    {
+     "role": "音楽",
+     "name": "末廣健一郎"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ブレインズ・ベース"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-09",
+     "text": "暴走列車編が3月26日に劇場公開、TVは2027年夏"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「ゴールデンカムイ」公式サイト NEWS",
+     "url": "https://www.kamuy-anime.com/news/index07180000.html"
+    },
+    {
+     "name": "公式サイト STAFF/CAST",
+     "url": "https://www.kamuy-anime.com/staffcast/index.html"
+    },
+    {
+     "name": "電撃オンライン（白石由竹役の代役）",
+     "url": "https://dengekionline.com/article/202612/96893"
+    }
+   ]
+  },
+  "Q124310059": {
+   "officialSite": "https://www.monogatari-series.com/oms/",
+   "seasons": [
+    {
+     "label": "業物語 かれんオウガ",
+     "start": "2026-12-31",
+     "broadcast": "TOKYO MX・BS11・群馬テレビ・とちぎテレビ 12月31日（木）21時",
+     "streamStart": "2026年12月31日（木）22時から順次配信",
+     "end": "2026-12-31"
+    }
+   ],
+   "cast": [
+    {
+     "role": "阿良々木火憐",
+     "name": "喜多村英梨"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "西尾維新"
+    },
+    {
+     "role": "総監督",
+     "name": "新房昭之"
+    },
+    {
+     "role": "監督",
+     "name": "吉澤翠"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "東冨耶子、新房昭之"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "渡辺明夫"
+    },
+    {
+     "role": "音楽",
+     "name": "羽岡佳"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "シャフト"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "「かれんオウガ」の大みそか放送と配信先を確認"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメ「〈物語〉シリーズ オフ＆モンスターシーズン」公式サイト ON AIR",
+     "url": "https://www.monogatari-series.com/oms/onair/"
+    },
+    {
+     "name": "公式サイト STAFF/CAST",
+     "url": "https://www.monogatari-series.com/oms/staffcast/"
+    },
+    {
+     "name": "アニメ！アニメ！（放送日の発表）",
+     "url": "https://animeanime.jp/article/2026/11/27/105134.html"
+    }
+   ]
+  },
+  "new-demons-crest": {
+   "title": "デモンズ・クレスト",
+   "en": "Demons' Crest",
+   "type": "TVアニメ",
+   "officialSite": "https://demonscrest-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-08",
+     "broadcast": "TOKYO MX 毎週金曜22時30分、MBS 毎週金曜深夜1時53分（初回は深夜2時23分）",
+     "streamStart": "2026年11月6日からPrime Videoで毎週金曜に世界独占配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "芦原佑馬",
+     "name": "白石晴香"
+    },
+    {
+     "role": "芦原佐羽",
+     "name": "稲垣好"
+    },
+    {
+     "role": "近堂健児",
+     "name": "広瀬裕也"
+    },
+    {
+     "role": "茶野水凪",
+     "name": "天野聡美"
+    },
+    {
+     "role": "須鴨光輝",
+     "name": "小林裕介"
+    },
+    {
+     "role": "三園愛莉亜",
+     "name": "内田真礼"
+    },
+    {
+     "role": "木佐貫櫂",
+     "name": "村川梨衣"
+    },
+    {
+     "role": "綿巻すみか",
+     "name": "雨宮 天"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "川原 礫"
+    },
+    {
+     "role": "総監督",
+     "name": "ウシロシンジ"
+    },
+    {
+     "role": "監督",
+     "name": "駒屋健一郎"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "梅原英司"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "堀口悠紀子"
+    },
+    {
+     "role": "音楽",
+     "name": "林ゆうき、近谷直之"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Production I.G"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "1月8日からのテレビ放送と配信先を確認"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメ「デモンズ・クレスト」公式サイト",
+     "url": "https://demonscrest-anime.com/"
+    },
+    {
+     "name": "公式サイト STAFF&CAST",
+     "url": "https://demonscrest-anime.com/staffcast/"
     }
    ]
   }

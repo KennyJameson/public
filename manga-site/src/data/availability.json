@@ -1993,6 +1993,156 @@
     }
    ],
    "note": "新シリーズの配信先です。"
+  },
+  "Q138711766": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "prime": "見放題（先行）",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "J:COM STREAM",
+    "TELASA",
+    "ニコニコチャンネル",
+    "バンダイチャンネル",
+    "milplus",
+    "カンテレドーガ",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "ムービーフル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「TANK CHAIR-戦車椅子-」公式サイト ON AIR",
+     "url": "https://www.tankchair-anime.com/onair.php"
+    }
+   ],
+   "note": "第1期の配信先です。"
+  },
+  "Q138807065": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "unext": "配信",
+    "prime": "配信",
+    "lemino": "配信",
+    "danime": "配信",
+    "dmmtv": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "J:COM STREAM",
+    "TELASA",
+    "みるプラス",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「タヌキとキツネ」公式サイト",
+     "url": "https://tanukitsu-anime.jp/"
+    }
+   ]
+  },
+  "Q140044362": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "danime": "配信（最速）",
+    "netflix": "配信",
+    "abema": "配信",
+    "unext": "配信",
+    "prime": "配信",
+    "lemino": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "バンダイチャンネル",
+    "アニメタイムズ",
+    "FOD",
+    "ニコニコ",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「獣王武神ダンデヴァイン」公式サイト",
+     "url": "https://gattaishin.com/dandivine/"
+    }
+   ]
+  },
+  "Q137477277": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "unext": "配信（先行）"
+   },
+   "others": [
+    "アニメタイムズ"
+   ],
+   "sources": [
+    {
+     "name": "プレスリリース（2026年12月）",
+     "url": "https://prtimes.com/main/html/rd/p/000000239.000127482.html"
+    }
+   ]
+  },
+  "Q139570701": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "abema": "配信（地上波同時）"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「カグラバチ」公式サイト",
+     "url": "https://anime.kagurabachi.jp/"
+    }
+   ]
+  },
+  "Q124310059": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "abema": "配信",
+    "danime": "配信",
+    "dmmtv": "配信",
+    "prime": "配信",
+    "hulu": "配信",
+    "unext": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "バンダイチャンネル",
+    "アニメ放題",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "ニコニコ",
+    "アニメタイムズ"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「〈物語〉シリーズ オフ＆モンスターシーズン」公式サイト ON AIR",
+     "url": "https://www.monogatari-series.com/oms/onair/"
+    }
+   ],
+   "note": "「業物語 かれんオウガ」の配信先です。"
+  },
+  "new-demons-crest": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "prime": "独占配信"
+   },
+   "sources": [
+    {
+     "name": "アニメ「デモンズ・クレスト」公式サイト",
+     "url": "https://demonscrest-anime.com/"
+    }
+   ]
   }
  }
 }
