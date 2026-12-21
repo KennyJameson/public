@@ -6361,6 +6361,965 @@
     }
    ],
    "checkedAt": "2026-12-21"
+  },
+  "Q142028773": {
+   "officialSite": "https://www.spiritcircle.jp/",
+   "seasons": [
+    {
+     "start": "2026-12-27",
+     "broadcast": "TOKYO MX 12月27日（日）18時から第1〜7話を一挙放送、第8話から毎週金曜23時30分ほか",
+     "streamStart": "2026年12月27日（日）18時からABEMA・dアニメストア・U-NEXT・Netflixほかで配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "桶屋風太",
+     "name": "浦和希"
+    },
+    {
+     "role": "石神鉱子",
+     "name": "永瀬アンナ"
+    },
+    {
+     "role": "ルン",
+     "name": "幸村恵理"
+    },
+    {
+     "role": "イースト",
+     "name": "中村悠一"
+    },
+    {
+     "role": "真城鉄馬",
+     "name": "峯田大夢"
+    },
+    {
+     "role": "高山大樹",
+     "name": "左座翔丸"
+    },
+    {
+     "role": "海島水乃",
+     "name": "阿澄佳奈"
+    },
+    {
+     "role": "野々村雅火",
+     "name": "本泉莉奈"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "水上悟志"
+    },
+    {
+     "role": "監督・シリーズ構成",
+     "name": "佐藤竜雄"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "藤本さとる"
+    },
+    {
+     "role": "音楽",
+     "name": "加藤達也"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "NAGOMI × EOTA"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "12月27日に1〜7話を一挙放送"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「スピリットサークル」公式サイト ON AIR / STAFF&CAST",
+     "url": "https://www.spiritcircle.jp/#onair"
+    }
+   ]
+  },
+  "Q139500594": {
+   "officialSite": "https://arafo-kenja.com/",
+   "seasons": [
+    {
+     "start": "2027-01-04",
+     "broadcast": "AT-X 毎週月曜21時30分、TOKYO MX 毎週月曜22時30分ほか",
+     "streamStart": "2027年1月4日（月）22時30分からdアニメストア・ABEMAで地上波同時・最速配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "月",
+       "time": "22:30",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "月",
+       "time": "22:30",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "ゼロス",
+     "name": "杉田智和"
+    },
+    {
+     "role": "セレスティーナ",
+     "name": "会沢紗弥"
+    },
+    {
+     "role": "ツヴェイト",
+     "name": "石井孝英"
+    },
+    {
+     "role": "ルーセリス",
+     "name": "風間万裕子"
+    },
+    {
+     "role": "イリス",
+     "name": "寺澤百花"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "寿安清"
+    },
+    {
+     "role": "監督",
+     "name": "稲垣隆行"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "金杉弘子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "藤田まり子"
+    },
+    {
+     "role": "音楽",
+     "name": "yamazo"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "YANCHESTER"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "放送日・最速配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「アラフォー賢者の異世界生活日記」公式サイト ON AIR / STAFF&CAST",
+     "url": "https://arafo-kenja.com/onair/index.html"
+    }
+   ]
+  },
+  "Q141499686": {
+   "officialSite": "https://shin-oishinbo-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-04",
+     "broadcast": "テレビ東京 毎週月曜深夜2時00分"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "雁屋哲・花咲アキラ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "1月4日からテレビ東京で放送"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "テレビ東京 アニメ「新 美味しんぼ」番組ページ",
+     "url": "https://www.tv-tokyo.co.jp/anime/shin-oishinbo/"
+    }
+   ]
+  },
+  "Q136893062": {
+   "officialSite": "https://kakunaru-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-08",
+     "broadcast": "TOKYO MX・BS11 毎週金曜24時30分、AT-X 毎週月曜22時ほか",
+     "streamStart": "2027年1月8日（金）24時30分からアニメタイムズ・ABEMAで最速配信",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "金",
+       "time": "24:30",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "月",
+       "time": "24:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "上原勇紀",
+     "name": "村瀬歩"
+    },
+    {
+     "role": "宮本仁衣奈",
+     "name": "鈴代紗弓"
+    },
+    {
+     "role": "汐入恋",
+     "name": "羊宮妃那"
+    },
+    {
+     "role": "小山田",
+     "name": "鳥海浩輔"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "高畑弓（作画：蒲夕二）"
+    },
+    {
+     "role": "監督",
+     "name": "石川俊介"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "赤尾でこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中川洋未"
+    },
+    {
+     "role": "音楽",
+     "name": "三浦良明"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ROLL2"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "放送日・最速配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「描くなるうえは」公式サイト ON AIR",
+     "url": "https://kakunaru-anime.com/onair/"
+    }
+   ]
+  },
+  "Q141180464": {
+   "officialSite": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "テレ東系列6局「アニもり！」内 毎週日曜7時00分",
+     "streamStart": "2027年1月10日（日）7時30分からPrime Video・Hulu・U-NEXT・dアニメストアほかで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "めろ",
+     "name": "榊原優希"
+    },
+    {
+     "role": "きゅん",
+     "name": "菅野真衣"
+    },
+    {
+     "role": "るぅ",
+     "name": "ファイルーズあい"
+    },
+    {
+     "role": "ナレーション",
+     "name": "阿座上洋平"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原案",
+     "name": "せきやゆりえ"
+    },
+    {
+     "role": "監督",
+     "name": "宮下麻緒"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "うもとゆーじ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "矢野汐美"
+    },
+    {
+     "role": "音楽",
+     "name": "小鷲翔太"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ウサギ王"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "テレビ東京 アニメ「ペロペロ★スパ～クルズ」ON AIR / STAFF",
+     "url": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/onair/"
+    }
+   ]
+  },
+  "Q142346050": {
+   "officialSite": "https://sangokushi.neco-neco.jp/",
+   "seasons": [
+    {
+     "start": "2027-01-18",
+     "broadcast": "tvkテレビ神奈川 毎週月曜13時「猫のひたいほどワイドNEO」内ほか",
+     "streamStart": "2027年1月18日（月）からTVerで毎週月曜23時に配信",
+     "stream": [
+      {
+       "service": "TVer",
+       "day": "月",
+       "time": "23:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "ナレーション",
+     "name": "山寺宏一"
+    },
+    {
+     "role": "劉備",
+     "name": "小林ゆう"
+    },
+    {
+     "role": "張飛",
+     "name": "大森日雅"
+    },
+    {
+     "role": "関羽",
+     "name": "田村睦心"
+    },
+    {
+     "role": "曹操",
+     "name": "堀江瞬"
+    },
+    {
+     "role": "孫策",
+     "name": "谷口夢奈"
+    },
+    {
+     "role": "呂布",
+     "name": "榊原優希"
+    },
+    {
+     "role": "諸葛亮孔明",
+     "name": "永塚拓馬"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "そにしけんじ"
+    },
+    {
+     "role": "監督",
+     "name": "須田紗織"
+    },
+    {
+     "role": "音楽",
+     "name": "SHIKI"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Imagica Infos / Imageworks Studio"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "放送日・TVer配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「ねこねこ三国志」公式サイト ON AIR / CAST&STAFF",
+     "url": "https://sangokushi.neco-neco.jp/#onair"
+    }
+   ]
+  },
+  "Q141341336": {
+   "officialSite": "https://animationid.com/aoharuoncemore/",
+   "seasons": [
+    {
+     "start": "2027-01-07",
+     "broadcast": "テレ東 毎週木曜26時00分"
+    }
+   ],
+   "cast": [
+    {
+     "role": "小林隼人",
+     "name": "海渡翼"
+    },
+    {
+     "role": "大西律",
+     "name": "浦和希"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "宮田トヲル"
+    },
+    {
+     "role": "監督",
+     "name": "町田莉果子"
+    },
+    {
+     "role": "音楽",
+     "name": "Morrigan（WAVE）"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Imagica Infos / Imageworks Studio"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "1月7日からテレ東で放送"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「アオハル・ワンスモア」公式サイト ON AIR / STAFF&CAST",
+     "url": "https://animationid.com/aoharuoncemore/#onair"
+    }
+   ]
+  },
+  "Q131519224": {
+   "officialSite": "https://www.arcanadea-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-09",
+     "broadcast": "テレビ朝日系「NUMAnimation」枠 毎週土曜深夜1時30分、BS朝日 毎週日曜23時30分",
+     "streamStart": "2027年1月9日（土）深夜2時からABEMA・dアニメストアで先行配信、1月14日から順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "空閑翔吾",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "ルミティア",
+     "name": "本渡楓"
+    },
+    {
+     "role": "浅黄香穂",
+     "name": "稲垣好"
+    },
+    {
+     "role": "ヴェルルッタ",
+     "name": "岡咲美保"
+    },
+    {
+     "role": "ユクモ",
+     "name": "日高里菜"
+    },
+    {
+     "role": "エルメダ",
+     "name": "M・A・O"
+    },
+    {
+     "role": "ソフィエラ",
+     "name": "加隈亜衣"
+    },
+    {
+     "role": "ステラ",
+     "name": "日笠陽子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "壽屋"
+    },
+    {
+     "role": "監督",
+     "name": "川口敬一郎"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "冨岡淳広"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "新川雲羽（原案：necömi）"
+    },
+    {
+     "role": "音楽",
+     "name": "林ゆうき、古橋勇紀"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "横浜アニメーションラボ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "放送日・先行配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「アルカナディア」公式サイト ON AIR / STAFF & CAST",
+     "url": "https://www.arcanadea-anime.com/#onair"
+    }
+   ]
+  },
+  "Q113648737": {
+   "officialSite": "https://www.iseleve.com/",
+   "seasons": [
+    {
+     "label": "2nd Season",
+     "start": "2027-01-12",
+     "broadcast": "TOKYO MX・BS11・サンテレビ・KBS京都 毎週火曜24時30分、AT-X 毎週金曜22時",
+     "streamStart": "2027年1月11日（月）24時30分からFODで配信、1月12日からdアニメストアほか",
+     "stream": [
+      {
+       "service": "FOD",
+       "day": "月",
+       "time": "24:30"
+      },
+      {
+       "service": "danime",
+       "day": "火",
+       "time": "25:00"
+      }
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "2nd Seasonの放送日が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「異世界でチート能力を手にした俺は」公式サイト ON AIR 2nd",
+     "url": "https://www.iseleve.com/onair/2nd/"
+    }
+   ]
+  },
+  "Q133459050": {
+   "officialSite": "https://oretoyunii.com/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "TOKYO MX 毎週日曜22時00分、BS日テレ 毎週月曜23時30分、AT-X 毎週火曜20時",
+     "streamStart": "2027年1月10日（日）から毎週日曜22時30分にdアニメストア・DMM TV・U-NEXTほかで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "沢代椿",
+     "name": "徳留慎乃佑"
+    },
+    {
+     "role": "清水悠",
+     "name": "梅田修一朗"
+    },
+    {
+     "role": "比嘉徹",
+     "name": "榊原優希"
+    },
+    {
+     "role": "安西",
+     "name": "天海由梨奈"
+    },
+    {
+     "role": "田口",
+     "name": "佐藤元"
+    },
+    {
+     "role": "田村",
+     "name": "平塚紗依"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "中山幸"
+    },
+    {
+     "role": "監督",
+     "name": "橋本能理子"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "綾奈ゆにこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "黒岩裕美"
+    },
+    {
+     "role": "音楽",
+     "name": "橋本由香利、川田瑠夏"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオ雲雀"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "放送日・配信サービスが決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「俺と悠兄！」公式サイト ON AIR / STAFF&CAST",
+     "url": "https://oretoyunii.com/#onairSec"
+    }
+   ]
+  },
+  "Q105523561": {
+   "officialSite": "https://ansatsu-kizoku.jp/",
+   "seasons": [
+    {
+     "label": "Season2",
+     "start": "2027-01-13",
+     "broadcast": "AT-X 毎週水曜22時30分、TOKYO MX 毎週水曜23時30分ほか",
+     "streamStart": "2027年1月13日（水）23時からABEMA・dアニメストアで地上波先行・最速配信",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "水",
+       "time": "23:00",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "23:00",
+       "tag": "最速"
+      }
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "Season2の放送日・最速配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「世界最高の暗殺者、異世界貴族に転生する」公式サイト ON AIR",
+     "url": "https://ansatsu-kizoku.jp/onair/"
+    }
+   ]
+  },
+  "Q135909068": {
+   "officialSite": "https://sekiro-anime.jp/tv/",
+   "seasons": [
+    {
+     "start": "2027-01"
+    }
+   ],
+   "cast": [
+    {
+     "role": "狼",
+     "name": "浪川大輔"
+    },
+    {
+     "role": "九郎",
+     "name": "佐藤みゆ希"
+    },
+    {
+     "role": "葦名弦一郎",
+     "name": "津田健次郎"
+    },
+    {
+     "role": "仏師",
+     "name": "浦山迅"
+    },
+    {
+     "role": "エマ",
+     "name": "伊藤静"
+    },
+    {
+     "role": "半兵衛",
+     "name": "高瀬右光"
+    },
+    {
+     "role": "梟",
+     "name": "土師孝也"
+    },
+    {
+     "role": "葦名一心",
+     "name": "金尾哲夫"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "SEKIRO: SHADOWS DIE TWICE（フロム・ソフトウェア）"
+    },
+    {
+     "role": "監督",
+     "name": "沓名健一"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "佐藤卓哉"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "岸田隆宏"
+    },
+    {
+     "role": "音楽",
+     "name": "蓮沼執太"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Qzil.la"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "アニメ「SEKIRO: NO DEFEAT」公式サイト STAFF/CAST",
+     "url": "https://sekiro-anime.jp/tv/staffcast.html"
+    }
+   ]
+  },
+  "Q132651824": {
+   "officialSite": "https://nekoryuu-pr.com/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-01-09",
+     "broadcast": "TOKYO MX 毎週土曜21時00分、BS日テレ 毎週月曜24時ほか",
+     "streamStart": "2027年1月2日（土）21時30分からdアニメストア・ABEMAで地上波1週間先行・最速配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "土",
+       "time": "21:30",
+       "tag": "先行"
+      },
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "21:30",
+       "tag": "先行"
+      }
+     ]
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "第2期の放送日・先行配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「猫と竜」公式サイト ONAIR",
+     "url": "https://nekoryuu-pr.com/"
+    }
+   ]
+  },
+  "Q133300331": {
+   "officialSite": "https://futsutsuka.net/",
+   "seasons": [
+    {
+     "label": "第2クール",
+     "start": "2027-01-10",
+     "broadcast": "テレビ東京系 毎週日曜23時45分",
+     "streamStart": "2027年1月11日（月）0時15分から各配信サービスで順次配信"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "第2クールの放送日が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
+     "url": "https://futsutsuka.net/onair/"
+    }
+   ]
+  },
+  "Q131457029": {
+   "officialSite": "https://www.tv-tokyo.co.jp/anime/everydayhost/",
+   "seasons": [
+    {
+     "label": "新シリーズ",
+     "start": "2027-01-13",
+     "broadcast": "テレ東ほか 毎週水曜深夜24時26分",
+     "streamStart": "2027年1月15日（金）から毎週金曜21時にdアニメストア・DMM TV・U-NEXTほかで配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "金",
+       "time": "21:00"
+      },
+      {
+       "service": "dmmtv",
+       "day": "金",
+       "time": "21:00"
+      },
+      {
+       "service": "unext",
+       "day": "金",
+       "time": "21:00"
+      },
+      {
+       "service": "hulu",
+       "day": "金",
+       "time": "21:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "コーイチ",
+     "name": "下野紘"
+    },
+    {
+     "role": "ハジメ",
+     "name": "八代拓"
+    },
+    {
+     "role": "リョーイチ",
+     "name": "畠中祐"
+    },
+    {
+     "role": "センイチ",
+     "name": "岡本信彦"
+    },
+    {
+     "role": "シン",
+     "name": "西山宏太朗"
+    },
+    {
+     "role": "ルイ",
+     "name": "梅原裕一郎"
+    },
+    {
+     "role": "ミオ",
+     "name": "天﨑滉平"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ごとうにも"
+    },
+    {
+     "role": "監督",
+     "name": "ラレコ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ファンワークス"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "新シリーズの放送日・配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "テレビ東京 アニメ「えぶりでいホスト」ON AIR / STAFF",
+     "url": "https://www.tv-tokyo.co.jp/anime/everydayhost/onair/"
+    }
+   ]
+  },
+  "Q14539183": {
+   "officialSite": "https://www.tv-tokyo.co.jp/anime/yamishibai18/",
+   "seasons": [
+    {
+     "label": "十八期",
+     "start": "2027-01-10",
+     "broadcast": "テレビ東京 毎週日曜深夜"
+    }
+   ],
+   "staff": [
+    {
+     "role": "アニメーション制作",
+     "name": "ILCA"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "十八期が1月10日から放送"
+    }
+   ],
+   "checkedAt": "2026-12-21",
+   "sources": [
+    {
+     "name": "テレビ東京 アニメ「闇芝居 十八期」ON AIR / STAFF",
+     "url": "https://www.tv-tokyo.co.jp/anime/yamishibai18/onair/"
+    }
+   ]
   }
  }
 }
