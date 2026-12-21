@@ -1721,6 +1721,278 @@
      "url": "https://fxkurumi-info.com/onair/"
     }
    ]
+  },
+  "Q142028773": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "abema": "配信",
+    "danime": "配信",
+    "unext": "配信",
+    "netflix": "配信",
+    "prime": "配信",
+    "hulu": "配信",
+    "dmmtv": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "Google TV・YouTube",
+    "HAPPY!動画",
+    "ビデックス",
+    "ビデオマーケット",
+    "ムービーフルPlus",
+    "TVer"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「スピリットサークル」公式サイト ON AIR / STAFF&CAST",
+     "url": "https://www.spiritcircle.jp/#onair"
+    }
+   ]
+  },
+  "Q139500594": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "配信（最速）",
+    "abema": "配信（最速）"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「アラフォー賢者の異世界生活日記」公式サイト ON AIR / STAFF&CAST",
+     "url": "https://arafo-kenja.com/onair/index.html"
+    }
+   ]
+  },
+  "Q136893062": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "abema": "配信（最速）",
+    "danime": "配信",
+    "unext": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "AnimeFesta",
+    "FOD",
+    "バンダイチャンネル",
+    "milplus",
+    "J:COM STREAM",
+    "TELASA",
+    "ニコニコ",
+    "Rチャンネル",
+    "TVer",
+    "ふらっと動画"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「描くなるうえは」公式サイト ON AIR",
+     "url": "https://kakunaru-anime.com/onair/"
+    }
+   ]
+  },
+  "Q141180464": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "prime": "配信",
+    "hulu": "配信",
+    "unext": "配信",
+    "lemino": "配信",
+    "danime": "配信",
+    "dmmtv": "配信",
+    "abema": "配信"
+   },
+   "others": [
+    "FOD",
+    "アニメ放題",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA"
+   ],
+   "sources": [
+    {
+     "name": "テレビ東京 アニメ「ペロペロ★スパ～クルズ」ON AIR / STAFF",
+     "url": "https://www.tv-tokyo.co.jp/anime/peroperosparkles/onair/"
+    }
+   ]
+  },
+  "Q142346050": {
+   "checkedAt": "2026-12-21",
+   "services": {},
+   "others": [
+    "TVer"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ねこねこ三国志」公式サイト ON AIR / CAST&STAFF",
+     "url": "https://sangokushi.neco-neco.jp/#onair"
+    }
+   ]
+  },
+  "Q131519224": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "abema": "配信（先行）",
+    "danime": "配信（先行）"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「アルカナディア」公式サイト ON AIR / STAFF & CAST",
+     "url": "https://www.arcanadea-anime.com/#onair"
+    }
+   ]
+  },
+  "Q113648737": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "配信",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "netflix": "配信",
+    "hulu": "配信",
+    "prime": "配信",
+    "unext": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "FOD",
+    "アニメ放題",
+    "J:COM STREAM",
+    "TELASA",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "ふらっと動画",
+    "milplus"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「異世界でチート能力を手にした俺は」公式サイト ON AIR 2nd",
+     "url": "https://www.iseleve.com/onair/2nd/"
+    }
+   ],
+   "note": "2nd Seasonの配信先です。"
+  },
+  "Q133459050": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "配信",
+    "dmmtv": "配信",
+    "unext": "配信",
+    "abema": "配信",
+    "lemino": "配信",
+    "prime": "配信",
+    "hulu": "配信"
+   },
+   "others": [
+    "AnimeFesta",
+    "アニメ放題",
+    "FOD",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "ニコニコ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「俺と悠兄！」公式サイト ON AIR / STAFF&CAST",
+     "url": "https://oretoyunii.com/#onairSec"
+    }
+   ]
+  },
+  "Q105523561": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "abema": "配信（最速）",
+    "danime": "配信（最速）",
+    "dmmtv": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "netflix": "見放題",
+    "prime": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "ディズニープラス",
+    "ニコニコ",
+    "FOD",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "アニメ放題",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「世界最高の暗殺者、異世界貴族に転生する」公式サイト ON AIR",
+     "url": "https://ansatsu-kizoku.jp/onair/"
+    }
+   ],
+   "note": "Season2の配信先です。"
+  },
+  "Q132651824": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "配信（先行）",
+    "abema": "配信（先行）",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "prime": "配信",
+    "unext": "配信"
+   },
+   "others": [
+    "FOD",
+    "HAPPY!動画",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題",
+    "ニコニコ",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「猫と竜」公式サイト ONAIR",
+     "url": "https://nekoryuu-pr.com/"
+    }
+   ],
+   "note": "第2期の配信先です。"
+  },
+  "Q131457029": {
+   "checkedAt": "2026-12-21",
+   "services": {
+    "danime": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "prime": "配信",
+    "unext": "配信",
+    "abema": "配信"
+   },
+   "others": [
+    "YouTube",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "テレビ東京 アニメ「えぶりでいホスト」ON AIR / STAFF",
+     "url": "https://www.tv-tokyo.co.jp/anime/everydayhost/onair/"
+    }
+   ],
+   "note": "新シリーズの配信先です。"
   }
  }
 }
