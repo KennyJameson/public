@@ -7763,7 +7763,11 @@
    "en": "Akari the Final Boss Girl",
    "type": "TVアニメ",
    "officialSite": "https://atfbg-anime.com/",
-   "seasons": [],
+   "seasons": [
+    {
+     "broadcast": "放送時期は未発表"
+    }
+   ],
    "cast": [
     {
      "role": "山本アカリ",
@@ -8665,7 +8669,8 @@
      "label": "業物語 かれんオウガ",
      "start": "2026-12-31",
      "broadcast": "TOKYO MX・BS11・群馬テレビ・とちぎテレビ 12月31日（木）21時",
-     "streamStart": "2026年12月31日（木）22時から順次配信"
+     "streamStart": "2026年12月31日（木）22時から順次配信",
+     "end": "2026-12-31"
     }
    ],
    "cast": [
