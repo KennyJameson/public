@@ -554,7 +554,8 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .studio-mini-body { display: block; flex: 1; padding: 10px 12px 12px; text-decoration: none; color: var(--ink); }
 .studio-mini-body b { display: block; font-size: 14px; line-height: 1.4; }
 .studio-mini-body span { display: block; font-size: 12px; color: var(--sub); margin-top: 2px; }
-.btn.studio-all { display: flex; width: 100%; height: auto; min-height: 48px; padding: 8px 16px; white-space: normal; text-align: center; line-height: 1.4; }
+.btn.studio-all { display: flex; flex-direction: column; gap: 4px; width: 100%; height: auto; min-height: 48px; padding: 16px 8px; white-space: normal; text-align: center; line-height: 1.4; }
+.studio-all-name { font-size: 14px; }
 .studio-about { background: var(--warm); border-radius: var(--radius-row); padding: var(--pad); line-height: 1.8; }
 .studio-top { list-style: none; padding: 0; margin: 0; counter-reset: st; }
 .studio-top li { counter-increment: st; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
@@ -1116,8 +1117,6 @@ html.pvm-open { overflow: hidden; }
 .studio-next .section-title { margin-top: 4px; }
 .studio-next-one + .studio-next-one { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
 .studio-next-one h3 { margin: 16px 0 0; font-size: 16px; }
-.studio-next .studio-all { flex-wrap: wrap; justify-content: center; }
-.studio-next .studio-all span { white-space: nowrap; }
 
 /* 案内役ミオの公式SNS（MioCard.astro） */
 .mio { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-row); }

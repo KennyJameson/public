@@ -4,6 +4,7 @@
 import { sameStudioOf, vodLabel } from '../lib/studios';
 import type { Franchise } from '../lib/franchise';
 import PvThumb from './PvThumb.astro';
+import StudioAllBtn from './StudioAllBtn.astro';
 import { pvOfFranchise, ctaOfFranchise } from '../lib/pv';
 const { f } = Astro.props as { f: Franchise };
 const list = sameStudioOf(f);
@@ -29,7 +30,7 @@ const list = sameStudioOf(f);
               </div>
             ))}
           </div>
-          <a class="btn studio-all" href={`/studio/${s.slug}/`}><span>{s.name}の作品を</span><span>すべて見る（{s.works.length}作品）</span></a>
+          <StudioAllBtn name={s.name} slug={s.slug} total={s.works.length} />
         </div>
       ))}
     </div>

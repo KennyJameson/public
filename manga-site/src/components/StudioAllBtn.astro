@@ -1,0 +1,6 @@
+---
+// 制作会社ページへのボタン（ニュース記事・作品ページ共通）
+// 会社名が長くても窮屈にならないよう、1行目に会社名、2行目に「すべて見る」を分けて置く
+const { name, slug, total } = Astro.props as { name: string; slug: string; total: number };
+---
+<a class="btn studio-all" href={`/studio/${slug}/`}><span class="studio-all-name">{name}</span>{" "}<span>アニメをすべて見る（{total}作品）</span></a>
