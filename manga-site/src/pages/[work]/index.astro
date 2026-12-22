@@ -126,7 +126,7 @@ import { currentRankOf } from '../../lib/ranking';
 const pvTop = works.flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title }))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null;
 const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).sort((a, b) => a!.rank - b!.rank)[0] ?? null;
 ---
-{!mw ? <MoveTo href={workHref(f)} title={T} /> : (
+{!mw ? <MoveTo href={workHref(f)} title={T} ogImage={ogPathOf(f, 'parent')} /> : (
 <Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">

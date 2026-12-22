@@ -20,6 +20,7 @@ import NextOnAir from './NextOnAir.astro';
 import CastList from './CastList.astro';
 import EpisodeList from './EpisodeList.astro';
 import { officialOf } from '../lib/official';
+import { ogPathOf } from '../lib/og-cards';
 import { seasonHeadOf } from '../lib/season-head';
 import { castOf } from '../lib/cast';
 import { studioHref, sameStudioOf } from '../lib/studios';
@@ -128,6 +129,7 @@ import { hm } from '../lib/extras';
   description={description}
   noindex={!indexableAnime(f)}
   canonicalPath={`/${f.slug}/anime/`}
+  ogImage={ogPathOf(f, 'parent')}
   rawTitle={T}
   breadcrumbs={[{ name: T }]}
 >
