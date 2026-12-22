@@ -6,6 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { ctaLabel } from '../../lib/anime';
 import { seasonPages, seasonLabel, seasonMonths, serviceCounts, currentQuarter, wdNames, buttonsOf, jstToday, type SeasonRow } from '../../lib/season';
 import { dateText, news, officialOf } from '../../lib/official';
+import { ogPath } from '../../lib/og-cards';
 import { rankRows, rankingSeason } from '../../lib/ranking';
 
 export function getStaticPaths() {
@@ -43,7 +44,7 @@ import PvThumb from '../../components/PvThumb.astro';
 import { pvOfWork } from '../../lib/pv';
 const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[] }) => { const s = r.services.find((x) => x.trial); return s ? { name: s.name, url: s.url } : null; };
 ---
-<Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ` }]}>
+<Base title={title} ogImage={ogPath(`season-${Astro.props.slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ` }]}>
   <div class="container">
     <h1>{isNow ? `今期アニメ（${label}）` : `${label}アニメ`}一覧【全{rows.length}作品】配信サービス・放送日まとめ</h1>
     <p class="muted">{y}年{seasonMonths(q)}に始まる新作・続編を、公式サイトで確認した配信先つきでまとめました。毎日更新{checked ? `・最終確認 ${md(checked).replace(/（.）/, "")}` : ''}。</p>

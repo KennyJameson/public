@@ -9,6 +9,7 @@ import { vodOrder } from '../../lib/anime';
 import { thumbJpg } from '../../lib/pv';
 import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
 import NewsStudio from '../../components/NewsStudio.astro';
+import { ogPath } from '../../lib/og-cards';
 import { findStudio } from '../../lib/news-studio';
 
 export function getStaticPaths() {
@@ -46,7 +47,7 @@ const ld = JSON.stringify({
   publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
 });
 ---
-<Base title={n.title} description={n.description} breadcrumbs={crumbs} rawTitle={workName ?? undefined} enPath={en ? newsEnHref(en) : undefined}>
+<Base title={n.title} ogImage={ogPath(`news-${n.slug}`)} description={n.description} breadcrumbs={crumbs} rawTitle={workName ?? undefined} enPath={en ? newsEnHref(en) : undefined}>
   <script type="application/ld+json" set:html={ld} />
   <div class="container article news-article">
     <section class="section card stack page-head">

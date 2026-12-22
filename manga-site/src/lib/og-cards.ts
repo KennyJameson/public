@@ -1,11 +1,16 @@
-// どのページにどんなOGP画像を付けるか（indexしているページだけ）。/og/<id>.png
-import { franchises, indexableParent, bestVodOf, vodGroupsOf, animeOf, type Franchise } from './franchise';
+// どのページにどんなOGP画像を付けるか（indexしている作品ページ・ニュース・季節・ランキング）。/og/<id>.png
+import { franchises, indexableParent, indexableAnime, bestVodOf, vodGroupsOf, animeOf, type Franchise } from './franchise';
 import { vodInfo, vodOrder } from './anime';
 import { officialOf } from './official';
 import { parentLastmod } from './lastmod';
 import { latestOf, hasLatestPage } from './latest';
 import { sequelOf, sequelLabel, statusText, ymdLabel } from './sequels';
 import { dateLabel } from './offers';
+import { seasonHeadOf } from './season-head';
+import { newsItems, type NewsItem } from './news';
+import { seasonPages, seasonLabel, serviceCounts } from './season';
+import { rankRows, rankingSeason, rankingUpdatedAt } from './ranking';
+import { createHash } from 'node:crypto';
 import type { OgCard } from './og';
 
 const checked = (d: string | null | undefined) => (d ? `${dateLabel(d)}に確認` : undefined);
@@ -16,6 +21,13 @@ const parentCard = (f: Franchise): OgCard => {
   const checkedVod = vodGroupsOf(f).length > 0;
   const stream = animeOf(f).flatMap((w) => officialOf(w)?.seasons ?? []).flatMap((s) => s.stream ?? []).find((x) => x.day && x.time);
   const chips: OgCard['chips'] = [];
+  // 放送開始の前後だけ、ページのタイトルと同じく「第2期・1月18日放送開始」を出す
+  const sh = seasonHeadOf(f);
+  if (sh) {
+    chips.push({ text: `${sh.short} ${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}`, tone: 'orange' });
+    if (sh.services.length) chips.push({ text: `配信 ${sh.services.slice(0, 2).join('・')}${sh.services.length + sh.more > 2 ? ' ほか' : ''}` });
+    return { kicker: sh.future ? 'いつから？放送日・配信先' : '放送日・配信先', title: sh.name, chips, date: checked(parentLastmod(f)) };
+  }
   if (best.length) chips.push({ text: `見放題 ${names(best)}` });
   if (stream) chips.push({ text: `毎週${stream.day}曜 ${stream.time}〜`, tone: 'orange' });
   return { kicker: checkedVod ? 'どこで見れる？配信まとめ' : f.mangaOnly ? '漫画の作品情報' : 'あらすじと作品情報', title: f.title, chips, date: checked(parentLastmod(f)) };
@@ -30,15 +42,50 @@ const latestCard = (f: Franchise): OgCard => {
   return { kicker: '最新刊は何巻？', title: f.title, chips: [{ text: `最新刊 ${m.latest.vol}巻`, tone: 'orange' }], date: checked(l.checkedAt) };
 };
 
-export const ogCards = (): { id: string; card: OgCard }[] => {
+const clip = (s: string, n: number) => ([...s].length > n ? `${[...s].slice(0, n - 1).join('')}…` : s);
+const newsCard = (n: NewsItem): OgCard => ({ kicker: 'アニメニュース', title: `${n.subject.replace(/^TVアニメ(?=『)/, '')}\n${n.short}`, chips: [{ text: n.tag, tone: 'orange' }], date: checked(n.checkedAt) });
+const seasonCard = (p: ReturnType<typeof seasonPages>[number]): OgCard => {
+  const confirmed = p.rows.filter((r) => r.confirmed);
+  const top = serviceCounts(confirmed)[0];
+  return {
+    kicker: '放送日・配信サービスまとめ',
+    title: `${seasonLabel(p.y, p.q)}アニメ一覧`,
+    chips: [{ text: `全${p.rows.length}作品`, tone: 'orange' }, ...(top && top.n >= 10 ? [{ text: `${top.name} ${top.n}作品` }] : [])],
+    date: checked(confirmed.map((r) => officialOf(r.work)?.checkedAt ?? '').sort().pop()),
+  };
+};
+const rankingCard = (): OgCard | null => {
+  const s = rankingSeason();
+  const list = s ? rankRows(s.rows) : [];
+  if (!s || list.length < 5) return null;
+  const day = rankingUpdatedAt ? new Date(new Date(rankingUpdatedAt).getTime() + 9 * 3600e3).toISOString().slice(0, 10) : null;
+  return {
+    kicker: '毎日更新',
+    title: `${seasonLabel(s.y, s.q)}アニメ\n${s.preview ? '期待度' : '人気'}ランキング`,
+    chips: list.slice(0, 3).map((x) => ({ text: `${x.rank}位 ${clip(x.row.title.replace(/[〜～].*$/, ''), 16)}`, tone: x.rank === 1 ? 'orange' as const : 'teal' as const })),
+    date: day ? `${dateLabel(day)}更新` : undefined,
+  };
+};
+
+const buildCards = (): { id: string; card: OgCard }[] => {
   const out: { id: string; card: OgCard }[] = [];
   for (const f of franchises) {
-    if (indexableParent(f)) out.push({ id: f.slug, card: parentCard(f) });
+    if (indexableParent(f) || indexableAnime(f)) out.push({ id: f.slug, card: parentCard(f) });
     if (sequelOf(f)) out.push({ id: `${f.slug}-next`, card: nextCard(f) });
     if (hasLatestPage(f)) out.push({ id: `${f.slug}-saishinkan`, card: latestCard(f) });
   }
+  for (const n of newsItems) out.push({ id: `news-${n.slug}`, card: newsCard(n) });
+  for (const p of seasonPages()) out.push({ id: `season-${p.slug}`, card: seasonCard(p) });
+  const rk = rankingCard();
+  if (rk) out.push({ id: 'anime-ranking', card: rk });
   return out;
 };
+let cards: ReturnType<typeof buildCards> | null = null;
+export const ogCards = () => (cards ??= buildCards());
+let paths: Map<string, string> | null = null;
+/** 画像のパス。?v= は中身から作る（X・LINE は画像URLごとに覚えるので、日付や順位が変わったら新しい画像を読んでもらう） */
+export const ogPath = (id: string): string | undefined =>
+  (paths ??= new Map(ogCards().map((c) => [c.id, `/og/${c.id}.png?v=${createHash('sha1').update(JSON.stringify(c.card)).digest('hex').slice(0, 8)}`]))).get(id);
 /** ページから使う：画像があればそのパス、無ければ undefined（サイト共通の画像になる） */
 export const ogPathOf = (f: Franchise, kind: 'parent' | 'next' | 'saishinkan') =>
-  kind === 'parent' ? (indexableParent(f) ? `/og/${f.slug}.png` : undefined) : kind === 'next' ? (sequelOf(f) ? `/og/${f.slug}-next.png` : undefined) : hasLatestPage(f) ? `/og/${f.slug}-saishinkan.png` : undefined;
+  ogPath(kind === 'parent' ? f.slug : `${f.slug}-${kind}`);

@@ -4,6 +4,7 @@
 // 季節の最後の月（12・3・6・9月）は、次の季節の「期待度ランキング」を出す。
 import Base from '../../layouts/Base.astro';
 import { seasonLabel, buttonsOf } from '../../lib/season';
+import { ogPath } from '../../lib/og-cards';
 import { dateText } from '../../lib/official';
 import { pvOf, thumbWebp, thumbJpg } from '../../lib/pv';
 import { rankRows, rankingSeason, activeWeights, rankingUpdatedAt, type Ranked } from '../../lib/ranking';
@@ -32,7 +33,7 @@ const description = `${label}アニメの${kind}。アニメ視聴記録サー�
 const pct = (g: number | null) => (g === null ? '' : `+${Math.round(g * 100)}%`);
 const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
 ---
-<Base title={title} description={description} noindex={list.length < 5} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(s ? [{ name: `${label}アニメ`, href: `/anime/${s.slug}/` }] : []), { name: 'ランキング' }]}>
+<Base title={title} ogImage={ogPath('anime-ranking')} description={description} noindex={list.length < 5} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(s ? [{ name: `${label}アニメ`, href: `/anime/${s.slug}/` }] : []), { name: 'ランキング' }]}>
   <div class="container">
     <h1>今期アニメランキング【{label}アニメ {kind}・毎日更新】</h1>
     <p class="muted">{updText && `${updText}更新｜`}{s?.preview ? `${label}アニメはまだ放送前なので、放送前の注目度で並べた「期待度」の順位です。放送が始まると、放送中の盛り上がりで毎日入れ替わります。` : `${label}アニメを、いま話題になっている順に並べています。毎日自動で入れ替わります。`}</p>
