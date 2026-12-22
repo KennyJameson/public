@@ -5,12 +5,12 @@ import PvThumb from './PvThumb.astro';
 import { latestNewsOf, newsHref, mdLabel } from '../lib/news';
 import IntroSections from './IntroSections.astro';
 import { pvOf } from '../lib/pv';
-import { studioHref } from '../lib/studios';
+import { studioHref, mainStudioNamesOf, findStudio } from '../lib/studios';
 import { awardsOf } from '../lib/extras';
 import { animeOf, kanaOf, richOf, introOf, latestVolumeNo, startLabel, type Franchise } from '../lib/franchise';
 import { seasonHeadOf } from '../lib/season-head';
-interface Props { f: Franchise; h1: string; sub?: string[] }
-const { f, h1, sub = [] } = Astro.props;
+interface Props { f: Franchise; h1: string; sub?: string[]; /** PVの下に「制作 MAPPA」の行（制作会社ページへ）を出す */ studioBar?: boolean }
+const { f, h1, sub = [], studioBar = false } = Astro.props;
 const T = f.title;
 const works = animeOf(f);
 const rich = richOf(f);
@@ -19,7 +19,8 @@ const intro = introOf(f);
 const paragraphs = intro ? intro.text.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean) : [];
 // 自動の紹介文（段落あり）を優先。無い作品だけ手作りの短い紹介文
 const lead = paragraphs.length ? paragraphs : rich?.intro ? [rich.intro] : [];
-const studios = [...new Set(works.flatMap((w) => w.studios))].slice(0, 4);
+const studios = mainStudioNamesOf(f);
+const barStudios = studioBar ? studios.map(findStudio).filter((s) => !!s) : [];
 const official = works.find((w) => w.officialSite)?.officialSite;
 const count = (t: string) => works.filter((w) => w.type === t).length;
 const kinds = ['TVアニメ', 'アニメ映画', 'OVA', 'Webアニメ'].filter(count).map((t) => `${t} ${count(t)}作品`).join('・');
@@ -53,6 +54,13 @@ const sh = seasonHeadOf(f);
     </div>
   )}
   {pvList.length > 0 && <PvBlock videos={pvList} title={T} />}
+  {barStudios.length > 0 && (
+    <div class="studio-bar">
+      {barStudios.map((s) => (
+        <a href={`/studio/${s.slug}/`}><span>制作会社</span><b>{s.name}</b><em>ほかの作品 ›</em></a>
+      ))}
+    </div>
+  )}
   {latestNews && (
     <div class="news-box with-pvt">
       <PvThumb pv={latestNews.video ?? null} work={latestNews.headline} href={newsHref(latestNews)} />
