@@ -1,0 +1,38 @@
+{
+ "title": "ワールド イズ ダンシング",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "prime": "配信中",
+  "abema": "配信中",
+  "danime": "配信中",
+  "dmmtv": "配信中",
+  "hulu": "配信中",
+  "lemino": "配信中"
+ },
+ "others": [
+  "アニメ放題",
+  "FOD",
+  "バンダイチャンネル",
+  "ニコニコ",
+  "TELASA",
+  "J:COM STREAM",
+  "milplus",
+  "WOWOWオンデマンド",
+  "ふらっと動画",
+  "HAPPY!動画",
+  "ビデオマーケット",
+  "カンテレドーガ",
+  "music.jp"
+ ],
+ "sources": [
+  {
+   "name": "TVアニメ「ワールド イズ ダンシング」公式サイト 放送・配信情報",
+   "url": "https://sh-anime.shochiku.co.jp/worldisdancing-anime/onair/"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0305841"
+  }
+ ]
+}
