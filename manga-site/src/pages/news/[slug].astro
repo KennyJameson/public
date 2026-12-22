@@ -100,7 +100,7 @@ const ld = JSON.stringify({
     )}
     {(official || reactions.length > 0) && <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
 
-    {f && workName && <VodBuyBox title={workName} all={svcAll} some={svcSome} multi={groups.length > 1} />}
+    {f && workName && <VodBuyBox f={f} title={workName} all={svcAll} some={svcSome} multi={groups.length > 1} />}
 
     <NewsStudio n={n} work={workName} />
 

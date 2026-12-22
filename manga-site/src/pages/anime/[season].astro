@@ -4,7 +4,7 @@
 // 公式でまだ確認していない作品は「確認中」と出し、配信サービスの数には入れない。
 import Base from '../../layouts/Base.astro';
 import { ctaLabel } from '../../lib/anime';
-import { seasonPages, seasonLabel, seasonMonths, serviceCounts, currentQuarter, wdNames, buttonsOf, type SeasonRow } from '../../lib/season';
+import { seasonPages, seasonLabel, seasonMonths, serviceCounts, currentQuarter, wdNames, buttonsOf, jstToday, type SeasonRow } from '../../lib/season';
 import { dateText, news, officialOf } from '../../lib/official';
 import { ogPath } from '../../lib/og-cards';
 import { rankRows, rankingSeason } from '../../lib/ranking';
@@ -15,6 +15,8 @@ export function getStaticPaths() {
 const { y, q, rows } = Astro.props as { y: number; q: number; slug: string; rows: SeasonRow[] };
 const label = seasonLabel(y, q);
 const cur = currentQuarter();
+// 月までしか分からない作品で、その月がもう来ているものは「放送予定」と書かない
+const thisMonth = jstToday().slice(0, 7);
 const isNow = cur.y === y && cur.q === q;
 const isNext = cur.y * 4 + cur.q + 1 === y * 4 + q;
 const confirmed = rows.filter((r) => r.confirmed);
@@ -117,7 +119,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
             </p>
             <h3 class="ss-title">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
             <p class="ss-facts">
-              {r.start && r.start.length >= 10 ? `${md(r.start)}放送開始` : r.start ? `${dateText(r.start)}放送予定（日付は未発表）` : '放送日は未発表'}
+              {r.start && r.start.length >= 10 ? `${md(r.start)}${r.streamFirst ? '配信開始' : '放送開始'}` : r.start && r.start <= thisMonth ? `${label}アニメ（開始日は公式サイトで確認中）` : r.start ? `${dateText(r.start)}放送予定（日付は未発表）` : '放送日は未発表'}
               {r.broadcast && <><br /><span class="muted">{r.broadcast}</span></>}
               {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
             </p>
