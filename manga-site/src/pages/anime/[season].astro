@@ -54,6 +54,7 @@ import PvThumb from '../../components/PvThumb.astro';
 import AtxBox from '../../components/AtxBox.astro';
 import { atxOfRows } from '../../lib/atx';
 import { pvOfWork } from '../../lib/pv';
+import KaigaiLine from '../../components/KaigaiLine.astro';
 const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[] }) => { const s = r.services.find((x) => x.trial); return s ? { name: s.name, url: s.url } : null; };
 ---
 <Base title={title} ogImage={ogPath(`season-${Astro.props.slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ` }]}>
@@ -138,6 +139,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
               {r.broadcast && <><br /><span class="muted">{r.broadcast}</span></>}
               {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
             </p>
+            <KaigaiLine id={r.work.id} />
             </div>
             {r.services.length > 0 ? (
               <div class="ss-svc pvt-full">

@@ -1,0 +1,255 @@
+{
+ "slug": "overgeared",
+ "anime": [
+  "Q140041688"
+ ],
+ "title": "テムパル～アイテムの力～",
+ "short": "テムパル",
+ "date": "2026-12-23",
+ "scope": "最終回のあと",
+ "checkedAt": "2026-12-22",
+ "lead": "最終回のあとに海外で投稿された英語の感想を集めました。目立つのは「2期が見たい」という声と、英語の吹き替えをほめる声です。",
+ "image": {
+  "src": "/images/kaigai/overgeared.webp",
+  "width": 480,
+  "height": 678,
+  "alt": "『テムパル』原作の公式画像",
+  "credit": "画像：PR TIMES（原作の公式画像）©Team Argo, Monohumbug, Saenal / REDICE STUDIO"
+ },
+ "groups": [
+  {
+   "id": "s2",
+   "title": "2期が見たい！"
+  },
+  {
+   "id": "fun",
+   "title": "面白かった！"
+  },
+  {
+   "id": "dub",
+   "title": "英語の吹き替えがいい！"
+  },
+  {
+   "id": "but",
+   "title": "ここは惜しい、という声"
+  }
+ ],
+ "voices": [
+  {
+   "group": "top",
+   "ja": "見る価値は完全にあった。2期が待ちきれない！",
+   "en": "it was totally worth the watch, can't wait for a second season tbh!",
+   "by": "theangrygoose.wtf",
+   "url": "https://bsky.app/profile/did:plc:3jwqz4zpezesg53nyhx43eon/post/3n4o3fpjuuc2y",
+   "at": "2026-12-14T23:24Z",
+   "likes": 13
+  },
+  {
+   "group": "s2",
+   "ja": "アニメの神様、あと10期、今すぐください",
+   "en": "Dear anime gods, I need ten more seasons of Overgeared immediately",
+   "by": "shewhomeddles.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:545t25qs5yntoblwjfda76na/post/3n57a7dnvvc2s",
+   "at": "2026-12-21T19:05Z",
+   "likes": 1
+  },
+  {
+   "group": "s2",
+   "ja": "早く2期をお願い",
+   "en": "#Overgeared season 2 soon please",
+   "by": "mayormcawesome.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:rrhgjpuknowoa2kilghitd2j/post/3n4n7yqbark26",
+   "at": "2026-12-14T15:13Z",
+   "likes": 0
+  },
+  {
+   "group": "s2",
+   "ja": "テムパルの2期はいつ？",
+   "en": "Overgeared season 2 when?",
+   "by": "ttanguy.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:rrzg6k3j7w6fbf6djwbtwbod/post/3n4mqofvp3k2f",
+   "at": "2026-12-14T10:39Z",
+   "likes": 0
+  },
+  {
+   "group": "fun",
+   "ja": "もう今年いちばんのアニメ",
+   "en": "Overgeared is the best anime this year already",
+   "by": "typhoncroc.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:6ezwuqnlit3s73snnndibkzs/post/3n4mfzpsvrs2v",
+   "at": "2026-12-14T07:29Z",
+   "likes": 7
+  },
+  {
+   "group": "fun",
+   "ja": "この冒険、全体を通してすごく楽しめた！",
+   "en": "I really enjoyed this adventure, overall!",
+   "by": "vincentsophuok.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:2irexyxxy5dudqfc5fa7uz46/post/3n4lspqa2ns2u",
+   "at": "2026-12-14T01:43Z",
+   "likes": 7
+  },
+  {
+   "group": "fun",
+   "ja": "えっと…テムパル、すごくいい",
+   "en": "Ok so...Overgeared is really good",
+   "by": "marcusrvo.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:fft6iyohxim5bwzaerfqbv3l/post/3n4nrlqyugc26",
+   "at": "2026-12-14T20:28Z",
+   "likes": 4
+  },
+  {
+   "group": "fun",
+   "ja": "これはすごく楽しかった",
+   "en": "this one was a lot of fun",
+   "by": "gr4ybxt.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:h7imudqr56udhsprxtwwfqjh/post/3n4zre4ffis27",
+   "at": "2026-12-19T14:56Z",
+   "likes": 3
+  },
+  {
+   "group": "fun",
+   "ja": "本当に楽しくて、心が温まる",
+   "en": "Overgeared is really fun and wholesome",
+   "by": "urbanbohemian.com",
+   "url": "https://bsky.app/profile/did:plc:vwckmevncj5haiaisaip76kq/post/3n4nnpnqads2i",
+   "at": "2026-12-14T19:19Z",
+   "likes": 2
+  },
+  {
+   "group": "fun",
+   "ja": "今期いちばんの掘り出し物だった",
+   "en": "it was the sleeper hit of the season for me",
+   "by": "kingweeb.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:ya44wj27cxde3jzdw2bu6w4f/post/3n4m5ti4ecs2w",
+   "at": "2026-12-14T05:02Z",
+   "likes": 1
+  },
+  {
+   "group": "fun",
+   "ja": "今期でいちばん笑った",
+   "en": "It's the funniest thing all season",
+   "by": "wintervenom91.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:dgab6ok4gdotqeyez64ea6va/post/3n4lsir26mk2y",
+   "at": "2026-12-14T01:39Z",
+   "likes": 1
+  },
+  {
+   "group": "fun",
+   "ja": "1期は10点満点！",
+   "en": "Overgeared Cour/Season 1- 10/10!",
+   "by": "reansuperfan.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:ao7ujip7gbvjbpwv5jtzvgql/post/3n57vqamc7k2w",
+   "at": "2026-12-22T01:30Z",
+   "likes": 1
+  },
+  {
+   "group": "fun",
+   "ja": "テムパルには度肝を抜かれた",
+   "en": "Overgeared really blew me away",
+   "by": "redheadkitten.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:flyvtinpx4ubuotnjr64jagh/post/3n4x5bntifk2a",
+   "at": "2026-12-18T13:51Z",
+   "likes": 1
+  },
+  {
+   "group": "fun",
+   "ja": "本当に楽しいアニメだった",
+   "en": "that was a really fun anime",
+   "by": "babylonredeemer.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:47youchc2p3f2q5id2k6y6l2/post/3n4ngxusczk2p",
+   "at": "2026-12-14T17:18Z",
+   "likes": 1
+  },
+  {
+   "group": "fun",
+   "ja": "今年見たアニメのトップ10に入るかも",
+   "en": "This might be in the top 10 anime ive watched this year",
+   "by": "saintocean.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:776iviwvhwogwet2uqzf7j7n/post/3n4v4tdu3ic2r",
+   "at": "2026-12-17T18:38Z",
+   "likes": 0
+  },
+  {
+   "group": "fun",
+   "ja": "韓国漫画のアニメ化では、今のところ屈指の出来",
+   "en": "One of the best manhwa adaptation so far",
+   "by": "ian052503.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:ggfhu3zcfidvvykc7a2ng563/post/3n52osgiy2c2h",
+   "at": "2026-12-19T23:43Z",
+   "likes": 0
+  },
+  {
+   "group": "fun",
+   "ja": "大満足の終わり方！",
+   "en": "What a satisfying ending!",
+   "by": "thekingangel.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:krfpwrnoupyitq6x7rpyu5ev/post/3n4luld44b22b",
+   "at": "2026-12-14T02:16Z",
+   "likes": 0
+  },
+  {
+   "group": "dub",
+   "ja": "英語の吹き替えが、作品をぐいぐい引っぱってる",
+   "en": "Overgeared is carried so hard by the dub",
+   "by": "enchilada89.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:v6s2m37smtf3i5yni6zfiybv/post/3n57uoylqis2r",
+   "at": "2026-12-22T01:12Z",
+   "likes": 1
+  },
+  {
+   "group": "dub",
+   "ja": "吹き替えだと、もっとずっと良くなる",
+   "en": "the Overgeared dub makes it a lot better",
+   "by": "kobodrome.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:e63dciksrajer7kdwummu4i4/post/3n4wx74cc7c2w",
+   "at": "2026-12-18T12:03Z",
+   "likes": 0
+  },
+  {
+   "group": "dub",
+   "ja": "吹き替えで見たアニメでは、いちばん好きな部類",
+   "en": "Overgeared has got to be one of my favorite Animes dubbed ever",
+   "by": "melixia.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:gq7oov73a77k4cjquvjmg7p7/post/3n4ncfwkc4c2a",
+   "at": "2026-12-14T15:57Z",
+   "likes": 0
+  },
+  {
+   "group": "dub",
+   "ja": "あのセリフの訳し方、最高に笑えた！",
+   "en": "That localization was hilarious!",
+   "by": "the-timn.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:hty7cjx6oqsobtgsdwikkwrn/post/3n4ozgzq27k2o",
+   "at": "2026-12-15T08:21Z",
+   "likes": 0
+  },
+  {
+   "group": "but",
+   "ja": "話そのものは、ちょっと弱いかな",
+   "en": "the show itself however is a little weak plot-wise",
+   "by": "rootsofjustice.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:x6wo62uyoasdh2cuv3qevaia/post/3n4oalkhiu22d",
+   "at": "2026-12-15T00:57Z",
+   "likes": 0
+  },
+  {
+   "group": "but",
+   "ja": "物語とアクションは、まあ普通だった",
+   "en": "I found the story and action to be mid",
+   "by": "mkmittell.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:dglnfeh6fhrc4u6h22ouecnc/post/3n4omjcnvjk2u",
+   "at": "2026-12-15T04:30Z",
+   "likes": 0
+  },
+  {
+   "group": "but",
+   "ja": "Bランクの下のほう。でも、この手の異世界ものとしてはかなり高い",
+   "en": "low B-tier show, which is pretty high for an isekai like this",
+   "by": "captainduck.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:x7bjzxecabhfrtlx2ngaevqi/post/3n4lryjel5s2l",
+   "at": "2026-12-14T01:30Z",
+   "likes": 1
+  }
+ ]
+}

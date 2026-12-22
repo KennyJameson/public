@@ -6,6 +6,7 @@ import { franchiseOfAnime } from '../../lib/franchise';
 import { seasonPages, seasonLabel } from '../../lib/season';
 import PvThumb from '../../components/PvThumb.astro';
 import { pvOfWork } from '../../lib/pv';
+import KaigaiLine from '../../components/KaigaiLine.astro';
 const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/anime/#${w.id}` : '/anime/'; };
 const checked = catalog.filter(isIndexable);
 const exclusives = checked.filter((w) => exclusiveService(w));
@@ -34,7 +35,7 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
     {checked.length > 0 && (
       <section class="section">
         <h2 class="section-title">配信状況を確認済みの作品</h2>
-        <ul class="pvl">{checked.map((w) => <li><PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} fallback="PV準備中" /><a href={href(w)}>{w.title}</a></li>)}</ul>
+        <ul class="pvl">{checked.map((w) => <li><PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} fallback="PV準備中" /><div class="kv-cell"><a href={href(w)}>{w.title}</a><KaigaiLine id={w.id} /></div></li>)}</ul>
       </section>
     )}
 
