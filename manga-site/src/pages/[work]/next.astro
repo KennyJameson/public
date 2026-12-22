@@ -4,7 +4,7 @@
 // データは sequels.json（公式で確認して入れる。毎日7時・19時の定期実行が更新）。
 import Base from '../../layouts/Base.astro';
 import { franchises, workHref, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
-import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
+import { vodInfo, vodOrder, vodUrl, confirmedOnly } from '../../lib/anime';
 import { latestOf, latestHref, jpDate } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
 import { lastRangeOf, rangeOf } from '../../lib/source-range';
@@ -55,7 +55,7 @@ const songs = [['OP', s.op], ['ED', s.ed]].filter(([, v]) => v) as [string, stri
 const forNext = (air?.services.length ?? 0) > 0;
 const best = forNext ? [] : bestVodOf(f, vodOrder);
 const verified = vodGroupsOf(f).length > 0;
-const keys = forNext ? air!.trialKeys : best.length ? best : verified ? [] : ['unext', 'dmmtv'].filter((k) => vodInfo[k]?.trial);
+const keys = forNext ? air!.trialKeys : best.length ? best : verified ? [] : ['unext', 'dmmtv'].filter((k) => vodInfo[k]?.trial && !confirmedOnly(k));
 const svcNames = air?.services.map((x) => x.name) ?? [];
 
 // 放送が近い順（放送日が決まっている続編を先に）

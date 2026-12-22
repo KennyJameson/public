@@ -2,7 +2,7 @@
 // 作品の親ページの1画面目に出す「どこで見れる？」の結論ボックス。
 // 配信を公式で確認できた作品は、全作品を見放題で見られて無料体験があるサービスをすすめる。
 // まだ確認できていない作品は「配信中」とは書かず、無料体験のあるサービスで探せることだけ案内する。
-import { vodInfo, vodOrder, vodUrl } from '../lib/anime';
+import { vodInfo, vodOrder, vodUrl, confirmedOnly } from '../lib/anime';
 import { bestVodOf, vodGroupsOf, noVodCheckedAt, type Franchise } from '../lib/franchise';
 interface Props { f: Franchise }
 const { f } = Astro.props;
@@ -12,8 +12,8 @@ const best = bestVodOf(f, vodOrder);
 // 主な配信サービスを確認して、どこにも配信が無かった作品（確認した日）
 const noneAt = noVodCheckedAt(f);
 const md = (d: string) => `${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`;
-// 未確認の作品で案内するサービス（トップページの「無料で始められる配信サービス」と同じ順）
-const fallback = ['unext', 'dmmtv'].filter((k) => vodInfo[k]?.trial);
+// 未確認の作品で案内するサービス。確認済みの作品にだけ出すサービス（confirmedOnly）は出さない
+const fallback = ['unext', 'dmmtv'].filter((k) => vodInfo[k]?.trial && !confirmedOnly(k));
 const keys = best.length ? best : verified || noneAt ? [] : fallback;
 ---
 <div class="answer section" id="where-box">
