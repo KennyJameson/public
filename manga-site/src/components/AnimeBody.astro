@@ -27,7 +27,8 @@ import { ogPathOf } from '../lib/og-cards';
 import { seasonHeadOf } from '../lib/season-head';
 import { castOf } from '../lib/cast';
 import { hasRangeAnswer } from '../lib/source-range';
-import { studioHref, sameStudioOf } from '../lib/studios';
+import { studioHref, sameStudioOf, mainStudioNamesOf, findStudio } from '../lib/studios';
+import { titleKanaOf } from '../lib/title-kana';
 import { timelineOf, pageviewsOf, watchTimeOf } from '../lib/extras';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../lib/sequels';
 import { pvOf, thumbMqWebp, thumbMqJpg } from '../lib/pv';
@@ -51,33 +52,38 @@ const free = hasTrial(f) || !!rich;
 
 // 配信先を公式で確認できたか。確認できていない作品は「どこで見れる？」と約束しない（本文と食い違うため）
 const vodChecked = !!rich || vodGroupsOf(f).length > 0 || works.some((w) => (officialOf(w)?.seasons ?? []).some((x) => (x.stream?.length ?? 0) > 0));
-// タイトル（12/19 見直し）：テーマは「そのアニメのことを知りたかったら、ここ」。配信先はタイトルから外し、説明文と見出しに残す。
+// タイトル（12/19 見直し）：テーマは「そのアニメのことを知りたかったら、ここ」。
+// 12/22 検索の数字に合わせて見直し：1作品だけなら「見る順番」の代わりに「制作会社」、配信先を確認済みなら最後に「配信先」、英字の作品名にはカタカナの読み
 // ページに実際にある中身だけをタイトルに並べる（無い情報を約束しない）
 const titleParts = [
   introOf(f) || richOf(f)?.intro ? 'あらすじ' : null,
   castOf(f).length > 0 ? '声優' : null,
-  '見る順番',
+  works.length > 1 ? '見る順番' : mainStudioNamesOf(f).some((n) => findStudio(n)) ? '制作会社' : null,
   hasRangeAnswer(f) ? '何巻まで' : null,
+  vodChecked ? '配信先' : null,
 ].filter(Boolean) as string[];
-if (titleParts.length < 3 && vodChecked) titleParts.push('配信先');
 if (titleParts.length < 3) titleParts.push('作品情報');
+// 「SPY×FAMILY（スパイファミリー）アニメ」「呪術廻戦 アニメ」
+const kana = titleKanaOf(f);
+const TK = kana ? `${T}（${kana}）` : `${T} `;
 // 放送開始の前後だけ：「SAKAMOTO DAYS 第2期｜いつから？1月18日放送開始・配信先・声優・あらすじ」（12/22）
 const sh = seasonHeadOf(f);
 const seasonParts = sh ? [sh.services.length ? '配信先' : null, castOf(f).length > 0 ? '声優' : null, titleParts.includes('あらすじ') ? 'あらすじ' : '作品情報'].filter(Boolean) : [];
 const title = sh?.derived
-  ? `${T} アニメ｜『${sh.name}』${sh.short}${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}・${titleParts.slice(0, 3).join('・')}`
+  ? `${TK}アニメ｜『${sh.name}』${sh.short}${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}・${titleParts.slice(0, 3).join('・')}`
   : sh
   ? `${sh.name}${sh.label ? '' : ' アニメ'}｜いつから？${[`${sh.short}${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}`, ...seasonParts].join('・')}`
-  : `${T} アニメ｜${titleParts.join('・')}`;
+  : `${TK}アニメ｜${titleParts.join('・')}`;
 const descParts = [
   titleParts.includes('あらすじ') ? 'あらすじ' : null,
   titleParts.includes('声優') ? '声優' : null,
-  '見る順番',
+  titleParts.includes('見る順番') ? '見る順番' : null,
+  titleParts.includes('制作会社') ? '制作会社' : null,
   titleParts.includes('何巻まで') ? '原作の何巻までか' : null,
   '見た人の感想',
   vodChecked ? 'どこで見れるか（配信サービスの比較）' : null,
 ].filter(Boolean) as string[];
-const description = `${sh ? `${sh.name}は${sh.when}。` : ''}アニメ『${T}』（全${works.length}作品）の${descParts.join('、')}をまとめました。`;
+const description = `${sh ? `${sh.name}は${sh.when}。` : ''}アニメ『${T}』${kana ? `（${kana}）` : ''}${works.length > 1 ? `全${works.length}作品` : ''}の${descParts.join('、')}をまとめました。`;
 
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
 const groups = vodGroupsOf(f);

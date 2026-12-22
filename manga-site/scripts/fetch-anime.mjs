@@ -1,5 +1,6 @@
 // Wikidata（構造化データはCC0）からアニメ作品の一覧を取得して
 // src/data/catalog/anime.json に保存する。Cloudflare Pagesのビルド時に毎回実行する。
+import { readFile } from 'node:fs/promises';
 import { loadState, saveState } from './persist.mjs';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
@@ -88,9 +89,12 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
   await sleep(2000);
 }
 
+// 公式の表記と違う作品名は title-overrides.json で直す
+const titleOverrides = JSON.parse(await readFile('src/data/title-overrides.json', 'utf8')).titles;
 // ラベルがQIDのまま（日本語名なし）のものは除外
 const list = Object.values(works)
   .filter((w) => !/^Q\d+$/.test(w.title))
+  .map((w) => (titleOverrides[w.id] ? { ...w, title: titleOverrides[w.id] } : w))
   .sort((a, b) => (b.start ?? '').localeCompare(a.start ?? '') || a.id.localeCompare(b.id));
 
 // /data/anime.json としても公開する（次回ビルドの予備、Xの感想を探す定期タスクの作品リスト）
