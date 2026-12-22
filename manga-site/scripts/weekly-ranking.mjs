@@ -3,9 +3,11 @@
 //   NODE_USE_ENV_PROXY=1 node scripts/weekly-ranking.mjs draft [ranking-top.json のURLかファイル]
 //     → src/data/weekly-ranking/<今日>.json（順位の記録）と src/data/news/<今日>-weekly-anime-ranking.json（記事の下書き。TODO を書く）
 //   NODE_USE_ENV_PROXY=1 node scripts/weekly-ranking.mjs card
-//     → public/images/news/<slug>-1.webp（記事用）と /tmp/weekly-ranking/<今日>_今週のランキング.jpg（SNS用）を作り、記事に画像と権利表記を入れる
-import { readFile, writeFile, readdir, mkdir, copyFile, access, stat } from 'node:fs/promises';
-import { execFile } from 'node:child_process';
+//   NODE_USE_ENV_PROXY=1 node scripts/weekly-ranking.mjs video [秒,秒,…]
+//     → /tmp/weekly-ranking/<今日>_ランキング動画.mp4（TikTok・YouTubeショート用、縦・約22秒）。秒を書くと、その時点の静止画だけ作る
+//   （card の出力）public/images/news/<slug>-1.webp（記事用）と /tmp/weekly-ranking/<今日>_今週のランキング.jpg（SNS用）を作り、記事に画像と権利表記を入れる
+import { readFile, writeFile, readdir, mkdir, copyFile, access, stat, rm } from 'node:fs/promises';
+import { execFile, spawn } from 'node:child_process';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
 
@@ -115,10 +117,8 @@ async function chrome() {
 }
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
-async function card() {
-  const w = await readJson(weekFile).catch(() => fail(`先に draft を動かす（${weekFile} が無い）`));
-  const n = await readJson(newsFile);
-  if (w.points?.length !== 3 || w.points.some((p) => !p || p === 'TODO')) fail('points（ランキングから見えること）を3つ書く');
+/** フォント・ロゴ・切り抜き画像を作業場所にそろえて、10作品ぶんの表示用の中身を返す */
+async function prepare(w) {
   await mkdir(TMP, { recursive: true });
   for (const [f, url] of Object.entries(FONTS)) if (!(await exists(`${TMP}/${f}`))) {
     const res = await fetch(url, { signal: AbortSignal.timeout(120000) });
@@ -126,26 +126,36 @@ async function card() {
     await writeFile(`${TMP}/${f}`, Buffer.from(await res.arrayBuffer()));
   }
   for (const f of ['card.css', 'mio.webp', 'logo.svg']) await copyFile(`scripts/ranking-card/${f}`, `${TMP}/${f}`);
-
-  const credits = [];
-  let cards = '';
+  const list = [];
   for (const [i, x] of w.top10.entries()) {
     const it = w.items[i], im = images[x.id] ?? {};
     const cut = `scripts/ranking-card/cut/${x.id}.jpg`;
     const pic = !!im.credit && (await exists(cut));
-    if (pic) {
-      await copyFile(cut, `${TMP}/${x.id}.jpg`);
-      credits.push({ rank: it.rank, work: im.work ?? it.title, credit: im.credit, release: im.release });
-    }
-    const name = im.name ?? it.title.replace(new RegExp(`\\s*${RegExp.escape?.(x.sub) ?? x.sub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '');
-    const mv = moveOf({ rank: it.rank, prev: x.prev });
-    cards += `<div class="card r${it.rank}"${it.rank === 2 ? ' style="--a:#fff;--b:#b9c2cc"' : it.rank === 3 ? ' style="--a:#ffd9b8;--b:#c8763a"' : ''}><div class="no${it.rank < 4 ? ' top' : ''}"><b>${it.rank}</b><i>位</i>${mv && `<span class="mv${mv === 'NEW' ? ' new' : ''}">${mv}</span>`}</div>`
+    if (pic) await copyFile(cut, `${TMP}/${x.id}.jpg`);
+    const name = im.name ?? it.title.replace(new RegExp(`\\s*${x.sub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`), '');
+    list.push({ ...x, rank: it.rank, score: it.score, title: it.title, name, mv: moveOf({ rank: it.rank, prev: x.prev }), pic, im });
+  }
+  return list;
+}
+const readWeek = () => readJson(weekFile).catch(() => fail(`先に draft を動かす（${weekFile} が無い）`));
+const sinceOf = (w) => w.comparedWith && (Date.parse(w.date) - Date.parse(w.comparedWith) === 7 * 86400e3 ? '先週' : '前回');
+
+async function card() {
+  const w = await readWeek();
+  const n = await readJson(newsFile);
+  if (w.points?.length !== 3 || w.points.some((p) => !p || p === 'TODO')) fail('points（ランキングから見えること）を3つ書く');
+  const list = await prepare(w);
+  const credits = list.filter((x) => x.pic).map((x) => ({ rank: x.rank, work: x.im.work ?? x.title, credit: x.im.credit, release: x.im.release }));
+  let cards = '';
+  for (const x of list) {
+    const { name, mv, pic } = x;
+    cards += `<div class="card r${x.rank}"${x.rank === 2 ? ' style="--a:#fff;--b:#b9c2cc"' : x.rank === 3 ? ' style="--a:#ffd9b8;--b:#c8763a"' : ''}><div class="no${x.rank < 4 ? ' top' : ''}"><b>${x.rank}</b><i>位</i>${mv && `<span class="mv${mv === 'NEW' ? ' new' : ''}">${mv}</span>`}</div>`
       + `<div class="art" style="--c1:#ea551b;--c2:#7a2606">${pic ? `<img class="pic" src="${x.id}.jpg">` : '<div class="noimg"></div>'}</div>`
       + `<div class="names"><div class="t${name.includes('|') ? '' : ' wrap'}">${esc(name).replaceAll('|', '<br>')}</div><div class="s">${esc(x.sub)}</div></div>`
-      + `<div class="ft"><span class="dt">${startText(x.start, ['(', ')', '〜'])}</span><span class="sc"><b>${it.score}</b><i>点</i></span></div></div>`;
+      + `<div class="ft"><span class="dt">${startText(x.start, ['(', ')', '〜'])}</span><span class="sc"><b>${x.score}</b><i>点</i></span></div></div>`;
   }
   const maru = (r) => String.fromCodePoint(0x245f + r);
-  const since = w.comparedWith && (Date.parse(w.date) - Date.parse(w.comparedWith) === 7 * 86400e3 ? '先週' : '前回');
+  const since = sinceOf(w);
   const season = w.label.replace(/アニメ$/, '');
   const html = `<!doctype html><html lang="ja"><meta charset="utf-8"><link rel="stylesheet" href="card.css"><div class="bg"></div><div class="hd"><img class="mio" src="mio.webp"></div><img class="logo" src="logo.svg"><div class="upd">${jaDate(w.date)}時点</div>`
     + `<h1><span class="a"><em>${esc(season)}</em>アニメ${w.preview ? '期待度' : '今週の'}</span><span class="b">ランキング<em>TOP10</em></span></h1><div class="grid">${cards}</div>`
@@ -170,7 +180,72 @@ async function card() {
   console.log(`OK 記事用 public${src}（${Math.round((await stat(`public${src}`)).size / 1024)}KB）／SNS用 ${sns}\n公式画像 ${credits.length}作品。${sns} を Read で開いて目で確かめること`);
 }
 
+/** Chrome を1つ立ち上げて、開いたタブごとに命令を送れるようにする（DevTools Protocol。追加のパッケージは使わない） */
+async function openChrome() {
+  const proc = spawn(await chrome(), ['--headless', '--no-sandbox', '--allow-file-access-from-files', '--hide-scrollbars', '--remote-debugging-port=0', `--user-data-dir=${TMP}/chrome`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+  const url = await new Promise((ok, ng) => {
+    let s = '';
+    const timer = setTimeout(() => ng(new Error('Chrome が起動しない')), 30000);
+    proc.stderr.on('data', (d) => { const m = (s += d).match(/listening on (ws:\S+)/); if (m) { clearTimeout(timer); ok(m[1]); } });
+  });
+  const ws = new WebSocket(url);
+  await new Promise((ok, ng) => { ws.onopen = ok; ws.onerror = ng; });
+  let seq = 0;
+  const wait = new Map();
+  ws.onmessage = (e) => { const m = JSON.parse(e.data); const w = wait.get(m.id); if (!w) return; wait.delete(m.id); m.error ? w.ng(new Error(m.error.message)) : w.ok(m.result); };
+  const send = (method, params = {}, sessionId) => new Promise((ok, ng) => { wait.set(++seq, { ok, ng }); ws.send(JSON.stringify({ id: seq, method, params, sessionId })); });
+  const tab = async (page, width, height) => {
+    const { targetId } = await send('Target.createTarget', { url: 'about:blank' });
+    const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
+    const run = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, sessionId); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };
+    await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false }, sessionId);
+    await send('Page.navigate', { url: page }, sessionId);
+    for (let i = 0; !(await run(`location.href !== 'about:blank' && document.readyState === 'complete'`)); i++) { if (i > 200) throw new Error('動画のページが開かない'); await new Promise((r) => setTimeout(r, 50)); }
+    await run('ready');
+    return { run, jpg: async () => Buffer.from((await send('Page.captureScreenshot', { format: 'jpeg', quality: 92 }, sessionId)).data, 'base64') };
+  };
+  return { tab, close: () => { ws.close(); proc.kill(); } };
+}
+
+async function video(at) {
+  const w = await readWeek();
+  const list = await prepare(w);
+  await copyFile('scripts/ranking-card/video.html', `${TMP}/video.html`);
+  const since = sinceOf(w);
+  const data = {
+    season: w.label, kind: w.preview ? '期待度' : '今週の', asOf: `${Number(w.date.slice(5, 7))}/${Number(w.date.slice(8, 10))}時点`,
+    items: list.map((x) => ({
+      rank: x.rank, score: x.score, name: x.name, sub: x.sub, start: startText(x.start, ['(', ')', '〜']), pic: x.pic ? `${x.id}.jpg` : null, credit: x.pic ? x.im.credit : '',
+      mv: x.mv, move: !x.mv ? '' : x.mv === 'NEW' ? 'NEW' : x.mv === '→' ? `${since}と同じ` : `${since}から${x.mv}`,
+    })),
+  };
+  await writeFile(`${TMP}/video-data.js`, `window.DATA=${JSON.stringify(data)}`);
+  const FPS = 30, page = `file://${TMP}/video.html`;
+  const c = await openChrome();
+  try {
+    const first = await c.tab(page, 1080, 1920);
+    const T = await first.run('T');
+    if (at) {
+      for (const t of at.split(',').map(Number)) { await first.run(`at(${t})`); await writeFile(`${TMP}/video-${t}.jpg`, await first.jpg()); console.log(`${TMP}/video-${t}.jpg`); }
+      return;
+    }
+    const dir = `${TMP}/frames`;
+    await rm(dir, { recursive: true, force: true });
+    await mkdir(dir, { recursive: true });
+    const N = Math.round(T * FPS);
+    const tabs = [first, await c.tab(page, 1080, 1920), await c.tab(page, 1080, 1920)];
+    let next = 0;
+    await Promise.all(tabs.map(async (tab) => { for (let i; (i = next++) < N; ) { await tab.run(`at(${i / FPS})`); await writeFile(`${dir}/${String(i).padStart(4, '0')}.jpg`, await tab.jpg()); } }));
+    const out = `${TMP}/${today}_ランキング動画.mp4`;
+    // 音（scripts/ranking-card/bgm.m4a）は自作で、順位の出る時間に合わせてある。video.html の時間を変えたら音も作り直す
+    await promisify(execFile)('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`, '-i', 'scripts/ranking-card/bgm.m4a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', String(T), '-movflags', '+faststart', out], { timeout: 300000 });
+    await rm(dir, { recursive: true, force: true });
+    console.log(`OK ${out}（${T}秒・${((await stat(out)).size / 1024 / 1024).toFixed(1)}MB）`);
+  } finally { c.close(); }
+}
+
 const [cmd, arg] = process.argv.slice(2);
 if (cmd === 'draft') await draft(arg);
 else if (cmd === 'card') await card();
-else fail('使い方: node scripts/weekly-ranking.mjs draft|card');
+else if (cmd === 'video') await video(arg);
+else fail('使い方: node scripts/weekly-ranking.mjs draft|card|video');

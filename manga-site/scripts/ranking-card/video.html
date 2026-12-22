@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<!-- 今週のランキングの縦動画（1080×1920）。weekly-ranking.mjs video が at(秒) を1コマずつ呼んで撮る。順位の出る時間は bgm.m4a と合わせてある -->
+<style>
+@font-face{font-family:Sa;src:url(sans.ttf);font-weight:100 900}@font-face{font-family:An;src:url(anton.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}i,em{font-style:normal}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Sa;font-weight:900;color:#fff;background:repeating-linear-gradient(115deg,#ffffff09 0 2px,transparent 2px 16px),#0c0e13}
+.top{position:absolute;left:0;top:0;width:1080px;height:250px;background:linear-gradient(115deg,#ea551b 0 34%,transparent 34% 36%,#ea551b 36% 38%,transparent 38%)}
+.top img{position:absolute;left:60px;top:170px;width:250px}
+#h{position:absolute;right:60px;top:158px;font-size:42px;white-space:nowrap}#h b{color:#ff6a2b}
+.s{position:absolute;inset:0;visibility:hidden}
+.no{position:absolute;left:60px;top:300px;height:250px;font:400 230px/250px An;color:#ff6a2b;transform-origin:0 50%}.no i{font:900 90px Sa;color:#fff;margin-left:14px}
+.mv{position:absolute;right:60px;top:300px;height:60px;padding:0 24px;font-size:36px;line-height:60px;background:#1b1f29;color:#c3cad6;white-space:nowrap}
+.mv.up,.mv.new{background:#ea551b;color:#fff}
+.sc{position:absolute;right:60px;top:372px;font:400 150px/180px An;text-align:right}.sc i{font:900 50px Sa;margin-left:8px}
+.fr{position:absolute;left:60px;top:580px;width:960px;height:630px;overflow:hidden;background:repeating-linear-gradient(115deg,#ea551b55 0 3px,transparent 3px 24px),#1b1f29;border-bottom:12px solid #ea551b}
+.fr img{width:960px;height:630px;display:block;object-fit:cover}
+.fr p{position:absolute;inset:0 40px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:88px;line-height:1.3}
+.t{position:absolute;left:60px;top:1240px;width:900px}.t b{display:block;font-size:66px;line-height:86px;max-height:172px}
+.t span{display:block;font-size:36px;line-height:50px;color:#c3cad6;margin-top:10px;font-weight:700}
+.c{position:absolute;left:60px;top:1500px;width:860px;font-size:19px;line-height:27px;color:#9aa2b0;font-weight:500}
+.in{padding:520px 60px 0}.in .a{font-size:84px;line-height:1.35}.in .b{font:400 300px/1.15 An;color:#ff6a2b;transform-origin:0 50%}.in .m{font-size:52px;margin-top:24px}
+.li{position:absolute;left:60px;width:960px;height:100px;background:#1b1f29;border-left:12px solid #ea551b;display:flex;align-items:center}.li.w{border-color:#fff}
+.li b{font:400 58px An;color:#ff6a2b;width:100px;text-align:center}.li span{flex:1;min-width:0;font-size:33px;white-space:nowrap}
+.li u{width:96px;text-align:center;font-size:28px;text-decoration:none;color:#c3cad6}.li u.up,.li u.new{color:#ff6a2b}.li em{font:400 50px An;width:84px;text-align:center}
+.cta{position:absolute;left:60px;top:1470px;width:860px;font-size:42px;line-height:60px}.cta b{color:#ff6a2b}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}
+</style>
+<div class="top"><img src="logo.svg"></div><div id="h"></div><div id="root"></div><div id="fl"></div>
+<script src="video-data.js"></script>
+<script>
+const D = window.DATA, $ = (q, e = document) => e.querySelector(q);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+const br = (s) => esc(s).replaceAll('|', '<br>');
+const cls = (mv) => (mv === 'NEW' ? 'new' : mv.startsWith('▲') ? 'up' : '');
+// 10〜4位は1.5秒、3〜1位は2.25秒、最後の一覧は3秒
+const S = []; let t0 = 1.5;
+for (let r = 10; r > 0; r--) { const L = r > 3 ? 1.5 : 2.25; S.push([r, t0]); t0 += L; }
+const T = t0 + 3;
+$('#h').innerHTML = `<b>${esc(D.season)}</b> ${D.kind}TOP10`;
+let H = `<div class="s in" id="s0"><div class="a">${esc(D.season)}<br>${D.kind}ランキング</div><div class="b">TOP10</div><div class="m">1位はどの作品？</div></div>`;
+for (const x of D.items) H += `<div class="s" id="s${x.rank}"><div class="no">${x.rank}<i>位</i></div>${x.move ? `<div class="mv ${cls(x.mv)}">${x.move}</div>` : ''}<div class="sc"><span data-s="${x.score}">${x.score}</span><i>点</i></div>`
+  + `<div class="fr">${x.pic ? `<img src="${x.pic}">` : `<p>${br(x.name)}</p>`}</div><div class="t"><b>${br(x.name)}</b><span>${esc(x.sub)}　${esc(x.start)}</span></div>`
+  + `<div class="c">${x.pic ? `画像：PR TIMES（一部を拡大）　${esc(x.credit)}<br>` : ''}${D.asOf}・アニメネット調べ（100点満点）${x.pic ? '・過去シーズンの画像を含みます' : ''}</div></div>`;
+H += `<div class="s" id="s99">${D.items.map((x) => `<div class="li${x.rank < 4 ? ' w' : ''}" style="top:${300 + (x.rank - 1) * 112}px"><b>${x.rank}</b><span>${esc(x.name.replaceAll('|', ''))}</span>${x.mv ? `<u class="${cls(x.mv)}">${x.mv}</u>` : ''}<em>${x.score}</em></div>`).join('')}<div class="cta">みんなの1位はどれ？<b>コメントで教えて！</b><br>最新の順位は <b>anime-net.com</b></div></div>`;
+$('#root').innerHTML = H;
+const E = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+function at(t) {
+  document.querySelectorAll('.s').forEach((e) => (e.style.visibility = 'hidden'));
+  let id = 0, s = 0;
+  for (const x of S) if (t >= x[1] - 1e-6) [id, s] = x;
+  if (t >= T - 3 - 1e-6) [id, s] = [99, T - 3];
+  const e = $('#s' + id), u = t - s;
+  e.style.visibility = 'visible';
+  $('#h').style.visibility = id ? 'visible' : 'hidden';
+  $('#fl').style.opacity = id && u < 0.2 ? (id < 4 ? 0.3 : 0.12) * (1 - u / 0.2) : 0;
+  if (id === 0) $('.b', e).style.transform = `scale(${1 + 0.03 * u})`;
+  else if (id === 99) e.querySelectorAll('.li').forEach((l, i) => (l.style.transform = `translateX(${(1 - E((u - i * 0.04) / 0.3)) * 1100}px)`));
+  else {
+    $('.no', e).style.transform = `scale(${1 + 0.7 * (1 - E(u / 0.25))})`;
+    const img = $('.fr img', e); if (img) img.style.transform = `scale(${1.02 + 0.03 * u})`;
+    $('.fr', e).style.transform = `translateX(${(1 - E(u / 0.3)) * 1100}px)`;
+    $('.t', e).style.transform = `translateX(${(1 - E((u - 0.08) / 0.3)) * 1100}px)`;
+    const n = $('[data-s]', e); n.textContent = Math.round(n.dataset.s * E(u / 0.5));
+  }
+}
+// 長い作品名は、入るまで文字を小さくする
+const fit = (e, w, h) => { let f = parseFloat(getComputedStyle(e).fontSize); while (f > 12 && (e.scrollWidth > w || e.scrollHeight > h)) e.style.fontSize = (f -= 1) + 'px'; };
+const ready = document.fonts.ready.then(async () => {
+  await Promise.all([...document.images].map((i) => i.decode()));
+  document.querySelectorAll('.t b').forEach((e) => { e.style.lineHeight = 1.3; fit(e, 900, 174); });
+  document.querySelectorAll('.t span').forEach((e) => fit(e, 900, 52));
+  document.querySelectorAll('.li span').forEach((e) => fit(e, e.clientWidth, 100));
+  at(0);
+});
+</script>
+</html>
