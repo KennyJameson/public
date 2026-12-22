@@ -10,7 +10,7 @@
 //   KV バインド: TOKENS（Threads のトークンを保存。無料枠で足りる）
 //   トリガー > Cron（3つとも登録する）:
 //     `19 22 * * *`（日本時間  7:19）今日スタート・今日放送のアニメ
-//     `19 3 * * *` （日本時間 12:19）次の季節の開幕カウントダウン（開幕14日前から前日まで）
+//     `19 3 * * *` （日本時間 12:19）季節アニメの作品紹介（1日1作品。順番は pickIntro。データが無い日は開幕カウントダウン）
 //     `19 12 * * *`（日本時間 21:19）新着ニュース（最大3本。投稿済みの記事は自分の投稿一覧を見て飛ばす）
 //   片方だけ使うときは、使わない方のシークレットを入れなければ投稿しない。
 //   つながっているかは、ブラウザで Worker のURLを開くと一番上に出る（投稿はされない）。
@@ -67,6 +67,55 @@ export function buildCountdown(data, max, today = jstToday().ymd, len = chars) {
   return body ? { text: `${head}\n${body}${tail}`, link: { uri: n.url, title: `${n.label}一覧｜アニメネット`, description: '放送日・配信サービスを公式サイトで確認してまとめています' } } : null;
 }
 
+const SEASON_ICON = { 冬: '❄️', 春: '🌸', 夏: '🌻', 秋: '🍁' };
+
+/**
+ * 今日紹介する作品：10日以内に始まる作品 → その先に始まる作品 → もう始まっている作品の順で、それぞれ人気順。紹介済みは飛ばす。
+ * X用のページ（src/pages/x-post.astro）の pickIntro と同じ決まり。変えるときは両方直す
+ */
+export function pickIntro(works, today, posted) {
+  const group = (w) => (w.start < today ? 2 : daysTo(today, w.start) <= 10 ? 0 : 1);
+  return works.filter((w) => !posted.includes(w.url)).sort((a, b) => group(a) - group(b) || b.views - a.views)[0] ?? null;
+}
+
+/** 作品紹介の投稿文。あらすじは最初の2文まで（入らなければ1文、それでも長ければ途中まで） */
+export function buildIntro(data, posted, max, today = jstToday().ymd, len = chars) {
+  const w = pickIntro(data.intro?.works ?? [], today, posted);
+  if (!w) return null;
+  const { label } = data.intro;
+  const sentences = w.story.replace(/\s+/g, '').match(/.+?。(?![」』）])|.+$/g) ?? [];
+  const text = (story) => [
+    `${SEASON_ICON[label[0]] ?? '📺'}${label}紹介`, `『${w.title}』`, `＼${w.heading}／`, '',
+    // サイトのあらすじはシリーズの始まりの話なので、続編はそう断る
+    ...(w.sequel ? ['▼シリーズのあらすじ'] : []), story, '',
+    `📅${jpDate(w.start)}${w.start === today ? ' 今日' : ''}スタート`,
+    ...(w.services.length ? [`📺${w.services.slice(0, 2).join('・')}${w.services.length > 2 ? 'ほか' : ''}`] : []),
+    `くわしく👉 ${w.url}`, `#${label}`,
+  ].join('\n');
+  const fit = [sentences.slice(0, 2).join(''), sentences[0] ?? ''].find((x) => len(text(x)) <= max);
+  const story = fit ?? [...sentences[0]].slice(0, max - len(text('')) - 1).join('') + '…';
+  return { text: text(story), link: { uri: w.url, title: `『${w.title}』あらすじ・放送日・配信先｜アニメネット`, description: sentences[0] ?? '' }, image: w.image };
+}
+
+/** これまでに作品紹介で出した作品のURL（Bluesky の投稿一覧から。ログイン不要）。読めなければ止める（同じ作品を二重に出さないため） */
+async function introducedUrls(handle) {
+  const urls = [];
+  let cursor = '';
+  // 1日5本ほど投稿するので、300本でおよそ2か月分
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${encodeURIComponent(handle)}&limit=100${cursor && `&cursor=${encodeURIComponent(cursor)}`}`);
+    if (!r.ok) throw new Error(`bluesky feed: HTTP ${r.status}`);
+    const j = await r.json();
+    for (const { post } of j.feed ?? []) {
+      const t = post?.record?.text ?? '';
+      if (/アニメ紹介$/.test(t.split('\n')[0])) urls.push(...(t.match(/https:\/\/\S+/g) ?? []));
+    }
+    cursor = j.cursor ?? '';
+    if (!cursor) break;
+  }
+  return urls;
+}
+
 /** 新着ニュース：この3日で確認した・発表から21日以内の記事のうち、まだ投稿していないもの（最大3本） */
 export function buildNews(data, posted, max, today = jstToday().ymd) {
   return (data.news ?? [])
@@ -96,7 +145,19 @@ async function postedUrls(s) {
   return ((await r.json()).records ?? []).flatMap((x) => (x.value?.text ?? '').match(/https:\/\/\S+/g) ?? []);
 }
 
-async function postBluesky(s, text, link) {
+/** リンクカードの画像。失敗しても画像なしで投稿する */
+async function blueskyThumb(s, url) {
+  try {
+    const img = await fetch(url);
+    const body = await img.arrayBuffer();
+    if (!img.ok || body.byteLength > 950000) return undefined;
+    const r = await fetch('https://bsky.social/xrpc/com.atproto.repo.uploadBlob', { method: 'POST', headers: { 'Content-Type': img.headers.get('Content-Type') ?? 'image/png', Authorization: `Bearer ${s.accessJwt}` }, body });
+    return (await r.json()).blob;
+  } catch (e) { log(e); return undefined; }
+}
+
+async function postBluesky(s, text, link, image) {
+  const thumb = image ? await blueskyThumb(s, image) : undefined;
   // URL とハッシュタグをリンクにする（facets はバイト位置で指定）
   const enc = new TextEncoder();
   const facets = [];
@@ -110,7 +171,7 @@ async function postBluesky(s, text, link) {
   }
   const r = await fetch('https://bsky.social/xrpc/com.atproto.repo.createRecord', {
     method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.accessJwt}` },
-    body: JSON.stringify({ repo: s.did, collection: 'app.bsky.feed.post', record: { $type: 'app.bsky.feed.post', text, facets, langs: ['ja'], ...(link ? { embed: { $type: 'app.bsky.embed.external', external: link } } : {}), createdAt: new Date().toISOString() } }),
+    body: JSON.stringify({ repo: s.did, collection: 'app.bsky.feed.post', record: { $type: 'app.bsky.feed.post', text, facets, langs: ['ja'], ...(link ? { embed: { $type: 'app.bsky.embed.external', external: { ...link, thumb } } } : {}), createdAt: new Date().toISOString() } }),
   });
   if (!r.ok) throw new Error(`bluesky post: HTTP ${r.status}`);
   console.log('bluesky: posted');
@@ -146,6 +207,9 @@ async function threadsPostedTexts(token) {
   return (j.data ?? []).map((x) => x.text ?? '');
 }
 
+const firstLines = (t) => t.split('\n').slice(0, 2).join('\n');
+const onThreads = async (token, text) => (await threadsPostedTexts(token)).some((t) => firstLines(t) === firstLines(text));
+
 const sleep = (sec) => new Promise((r) => setTimeout(r, sec * 1000));
 
 async function postThreadsOnce(token, params) {
@@ -176,46 +240,49 @@ async function postThreads(token, fullText, link) {
       log(e);
       if (i === tries.length - 1) throw new Error('threads: gave up');
       await sleep(15);
-      // エラーでも実は公開されていることがあるので、二重投稿になる前に確かめる（1行目は投稿ごとに違う）
-      const head = text.split('\n')[0];
-      if ((await threadsPostedTexts(token)).some((t) => t.startsWith(head))) return;
+      // エラーでも実は公開されていることがあるので、二重投稿になる前に確かめる（最初の2行は投稿ごとに違う）
+      if (await onThreads(token, text)) return;
     }
   }
 }
 
-const COUNTDOWN = '19 3 * * *';
+const NOON = '19 3 * * *';
 // 日本時間21時台はすべてニュース（投稿済みは飛ばすので、もう1本足せばやり直しに使える）
 const isNews = (cron) => cron.split(' ')[1] === '12';
 const loadData = () => fetch('https://anime-net.com/data/social.json').then((r) => r.json());
 const log = (e) => console.log(String(e));
 
-async function runBluesky(cron, env, data) {
+async function runBluesky(cron, env, data, introduced) {
   if (isNews(cron)) {
     const s = await loginBluesky(env);
     // 古い順に投稿して、いちばん新しいニュースが上に来るようにする
     for (const n of buildNews(data, await postedUrls(s), 300).reverse()) await postBluesky(s, n.text, n.link);
     return;
   }
-  const p = cron === COUNTDOWN ? buildCountdown(data, 300) : { text: buildText(data, 300) };
-  if (p?.text) await postBluesky(await loginBluesky(env), p.text, p.link);
+  const p = cron === NOON ? buildIntro(data, introduced, 300) ?? buildCountdown(data, 300) : { text: buildText(data, 300) };
+  if (p?.text) await postBluesky(await loginBluesky(env), p.text, p.link, p.image);
 }
 
-async function runThreads(cron, env, data) {
+async function runThreads(cron, env, data, introduced) {
   const token = await threadsToken(env);
   if (isNews(cron)) {
     for (const n of buildNews(data, (await threadsPostedTexts(token)).flatMap((t) => t.match(/https:\/\/\S+/g) ?? []), 480).reverse()) await postThreads(token, n.text, n.link.uri);
     return;
   }
-  const p = cron === COUNTDOWN ? buildCountdown(data, 500, undefined, threadsChars) : { text: buildText(data, 500, threadsChars) };
+  const p = cron === NOON ? buildIntro(data, introduced, 500, undefined, threadsChars) ?? buildCountdown(data, 500, undefined, threadsChars) : { text: buildText(data, 500, threadsChars) };
+  // Bluesky だけ失敗した次の日は同じ作品が選ばれるので、Threads に出ていれば飛ばす
+  if (p?.image && (await onThreads(token, p.text))) return;
   if (p?.text) await postThreads(token, p.text, p.link?.uri ?? data.scheduleUrl);
 }
 
 /** 片方が失敗しても、もう片方は投稿する */
 export async function run(cron, env) {
   const data = await loadData();
+  // 紹介する作品は1回だけ選び、Bluesky と Threads で同じ作品にする
+  const introduced = cron === NOON && data.intro ? await introducedUrls(env.BSKY_HANDLE ?? '') : [];
   await Promise.all([
-    env.BSKY_HANDLE && env.BSKY_APP_PASSWORD ? runBluesky(cron, env, data).catch(log) : null,
-    env.THREADS_TOKEN ? runThreads(cron, env, data).catch(log) : null,
+    env.BSKY_HANDLE && env.BSKY_APP_PASSWORD ? runBluesky(cron, env, data, introduced).catch(log) : null,
+    env.THREADS_TOKEN ? runThreads(cron, env, data, introduced).catch(log) : null,
   ]);
 }
 
@@ -231,10 +298,11 @@ export default {
   // ブラウザで Worker のURLを開くと、今日の投稿文を表示するだけ（投稿はしない）。確認用
   async fetch(_req, env) {
     const data = await loadData();
+    const introduced = await introducedUrls(env.BSKY_HANDLE ?? '').catch(() => []);
     const parts = [
       ['Threads', await threadsStatus(env)],
       ['7:19 今日のアニメ', buildText(data, 300)],
-      ['12:19 開幕カウントダウン', buildCountdown(data, 300)?.text],
+      ['12:19 季節アニメの紹介（まだ紹介していない作品から）', (buildIntro(data, introduced, 300) ?? buildCountdown(data, 300))?.text],
       ...buildNews(data, [], 300).map((n) => ['21:19 新着ニュース（投稿済みは飛ばす）', n.text]),
     ];
     return new Response(parts.map(([k, t]) => `【${k}】\n${t ?? '今日の投稿はありません'}`).join('\n\n----\n\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
