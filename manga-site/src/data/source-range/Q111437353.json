@@ -1,0 +1,30 @@
+{
+ "title": "あかね噺",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 4,
+   "partial": true,
+   "chapter": "第31話まで"
+  }
+ ],
+ "basis": "media",
+ "upcomingScope": "前座修業篇",
+ "checkedAt": "2026-12-22",
+ "sources": [
+  {
+   "name": "ABEMA TIMES『あかね噺』2期の記事",
+   "url": "https://times.abema.tv/articles/-/10229202"
+  },
+  {
+   "name": "Wikipedia「List of Akane-banashi chapters」",
+   "url": "https://en.wikipedia.org/wiki/List_of_Akane-banashi_chapters"
+  },
+  {
+   "name": "電撃オンライン（第2期の発表）",
+   "url": "https://dengekionline.com/article/202606/78999"
+  }
+ ]
+}
