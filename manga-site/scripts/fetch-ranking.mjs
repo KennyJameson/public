@@ -21,7 +21,8 @@ const extra = await read('src/data/catalog/extra.json', { anime: {}, originals: 
 const groups = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
 const official = (await read('src/data/official.json', { works: {} })).works;
 // 記事を手で指定したいとき（自動で見つからない・転送ページで数字が小さい場合など）: { "Q123": { "wiki": "記事名" } }
-const overrides = (await read('src/data/ranking-overrides.json', { works: {} })).works;
+const overrideFile = await read('src/data/ranking-overrides.json', { works: {} });
+const overrides = overrideFile.works;
 const prev = await loadState('ranking.json', { works: {} });
 
 const jst = (offsetDays = 0) => new Date(Date.now() + 9 * 3600e3 + offsetDays * 86400e3).toISOString().slice(0, 10);
@@ -29,6 +30,7 @@ const today = jst();
 // 前の季節の頭〜2つ先の季節の終わり（だいたい前後200日）
 const from = jst(-200), until = jst(200);
 
+const animeById = new Map(anime.map((w) => [w.id, w]));
 const groupOf = new Map();
 for (const g of groups) for (const id of g.anime) groupOf.set(id, g);
 
@@ -61,6 +63,13 @@ const seasonList = (() => {
 
 // ---- 作品名から、カタログの作品を探す（Annict・AniList共通）----
 const matchWork = makeMatcher({ anime, extra, inRange });
+// 自動の照合が間違えた作品は、ranking-overrides.json の links に { "annict:16900": { "workId": "Q…", "label": "第2期" } } と書いて直す（workId が null なら、どの作品にもつなげない）
+const linkFix = (key, auto) => {
+  const o = overrideFile.links?.[key];
+  if (!o) return auto;
+  const w = animeById.get(o.workId);
+  return w ? { w, label: o.label ?? '' } : null;
+};
 const pushDay = (days, n) => [...(days ?? []).filter(([d]) => d !== today), [today, n]].slice(-15);
 
 // ---- Annict：季節ごとの作品一覧と視聴者数（毎日の累計を残して、7日の増加を順位に使う）----
@@ -78,7 +87,7 @@ if (ANNICT_TOKEN) {
         for (const x of j.works ?? []) {
           if (x.media === 'movie') continue;
           const wikiTitle = x.wikipedia_url ? decodeURIComponent(x.wikipedia_url.split('/wiki/')[1] ?? '') : '';
-          const m = matchWork(x.title, wikiTitle);
+          const m = linkFix(`annict:${x.id}`, matchWork(x.title, wikiTitle));
           const cur = annict[x.id] ?? {};
           annict[x.id] = {
             title: x.title,
@@ -120,6 +129,7 @@ for (const s of seasonList) {
       for (const x of page?.media ?? []) {
         let m = null;
         for (const t of [x.title?.native, x.title?.english, ...(x.synonyms ?? [])]) if (t && (m = matchWork(t))) break;
+        m = linkFix(`anilist:${x.id}`, m);
         // 前回まちがって紐づいた記録が残らないように、見つからなければ消す
         if (!m) { delete anilist[x.id]; continue; }
         const cur = anilist[x.id] ?? {};
