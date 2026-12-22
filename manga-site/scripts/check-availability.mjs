@@ -29,8 +29,20 @@ for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort(
   for (const s of d.sources ?? []) if (!s?.name || !/^https:\/\/[^\s]+$/.test(s?.url ?? '')) err(`sources の形がおかしい: ${JSON.stringify(s)}`);
   for (const k of Object.keys(d)) if (!['title', 'checkedAt', 'services', 'others', 'sources', 'note', 'none'].includes(k)) err(`知らない項目: ${k}`);
 }
+// 確認できずに飛ばした作品の記録（skipped/<key>.json）
+let skippedCount = 0;
+for (const name of (await readdir(`${dir}/skipped`).catch(() => [])).filter((f) => f.endsWith('.json')).sort()) {
+  skippedCount++;
+  const err = (m) => errors.push(`skipped/${name}: ${m}`);
+  if (!/^(Q\d+|new-[a-z0-9-]+)$/.test(name.slice(0, -5))) err('ファイル名はアニメ作品のキー（Q数字）にする');
+  let d;
+  try { d = JSON.parse(await readFile(`${dir}/skipped/${name}`, 'utf8')); } catch (e) { err(`JSONが壊れている: ${e.message}`); continue; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.skippedAt ?? '') || d.skippedAt > today) err('skippedAt は今日までの YYYY-MM-DD');
+  if (typeof d.reason !== 'string' || !d.reason) err('reason に飛ばした理由を書く');
+  for (const k of Object.keys(d)) if (!['title', 'skippedAt', 'reason'].includes(k)) err(`知らない項目: ${k}`);
+}
 if (errors.length) {
   console.error(`NG ${errors.length}件\n` + errors.join('\n'));
   process.exit(1);
 }
-console.log(`OK 配信状況ファイル ${n}件`);
+console.log(`OK 配信状況ファイル ${n}件・飛ばした記録 ${skippedCount}件`);
