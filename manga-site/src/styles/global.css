@@ -981,8 +981,8 @@ html.pvm-open { overflow: hidden; }
 .news-facts { margin-top: 8px; grid-template-columns: 11em 1fr; }
 .news-facts dd { font-weight: 700; }
 .news-facts dd.news-na { color: var(--accent-text); }
-.news-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-.news-links .btn { width: 100%; padding: 0 8px; font-size: 14px; }
+.news-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+.news-links .btn { width: 100%; height: auto; min-height: 48px; padding: 8px; font-size: 14px; line-height: 1.4; white-space: normal; text-align: center; }
 .news-ol { padding-left: 24px; }
 .news-cta { width: 100%; }
 .news-more { margin: 24px 0; text-align: center; font-size: 14px; }
