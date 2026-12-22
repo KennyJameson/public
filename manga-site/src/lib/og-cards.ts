@@ -4,7 +4,7 @@ import { vodInfo, vodOrder } from './anime';
 import { officialOf } from './official';
 import { parentLastmod } from './lastmod';
 import { latestOf, hasLatestPage } from './latest';
-import { sequelOf, sequelLabel, statusText, ymdLabel } from './sequels';
+import { sequelOf, sequelLabel, statusText, ymdLabel, hasStarted } from './sequels';
 import { dateLabel } from './offers';
 import { seasonHeadOf } from './season-head';
 import { newsItems, type NewsItem } from './news';
@@ -34,7 +34,7 @@ const parentCard = (f: Franchise): OgCard => {
 };
 const nextCard = (f: Franchise): OgCard => {
   const s = sequelOf(f)!;
-  return { kicker: '続編情報', title: `${f.title}\n${sequelLabel(s)}はいつ？`, chips: [{ text: s.status === 'dated' ? `${ymdLabel(s.start)}から放送予定` : statusText(s), tone: 'orange' }], date: checked(s.checkedAt) };
+  return { kicker: '続編情報', title: `${f.title}\n${sequelLabel(s)}はいつ？`, chips: [{ text: s.status === 'dated' ? `${ymdLabel(s.start)}${hasStarted(s) ? '放送開始' : 'から放送予定'}` : statusText(s), tone: 'orange' }], date: checked(s.checkedAt) };
 };
 const latestCard = (f: Franchise): OgCard => {
   const l = latestOf(f)!;
