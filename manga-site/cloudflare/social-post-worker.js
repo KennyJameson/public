@@ -8,8 +8,9 @@
 //     THREADS_TOKEN      Threads の長期アクセストークン（最初の1回だけ。以降は KV に保存して自動更新。切れたら新しいものに入れ替える）
 //                        必要な権限は threads_basic と threads_content_publish
 //   KV バインド: TOKENS（Threads のトークンを保存。無料枠で足りる）
-//   トリガー > Cron（1本に6つの時刻をまとめる。Cron は UTC、下は日本時間）: `19 0,5,10,12,13,22 * * *`
-//      7:19 季節アニメの作品紹介（1日1作品。順番は pickIntro。データが無い日は開幕カウントダウン）
+//   トリガー > Cron（1本に7つの時刻をまとめる。Cron は UTC、下は日本時間）: `19 0,5,8,10,12,13,22 * * *`
+//      7:19 「海外の声」のための枠（まだ投稿なし）
+//     17:19 季節アニメの作品紹介（1日1作品。順番は pickIntro。データが無い日は開幕カウントダウン）
 //      9:19（毎日）・14:19（火・木・土）新着ニュースを1本（投稿済みは自分の投稿一覧を見て飛ばす。新しい記事が無ければ投稿なし）
 //     21:19 日曜だけ「今週のランキング」の記事。ほかの曜日は投稿なし
 //     19:19 今夜のアニメ。12/26〜1/8は22:19と1日ごとに交互に出して比べる（tonightHour）
@@ -249,7 +250,7 @@ async function postThreads(token, fullText, link) {
 }
 
 // 日本時間の「時」ごとの投稿
-const INTRO = 7;
+const INTRO = 17;
 const TONIGHT = 19;
 const RANKING = 21;
 const isRanking = (hour) => hour === RANKING;
@@ -310,7 +311,7 @@ export default {
     const introduced = await introducedUrls(env.BSKY_HANDLE ?? '').catch(() => []);
     const parts = [
       ['Threads', await threadsStatus(env)],
-      ['7:19 季節アニメの紹介（まだ紹介していない作品から）', (buildIntro(data, introduced, 300) ?? buildCountdown(data, 300))?.text],
+      ['17:19 季節アニメの紹介（まだ紹介していない作品から）', (buildIntro(data, introduced, 300) ?? buildCountdown(data, 300))?.text],
       ['9:19（毎日）・14:19（火木土）新着ニュース（いちばん新しい記事。投稿済みは飛ばす）', buildNews(data, [], 300)[0]?.text],
       [`${tonightHour(jstToday().ymd)}:19 今夜のアニメ`, buildText(data, 300)],
     ];
