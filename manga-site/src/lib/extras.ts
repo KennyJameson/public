@@ -49,52 +49,17 @@ export const popularityOf = (f: Franchise): number => {
   return links * 1000 + Math.min(views / 100, 999);
 };
 
-// ---- 似ている作品 ----
+// ---- 作品の特徴（作者の作品・診断ページ用。「次に見るなら」は lib/similar.ts） ----
 type Feat = { f: Franchise; genres: string[]; authors: string[]; studios: string[]; pop: number };
 const feats = new Map<string, Feat>();
-const byGenre = new Map<string, Feat[]>();
 const byAuthor = new Map<string, Feat[]>();
-const byStudio = new Map<string, Feat[]>();
 const push = (m: Map<string, Feat[]>, k: string, v: Feat) => (m.get(k) ?? m.set(k, []).get(k)!).push(v);
 for (const f of franchises) {
   const ft: Feat = { f, genres: genresOf(f), authors: authorsOf(f), studios: studiosOf(f), pop: popularityOf(f) };
   feats.set(f.key, ft);
-  ft.genres.forEach((g) => push(byGenre, g, ft));
   ft.authors.forEach((a) => push(byAuthor, a, ft));
-  ft.studios.forEach((s) => push(byStudio, s, ft));
 }
-// 大きすぎるジャンルは人気順に上位だけ候補にする（計算量を抑える）
-for (const list of byGenre.values()) list.sort((a, b) => b.pop - a.pop);
 
-export type Similar = { f: Franchise; href: string; reasons: string[] };
-export const similarOf = (f: Franchise, n = 6): Similar[] => {
-  const me = feats.get(f.key);
-  if (!me) return [];
-  const score = new Map<string, { s: number; reasons: Set<string> }>();
-  const bump = (o: Feat, s: number, reason: string) => {
-    if (o.f.key === f.key) return;
-    const x = score.get(o.f.key) ?? { s: 0, reasons: new Set<string>() };
-    x.s += s;
-    x.reasons.add(reason);
-    score.set(o.f.key, x);
-  };
-  // 重み：同じ作者 5 ＞ 同じ制作会社 4 ＞ ジャンル（作品数が多い「アクション」などほど軽く 1〜3）
-  me.authors.forEach((a) => byAuthor.get(a)?.forEach((o) => bump(o, 5, `同じ作者（${a}）`)));
-  me.studios.forEach((s) => byStudio.get(s)?.slice(0, 300).forEach((o) => bump(o, 4, `同じ制作会社（${s}）`)));
-  me.genres.forEach((g) => {
-    const list = byGenre.get(g) ?? [];
-    const w = list.length > 500 ? 1 : list.length > 150 ? 2 : 3;
-    list.slice(0, 400).forEach((o) => bump(o, w, g));
-  });
-  // 検索エンジンに出している（情報がそろった）作品を少し優先する
-  return [...score.entries()]
-    .map(([k, x]) => ({ ft: feats.get(k)!, ...x }))
-    .filter((x) => x.s >= 5 || x.reasons.size >= 2)
-    .map((x) => ({ ...x, rank: x.s + (indexableParent(x.ft.f) ? 1.5 : 0) }))
-    .sort((a, b) => b.rank - a.rank || b.ft.pop - a.ft.pop)
-    .slice(0, n)
-    .map((x) => ({ f: x.ft.f, href: hrefOf(x.ft.f), reasons: [...x.reasons].slice(0, 3) }));
-};
 const hrefOf = (f: Franchise) => (f.mangaOnly ? mangaHref(f) : workHref(f));
 
 // ---- 年表 ----

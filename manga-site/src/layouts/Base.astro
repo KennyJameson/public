@@ -88,6 +88,11 @@ import PvModal from '../components/PvModal.astro';
           gtag('js', new Date());
           gtag('config', gaId);
           // 広告リンク（rel="sponsored"）のクリックを「affiliate_click」として計測する
+          // カレンダー登録・Googleお気に入りのボタン（data-ev）も数える
+          document.addEventListener('click', function (e) {
+            var b = e.target.closest && e.target.closest('[data-ev]');
+            if (b) gtag('event', b.getAttribute('data-ev'), { kind: b.getAttribute('data-ev-kind') || '', transport_type: 'beacon' });
+          });
           document.addEventListener('click', function (e) {
             var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
             if (!a) return;
