@@ -22,18 +22,18 @@ const data = rankingData as {
   /** 公式PV（YouTube）の再生数と公開日。動画ID → 回数・日付 */
   pv?: { fetchedAt: string; views: Record<string, number>; dates?: Record<string, string> };
 };
-/** 月に1回、キーワードプランナーで調べた「作品名」の月間検索数（作品ID → 回数）。
- * 「1万〜10万」のような幅でしか出ないので、幅の下の数（10000）を入れる。やり方は RANKING_KEYWORDS_GUIDE.md */
-const keywords = keywordData as { month: string | null; works: Record<string, number>; up?: string[] };
-const kwUp = new Set(keywords.up ?? []);
+/** 月に1回、キーワードプランナーで調べた「作品名」の月間検索数（作品ID → 回数）と、3か月での増減（作品ID → %）。やり方は RANKING_KEYWORDS_GUIDE.md */
+const keywords = keywordData as { month: string | null; works: Record<string, number>; growth?: Record<string, number> };
 
-/** want: Annictの登録者数の合計 / an: その7日間の伸び / kw: 月間検索数 / wiki: Wikipedia閲覧数（普段より減っていたら割り引く）/ al: AniListの登録者数の合計 */
-export const WEIGHTS = { want: 30, an: 15, kw: 25, wiki: 20, al: 10 } as const;
+/** want: Annictの登録者数の合計 / an: その7日間の伸び / kw: 月間検索数 / up: 検索数の3か月の伸び / wiki: Wikipedia閲覧数（普段より減っていたら割り引く）/ al: AniListの登録者数の合計 */
+export const WEIGHTS = { want: 30, an: 15, kw: 20, up: 5, wiki: 20, al: 10 } as const;
 type K = keyof typeof WEIGHTS;
 export const rankingUpdatedAt = data.fetchedAt;
 export const keywordMonth = keywords.month;
-/** 検索数 → 段階の点。10〜100＝0、100〜1000＝1、1000〜1万＝2、1万〜10万＝3、10万〜100万＝4（10倍で1段階）。幅でしかわからない数字に細かい差をつけないため */
+/** 検索数 → 点の元。桁が1つ増えるごとに同じだけ増える（10回＝0、100回＝1、1万回＝3、100万回＝5）。シリーズ全体で検索される長寿作品だけが飛び抜けないように */
 const kwStep = (v: number) => Math.max(0, Math.log10(Math.max(v, 1)) - 1);
+/** 検索数の伸び（%）→ 0〜3。+300%（4倍）で満点。月1,000回未満は少しの差で大きく動くので数えない。減った作品は0 */
+const upStep = (kw: number | null, g: number | null) => (kw === null || kw < 1000 || g === null ? 0 : Math.min(Math.max(g, 0), 300) / 100);
 
 export type Ranked = {
   row: SeasonRow;
@@ -55,7 +55,9 @@ export type Ranked = {
   anSpan: number;
   al: number | null;
   kw: number | null;
-  /** 検索数が3か月で1段階（10倍の幅）以上あがった作品。印を出すだけで、点数には入れない */
+  /** 検索数の3か月での増減（%） */
+  kwGrowth: number | null;
+  /** 検索数が3か月で2倍以上になった作品（「検索アップ」の印） */
   kwUp: boolean;
   /** Wikipedia閲覧数の前の7日からの伸び（0.5 = +50%）。数が少ない作品は null */
   growth: number | null;
@@ -126,6 +128,9 @@ export const rankRows = (rows: SeasonRow[]): Ranked[] => {
       const wikiAdj = wikiBase7 && wikiBase7 > 0 ? wiki7 * Math.min(1, wiki7 / wikiBase7) : wiki7;
       const an = entryFor(annictBy, row);
       const { up: anUp, span: anSpan } = increase(an?.days);
+      const byId = (m?: Record<string, number>) => m?.[row.work.id] ?? (row.work.officialKey ? m?.[row.work.officialKey] : undefined) ?? null;
+      const kw = byId(keywords.works);
+      const kwGrowth = byId(keywords.growth);
       return {
         row,
         hasWiki: days.length > 0,
@@ -134,8 +139,9 @@ export const rankRows = (rows: SeasonRow[]): Ranked[] => {
         anUp,
         anSpan,
         al: totalOf(entryFor(anilistBy, row), row),
-        kw: keywords.works[row.work.id] ?? (row.work.officialKey ? keywords.works[row.work.officialKey] : undefined) ?? null,
-        kwUp: kwUp.has(row.work.id) || (!!row.work.officialKey && kwUp.has(row.work.officialKey)),
+        kw,
+        kwGrowth,
+        kwUp: upStep(kw, kwGrowth) >= 1,
         wiki7,
         wikiPrev7,
         wikiBase7,
@@ -149,7 +155,7 @@ export const rankRows = (rows: SeasonRow[]): Ranked[] => {
   const midOf = (f: (b: (typeof base)[number]) => number | null) => median(base.map(f).filter((v): v is number => v !== null && v > 0));
   const mid = { want: midOf((b) => b.want), kw: midOf((b) => (b.kw === null ? null : kwStep(b.kw))), wiki: midOf((b) => (b.hasWiki ? b.wikiAdj : null)), al: midOf((b) => b.al) };
   const val = (b: (typeof base)[number], k: K) =>
-    ({ want: b.want ?? mid.want, an: b.anUp, kw: !kwOn ? 0 : b.kw === null ? mid.kw : kwStep(b.kw), wiki: b.hasWiki ? b.wikiAdj : mid.wiki, al: b.al ?? mid.al })[k];
+    ({ want: b.want ?? mid.want, an: b.anUp, kw: !kwOn ? 0 : b.kw === null ? mid.kw : kwStep(b.kw), up: kwOn ? upStep(b.kw, b.kwGrowth) : 0, wiki: b.hasWiki ? b.wikiAdj : mid.wiki, al: b.al ?? mid.al })[k];
   const keys = Object.keys(WEIGHTS) as K[];
   const max = Object.fromEntries(keys.map((k) => [k, Math.max(0, ...base.map((b) => val(b, k)))])) as Record<K, number>;
   const weight = weightsNow(keys.filter((k) => max[k] > 0), Math.max(0, ...base.map((b) => b.anSpan)));
