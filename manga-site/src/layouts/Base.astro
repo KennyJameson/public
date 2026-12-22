@@ -123,21 +123,20 @@ import PvModal from '../components/PvModal.astro';
   <body class={bodyClass}>
     <header class="site-header">
       <div class="container header-inner">
-        <button type="button" class="hd-icon" data-menu-open aria-controls="site-menu" aria-expanded="false">
-          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span><span class="hd-label">メニュー</span>
-        </button>
         <a class="logo" href="/"><img src="/logo.svg" width="118" height="14" alt={siteName} /><span class="logo-tagline">アニメ漫画PRサイト</span></a>
-        <button type="button" class="hd-icon" data-menu-open data-menu-search aria-controls="site-menu" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M16 16l6 6" /></svg><span class="hd-label">検索</span>
+        <button type="button" class="hd-icon" aria-label="検索を開く" data-menu-open data-menu-search aria-controls="site-menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7" /><path d="M16 16l6 6" /></svg>
+        </button>
+        <button type="button" class="hd-icon" aria-label="メニューを開く" data-menu-open aria-controls="site-menu" aria-expanded="false">
+          <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
         </button>
       </div>
     </header>
     <div class="site-menu" id="site-menu" hidden>
       <div class="menu-head">
         <div class="container header-inner">
-          <button type="button" class="hd-icon menu-close" data-menu-close aria-label="メニューを閉じる">×</button>
           <a class="logo" href="/"><img src="/logo.svg" width="118" height="14" alt={siteName} /></a>
-          <span class="hd-icon" aria-hidden="true"></span>
+          <button type="button" class="hd-icon menu-close" data-menu-close aria-label="メニューを閉じる">×</button>
         </div>
       </div>
       <div class="menu-search">
@@ -155,6 +154,7 @@ import PvModal from '../components/PvModal.astro';
         <a href="/anime/schedule/">曜日別 放送・配信スケジュール</a>
         <a href="/anime/upcoming/">これから放送のアニメ</a>
         <a href="/news/">アニメのニュース</a>
+        <a href="/kaigai/">アニメ海外の反応</a>
         <p class="menu-grp">さがす</p>
         <a href="/anime/">アニメ一覧（50音・年代別）</a>
         <a href="/studio/">アニメ制作会社から探す</a>
@@ -195,6 +195,7 @@ import PvModal from '../components/PvModal.astro';
           <a href="/studio/">アニメ制作会社一覧</a>
           <a href="/seiyu/">声優一覧</a>
           <a href="/news/">アニメのニュース</a>
+          <a href="/kaigai/">アニメ海外の反応</a>
           <a href="/anime/ikkimi/">無料イッキ見カレンダー</a>
           <a href="/muryo/">アニメを無料で見る方法</a>
           <a href="/kaizokuban/">海賊版（raw）の危険性</a>

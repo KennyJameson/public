@@ -4,6 +4,7 @@ import { enPathOf } from '../lib/en';
 import Base from '../layouts/Base.astro';
 import XPosts from './XPosts.astro';
 import WorkNews from './WorkNews.astro';
+import KaigaiTop from './KaigaiTop.astro';
 import ShareButtons from './ShareButtons.astro';
 import VodCampaigns from './VodCampaigns.astro';
 import WatchTime from './WatchTime.astro';
@@ -151,6 +152,7 @@ import WorkTabs from './WorkTabs.astro';
     <ShortToc items={[
       { ids: ['news'], label: 'ニュース' },
       { ids: ['voices'], label: '感想' },
+      { ids: ['kaigai'], label: '海外の反応' },
       { ids: ['studio'], label: '制作会社' },
       { ids: ['order'], label: '見る順番' },
       { ids: ['where'], label: '配信先' },
@@ -164,6 +166,8 @@ import WorkTabs from './WorkTabs.astro';
     <WorkNews f={f} />
 
     <XPosts ids={[f.key, ...f.anime]} title={T} max={8} visible={3} media="anime" />
+
+    <KaigaiTop slug={f.slug} title={T} />
 
     <StudioWorks f={f} />
 

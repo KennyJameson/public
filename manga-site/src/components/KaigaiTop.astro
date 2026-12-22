@@ -1,0 +1,19 @@
+---
+// 作品ページの「海外の反応」：いいねがいちばん多い1件だけを大きく出し、まとめページへ案内する。データが無い作品では欄ごと出ない
+import { kaigaiOf, kaigaiHref, topVoice } from '../lib/kaigai';
+interface Props { slug: string; title: string }
+const { slug, title } = Astro.props;
+const k = kaigaiOf(slug);
+const v = k && topVoice(k);
+---
+{k && v && (
+  <section class="section" id="kaigai">
+    <h2 class="section-title">『{title}』海外の反応</h2>
+    <blockquote class="kv-top" cite={v.url}>
+      <p class="kv-ja">{v.ja}</p>
+      <p class="kv-en" lang="en">“{v.en}”</p>
+      <p class="kv-by"><a href={v.url} target="_blank" rel="nofollow noopener">@{v.by}</a>・いいね{v.likes}</p>
+    </blockquote>
+    <a class="btn kv-btn" href={kaigaiHref(k)}>海外の反応{k.voices.length}件をぜんぶ読む</a>
+  </section>
+)}
