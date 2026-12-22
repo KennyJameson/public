@@ -47,6 +47,10 @@ async function run(qid) {
 const qidOf = (uri) => uri.split('/').pop();
 const day = (v) => (v ? v.slice(0, 10) : null);
 
+// 公式の表記と違う作品名は title-overrides.json で直す（前回のデータを使うときも）
+const titleOverrides = JSON.parse(await readFile('src/data/title-overrides.json', 'utf8')).titles;
+const fixTitle = (w) => (titleOverrides[w.id] ? { ...w, title: titleOverrides[w.id] } : w);
+
 const works = {};
 for (const [qid, typeLabel] of Object.entries(TYPES)) {
   let rows;
@@ -55,7 +59,8 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
   } catch (e) {
     // 取得に失敗しても、前回公開したデータのままビルドを続ける
     console.warn(`${e.message}。前回のデータを使います`);
-    await saveState('anime.json', await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] }));
+    const prev = await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] });
+    await saveState('anime.json', { ...prev, works: prev.works.map(fixTitle) });
     process.exit(0);
   }
   for (const r of rows) {
@@ -89,12 +94,10 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
   await sleep(2000);
 }
 
-// 公式の表記と違う作品名は title-overrides.json で直す
-const titleOverrides = JSON.parse(await readFile('src/data/title-overrides.json', 'utf8')).titles;
 // ラベルがQIDのまま（日本語名なし）のものは除外
 const list = Object.values(works)
   .filter((w) => !/^Q\d+$/.test(w.title))
-  .map((w) => (titleOverrides[w.id] ? { ...w, title: titleOverrides[w.id] } : w))
+  .map(fixTitle)
   .sort((a, b) => (b.start ?? '').localeCompare(a.start ?? '') || a.id.localeCompare(b.id));
 
 // /data/anime.json としても公開する（次回ビルドの予備、Xの感想を探す定期タスクの作品リスト）
