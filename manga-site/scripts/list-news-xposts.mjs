@@ -19,6 +19,7 @@ for (const f of (await readdir(DIR)).filter((x) => x.endsWith('.json'))) {
   const n = JSON.parse(await readFile(`${DIR}/${f}`, 'utf8'));
   if (n.xPosts?.length || !n.publishedAt) continue;
   if (n.tag === '第1話') continue; // 第1話の記事は題名も一緒に変えるので、EP1_GUIDE.md の定期実行が足す
+  if (n.tag === 'ランキング') continue; // 毎週のランキング（WEEKLY_RANKING_GUIDE.md）は発表のニュースではないので、感想は探さない
   const age = now - Date.parse(n.publishedAt);
   if (age < START || age > GIVE_UP || (age > EVERY_RUN && !dailyRun)) continue;
   targets.push({ n, hours: Math.floor(age / HOUR) });

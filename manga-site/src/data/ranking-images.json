@@ -1,0 +1,68 @@
+{
+ "_note": "今週のランキング画像（WEEKLY_RANKING_GUIDE.md）で使う公式画像と、画像の中の作品名。キーはWikidataのアニメID。name の | は改行。切り抜いた画像は scripts/ranking-card/cut/<ID>.jpg。足すのは scripts/add-ranking-image.mjs で。",
+ "works": {
+  "Q113110865": {
+   "name": "シャングリラ・|フロンティア",
+   "work": "シャングリラ・フロンティア",
+   "credit": "©硬梨菜・不二涼介・講談社／「シャングリラ・フロンティア」製作委員会・MBS",
+   "release": "https://prtimes.jp/main/html/rd/p/000000361.000122205.html"
+  },
+  "Q126127689": {
+   "name": "SAKAMOTO DAYS",
+   "work": "SAKAMOTO DAYS",
+   "credit": "©鈴木祐斗／集英社・SAKAMOTO DAYS製作委員会",
+   "release": "https://prtimes.jp/main/html/rd/p/000004434.000064643.html"
+  },
+  "Q22341674": {
+   "name": "ワンパンマン",
+   "work": "ワンパンマン",
+   "credit": "©ONE・村田雄介／集英社・ヒーロー協会本部",
+   "release": "https://prtimes.jp/main/html/rd/p/000001979.000064643.html"
+  },
+  "Q115754239": {
+   "name": "マッシュル|-MASHLE-",
+   "work": "マッシュル-MASHLE-",
+   "credit": "©甲本 一／集英社・マッシュル製作委員会",
+   "release": "https://prtimes.jp/main/html/rd/p/000004324.000064643.html"
+  },
+  "Q132544635": {
+   "name": "気になってる人が|男じゃなかった",
+   "work": "気になってる人が男じゃなかった",
+   "credit": "©新井すみこ/KADOKAWA/きにおと製作委員会",
+   "release": "https://prtimes.jp/main/html/rd/p/000019993.000007006.html"
+  },
+  "Q135641513": {
+   "name": "あかね噺",
+   "work": "あかね噺",
+   "credit": "©末永裕樹・馬上鷹将／集英社・「あかね噺」製作委員会",
+   "release": "https://prtimes.jp/main/html/rd/p/000004300.000064643.html"
+  },
+  "Q123893209": {
+   "name": "THE ONE PIECE",
+   "work": "THE ONE PIECE",
+   "credit": "©尾田栄一郎／集英社・「THE ONE PIECE」製作委員会",
+   "release": "https://prtimes.jp/main/html/rd/p/000002288.000031071.html"
+  },
+  "Q133300331": {
+   "name": "ふつつかな悪女では|ございますが",
+   "work": "ふつつかな悪女ではございますが",
+   "credit": "©中村颯希・一迅社／「ふつつかな悪女」製作委員会",
+   "release": "https://prtimes.jp/main/html/rd/p/000004411.000064643.html"
+  },
+  "Q105523561": {
+   "name": "世界最高の暗殺者、|異世界貴族に転生する",
+   "work": "世界最高の暗殺者、異世界貴族に転生する",
+   "credit": "©月夜涙・れい亜/KADOKAWA/暗殺貴族２製作委員会",
+   "release": "https://prtimes.jp/main/html/rd/p/000019307.000007006.html"
+  },
+  "Q137582771": {
+   "name": "地雷なんですか？|地原さん"
+  },
+  "Q120076961": {
+   "name": "狼と香辛料",
+   "work": "狼と香辛料 MERCHANT MEETS THE WISE WOLF",
+   "credit": "©2022 支倉凍砂・KADOKAWA／ローエン商業組合",
+   "release": "https://prtimes.jp/main/html/rd/p/000010124.000007006.html"
+  }
+ }
+}
