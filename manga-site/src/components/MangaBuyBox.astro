@@ -1,6 +1,6 @@
 ---
 // 漫画の感想（X）のすぐ下に置く「読んでみたくなったら」箱。
-// 電子で1冊ずつ（DMMブックス）／読み放題（いつでも書店）／紙・Kindle（Amazon）の3つの読み方を並べる。
+// 電子で1冊ずつ（DMMブックス）／月額ポイント制（いつでも書店）／紙・Kindle（Amazon）の3つの読み方を並べる。
 // リンクは affiliate.json の「承認済みで一番単価が高いもの」を使い、無いサービスは行ごと出さない。
 import affiliate from '../data/affiliate.json';
 import dmmLinks from '../data/dmmbooks-links.json';
@@ -30,9 +30,9 @@ const volText = vol ? (complete ? `全${vol}巻で完結しています。` : `�
     )}
     {itsudemo && (
       <div class="buy-row">
-        <span class="buy-kind">読み放題で読む</span>
+        <span class="buy-kind">毎月のポイントで買う</span>
         <h3>いつでも書店</h3>
-        <p>月額の電子書籍読み放題。はじめての人は無料体験あり。この作品が対象かは公式で確認してください。</p>
+        <p>月額制の電子書籍ストア。毎月もらえるポイントで漫画を買える。550円（税込）のコースは、2か月以上続けると最初の月が無料（登録した月にやめると550円かかります）。この作品があるかは公式で確認してください。</p>
         <a class="btn btn-outline" href={itsudemo.url} target="_blank" rel="sponsored nofollow noopener">いつでも書店を見てみる</a>
       </div>
     )}
