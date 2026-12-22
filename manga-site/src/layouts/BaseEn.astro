@@ -24,6 +24,8 @@ const crumbs = [{ name: 'Home', href: '/en/' }, ...breadcrumbs];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* YouTubeにWebPのサムネが無い動画（404で幅120pxの灰色の画像が返る）は、WebPを外してJPGで出す */}
+    <script is:inline>document.addEventListener('load',function(e){var i=e.target;if(i.tagName==='IMG'&&i.naturalWidth===120&&/\/vi_webp\//.test(i.currentSrc)&&i.parentElement.tagName==='PICTURE')i.parentElement.querySelectorAll('source').forEach(function(s){s.remove()})},true)</script>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
