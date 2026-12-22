@@ -197,7 +197,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
     // 初回だけ曜日が違う作品（一挙放送など）は、毎週の時刻を初回の日に出さない
     var onDay = function (d) { return function (r) { return r.start === d && r.day !== dow(d) ? Object.assign({}, r, { time: '' }) : r; }; };
 
-    // 作品紹介：その日の12:19に Bluesky・Threads へ出るのと同じ作品を選ぶ（決まりは cloudflare/social-post-worker.js の pickIntro と同じ。変えるときは両方直す）
+    // 作品紹介：その日の朝7:19に Bluesky・Threads へ出るのと同じ作品を選ぶ（決まりは cloudflare/social-post-worker.js の pickIntro と同じ。変えるときは両方直す）
     var pickIntro = function (d, posted) {
       var group = function (w) { return w.start < d ? 2 : days(d, w.start) <= 10 ? 0 : 1; };
       return D.intro.works.filter(function (w) { return posted.indexOf(w.url) < 0; }).sort(function (a, b) { return group(a) - group(b) || b.views - a.views; })[0];
@@ -214,7 +214,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
       };
       // あらすじは2文 → 1文 → なし の順で、280に入るものを使う
       var t = [text(sentences.slice(0, 2).join(''), true), text(sentences[0], true), text(sentences[0], false), text('', true)].filter(function (x) { return weight(x) <= 280; })[0] || text('', false);
-      return { img: { kind: 'intro', label: label, date: d, title: w.title, heading: w.heading, start: w.start, left: days(d, w.start), services: svc, rows: [{ title: w.title, img: imgOf(w.title) }] }, label: label + '紹介（同じ日の12:19に Bluesky・Threads にも出る作品）', text: t };
+      return { img: { kind: 'intro', label: label, date: d, title: w.title, heading: w.heading, start: w.start, left: days(d, w.start), services: svc, rows: [{ title: w.title, img: imgOf(w.title) }] }, label: label + '紹介（同じ朝7:19に Bluesky・Threads にも出る作品）', text: t };
     };
 
     // 朝7:19：その日スタートの新作 → 季節アニメの作品紹介 → （紹介する作品が無ければ）開幕カウントダウン・もうすぐ始まる新作
@@ -495,7 +495,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
     var box = document.getElementById('xp-posts');
     var newsLeft = D.news.slice();
     var used = [];
-    // 12:19の作品紹介で出した作品（Bluesky の投稿一覧から）。続きから、同じ順番で選ぶ
+    // 朝7:19の作品紹介で出した作品（Bluesky の投稿一覧から）。続きから、同じ順番で選ぶ
     var introduced = await (async function () {
       var urls = [], today = false, cursor = '';
       try {
@@ -510,7 +510,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
           if (!(cursor = j.cursor || '')) break;
         }
       } catch (e) { /* 読めないときは最初の作品から */ }
-      // 今日の12:19がまだなら、今日出る作品の次から始める（紹介は 2026-12-23 開始）
+      // 今日の7:19がまだなら、今日出る作品の次から始める（紹介は 2026-12-23 開始）
       var w = !today && jst(0) >= '2026-12-23' && pickIntro(jst(0), urls);
       return w ? urls.concat(w.url) : urls;
     })();
