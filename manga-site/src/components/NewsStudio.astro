@@ -6,6 +6,7 @@ import { vodLabel } from '../lib/studios';
 import { newsHref, mdLabel, type NewsItem } from '../lib/news';
 import { pvOfFranchise, ctaOfFranchise } from '../lib/pv';
 import PvThumb from './PvThumb.astro';
+import StudioAllBtn from './StudioAllBtn.astro';
 const { n, work } = Astro.props as { n: NewsItem; work: string | null };
 const boxes = newsStudioBox(n);
 const firstPara = (t: string) => t.split(/\n{2,}/)[0];
@@ -30,7 +31,7 @@ const firstPara = (t: string) => t.split(/\n{2,}/)[0];
             </div>
           ))}
         </div>
-        <a class="btn studio-all" href={`/studio/${s.slug}/`}>{s.name}のアニメをすべて見る（{total}作品）</a>
+        <StudioAllBtn name={s.name} slug={s.slug} total={total} />
         {otherNews.length > 0 && (
           <div class="news-studio-more">
             <p class="news-studio-lbl">{s.name}のほかのニュース</p>
