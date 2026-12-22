@@ -305,7 +305,8 @@ td.cta { width: 1%; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 /* 案内役ミオ：キャッチの右に立つ。足元は「知りたいことから探す」のボタンの上端にそろえる */
 .hero-say { position: relative; }
-.hero-mio { position: absolute; right: calc(var(--pad) * -1); bottom: -24px; width: auto; height: 304px; max-width: none; }
+.hero-mio { position: absolute; right: calc(var(--pad) * -1); bottom: -24px; width: auto; height: 264px; max-width: none; }
+@media (max-width: 374px) { .hero-mio { height: 60vw; } }
 .hero-live, .hero h1, .hero-lead { position: relative; z-index: 1; }
 .hero h1 span, .hero-lead span { display: block; white-space: nowrap; }
 .hero-lead { font-size: 16px; color: var(--hero-sub); margin-top: 8px; }
@@ -354,7 +355,7 @@ td.cta { width: 1%; }
   .hero-play { right: -40px; top: 24px; width: 400px; height: 460px; }
   .hero-top { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; }
   .hero h1 { font-size: 40px; }
-  .hero-mio { right: 0; height: 336px; }
+  .hero-mio { right: -32px; height: 320px; }
   .hero-search { margin-top: 0; }
   .hero-svc-row a { height: 64px; font-size: 16px; }
   .hero-soon { margin-top: 48px; padding: 32px 0 48px; }

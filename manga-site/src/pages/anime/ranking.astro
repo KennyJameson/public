@@ -41,10 +41,12 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
   <header class="rk-hero">
     <div class="container rk-hero-in">
       <div class="rk-hero-body">
-        <p class="rk-hero-k">{label}アニメ</p>
-        <h1><span>今期アニメ</span><span>ランキング</span><small>{kind}・毎日更新</small></h1>
+        <h1><b class="rk-hero-k">{label}アニメ</b><span>今期アニメ</span><span>ランキング</span><small>{kind}・毎日更新</small></h1>
       </div>
-      <img src="/images/mio/ranking.webp" width="750" height="800" alt="アニメネットの案内役ミオ" fetchpriority="high" />
+      <picture>
+        <source media="(min-width: 600px)" srcset="/images/mio/ranking-pc.webp" width="587" height="440" />
+        <img src="/images/mio/ranking.webp" width="429" height="400" alt="アニメネットの案内役ミオ" fetchpriority="high" />
+      </picture>
     </div>
   </header>
   <div class="container">
@@ -163,12 +165,17 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
   .rk-hero { background: var(--ink); color: #fff; overflow: hidden; }
   .rk-hero-in { position: relative; display: flex; align-items: center; height: 176px; }
   .rk-hero-body { position: relative; z-index: 1; }
-  .rk-hero-k { display: inline-block; padding: 0 8px; border-radius: var(--radius); background: var(--accent); font-size: 14px; font-weight: 700; line-height: 24px; }
-  .rk-hero h1 { margin-top: 8px; font-size: min(33px, 8.4vw); font-weight: 900; line-height: 1.25; letter-spacing: .02em; }
+  .rk-hero-k { display: table; margin-bottom: 8px; padding: 0 8px; letter-spacing: 0; border-radius: var(--radius); background: var(--accent); font-size: 14px; font-weight: 700; line-height: 24px; }
+  .rk-hero h1 { font-size: min(33px, 8.4vw); font-weight: 900; line-height: 1.25; letter-spacing: .02em; }
   .rk-hero h1 span { display: block; white-space: nowrap; }
   .rk-hero h1 small { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 24px; letter-spacing: 0; color: #b9c0c7; }
-  .rk-hero img { position: absolute; right: 0; bottom: 0; width: auto; height: 168px; }
+  .rk-hero img { position: absolute; right: 0; bottom: 0; max-width: none; width: auto; height: 168px; }
   .rk-lead { margin-top: 16px; }
+  /* 幅のせまいスマホ：文字とミオが重ならない大きさにする */
+  @media (max-width: 374px) {
+    .rk-hero img { height: 40vw; }
+    .rk-hero h1 small { font-size: 12px; }
+  }
   @media (min-width: 600px) {
     .rk-hero-in { height: 200px; }
     .rk-hero h1 { font-size: 40px; }
