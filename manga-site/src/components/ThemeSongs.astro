@@ -2,7 +2,7 @@
 // アニメタブの「主題歌」。公式MVのサムネイルをタップするとその場でYouTubeの公式プレーヤーに差し替える。
 // MVが無い曲は「MV準備中」。曲が多い作品は新しい順に6曲だけ見せて、残りはアコーディオン。
 import { themeSongsOf, type SongGroup } from '../lib/themeSongs';
-import { thumbWebp, thumbJpg } from '../lib/pv';
+import { thumbMqWebp, thumbMqJpg } from '../lib/pv';
 import { dateLabel } from '../lib/offers';
 import type { Franchise } from '../lib/franchise';
 interface Props { f: Franchise }
@@ -34,8 +34,8 @@ const T = f.title;
                 {s.mv ? (
                   <button type="button" class="song-th" data-song={s.mv.id} data-song-title={`${s.artist}「${s.title}」`} aria-label={`${s.artist}「${s.title}」のMVを再生`}>
                     <picture>
-                      <source srcset={thumbWebp(s.mv.id)} type="image/webp" />
-                      <img src={thumbJpg(s.mv.id)} width="480" height="360" alt="" loading="lazy" />
+                      <source srcset={thumbMqWebp(s.mv.id)} type="image/webp" />
+                      <img src={thumbMqJpg(s.mv.id)} width="320" height="180" alt="" loading="lazy" />
                     </picture>
                     <span class="pv-play sm" aria-hidden="true"></span>
                   </button>

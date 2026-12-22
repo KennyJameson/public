@@ -1,0 +1,61 @@
+---
+// 「アニメは原作の何巻まで？続きは何巻から？」。データは src/data/source-range/（毎日の定期実行が追加）
+import AmazonLinks from './AmazonLinks.astro';
+import { amazonPaper, amazonKindle } from '../lib/amazon';
+import { dateLabel } from '../lib/offers';
+import { dateText } from '../lib/official';
+import { latestOf, latestHref, jpDate } from '../lib/latest';
+import { rangeOf, lastRangeOf, nextVolumeOf, volumeText, upcomingSeasonOf, basisText } from '../lib/source-range';
+import type { Franchise } from '../lib/franchise';
+
+const { f } = Astro.props as { f: Franchise };
+const r = rangeOf(f);
+const show = r?.status === 'known' || r?.status === 'unaired';
+const last = lastRangeOf(f);
+const next = last ? nextVolumeOf(last) : null;
+const up = upcomingSeasonOf(f);
+const upName = up?.label ?? '新しい期';
+const book = `原作${r?.book ?? ''}`;
+const bookTitle = r?.bookTitle ?? f.title;
+// 最新刊は、原作が漫画の作品だけ（latest-volumes.json は漫画が先頭）
+const latest = r?.book === '漫画' ? latestOf(f)?.series[0] : null;
+---
+{show && r && (
+  <section class="section" id="map">
+    <h2 class="section-title">『{f.title}』のアニメは原作の何巻まで？</h2>
+    <div class="card">
+      {last && next ? (
+        <>
+          <div class="sequel-grid range-grid">
+            <div class="gh">アニメ</div><div class="gh">{book}</div>
+            {r.aired!.map((x) => <><div>{x.label}</div><div><strong>{volumeText(x)}</strong>まで{x.chapter && `（${x.chapter}）`}</div></>)}
+            <div class="nx"><strong>続き</strong></div><div class="nx"><strong>{next}巻から</strong></div>
+          </div>
+          {up && (
+            <p class="range-note">
+              {upName}は{dateText(up.start)}から。{r.upcomingScope && `公式の発表では「${r.upcomingScope}」が描かれます。`}この期が原作の何巻まで進むかは、まだ発表されていません。先に原作で読むなら{next}巻からです。
+            </p>
+          )}
+          {latest && <p class="range-note">原作の最新刊は<a href={latestHref(f)}>{latest.latest.vol}巻（{jpDate(latest.latest.date)}発売）</a>です。</p>}
+          <div class="range-buy"><AmazonLinks
+            label={false}
+            items={[
+              { label: `${book}の${next}巻を見る（Amazon）`, href: amazonPaper(bookTitle, next), primary: true, wide: true },
+              { label: `Kindle版の${next}巻`, href: amazonKindle(bookTitle, next), wide: true },
+            ]}
+            note="Amazonの検索結果ページが開きます。"
+          /></div>
+        </>
+      ) : (
+        <>
+          <p>{up ? `${dateText(up.start)}からのアニメなので、` : 'まだ最終回を迎えていないため、'}{book}の何巻までになるかは<strong>未定</strong>です。最終回のあとに確認して、ここに載せます。</p>
+          {r.upcomingScope && <p class="range-note">公式の発表では「{r.upcomingScope}」が描かれます。</p>}
+          {latest && <p class="range-note">原作の最新刊は<a href={latestHref(f)}>{latest.latest.vol}巻（{jpDate(latest.latest.date)}発売）</a>です。</p>}
+        </>
+      )}
+      <p class="range-note">
+        {dateLabel(r.checkedAt)}に確認{last && r.basis && `（${basisText[r.basis]}）`}。{(r.sources ?? []).length > 0 && '出典：'}{(r.sources ?? []).map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+      </p>
+    </div>
+  </section>
+)}

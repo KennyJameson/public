@@ -1,0 +1,24 @@
+{
+ "title": "マリッジトキシン",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 6,
+   "partial": true
+  }
+ ],
+ "basis": "titles",
+ "checkedAt": "2026-12-22",
+ "sources": [
+  {
+   "name": "Wikipedia「Marriage Toxin」（各話・収録話の題名）",
+   "url": "https://en.wikipedia.org/wiki/Marriage_Toxin"
+  },
+  {
+   "name": "chako-magazine（アニメと原作の対応）",
+   "url": "https://chako-magazine.com/marriagetoxin-anime/"
+  }
+ ]
+}

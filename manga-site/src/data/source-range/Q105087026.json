@@ -1,0 +1,25 @@
+{
+ "title": "SAKAMOTO DAYS",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 9,
+   "partial": true,
+   "chapter": "第74話まで"
+  }
+ ],
+ "basis": "media",
+ "checkedAt": "2026-12-22",
+ "sources": [
+  {
+   "name": "ABEMA TIMES「サカモトデイズ」2期の記事",
+   "url": "https://times.abema.tv/articles/-/10157075"
+  },
+  {
+   "name": "Wikipedia「List of Sakamoto Days chapters」",
+   "url": "https://en.wikipedia.org/wiki/List_of_Sakamoto_Days_chapters"
+  }
+ ]
+}
