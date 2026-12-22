@@ -2379,11 +2379,85 @@
      "streamStart": "2027年1月7日（木）0時15分から順次配信"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "アニメ「魔法騎士レイアース」公式サイト ON AIR",
      "url": "https://rayearth-anime.com/onair/"
+    },
+    {
+     "name": "アニメ「魔法騎士レイアース」公式サイト STAFF&CAST",
+     "url": "https://rayearth-anime.com/staffcast/"
+    },
+    {
+     "name": "映画.com（2026年12月21日）",
+     "url": "https://anime.eiga.com/news/128155/"
+    }
+   ],
+   "cast": [
+    {
+     "role": "獅堂光",
+     "name": "佐倉綾音"
+    },
+    {
+     "role": "龍咲海",
+     "name": "大久保瑠美"
+    },
+    {
+     "role": "鳳凰寺風",
+     "name": "高橋李依"
+    },
+    {
+     "role": "ランティス／ザガート",
+     "name": "小野友樹"
+    },
+    {
+     "role": "イーグル・ビジョン",
+     "name": "土屋神葉"
+    },
+    {
+     "role": "アスカ",
+     "name": "芹澤優"
+    },
+    {
+     "role": "タータ／タトラ",
+     "name": "伊藤静"
+    },
+    {
+     "role": "プリメーラ",
+     "name": "石見舞菜香"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "CLAMP"
+    },
+    {
+     "role": "監督",
+     "name": "三浦唯"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "村越繁"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "渡部里美"
+    },
+    {
+     "role": "音楽",
+     "name": "梶浦由記・尾澤拓実・寺田志保"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "E&H production"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "第2クールの新キャストと主題歌が決定"
     }
    ]
   },
@@ -4967,7 +5041,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "テレビ東京「2027年1月クールのテレ東アニメ」",
@@ -6585,13 +6659,33 @@
    "seasons": [
     {
      "start": "2027-01-04",
-     "broadcast": "テレビ東京 毎週月曜深夜2時00分"
+     "broadcast": "テレビ東京 毎週月曜深夜2時00分、BS朝日 1月9日から毎週土曜深夜1時00分"
     }
    ],
    "staff": [
     {
      "role": "原作",
      "name": "雁屋哲・花咲アキラ"
+    },
+    {
+     "role": "監督",
+     "name": "西田健一"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "永野たかひろ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "川重希"
+    },
+    {
+     "role": "音楽",
+     "name": "松尾早人"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "SynergySP×ベガエンタテイメント"
     }
    ],
    "updates": [
@@ -6600,11 +6694,49 @@
      "text": "1月4日からテレビ東京で放送"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "テレビ東京 アニメ「新 美味しんぼ」番組ページ",
      "url": "https://www.tv-tokyo.co.jp/anime/shin-oishinbo/"
+    },
+    {
+     "name": "マイナビニュース（2026年11月26日）",
+     "url": "https://news.mynavi.jp/article/20261126-5413795/"
+    }
+   ],
+   "cast": [
+    {
+     "role": "山岡士郎",
+     "name": "阿座上洋平"
+    },
+    {
+     "role": "栗田ゆう子",
+     "name": "咲々木瞳"
+    },
+    {
+     "role": "海原雄山",
+     "name": "大塚明夫"
+    },
+    {
+     "role": "団一郎",
+     "name": "小野大輔"
+    },
+    {
+     "role": "近城勇",
+     "name": "たくみ靖明"
+    },
+    {
+     "role": "二木まり子",
+     "name": "藤田茜"
+    },
+    {
+     "role": "谷村秀夫",
+     "name": "古澤融"
+    },
+    {
+     "role": "岡星精一",
+     "name": "関智一"
     }
    ]
   },
@@ -6879,7 +7011,7 @@
      "text": "1月7日からテレ東で放送"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「アオハル・ワンスモア」公式サイト ON AIR / STAFF&CAST",
@@ -9330,6 +9462,839 @@
     {
      "name": "玩具人（2026年12月19日）",
      "url": "https://www.toy-people.com/jp/?p=117925"
+    }
+   ]
+  },
+  "Q142662662": {
+   "officialSite": "https://hoshitabi-pr.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "303",
+     "name": "潘めぐみ"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "坂月さかな"
+    },
+    {
+     "role": "監督",
+     "name": "村野佑太"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "村野佑太"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中村ユミ"
+    },
+    {
+     "role": "音楽",
+     "name": "橋本由香利"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "亜細亜堂"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-17",
+     "text": "2027年のTVアニメ化と主演の潘めぐみが発表"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「星旅少年」公式サイト",
+     "url": "https://hoshitabi-pr.com"
+    }
+   ]
+  },
+  "Q142221250": {
+   "officialSite": "https://ijihaji-anime.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "日出小太郎",
+     "name": "安田陸矢"
+    },
+    {
+     "role": "三日月アキラ",
+     "name": "前田佳緒里"
+    },
+    {
+     "role": "朧月かなえ",
+     "name": "夏吉ゆうこ"
+    },
+    {
+     "role": "満月シグレ",
+     "name": "Lynn"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "マツモトケンゴ"
+    },
+    {
+     "role": "監督",
+     "name": "熊野千尋"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "兵頭一歩"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中村優作"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "月虹"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-11-20",
+     "text": "2027年のTVアニメ化が発表"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「いじはじ」公式サイト",
+     "url": "https://ijihaji-anime.com/"
+    }
+   ]
+  },
+  "Q142464595": {
+   "officialSite": "https://ten-maho.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "柚原テイル／sora"
+    },
+    {
+     "role": "監督",
+     "name": "佐藤道拓"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "米村正二"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "駒場太一"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "アトリエププリエ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "2027年の放送とメインスタッフが発表"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「転生魔女は滅びを告げる」公式サイト",
+     "url": "https://ten-maho.com/"
+    }
+   ]
+  },
+  "Q142574275": {
+   "officialSite": "https://harumon-anime.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "春野嵐子",
+     "name": "上田麗奈"
+    },
+    {
+     "role": "天峰栢",
+     "name": "内山昂輝"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ミユキ蜜蜂"
+    },
+    {
+     "role": "監督",
+     "name": "谷口工作"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "菅原雪絵"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "河野のぞみ"
+    },
+    {
+     "role": "音楽",
+     "name": "伊賀拓郎"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Seven Arcs"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-15",
+     "text": "2027年のTVアニメ化とキャストが発表"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「春の嵐とモンスター」公式サイト",
+     "url": "https://harumon-anime.com/"
+    }
+   ]
+  },
+  "Q142366033": {
+   "officialSite": "https://www.koimaho-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-07",
+     "broadcast": "テレビ朝日系全国ネット「IMAnimation W」毎週水曜23時45分（一部地域を除く）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "天海唯人",
+     "name": "山下大輝"
+    },
+    {
+     "role": "コロネ",
+     "name": "早瀬雪未"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "津田彷徨、瀧下信英"
+    },
+    {
+     "role": "監督",
+     "name": "市川量也"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "ドメリカ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "髙田真理"
+    },
+    {
+     "role": "音楽",
+     "name": "得田真裕"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ドメリカ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-03",
+     "text": "2027年7月からの放送とキャストが発表"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「高度に発達した医学は魔法と区別がつかない」公式サイト",
+     "url": "https://www.koimaho-anime.com/"
+    }
+   ]
+  },
+  "Q140277621": {
+   "officialSite": "https://niseren-project.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "パラケルスス",
+     "name": "松岡洋平"
+    },
+    {
+     "role": "ノラ",
+     "name": "根本京里"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "杉浦次郎"
+    },
+    {
+     "role": "総監督",
+     "name": "高橋丈夫"
+    },
+    {
+     "role": "監督",
+     "name": "さんぺい聖"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "猪原健太"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "高品有桂"
+    },
+    {
+     "role": "音楽",
+     "name": "Luke Standridge"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "パッショーネ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-11",
+     "text": "2027年の放送とキャストが発表"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「ニセモノの錬金術師」公式サイト",
+     "url": "https://niseren-project.com"
+    },
+    {
+     "name": "アニメ！アニメ！（2026年12月11日）",
+     "url": "https://animeanime.jp/article/2026/12/11/105527.html"
+    }
+   ]
+  },
+  "Q135649166": {
+   "officialSite": "https://tsuihou-sister.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "エリザベス",
+     "name": "長谷川育美"
+    },
+    {
+     "role": "レオニード",
+     "name": "阿座上洋平"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "柚原テイル"
+    },
+    {
+     "role": "監督",
+     "name": "玉木慎吾"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "渡航"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "八幡佑樹"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ディオメディア"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-03",
+     "text": "2027年の放送とキャストが発表"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「悪役令嬢の追放後！」公式サイト",
+     "url": "https://tsuihou-sister.com"
+    }
+   ]
+  },
+  "Q137036630": {
+   "officialSite": "https://girlcrush-anime.com/",
+   "seasons": [
+    {
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "タヤマ碧"
+    },
+    {
+     "role": "監督",
+     "name": "宇和野歩"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "樋口七海"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "華率"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "PINE JAM"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-03",
+     "text": "ティザービジュアルとメインスタッフが発表"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「ガールクラッシュ」公式サイト",
+     "url": "https://girlcrush-anime.com/"
+    }
+   ]
+  },
+  "Q131193463": {
+   "officialSite": "https://amayonotsuki.jp/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "金田一咲希",
+     "name": "佐伯伊織"
+    },
+    {
+     "role": "及川奏音",
+     "name": "雨宮天"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "くずしろ"
+    },
+    {
+     "role": "監督",
+     "name": "牧野友映"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "ヤスカワショウゴ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "西畑あゆみ"
+    },
+    {
+     "role": "音楽",
+     "name": "jizue"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "CompTown"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「雨夜の月」公式サイト",
+     "url": "https://amayonotsuki.jp/"
+    }
+   ]
+  },
+  "Q140680184": {
+   "officialSite": "https://doraeiga.com/2027/",
+   "seasons": [
+    {
+     "start": "2027-03-05",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ドラえもん",
+     "name": "水田わさび"
+    },
+    {
+     "role": "のび太",
+     "name": "大原めぐみ"
+    },
+    {
+     "role": "しずか",
+     "name": "かかずゆみ"
+    },
+    {
+     "role": "ジャイアン",
+     "name": "木村昴"
+    },
+    {
+     "role": "スネ夫",
+     "name": "関智一"
+    },
+    {
+     "role": "ウェルソン",
+     "name": "小林親弘"
+    },
+    {
+     "role": "ティム",
+     "name": "黒沢ともよ"
+    },
+    {
+     "role": "リリー",
+     "name": "悠木碧"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "藤子・F・不二雄"
+    },
+    {
+     "role": "監督",
+     "name": "森山瑠潮"
+    },
+    {
+     "role": "脚本",
+     "name": "上田誠"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "藤田優奈"
+    },
+    {
+     "role": "音楽",
+     "name": "服部隆之"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-05",
+     "text": "主題歌がback numberに決定"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "「映画ドラえもん のび太の蒸気時間車」公式サイト",
+     "url": "https://doraeiga.com/2027/"
+    }
+   ]
+  },
+  "Q141548312": {
+   "officialSite": "https://phanbus-anime.jp/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "宍喰野虎落",
+     "name": "岡本信彦"
+    },
+    {
+     "role": "是岸遊人",
+     "name": "花江夏樹"
+    },
+    {
+     "role": "観崎薫",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "多聞康太郎",
+     "name": "鈴木崚汰"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ネオショコ"
+    },
+    {
+     "role": "監督",
+     "name": "永岡智佳"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "岸田隆宏・岩本里奈"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "TOHO animation STUDIO"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「ファントムバスターズ」公式サイト",
+     "url": "https://phanbus-anime.jp/"
+    }
+   ]
+  },
+  "Q139330109": {
+   "officialSite": "https://www.anime-witch-mercenary-official.com",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "日本テレビ系全国30局・BS日テレ（2027年4月から順次）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ジグ＝クレイン",
+     "name": "坂泰斗"
+    },
+    {
+     "role": "シアーシャ",
+     "name": "早見沙織"
+    },
+    {
+     "role": "イサナ＝ゲイホーン",
+     "name": "のぐちゆり"
+    },
+    {
+     "role": "アラン＝クローズ",
+     "name": "峯田大夢"
+    },
+    {
+     "role": "エルシア＝アーメット",
+     "name": "白石晴香"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "超法規的かえる"
+    },
+    {
+     "role": "監督",
+     "name": "江崎慎平"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "谷村大四郎"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "松本圭太"
+    },
+    {
+     "role": "音楽",
+     "name": "石塚玲依"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "エイトビット"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「魔女と傭兵」公式サイト",
+     "url": "https://www.anime-witch-mercenary-official.com"
+    }
+   ]
+  },
+  "Q140391616": {
+   "officialSite": "https://soara-anime.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ソアラ",
+     "name": "長谷川育美"
+    },
+    {
+     "role": "キリク",
+     "name": "村瀬歩"
+    },
+    {
+     "role": "ニコ",
+     "name": "川島零士"
+    },
+    {
+     "role": "ガンショウ",
+     "name": "三宅健太"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "山地ひでのり"
+    },
+    {
+     "role": "監督",
+     "name": "尾崎隆晴"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "久尾歩"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "岩佐とも子"
+    },
+    {
+     "role": "音楽",
+     "name": "椿山日南子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "FelixFilm"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「ソアラと魔物の家」公式サイト",
+     "url": "https://soara-anime.com/"
+    }
+   ]
+  },
+  "Q141679830": {
+   "officialSite": "https://mon-niku.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "駄犬"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "WHITE FOX"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-10-09",
+     "text": "2027年の放送が決定"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「モンスターの肉を食っていたら王位に就いた件」公式サイト",
+     "url": "https://mon-niku.com"
+    }
+   ]
+  },
+  "Q141234811": {
+   "officialSite": "https://www.pokemon.co.jp/ex/wildcard/",
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "2027年夏に劇場公開"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "北田勝彦"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "林明美"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "CloverWorks"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "映画「ポケモン：ワイルドカード」公式サイト",
+     "url": "https://www.pokemon.co.jp/ex/wildcard/"
+    }
+   ]
+  },
+  "Q142350648": {
+   "officialSite": "https://www.conan-movie.jp/",
+   "seasons": [
+    {
+     "start": "2027-04-16",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "青山剛昌"
+    },
+    {
+     "role": "監督",
+     "name": "立川譲"
+    },
+    {
+     "role": "脚本",
+     "name": "立川譲"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-02",
+     "text": "タイトルと4月16日の公開が決定"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "MOVIE WALKER PRESS（2026年12月2日）",
+     "url": "https://press.moviewalker.jp/news/article/1463657/"
     }
    ]
   }

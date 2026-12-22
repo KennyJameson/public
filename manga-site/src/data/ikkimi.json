@@ -89,6 +89,58 @@
      "url": "https://www.youtube.com/watch?v=va6Gz8EbnXI"
     }
    ]
+  },
+  {
+   "key": "umamusume-1-2026-12",
+   "title": "ウマ娘 プリティーダービー",
+   "episodes": "第1期 全13話",
+   "channel": "ぱかチューブっ!",
+   "channelUrl": "https://www.youtube.com/@UMAMUSUME_official",
+   "videos": [
+    {
+     "id": "MtG3DUkAkjI",
+     "label": "第1期 全13話"
+    }
+   ],
+   "start": "2026-12-13T16:00:00+09:00",
+   "end": "2026-12-26T15:59:00+09:00",
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "電ファミニコゲーマー（2026年12月12日）",
+     "url": "https://news.denfaminicogamer.jp/news/261212l"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=MtG3DUkAkjI"
+    }
+   ]
+  },
+  {
+   "key": "shaman-king-2001-1-16-2026-12",
+   "title": "シャーマンキング",
+   "episodes": "2001年版 第1話〜第16話",
+   "channel": "KING AMUSEMENT CREATIVE",
+   "channelUrl": "https://www.youtube.com/@KAC_official",
+   "videos": [
+    {
+     "id": "fEKlmsz9aPM",
+     "label": "2001年版 第1話〜第16話"
+    }
+   ],
+   "start": "2026-12-04T20:00:00+09:00",
+   "end": "2027-01-01T19:59:00+09:00",
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "キングレコード（2026年12月）",
+     "url": "https://news.kingrecords.co.jp/2026/12/61302/"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=fEKlmsz9aPM"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
@@ -145,7 +197,7 @@
    "end": "2026-12-31T23:59:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/channels/abema-anime-2/slots/9LviDYX3csWnRu",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -173,7 +225,7 @@
    "end": "2027-01-09T23:59:00+09:00",
    "free": "放送後2週間は無料で見られます",
    "url": "https://abema.tv/channels/special-plus-7/slots/9HhvuuGWZUoNib",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -309,7 +361,7 @@
    "end": "2026-12-29T23:59:00+09:00",
    "free": "放送後に無料で見られる期間は発表されていないので、放送時間に見るのが確実",
    "url": "https://abema.tv/channels/abema-anime/slots/Aabs9h768ZqmWX",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -423,7 +475,7 @@
    "end": "2027-01-08T23:59:00+09:00",
    "free": "1月8日（金）までの期間限定チャンネル",
    "url": "https://abema.tv/now-on-air/shinchan-special",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -447,7 +499,7 @@
    "end": "2027-01-04T23:59:00+09:00",
    "free": "放送後3日間は無料で見られます",
    "url": "https://abema.tv/channels/special-plus-7/slots/9Hhvw7btQqEhdH",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -609,7 +661,7 @@
    "end": "2027-01-10T23:30:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/channels/90s-anime-1/slots/8conPv58tA34zj",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
