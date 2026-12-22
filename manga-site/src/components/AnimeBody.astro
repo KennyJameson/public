@@ -256,7 +256,7 @@ import { hm } from '../lib/extras';
         <h2 class="section-title">{T} {sequelLabel(sequel)}はいつ？</h2>
         <a class="card latest-link" href={sequelHref(f)}>
           <span class="latest-link-row"><strong>{statusText(sequel)}</strong></span>
-          <span class="latest-link-more">{sequelLabel(sequel)}の発表状況と原作の続きを見る ›</span>
+          <span class="latest-link-more">{sequelLabel(sequel)}の{sequel.season ? '放送局・配信先・内容' : '発表状況と原作の続き'}を見る ›</span>
         </a>
       </section>
     )}
