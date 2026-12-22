@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { mioTiktok } from '../lib/social';
 
 interface Props {
   title: string;
@@ -160,6 +161,7 @@ import PvModal from '../components/PvModal.astro';
         <a href="/recommend/">好みから作品を診断</a>
         <a href="/muryo/">アニメを無料で見る方法（無料サイト一覧）</a>
         <p class="menu-grp">このサイトについて</p>
+        <a href={mioTiktok} target="_blank" rel="noopener" data-ev="mio_tiktok">公式TikTok（ミオ）</a>
         <a href="/about/">運営者情報</a>
         <a href="/privacy/">プライバシーポリシー・免責事項</a>
       </nav>
@@ -191,6 +193,7 @@ import PvModal from '../components/PvModal.astro';
           <a href="/anime/ikkimi/">無料イッキ見カレンダー</a>
           <a href="/muryo/">アニメを無料で見る方法</a>
           <a href="/kaizokuban/">海賊版（raw）の危険性</a>
+          <a href={mioTiktok} target="_blank" rel="noopener" data-ev="mio_tiktok">公式TikTok（ミオ）</a>
           <a href="/about/">運営者情報</a>
           <a href="/contact/">お問い合わせ</a>
           <a href="/privacy/">プライバシーポリシー・免責事項</a>

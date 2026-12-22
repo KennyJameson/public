@@ -3,6 +3,7 @@
 // 順位は自動計算：Annictの登録者数と伸び・月間検索数・Wikipedia閲覧数・AniList（lib/ranking.ts）。毎日のビルドで更新。
 // 季節の最後の月（12・3・6・9月）は、次の季節の「期待度ランキング」を出す。
 import Base from '../../layouts/Base.astro';
+import MioCard from '../../components/MioCard.astro';
 import { seasonLabel, buttonsOf } from '../../lib/season';
 import { ogPath } from '../../lib/og-cards';
 import { dateText } from '../../lib/official';
@@ -105,6 +106,8 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
         ))}
       </>
     )}
+
+    <MioCard class="section" />
 
     <section class="section" id="how">
       <h2 class="section-title">順位の決め方</h2>

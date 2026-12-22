@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { mioTiktok } from '../lib/social';
 ---
 <Base title="運営者情報" description="当サイトの運営者情報と、広告（アフィリエイト）についての方針です。" breadcrumbs={[{ name: '運営者情報' }]} ogType="website">
   <div class="container">
@@ -10,6 +11,7 @@ import Base from '../layouts/Base.astro';
         <dt>編集責任者</dt><dd>落合健介</dd>
         <dt>サイトURL</dt><dd>https://anime-net.com/</dd>
         <dt>お問い合わせ</dt><dd><a href="/contact/">お問い合わせフォーム</a></dd>
+        <dt>公式TikTok</dt><dd><a href={mioTiktok} target="_blank" rel="noopener">@animenetcom</a>（AI案内役・ミオ）</dd>
       </dl>
     </section>
     <section class="section card stack">
