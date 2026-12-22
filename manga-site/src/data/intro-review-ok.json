@@ -1,0 +1,4 @@
+{
+ "_note": "紹介文の点検（scripts/check-intro-fresh.mjs）で見つかったが、確かめて直さなくてよいとわかったもの。キーは intro-review.json の id、detail も同じ文をそのまま写す（中身が変わったらまた知らせるため）。serial（連載の確かめ直し）は date から60日たつとまた出る。手順は INTRO_GUIDE.md 5-4節",
+ "ok": {}
+}
