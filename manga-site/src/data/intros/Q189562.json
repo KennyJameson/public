@@ -1,0 +1,108 @@
+{
+ "title": "鋼の錬金術師",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "失った体を取り戻す旅",
+   "text": "錬金術が科学のように発達した国。幼いエルリック兄弟は、亡くなった母にもう一度会いたくて、禁じられた「人体錬成」に手を出します。代償として兄エドワードは右腕と左脚を、弟アルフォンスは体のすべてを失いました。二人は元の体に戻る方法を求め、「賢者の石」を探す旅に出ます。"
+  },
+  {
+   "type": "original",
+   "heading": "2つのアニメは別の物語",
+   "text": "アニメは2種類あります。2003年版は、連載の途中で作られたため、中盤から独自の展開へ進み、結末も原作とは違います。2009年の『FULLMETAL ALCHEMIST』は、原作の物語を最後まで描いた作品です。原作どおりに楽しむなら2009年版、もう一つの可能性を味わうなら2003年版がおすすめです。",
+   "visuals": [
+    {
+     "kind": "numbers",
+     "items": [
+      {
+       "value": "51",
+       "unit": "話",
+       "label": "2003年版"
+      },
+      {
+       "value": "64",
+       "unit": "話",
+       "label": "2009年版"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "creators",
+   "heading": "どちらも制作はボンズ",
+   "text": "原作は荒川弘さん。2作ともボンズが制作しましたが、スタッフは大きく入れ替わっています。2003年版は水島精二監督と脚本の會川昇さん、2009年版は入江泰浩監督とシリーズ構成の大野木寛さん。同じ兄弟の旅でも、画面の色合いや間の取り方が違うので、見比べるのも楽しいです。",
+   "visuals": [
+    {
+     "kind": "staff",
+     "rows": [
+      {
+       "role": "原作",
+       "name": "荒川弘"
+      },
+      {
+       "role": "監督（2003年版）",
+       "name": "水島精二"
+      },
+      {
+       "role": "監督（2009年版）",
+       "name": "入江泰浩"
+      },
+      {
+       "role": "音楽（2003年版）",
+       "name": "大島ミチル"
+      },
+      {
+       "role": "音楽（2009年版）",
+       "name": "千住明"
+      },
+      {
+       "role": "制作",
+       "name": "ボンズ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "music",
+   "heading": "名曲ぞろいのオープニング",
+   "text": "2003年版はポルノグラフィティの「メリッサ」や、ASIAN KUNG-FU GENERATIONの「リライト」。2009年版はYUIさんの「again」、スキマスイッチの「ゴールデンタイムラバー」、シドの「レイン」など、主題歌の強さでも語られるシリーズです。曲を聴くだけで場面を思い出す人も多いはずです。"
+  },
+  {
+   "type": "awards",
+   "heading": "漫画賞とSFの賞をどちらも",
+   "text": "原作は2004年に小学館漫画賞の少年向け部門、2011年には日本のSFファンが選ぶ星雲賞のコミック部門を受賞。同じ年、荒川弘さんは手塚治虫文化賞の新生賞にも選ばれました。世界での累計部数は9,000万部を超えています。",
+   "visuals": [
+    {
+     "kind": "award",
+     "icon": "category-prize",
+     "title": "小学館漫画賞 少年向け部門",
+     "note": "第49回（2004年）"
+    },
+    {
+     "kind": "award",
+     "icon": "category-prize",
+     "title": "星雲賞 コミック部門",
+     "note": "2011年"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia英語版「Fullmetal Alchemist」",
+   "url": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist"
+  },
+  {
+   "name": "Wikipedia英語版「Fullmetal Alchemist: Brotherhood」",
+   "url": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist:_Brotherhood"
+  },
+  {
+   "name": "Wikipedia英語版「Fullmetal Alchemist (TV series)」",
+   "url": "https://en.wikipedia.org/wiki/Fullmetal_Alchemist_(TV_series)"
+  }
+ ],
+ "xPosts": [],
+ "updatedAt": "2026-12-22"
+}
