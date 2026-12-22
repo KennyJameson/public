@@ -19,11 +19,12 @@ const pvList = pvRows(list);
 const pvBy = new Map(pvList.map((p) => [p.x, p]));
 const weights = activeWeights(list);
 const kwText = keywordMonth ? `${Number(keywordMonth.slice(5, 7))}月分` : '月1回更新';
-const wName = { want: 'Annictの登録者数', an: 'Annictの7日間の伸び', kw: '検索された回数', wiki: 'Wikipedia閲覧数', al: '海外の人気（AniList）' } as const;
+const wName = { want: 'Annictの登録者数', an: 'Annictの7日間の伸び', kw: '検索された回数', up: '検索の伸び（3か月）', wiki: 'Wikipedia閲覧数', al: '海外の人気（AniList）' } as const;
 const wDesc = {
   want: 'アニメ視聴記録サービス「Annict」で、その作品を「見てる・見たい」などに登録している人の合計（Annict API）',
   an: 'Annictの登録者が、直近7日で増えた人数。記録が7日分たまるまでは配点を小さくしています',
-  kw: `Googleで作品名が1か月に検索された回数の目安（Googleキーワードプランナー・${kwText}）。「1万〜10万回」のような幅でわかる数字なので、10倍ごとに1段階の点にしています`,
+  kw: `Googleで作品名が1か月に検索された回数の目安（Googleキーワードプランナー・${kwText}）。多い作品だけが飛び抜けないように、桁が1つ増えるごとに同じだけ点が増えます。カタカナ表記などのほうが多く検索されている作品は、多いほうの回数を使います`,
+  up: '作品名の検索回数が、この3か月でどれだけ増えたか。4倍以上で満点です。月1,000回未満の作品と、減っている作品は0点です',
   wiki: '日本語版Wikipediaの作品の記事が、直近7日に見られた回数。ここ1か月の普段より減っている作品は、減った割合で割り引きます（Wikimedia公式の公開データ）',
   al: '海外のアニメ記録サービス「AniList」で、その作品をリストに入れている人の合計（AniList API）',
 } as const;
@@ -129,7 +130,7 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
         <p>下の数字を<b>100点満点</b>にして合計しています。それぞれ「いちばん多い作品＝満点」で、ほかの作品はその割合で点が決まります。「どれだけ多くの人が注目しているか」を中心に、<b>直近7日の動き</b>も足しています。Wikipediaの記事がない作品や、前の季節の登録者数しかわからない第2クールの作品などは、その項目だけほかの作品の真ん中の値で補います。毎日3時ごろに自動で計算し直します。</p>
       </div>
       <ul class="rk-how">
-        {(['want', 'kw', 'wiki', 'an', 'al'] as (keyof typeof wName)[]).map((k) => {
+        {(['want', 'kw', 'up', 'wiki', 'an', 'al'] as (keyof typeof wName)[]).map((k) => {
           const w = weights.find((x) => x.k === k);
           return (
             <li>
@@ -140,7 +141,7 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
         })}
       </ul>
       <p class="note">急上昇は、Wikipedia閲覧数の「前の7日」からの伸び率で並べています（閲覧数が少ない作品は除外）。</p>
-      <p class="note">「検索アップ」は、作品名の検索回数がこの3か月で1段階（10倍の幅）以上あがった作品につく印です（Googleキーワードプランナー・{kwText}）。点数には入れていません。</p>
+      <p class="note">「検索アップ」は、作品名の検索回数がこの3か月で2倍以上になった作品につく印です（Googleキーワードプランナー・{kwText}）。</p>
       {pvList.length >= 5 && <p class="note">「PV再生数」は、放送開始の1年前から後に公開された公式PVのうち、いちばん再生されている1本の回数で並べています（YouTube Data API）。PVをまだ確認できていない作品は出ません。総合の点数には入れていません。再生数の表示にはYouTube APIサービスを使っています（<a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube利用規約</a>・<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">Googleプライバシーポリシー</a>）。</p>}
       <p class="note">順位は公開されている数字からの自動計算で、アニメネットの評価やおすすめではありません。YouTubeの再生数はほかの数字と混ぜた点数にすることが規約で認められていないため点数に入れず、Xの投稿数は公式APIが有料のため、Googleトレンドは公式APIが申請制のため、MyAnimeListは収益のあるサイトでの利用に個別の許可が必要なため、今は使っていません。</p>
     </section>
@@ -164,6 +165,8 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
   .rk-al { background: #8b5cf6; }
   .rk-want { background: var(--ink); }
   .rk-kw { background: #e7b04a; }
+  /* 検索の伸び。タグの .rk-tag.up と名前が重なるので、棒とマークだけに当てる */
+  .rk-stack .rk-up, i.rk-up { background: #0d9488; }
   .rk-list { list-style: none; margin: 0; padding: 0; }
   .rk-item { display: grid; grid-template-columns: 128px minmax(0, 1fr); gap: 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .rk-thumb { position: relative; width: 128px; height: 72px; border: 0; padding: 0; border-radius: var(--radius); overflow: hidden; background: #3a4452; cursor: pointer; display: grid; place-items: center; font: inherit; font-size: 12px; color: var(--sub); }
