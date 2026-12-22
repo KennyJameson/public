@@ -30,6 +30,8 @@ const full = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s ?? '');
 
 async function main() {
   const anime = (await read('src/data/catalog/anime.json', { works: [] })).works;
+  // 作品一覧が取れていないと全部が「サイトに無い」になるので、点検しない（手元のリポジトリの catalog は空）
+  if (anime.length < 1000) throw new Error(`作品一覧が${anime.length}件しかない（ビルドの中で動かす。手元では /data/*.json を src/data/catalog/ に置いてから）`);
   const groups = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
   const ranking = await read('src/data/catalog/ranking.json', {});
   const official = (await read('src/data/official.json', { works: {} })).works;
