@@ -12,7 +12,7 @@ import XWidgets from '../../components/XWidgets.astro';
 import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
 import NewsStudio from '../../components/NewsStudio.astro';
 import { ogPath } from '../../lib/og-cards';
-import { findStudio } from '../../lib/news-studio';
+import { findStudio } from '../../lib/studios';
 
 export function getStaticPaths() {
   return newsItems.map((n) => ({ params: { slug: n.slug }, props: { n } }));

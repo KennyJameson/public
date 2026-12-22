@@ -1,26 +1,31 @@
 // 今期アニメランキング（/anime/ranking/）の点数の計算。元データは scripts/fetch-ranking.mjs が毎日集める ranking.json。
-// 点数：6つの数字それぞれ「いちばん多い作品＝満点」で、ほかの作品はその割合。合計100点満点。
-// どの数字も「累計」ではなく「直近7日でどれだけ増えたか・見られたか」で比べる（秋から放送中の作品と放送前の新作を同じ条件で比べるため）。
-// まだ取れていない数字（APIキー未設定・記録が2日分たまる前など）があるときは、取れている数字だけで100点になるように配点を広げる。
+// 点数：それぞれの数字で「いちばん多い作品＝満点」、ほかの作品はその割合。合計100点満点。
+// ・Annictの伸びは記録が7日分たまるまで配点を減らす（2日で2〜3人の差が順位を動かさないように）
+// ・Wikipediaの記事がない／検索数を調べていない／AniListに見つからない作品は、0点ではなく「ほかの作品の真ん中の値」で補う
+// ・第2クールなどで、前の季節の登録者数しかない作品も、合計は真ん中の値にする（放送済みの分の視聴者まで数えて、新作より大きく有利になるため）
+// ・まだ取れていない数字（検索数を入れる前など）があるときは、取れている数字だけで100点になるように配点を広げる
+// YouTubeの再生数は、ほかのデータと混ぜた独自の点数にすることが規約（Developer Policies III.E.4.h）で認められていないので入れない。
 import rankingData from '../data/catalog/ranking.json';
+import keywordData from '../data/ranking-keywords.json';
 import { seasonPages, jstToday, quarterOf, type SeasonRow } from './season';
 
 type Days = [string, number][];
-type RankingWork = { wiki?: string; wikiDays?: Days; ytDays?: Days };
+type RankingWork = { wiki?: string; wikiDays?: Days };
 type SeasonEntry = { title?: string; season: string; workId?: string; days?: Days };
 const data = rankingData as {
   fetchedAt: string | null;
   works: Record<string, RankingWork>;
   annict?: Record<string, SeasonEntry>;
   anilist?: Record<string, SeasonEntry>;
-  site?: Record<string, number>;
-  search?: Record<string, number>;
 };
+/** 月に1回、キーワードプランナーで調べた「作品名」の月間検索数（作品ID → 回数）。幅でしか出ないときは真ん中の値を入れる */
+const keywords = keywordData as { month: string | null; works: Record<string, number> };
 
-/** an: Annict視聴者数の増加 / wiki: Wikipedia閲覧数（普段より減っていたら割り引く）/ yt: 公式PV再生数の増加 / sc: Google検索での表示回数 / al: AniListの増加 / site: サイト内の閲覧数 */
-export const WEIGHTS = { an: 30, wiki: 25, yt: 20, sc: 15, al: 5, site: 5 } as const;
+/** want: Annictの登録者数の合計 / an: その7日間の伸び / kw: 月間検索数 / wiki: Wikipedia閲覧数（普段より減っていたら割り引く）/ al: AniListの登録者数の合計 */
+export const WEIGHTS = { want: 30, an: 15, kw: 25, wiki: 20, al: 10 } as const;
 type K = keyof typeof WEIGHTS;
 export const rankingUpdatedAt = data.fetchedAt;
+export const keywordMonth = keywords.month;
 
 export type Ranked = {
   row: SeasonRow;
@@ -35,29 +40,31 @@ export type Ranked = {
   /** 点数に使うWikipediaの値（普段より減っていたらその割合で割り引いたもの） */
   wikiAdj: number;
   wikiTitle?: string;
-  an7: number;
-  al7: number;
-  yt7: number;
-  site7: number;
-  sc7: number;
+  hasWiki: boolean;
+  /** Annictの登録者数の合計と、記録のある期間（最長7日）で増えた人数・その日数 */
+  want: number | null;
+  anUp: number;
+  anSpan: number;
+  al: number | null;
+  kw: number | null;
   /** Wikipedia閲覧数の前の7日からの伸び（0.5 = +50%）。数が少ない作品は null */
   growth: number | null;
 };
 
 const sum = (d: Days) => d.reduce((s, [, v]) => s + v, 0);
-/** 毎日の累計の記録 → 直近7日あたりの増加（記録が2日分以上あれば、その間の増え方を7日分に換算） */
-const growth7 = (d?: Days) => {
-  if (!d || d.length < 2) return 0;
+const latest = (d?: Days) => d?.[d.length - 1]?.[1] ?? 0;
+/** 毎日の累計の記録 → 直近（最長7日）で増えた数と、その日数。推計で7日分にふくらませない */
+const increase = (d?: Days) => {
+  if (!d || d.length < 2) return { up: 0, span: 0 };
   const last = d[d.length - 1];
-  const first = d.slice(-8)[0];
-  const span = (Date.parse(last[0]) - Date.parse(first[0])) / 86400e3;
-  return span > 0 ? Math.max(0, ((last[1] - first[1]) / span) * 7) : 0;
+  const from = Date.parse(last[0]) - 7 * 86400e3;
+  const first = d.find(([day]) => Date.parse(day) >= from) ?? last;
+  return { up: Math.max(0, last[1] - first[1]), span: Math.round((Date.parse(last[0]) - Date.parse(first[0])) / 86400e3) };
 };
 const median = (a: number[]) => {
   const s = [...a].sort((x, y) => x - y);
   return s.length ? (s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2) : 0;
 };
-const slugOf = (r: SeasonRow) => r.href?.split('/')[1] ?? '';
 const seasonIdx = (slug: string) => {
   const m = slug.match(/^(\d{4})-(winter|spring|summer|autumn)$/);
   return m ? Number(m[1]) * 4 + ['winter', 'spring', 'summer', 'autumn'].indexOf(m[2]) : -1;
@@ -79,6 +86,21 @@ const entryFor = (m: Map<string, SeasonEntry[]>, row: SeasonRow) => {
   return sorted.find((e) => seasonIdx(e.season) <= idx) ?? sorted.find((e) => seasonIdx(e.season) === idx + 1);
 };
 
+/** 使える数字だけで100点になるように広げた配点。Annictの伸びは、記録が7日分たまるまで日数の割合で減らす */
+const weightsNow = (active: K[], anSpan: number): Record<K, number> => {
+  const raw = (k: K) => (active.includes(k) ? WEIGHTS[k] * (k === 'an' ? Math.min(1, anSpan / 7) : 1) : 0);
+  const keys = Object.keys(WEIGHTS) as K[];
+  const total = keys.reduce((s, k) => s + raw(k), 0) || 1;
+  return Object.fromEntries(keys.map((k) => [k, (raw(k) * 100) / total])) as Record<K, number>;
+};
+
+/** 登録者数の合計。その季節の記録があるときだけ。前の季節の記録しか無ければ null */
+const totalOf = (e: SeasonEntry | undefined, row: SeasonRow) => {
+  const q = quarterOf(row.start);
+  if (!e || (q && seasonIdx(e.season) < q.y * 4 + q.q)) return null;
+  return latest(e.days);
+};
+
 export const rankRows = (rows: SeasonRow[]): Ranked[] => {
   const seen = new Set<string>();
   const base = rows
@@ -92,43 +114,55 @@ export const rankRows = (rows: SeasonRow[]): Ranked[] => {
       const wikiBase7 = baseDays.length >= 14 ? median(baseDays) * 7 : null;
       // 普段より減っている作品（放送が終わって落ち着いてきた作品・昔からの人気作）は、その割合で割り引く。増えている作品はそのまま
       const wikiAdj = wikiBase7 && wikiBase7 > 0 ? wiki7 * Math.min(1, wiki7 / wikiBase7) : wiki7;
+      const an = entryFor(annictBy, row);
+      const { up: anUp, span: anSpan } = increase(an?.days);
       return {
         row,
+        hasWiki: days.length > 0,
+        // Annictに無い作品（映画など）は 0、前の季節の記録しかない作品は null
+        want: an ? totalOf(an, row) : 0,
+        anUp,
+        anSpan,
+        al: totalOf(entryFor(anilistBy, row), row),
+        kw: keywords.works[row.work.id] ?? (row.work.officialKey ? keywords.works[row.work.officialKey] : undefined) ?? null,
         wiki7,
         wikiPrev7,
         wikiBase7,
         wikiAdj,
         wikiTitle: w.wiki,
-        an7: growth7(entryFor(annictBy, row)?.days),
-        al7: growth7(entryFor(anilistBy, row)?.days),
-        yt7: growth7(w.ytDays),
-        site7: data.site?.[slugOf(row)] ?? 0,
-        sc7: data.search?.[slugOf(row)] ?? 0,
         growth: wiki7 >= 300 && wikiPrev7 >= 100 ? wiki7 / wikiPrev7 - 1 : null,
       };
     });
-  const val = (b: (typeof base)[number], k: K) => ({ an: b.an7, wiki: b.wikiAdj, yt: b.yt7, sc: b.sc7, al: b.al7, site: b.site7 })[k];
+  // 検索数は、その季節の作品の3割以上を調べてあるときだけ使う（季節が変わった直後に、前の季節の数字だけで決まらないように）
+  const kwOn = base.filter((b) => b.kw !== null).length >= Math.max(1, base.length * 0.3);
+  const midOf = (f: (b: (typeof base)[number]) => number | null) => median(base.map(f).filter((v): v is number => v !== null && v > 0));
+  const mid = { want: midOf((b) => b.want), kw: midOf((b) => b.kw), wiki: midOf((b) => (b.hasWiki ? b.wikiAdj : null)), al: midOf((b) => b.al) };
+  const val = (b: (typeof base)[number], k: K) =>
+    ({ want: b.want ?? mid.want, an: b.anUp, kw: kwOn ? b.kw ?? mid.kw : 0, wiki: b.hasWiki ? b.wikiAdj : mid.wiki, al: b.al ?? mid.al })[k];
   const keys = Object.keys(WEIGHTS) as K[];
   const max = Object.fromEntries(keys.map((k) => [k, Math.max(0, ...base.map((b) => val(b, k)))])) as Record<K, number>;
-  const active = keys.filter((k) => max[k] > 0);
-  const total = active.reduce((s, k) => s + WEIGHTS[k], 0) || 1;
-  const pt = (k: K, v: number) => (active.includes(k) ? (WEIGHTS[k] * 100) / total * (v / max[k]) : 0);
+  const weight = weightsNow(keys.filter((k) => max[k] > 0), Math.max(0, ...base.map((b) => b.anSpan)));
+  const pt = (k: K, v: number) => (weight[k] ? weight[k] * (v / max[k]) : 0);
   return base
     .map((b) => {
       const parts = Object.fromEntries(keys.map((k) => [k, pt(k, val(b, k))])) as Record<K, number>;
       return { ...b, parts, score: keys.reduce((s, k) => s + parts[k], 0), rank: 0 };
     })
-    .filter((x) => x.score >= 0.5)
+    // どの数字も取れていない作品（補った値だけの作品）は並べない
+    .filter((x) => x.score >= 0.5 && (x.want || x.anUp > 0 || x.hasWiki || x.kw || x.al))
     .sort((a, b) => b.score - a.score || b.wiki7 - a.wiki7)
     .map((x, i) => ({ ...x, rank: i + 1 }));
 };
 
-/** いま使っている数字（APIキー未設定の数字は外れる）と、その配点 */
+/** いま使っている数字と、その配点 */
 export const activeWeights = (list: Ranked[]) => {
-  const has: Record<K, boolean> = { an: list.some((x) => x.an7 > 0), wiki: list.some((x) => x.wikiAdj > 0), yt: list.some((x) => x.yt7 > 0), sc: list.some((x) => x.sc7 > 0), al: list.some((x) => x.al7 > 0), site: list.some((x) => x.site7 > 0) };
-  const keys = (Object.keys(WEIGHTS) as K[]).filter((k) => has[k]);
-  const total = keys.reduce((s, k) => s + WEIGHTS[k], 0) || 1;
-  return keys.map((k) => ({ k, pt: Math.round((WEIGHTS[k] * 100) / total) }));
+  const keys = (Object.keys(WEIGHTS) as K[]).filter((k) => list.some((x) => x.parts[k] > 0));
+  const w = weightsNow(keys, Math.max(0, ...list.map((x) => x.anSpan)));
+  // 四捨五入で合計が99や101にならないように、小数の大きい順に1点ずつ足して100にそろえる
+  const out = keys.map((k) => ({ k, pt: Math.floor(w[k]), rest: w[k] % 1 }));
+  let left = 100 - out.reduce((s, x) => s + x.pt, 0);
+  for (const x of [...out].sort((a, b) => b.rest - a.rest)) if (left-- > 0) x.pt++;
+  return out.map(({ k, pt }) => ({ k, pt }));
 };
 
 /** /anime/ranking/ で出す季節：その季節の最後の月（12・3・6・9月）は次の季節の「期待度」、それ以外は今の季節 */
