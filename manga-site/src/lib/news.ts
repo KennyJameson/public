@@ -22,7 +22,9 @@ export type NewsItem = {
   officialPost?: string;
   /** true なら公式Xのポストを記事のいちばん上（題名のすぐ下・リード文の前）に出す */
   officialTop?: boolean;
-  /** Xの反応（公式埋め込み、最大6件） */
+  /** サイトに出した日時（例 2026-12-22T20:30+09:00）。Xの反応なしで先に出した記事に、約3時間後から反応を探して足すために使う */
+  publishedAt?: string;
+  /** Xの反応（公式埋め込み、最大6件）。まだ無い記事では欄ごと出ない */
   xPosts?: string[];
   lead: string[];
   factsTitle?: string;

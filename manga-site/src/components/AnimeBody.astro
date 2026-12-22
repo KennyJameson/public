@@ -1,5 +1,6 @@
 ---
 // 作品のアニメページ：配信サービス・見る順番・（わかる作品は）原作の何巻まで
+import { enPathOf } from '../lib/en';
 import Base from '../layouts/Base.astro';
 import XPosts from './XPosts.astro';
 import ShareButtons from './ShareButtons.astro';
@@ -8,6 +9,7 @@ import WatchTime from './WatchTime.astro';
 import AnimeWhere from './AnimeWhere.astro';
 import VodRows from './VodRows.astro';
 import AnimeMap from './AnimeMap.astro';
+import SourceRange from './SourceRange.astro';
 import StudioWorks from './StudioWorks.astro';
 import VodBuyBox from './VodBuyBox.astro';
 import Timeline from './Timeline.astro';
@@ -23,10 +25,11 @@ import { officialOf } from '../lib/official';
 import { ogPathOf } from '../lib/og-cards';
 import { seasonHeadOf } from '../lib/season-head';
 import { castOf } from '../lib/cast';
+import { hasRangeAnswer } from '../lib/source-range';
 import { studioHref, sameStudioOf } from '../lib/studios';
 import { timelineOf, pageviewsOf, watchTimeOf } from '../lib/extras';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../lib/sequels';
-import { pvOf, thumbWebp, thumbJpg } from '../lib/pv';
+import { pvOf, thumbMqWebp, thumbMqJpg } from '../lib/pv';
 import { availability } from '../lib/catalog';
 import { dateLabel } from '../lib/offers';
 import AmazonLinks from './AmazonLinks.astro';
@@ -53,7 +56,7 @@ const titleParts = [
   introOf(f) || richOf(f)?.intro ? 'あらすじ' : null,
   castOf(f).length > 0 ? '声優' : null,
   '見る順番',
-  richData[f.slug] ? '何巻まで' : null,
+  hasRangeAnswer(f) ? '何巻まで' : null,
 ].filter(Boolean) as string[];
 if (titleParts.length < 3 && vodChecked) titleParts.push('配信先');
 if (titleParts.length < 3) titleParts.push('作品情報');
@@ -129,6 +132,7 @@ import { hm } from '../lib/extras';
   description={description}
   noindex={!indexableAnime(f)}
   canonicalPath={`/${f.slug}/anime/`}
+  enPath={enPathOf(f)}
   ogImage={ogPathOf(f, 'parent')}
   rawTitle={T}
   breadcrumbs={[{ name: T }]}
@@ -171,8 +175,8 @@ import { hm } from '../lib/extras';
                     <button type="button" class="pv-small" data-pv={p.id} data-pv-title={`${w.title} ${p.title}`} aria-label={`${w.title} ${p.title}を再生`}>
                       <span class="pv-box">
                         <picture>
-                          <source srcset={thumbWebp(p.id)} type="image/webp" />
-                          <img src={thumbJpg(p.id)} width="480" height="360" alt="" loading="lazy" />
+                          <source srcset={thumbMqWebp(p.id)} type="image/webp" />
+                          <img src={thumbMqJpg(p.id)} width="320" height="180" alt="" loading="lazy" />
                         </picture>
                         <span class="pv-play sm" aria-hidden="true"></span>
                       </span>
@@ -268,6 +272,7 @@ import { hm } from '../lib/extras';
         <AnimeMap anime={rich.anime} volumes={rich.volumes} title={T} slug={f.slug} />
       </div>
     )}
+    {!rich && <SourceRange f={f} />}
 
     {amazonItems.length > 0 && (
       <section class="section" id="amazon">
