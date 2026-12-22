@@ -116,3 +116,38 @@ export const relayWorks = () =>
     })
     .filter((w) => w.services.length)
     .sort((a, b) => a.title.localeCompare(b.title, 'ja'));
+
+// ---- 無料の一挙放送（ABEMA・ニコニコ生放送など。ikkimi.json の broadcasts） ----
+export type Broadcast = {
+  key: string;
+  title: string;
+  /** 何期・何話が対象か */
+  parts: string;
+  service: string;
+  channel: string;
+  /** 放送の開始（日本時間）。その回だけのURLがあれば url */
+  slots: { start: string; label: string; url?: string }[];
+  /** 最後の放送が終わる目安 */
+  airEnd: string;
+  /** 一覧から消す日時（放送後の無料期間が終わる日） */
+  end: string;
+  free: string;
+  url: string;
+  checkedAt: string;
+  sources: { name: string; url: string }[];
+  href?: string | null;
+  thumb?: Pv | null;
+};
+/** まだ終わっていない一挙放送（始まるのが早い順）。ブラウザでも終了をもう一度判定する */
+export const broadcasts = (): Broadcast[] =>
+  ((cfg as { broadcasts?: Broadcast[] }).broadcasts ?? [])
+    .filter((x) => new Date(x.end).getTime() > Date.now())
+    .map((x) => { const w = workOf(x.title); return { ...x, href: hrefOf(x.title), thumb: w ? pvOfWork(w) : null }; })
+    .sort((a, b) => a.slots[0].start.localeCompare(b.slots[0].start));
+const jst = (iso: string) => new Date(new Date(iso).getTime() + 9 * 3600e3);
+/** 「12月26日（土）」 */
+export const dayText = (iso: string) => { const d = jst(iso); return `${d.getUTCMonth() + 1}月${d.getUTCDate()}日（${'日月火水木金土'[d.getUTCDay()]}）`; };
+/** 「18:00」。0:00 は開始時刻が未発表の意味で使うので空にする */
+export const timeText = (iso: string) => { const d = jst(iso); const t = `${d.getUTCHours()}:${String(d.getUTCMinutes()).padStart(2, '0')}`; return t === '0:00' ? '' : t; };
+/** 12月10日〜1月10日は見出しに「年末年始」をつける */
+export const isNewYear = () => { const d = jst(new Date().toISOString()); const md = (d.getUTCMonth() + 1) * 100 + d.getUTCDate(); return md >= 1210 || md <= 110; };

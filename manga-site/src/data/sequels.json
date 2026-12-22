@@ -91,6 +91,599 @@
      "url": "https://realsound.jp/movie/2026/09/post-2536192.html"
     }
    ]
+  },
+  "Q126127689": {
+   "next": 2,
+   "status": "dated",
+   "season": "第2期",
+   "story": "坂本とシンが、殺し屋の養成機関「JCC」に潜入します。京都ではORDERの南雲・神々廻・大佛が刺客に襲われ、若いころの坂本・南雲・リオンの過去も描かれます。",
+   "op": "Creepy Nuts「パパはいまだに Juvenile」",
+   "newCast": [
+    {
+     "role": "廟堂",
+     "name": "堀内賢雄"
+    },
+    {
+     "role": "周",
+     "name": "戸谷菊之介"
+    },
+    {
+     "role": "佐藤田悦子",
+     "name": "渡辺美佐"
+    },
+    {
+     "role": "四ツ村",
+     "name": "藤真秀"
+    }
+   ],
+   "coveredTo": {
+    "volume": 9,
+    "note": "第74話まで",
+    "midway": true
+   },
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2025-01-11",
+     "episodes": 22
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメハック「SAKAMOTO DAYS（第2期）」",
+     "url": "https://anime.eiga.com/program/113016/"
+    },
+    {
+     "name": "電撃オンライン（2026年11月の発表記事）",
+     "url": "https://dengekionline.com/article/202611/94462"
+    },
+    {
+     "name": "電撃オンライン（2026年6月の発表記事）",
+     "url": "https://dengekionline.com/article/202606/79284"
+    },
+    {
+     "name": "ABEMA TIMES（アニメ1期は原作のどこまでか）",
+     "url": "https://times.abema.tv/articles/-/10157075"
+    }
+   ]
+  },
+  "Q115754239": {
+   "next": 3,
+   "status": "dated",
+   "season": "第3期 三魔対争神覚者最終試験編",
+   "arc": "三魔対争神覚者最終試験編",
+   "story": "魔法が使えないマッシュが、神覚者を決める最終試験「三魔対争」に挑みます。相手はヴァルキス魔学校の生徒たちです。",
+   "newCast": [
+    {
+     "role": "ドミナ・ブローライブ",
+     "name": "斉藤壮馬"
+    },
+    {
+     "role": "レヴィ・ローズクォーツ",
+     "name": "鈴木崚汰"
+    }
+   ],
+   "coveredTo": {
+    "volume": 8,
+    "note": "第74話まで"
+   },
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2023-04-08",
+     "episodes": 12
+    },
+    {
+     "label": "2期",
+     "start": "2024-01-06",
+     "episodes": 12
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年11月の発表記事）",
+     "url": "https://dengekionline.com/article/202611/93838"
+    },
+    {
+     "name": "ABEMA TIMES（アニメ2期は原作のどこまでか）",
+     "url": "https://times.abema.tv/articles/-/10070395"
+    }
+   ]
+  },
+  "Q120490939": {
+   "next": 2,
+   "status": "dated",
+   "season": "第2期",
+   "arc": "山岡編",
+   "story": "“死のプロデューサー”山岡が現れます。原作でいちばん長いとされる「山岡編」のアニメ化です。",
+   "op": "Reol「NOIR」",
+   "newCast": [
+    {
+     "role": "怪人・山岡",
+     "name": "山寺宏一"
+    },
+    {
+     "role": "アザミ",
+     "name": "星野貴紀"
+    },
+    {
+     "role": "ユーカリ",
+     "name": "吉野裕行"
+    },
+    {
+     "role": "水野浩二",
+     "name": "三上哲"
+    },
+    {
+     "role": "二郎",
+     "name": "楠大典"
+    },
+    {
+     "role": "スズムシ",
+     "name": "藤原聖侑"
+    }
+   ],
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2024-04-07",
+     "episodes": 25
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメハック「ザ・ファブル（第2期）」",
+     "url": "https://anime.eiga.com/program/113152/"
+    },
+    {
+     "name": "ファミ通.com（2026年12月の発表記事）",
+     "url": "https://www.famitsu.com/article/202612/96731"
+    }
+   ]
+  },
+  "Q113110865": {
+   "next": 3,
+   "status": "dated",
+   "season": "3rd season",
+   "story": "舞台はいつものシャンフロから離れ、新作VR格闘ゲーム『ギャラクシア・ヒーローズ：カオス』へ。サンラクたちが大会に助っ人で出場し、全米最強のプロチーム「Star Rain」と戦います。",
+   "op": "ポルノグラフィティ「THE WAY OF THE WOLF」",
+   "ed": "HALVES「Laggy」",
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2023-10-01",
+     "episodes": 25
+    },
+    {
+     "label": "2期",
+     "start": "2024-10-13",
+     "episodes": 25
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "クランクイン！「シャングリラ・フロンティア 3rd season」",
+     "url": "https://www.crank-in.net/animation/winter2027/2348"
+    },
+    {
+     "name": "ABEMA TIMES（1期・2期の放送）",
+     "url": "https://times.abema.tv/articles/-/10091401"
+    }
+   ]
+  },
+  "Q22341674": {
+   "next": 3,
+   "label": "3期 第2クール",
+   "status": "dated",
+   "season": "第3期 第2クール",
+   "story": "ヒーロー協会と怪人協会の戦いの続きです。覚醒するガロウ、追い込まれるS級ヒーロー、第2クールから登場するサイコスが描かれます。",
+   "op": "JAM Project「Never Done～最強VS最恐～」",
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2015-10",
+     "episodes": 12
+    },
+    {
+     "label": "2期",
+     "start": "2019-04",
+     "episodes": 12
+    },
+    {
+     "label": "3期 第1クール",
+     "start": "2025-10-12",
+     "episodes": 12
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年10月の発表記事）",
+     "url": "https://dengekionline.com/article/202610/90626"
+    },
+    {
+     "name": "WEBザテレビジョン（第3期の各話）",
+     "url": "https://thetv.jp/program/0001021554/plot/"
+    }
+   ]
+  },
+  "Q135641513": {
+   "next": 2,
+   "status": "dated",
+   "season": "第2期",
+   "arc": "前座修業篇",
+   "story": "高校を卒業した朱音が志ぐまの正式な弟子になり、「阿良川あかね」として落語家の道を歩み始めます。",
+   "newCast": [
+    {
+     "role": "今昔亭朝がお",
+     "name": "八代拓"
+    },
+    {
+     "role": "椿家八正",
+     "name": "上田燿司"
+    },
+    {
+     "role": "柏家三禄",
+     "name": "大塚芳忠"
+    },
+    {
+     "role": "椿家正明",
+     "name": "置鮎龍太郎"
+    },
+    {
+     "role": "今昔亭ちょう朝",
+     "name": "関智一"
+    }
+   ],
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2026-04-04",
+     "episodes": 12
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメハック「あかね噺（第2期）」",
+     "url": "https://anime.eiga.com/program/113220/"
+    },
+    {
+     "name": "アニメハック（2026年の発表記事）",
+     "url": "https://anime.eiga.com/news/127727/"
+    }
+   ]
+  },
+  "Q132651824": {
+   "next": 2,
+   "status": "dated",
+   "season": "第2期",
+   "story": "魔法学校に通う少女クルルカと使い魔の契約を結ぶ駆竜クロウ、各地を渡り歩く流れ猫ヤジュウロウなど、新しい猫と竜が登場します。",
+   "op": "春茶「ナツメ」",
+   "ed": "KI_EN「めざめ」",
+   "newCast": [
+    {
+     "role": "クルルカ",
+     "name": "岩井映美里"
+    },
+    {
+     "role": "クロウ",
+     "name": "日野聡"
+    },
+    {
+     "role": "ヤジュウロウ",
+     "name": "小西克幸"
+    },
+    {
+     "role": "少年",
+     "name": "潘めぐみ"
+    },
+    {
+     "role": "ハッカ",
+     "name": "朝井彩加"
+    },
+    {
+     "role": "マルコット",
+     "name": "波多野翔"
+    }
+   ],
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2026-07-04",
+     "episodes": 12
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "クランクイン！「猫と竜 第2期」",
+     "url": "https://www.crank-in.net/animation/winter2027/2439"
+    },
+    {
+     "name": "電撃オンライン（2026年11月の発表記事）",
+     "url": "https://dengekionline.com/article/202611/95473"
+    },
+    {
+     "name": "WEBザテレビジョン（第1期の各話）",
+     "url": "https://thetv.jp/program/0001067954/plot/"
+    }
+   ]
+  },
+  "Q136407355": {
+   "next": 2,
+   "status": "dated",
+   "season": "第2期",
+   "arc": "下呂家篇",
+   "story": "新しい婚活相手と出会う一方で、下呂ヒカルを狙う「使い手」が次々に現れます。",
+   "op": "muque「ラブプロモーション（feat. Eve）」",
+   "ed": "NAQT VANE「GEL」",
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2026-04-07",
+     "episodes": 13
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年12月の発表記事）",
+     "url": "https://dengekionline.com/article/202612/96575"
+    },
+    {
+     "name": "WEBザテレビジョン（第1期の各話）",
+     "url": "https://thetv.jp/program/0001070383/plot/"
+    }
+   ]
+  },
+  "Q130239943": {
+   "next": 2,
+   "status": "dated",
+   "season": "第2期",
+   "arc": "かぐや編",
+   "op": "CHiCO with HoneyWorks「CHASE!」",
+   "ed": "HoneyWorks meets 兎田ぺこら「花も団子も後回し」",
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2025-04-05",
+     "episodes": 24
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "クランクイン！「真・侍伝 YAIBA 第2期 かぐや編」",
+     "url": "https://www.crank-in.net/animation/winter2027/2351"
+    },
+    {
+     "name": "アニメハック「真・侍伝 YAIBA（第2期）」",
+     "url": "https://anime.eiga.com/program/112919/"
+    }
+   ]
+  },
+  "Q113648737": {
+   "next": 2,
+   "status": "dated",
+   "season": "2nd Season",
+   "op": "家入レオ「No Eden」",
+   "ed": "理芽「水星」",
+   "newCast": [
+    {
+     "role": "イリス・ノウブレード",
+     "name": "長谷川育美"
+    },
+    {
+     "role": "神楽坂舞",
+     "name": "雨宮天"
+    }
+   ],
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2023-04"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年12月の発表記事）",
+     "url": "https://dengekionline.com/article/202612/97148"
+    }
+   ]
+  },
+  "Q105523561": {
+   "next": 2,
+   "status": "dated",
+   "season": "Season2",
+   "story": "ルーグが暗殺の対象としてきた勇者エポナと、王立騎士学園に首席で入ったノイシュが登場します。",
+   "op": "majiko × Daoko「TWIN FLAMES」",
+   "ed": "Nowlu「鏡」",
+   "newCast": [
+    {
+     "role": "エポナ",
+     "name": "上坂すみれ"
+    },
+    {
+     "role": "ノイシュ",
+     "name": "外崎友亮"
+    }
+   ],
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2021-10-06",
+     "episodes": 12
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメハック「世界最高の暗殺者、異世界貴族に転生する Season2」",
+     "url": "https://anime.eiga.com/program/111705/"
+    },
+    {
+     "name": "電撃オンライン（2026年9月の発表記事）",
+     "url": "https://dengekionline.com/article/202609/86727"
+    }
+   ]
+  },
+  "Q120076961": {
+   "next": 2,
+   "status": "dated",
+   "season": "第2期",
+   "story": "ロレンスとホロの旅は、港町レノスへ。エーブ・ボランやアロルドなど、新しい人物が登場します。",
+   "op": "Saucy Dog「ふたりがふたりでいるために」",
+   "ed": "Laura day romance「車輪」",
+   "newCast": [
+    {
+     "role": "エーブ・ボラン",
+     "name": "朴璐美"
+    },
+    {
+     "role": "トート・コル",
+     "name": "潘めぐみ"
+    }
+   ],
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2024-04-02",
+     "episodes": 25
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメ！アニメ！（2026年11月18日の記事）",
+     "url": "https://animeanime.jp/article/2026/11/18/104904.html"
+    },
+    {
+     "name": "ぴあ（放送日・主題歌の発表記事）",
+     "url": "https://lp.p.pia.jp/article/news/528740/index.html"
+    }
+   ]
+  },
+  "Q123555905": {
+   "next": 2,
+   "status": "dated",
+   "season": "其の二",
+   "story": "新入り猫のジュエルが、先輩の猫たちに教わりながら「ラーメン赤猫」になじんでいきます。",
+   "op": "離婚伝説「帰っておいで」",
+   "ed": "Hana Hope「Akari.」",
+   "newCast": [
+    {
+     "role": "ジュエル",
+     "name": "畠中祐"
+    }
+   ],
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2024-07-04",
+     "episodes": 12
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年11月の発表記事）",
+     "url": "https://dengekionline.com/article/202611/95309"
+    }
+   ]
+  },
+  "Q125914887": {
+   "next": 2,
+   "status": "dated",
+   "season": "Season2",
+   "story": "メダカを振り向かせたいモナの前に、新しいライバルが現れます。",
+   "op": "HIMEHINA「メチャチュウ!!」",
+   "ed": "Straight Angeli「初恋のディストーション」",
+   "seasons": [
+    {
+     "label": "1期",
+     "start": "2025-01-07",
+     "episodes": 12
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメハック「黒岩メダカに私の可愛いが通じない Season2」",
+     "url": "https://anime.eiga.com/program/112699/"
+    }
+   ]
+  },
+  "Q126958206": {
+   "next": 2,
+   "label": "第2クール",
+   "status": "dated",
+   "season": "第2クール",
+   "story": "東京に戻った光・海・風の三人が、もう一度セフィーロを救おうとします。",
+   "seasons": [
+    {
+     "label": "1994年版",
+     "start": "1994-10",
+     "episodes": 49
+    },
+    {
+     "label": "第1クール",
+     "start": "2026-10-07",
+     "episodes": 10
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年12月の発表記事）",
+     "url": "https://dengekionline.com/article/202612/96752"
+    }
+   ]
+  },
+  "Q133300331": {
+   "next": 2,
+   "label": "第2クール",
+   "status": "dated",
+   "season": "第2クール",
+   "story": "豊穣祭の外遊で訪れた朱家の治める南領で、玲琳と慧月がふたたび入れ替わってしまいます。",
+   "op": "yama「My SiStar」",
+   "newCast": [
+    {
+     "role": "藍林熙",
+     "name": "鳥海浩輔"
+    },
+    {
+     "role": "金英旋",
+     "name": "松田健一郎"
+    },
+    {
+     "role": "玄永昌",
+     "name": "宮田俊哉"
+    }
+   ],
+   "seasons": [
+    {
+     "label": "第1クール",
+     "start": "2026-07-12",
+     "episodes": 11
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年12月の発表記事）",
+     "url": "https://dengekionline.com/article/202612/96876"
+    },
+    {
+     "name": "WEBザテレビジョン（第1クールの各話）",
+     "url": "https://thetv.jp/program/0001060634/plot/"
+    }
+   ]
   }
  }
 }
