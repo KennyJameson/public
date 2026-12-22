@@ -1,0 +1,18 @@
+{
+ "title": "銀魂",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ（1年目）",
+   "url": "https://video.unext.jp/title/SID0013600"
+  },
+  {
+   "name": "U-NEXT 作品ページ（4年目）",
+   "url": "https://video.unext.jp/title/SID0018479"
+  }
+ ],
+ "note": "U-NEXTでは年目ごとに分かれて配信されています。"
+}
