@@ -1144,6 +1144,7 @@ html.pvm-open { overflow: hidden; }
 .mio-k { font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--accent-text); }
 .mio .mio-t { margin: 4px 0; font-size: 16px; }
 .mio-s { font-size: 14px; line-height: 1.6; }
+.mio-n { display: inline-block; }
 .mio-btns { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .mio-btns .btn { width: 100%; height: 48px; padding: 0 8px; font-size: 14px; }
 @media (min-width: 720px) {
