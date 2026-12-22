@@ -2143,6 +2143,86 @@
      "url": "https://demonscrest-anime.com/"
     }
    ]
+  },
+  "Q140353833": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "prime": "配信（先行）",
+    "dmmtv": "配信（先行）",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "danime": "見放題",
+    "unext": "見放題",
+    "abema": "見放題"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "FOD",
+    "ニコニコ生放送",
+    "TVer"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「すだちの魔王城」公式サイト ON AIR",
+     "url": "https://www.sudachi-anime.com/onair/"
+    }
+   ]
+  },
+  "Q133571046": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "hulu": "配信（先行）",
+    "abema": "配信（先行）",
+    "danime": "配信（先行）",
+    "unext": "見放題",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "バンダイチャンネル",
+    "AnimeFesta"
+   ],
+   "sources": [
+    {
+     "name": "ブシロード プレスリリース（2026年12月17日）",
+     "url": "https://prtimes.com/main/html/rd/p/000009941.000014827.html"
+    }
+   ]
+  },
+  "Q140985423": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "danime": "配信（第1話先行）"
+   },
+   "sources": [
+    {
+     "name": "MANTANWEB（2026年12月17日）",
+     "url": "https://mantan-web.jp/article/20261217dog00m200040000a.html"
+    }
+   ]
+  },
+  "Q138012703": {
+   "checkedAt": "2026-12-22",
+   "services": {
+    "unext": "配信（先行）"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題"
+   ],
+   "sources": [
+    {
+     "name": "アニメ公式X（追加放送・配信情報）",
+     "url": "https://x.com/asley_anime/status/2131313047293554733"
+    }
+   ]
   }
  }
 }

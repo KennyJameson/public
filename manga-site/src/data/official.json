@@ -468,7 +468,7 @@
     {
      "label": "第2期",
      "start": "2027-01-13",
-     "broadcast": "テレビ東京 毎週水曜24時ほか、テレビ大阪・テレビ愛知・BSテレ東"
+     "broadcast": "テレビ東京 毎週水曜24時、テレビ愛知 毎週水曜25時30分、テレビ大阪 毎週水曜25時35分、BSテレ東 1月14日から毎週木曜24時30分、AT-X 1月17日から毎週日曜23時"
     }
    ],
    "cast": [
@@ -517,7 +517,7 @@
      "text": "第2期の放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「狼と香辛料」公式サイト",
@@ -526,6 +526,10 @@
     {
      "name": "アニメ！アニメ！ 2026年11月18日",
      "url": "https://animeanime.jp/article/2026/11/18/104904.html"
+    },
+    {
+     "name": "TVアニメ「狼と香辛料」公式サイト ON AIR",
+     "url": "https://spice-and-wolf.com/onair/"
     }
    ]
   },
@@ -1075,7 +1079,7 @@
    "seasons": [
     {
      "start": "2027-01-08",
-     "broadcast": "日本テレビ系「FRIDAY ANIME NIGHT（フラアニ）」枠 毎週金曜23時（第1話は23時45分）"
+     "broadcast": "日本テレビ系「FRIDAY ANIME NIGHT（フラアニ）」枠 毎週金曜23時（第1話は23時45分）、BS日テレ 1月12日から毎週火曜25時、AT-X 1月14日から毎週木曜21時"
     }
    ],
    "cast": [
@@ -1140,7 +1144,7 @@
      "text": "放送日・放送枠が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「気になってる人が男じゃなかった」公式サイト ON AIR",
@@ -2087,7 +2091,7 @@
      "text": "放送日・放送局が決定"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する」公式サイト ON AIR",
@@ -2216,7 +2220,16 @@
    "seasons": [
     {
      "start": "2027-01-04",
-     "broadcast": "TOKYO MX・BS11 毎週月曜23時30分、MBS 1月5日から毎週火曜26時30分"
+     "broadcast": "TOKYO MX・BS11 毎週月曜23時30分、MBS 1月5日から毎週火曜26時30分",
+     "streamStart": "Prime Videoで2026年12月31日（木）23時30分から先行配信。アニメタイムズ・DMM TVは1月5日（火）0時から、ほかは1月7日（木）0時から順次",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "木",
+       "time": "23:30",
+       "tag": "先行"
+      }
+     ]
     }
    ],
    "cast": [
@@ -2267,9 +2280,13 @@
     {
      "date": "2026-12-19",
      "text": "放送日・放送局が決定"
+    },
+    {
+     "date": "2026-12-22",
+     "text": "Prime Videoでの先行配信など配信先を掲載"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「すだちの魔王城」公式サイト ON AIR",
@@ -3130,7 +3147,13 @@
    "seasons": [
     {
      "start": "2027-01-08",
-     "broadcast": "日本テレビ系 フラアニ枠 毎週金曜23時30分（全国同時放送）"
+     "broadcast": "日本テレビ系 フラアニ枠 毎週金曜23時30分（第1話は24時15分）、TOKYO MX・BS日テレ 1月14日から毎週木曜23時、AT-X 1月16日から毎週土曜21時",
+     "streamStart": "Hulu・ABEMA・dアニメストアで1月8日（金）24時30分から先行配信。ほかは1月11日（月）24時から順次",
+     "free": [
+      "ABEMA",
+      "ニコニコ生放送",
+      "TVer"
+     ]
     }
    ],
    "staff": [
@@ -3143,9 +3166,13 @@
     {
      "date": "2026-12-20",
      "text": "放送日・放送枠が決定"
+    },
+    {
+     "date": "2026-12-17",
+     "text": "配信サービスと第1話の放送時刻が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "ブシロード プレスリリース（2026年10月25日）",
@@ -3154,6 +3181,10 @@
     {
      "name": "アニメ！アニメ！（2026年10月26日）",
      "url": "https://animeanime.jp/article/2026/10/26/104205.html"
+    },
+    {
+     "name": "ブシロード プレスリリース（2026年12月17日）",
+     "url": "https://prtimes.com/main/html/rd/p/000009941.000014827.html"
     }
    ]
   },
@@ -3489,7 +3520,8 @@
    "seasons": [
     {
      "start": "2027-01-11",
-     "broadcast": "TOKYO MX・BS日テレ 毎週月曜23時、読売テレビ 毎週月曜26時29分"
+     "broadcast": "TOKYO MX・BS日テレ 毎週月曜23時、読売テレビ 毎週月曜26時29分",
+     "streamStart": "dアニメストアで第1話を2027年1月3日（日）23時から先行配信。1月11日（月）24時から各サービスで順次配信"
     }
    ],
    "cast": [
@@ -3552,9 +3584,13 @@
     {
      "date": "2026-12-20",
      "text": "放送日が1月11日に決定"
+    },
+    {
+     "date": "2026-12-17",
+     "text": "第1話がdアニメストアで1月3日に先行配信"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "電撃オンライン（2026年12月）",
@@ -3563,6 +3599,10 @@
     {
      "name": "映画.com アニメ 作品情報",
      "url": "https://anime.eiga.com/program/113303/"
+    },
+    {
+     "name": "MANTANWEB（2026年12月17日）",
+     "url": "https://mantan-web.jp/article/20261217dog00m200040000a.html"
     }
    ]
   },
@@ -3900,7 +3940,7 @@
      "text": "TBS系28局での放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「カリスマ」公式サイト ON AIR & STREAMING",
@@ -3970,7 +4010,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「異世界道楽に飽きたら」公式サイト",
@@ -4161,7 +4201,7 @@
    "seasons": [
     {
      "start": "2027-01-06",
-     "broadcast": "フジテレビ「+Ultra」毎週水曜24時45分、関西テレビ 毎週木曜26時15分、東海テレビ 毎週土曜25時45分"
+     "broadcast": "フジテレビ「+Ultra」毎週水曜24時45分、関西テレビ 毎週木曜26時15分、東海テレビ 毎週土曜25時45分、北海道文化放送 毎週木曜25時15分、福島テレビ 1月20日から毎週水曜24時45分"
     }
    ],
    "cast": [
@@ -4222,7 +4262,7 @@
      "text": "放送日・放送枠が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「死して生きるSSS級ハンター」公式サイト ONAIR",
@@ -4482,7 +4522,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「モブ顔令嬢」公式サイト",
@@ -4564,7 +4604,7 @@
      "text": "放送日・放送局が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「異世界マンチキン」公式サイト ON AIR",
@@ -7143,7 +7183,7 @@
      "name": "Qzil.la"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "アニメ「SEKIRO: NO DEFEAT」公式サイト STAFF/CAST",
@@ -7205,7 +7245,7 @@
      "text": "第2クールの放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-22",
    "sources": [
     {
      "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
@@ -8822,6 +8862,471 @@
     {
      "name": "公式サイト STAFF&CAST",
      "url": "https://demonscrest-anime.com/staffcast/"
+    }
+   ]
+  },
+  "Q134607217": {
+   "officialSite": "https://gachanime.jp/",
+   "seasons": [
+    {
+     "start": "2027-01-07",
+     "broadcast": "TOKYO MX 毎週木曜21時25分、北海道放送 1月7日24時56分から、BS11 1月7日25時から、AT-X 1月11日20時30分から、RKB毎日放送 1月12日26時30分から"
+    }
+   ],
+   "cast": [
+    {
+     "role": "大倉平八",
+     "name": "阪口大助"
+    },
+    {
+     "role": "ノール・ファニャ",
+     "name": "富田美憂"
+    },
+    {
+     "role": "エステル",
+     "name": "野口衣織"
+    },
+    {
+     "role": "シスハ・アルヴィ",
+     "name": "茅野愛衣"
+    },
+    {
+     "role": "ルーナ・ヴァラド",
+     "name": "釘宮理恵"
+    },
+    {
+     "role": "ミグル",
+     "name": "小澤愛実"
+    },
+    {
+     "role": "レノン",
+     "name": "江角怜音"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ちんくるり"
+    },
+    {
+     "role": "総監督",
+     "name": "たかたまさひろ"
+    },
+    {
+     "role": "監督",
+     "name": "浅見隆司"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "赤尾でこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "鈴木美音織"
+    },
+    {
+     "role": "音楽",
+     "name": "堤博明・George King"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ゼロジー×セイバーワークス"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "1月7日からの放送局と時刻が決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ラノベニュースオンライン（放送情報）",
+     "url": "https://ln-news.com/articles/127400"
+    },
+    {
+     "name": "電撃オンライン（キャスト・スタッフ）",
+     "url": "https://dengekionline.com/article/202611/93361"
+    }
+   ]
+  },
+  "Q138012703": {
+   "officialSite": "https://asley-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-01-09",
+     "broadcast": "TOKYO MX 毎週土曜22時、BS朝日 1月10日から毎週日曜23時、AT-X 1月12日から毎週火曜22時30分ほか",
+     "streamStart": "アニメタイムズ・U-NEXT・アニメ放題で2027年1月3日（日）22時から先行配信（テレビ放送の6日前）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "アズリー",
+     "name": "豊永利行"
+    },
+    {
+     "role": "ポチ",
+     "name": "日笠陽子"
+    },
+    {
+     "role": "リナ",
+     "name": "藤寺美徳"
+    },
+    {
+     "role": "アイリーン",
+     "name": "釘宮理恵"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "壱弐参"
+    },
+    {
+     "role": "監督",
+     "name": "大西景介"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "砂山蔵澄"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "水野友美子"
+    },
+    {
+     "role": "音楽",
+     "name": "羽深由理"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオエル"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "放送日と6日間の先行配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "アニメ公式X（追加放送・配信情報）",
+     "url": "https://x.com/asley_anime/status/2131313047293554733"
+    },
+    {
+     "name": "電撃オンライン（2026年11月）",
+     "url": "https://dengekionline.com/article/202611/94510"
+    },
+    {
+     "name": "コラボカフェ（放送・配信日時）",
+     "url": "https://collabo-cafe.com/events/collabo/asley-anime-2027"
+    }
+   ]
+  },
+  "Q141755958": {
+   "officialSite": "https://www.aikatsu.net/aikatsustars_movie_progress",
+   "seasons": [
+    {
+     "start": "2027-01-22",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "cast": [
+    {
+     "role": "虹野ゆめ",
+     "name": "富田美憂"
+    },
+    {
+     "role": "桜庭ローラ",
+     "name": "朝井彩加"
+    },
+    {
+     "role": "七倉小春",
+     "name": "山口愛"
+    },
+    {
+     "role": "早乙女あこ",
+     "name": "村上奈津実"
+    },
+    {
+     "role": "香澄真昼",
+     "name": "宮本侑芽"
+    },
+    {
+     "role": "白鳥ひめ",
+     "name": "津田美波"
+    },
+    {
+     "role": "すぴか",
+     "name": "永瀬アンナ"
+    },
+    {
+     "role": "マオリ",
+     "name": "日高里菜"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "BN Pictures"
+    },
+    {
+     "role": "監督",
+     "name": "佐藤照雄"
+    },
+    {
+     "role": "脚本",
+     "name": "柿原優子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "愛敬由紀子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "BN Pictures"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-10-17",
+     "text": "1月22日の劇場公開が決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "劇場版「アイカツスターズ！」公式サイト",
+     "url": "https://www.aikatsu.net/aikatsustars_movie_progress"
+    }
+   ]
+  },
+  "Q142534783": {
+   "officialSite": "https://futsunokeionbu.com",
+   "seasons": [
+    {
+     "start": "2027-07"
+    }
+   ],
+   "cast": [
+    {
+     "role": "幸山厘",
+     "name": "豊崎愛生"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "クワハリ・出内テツオ"
+    },
+    {
+     "role": "監督",
+     "name": "菊池貴行"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "横谷昌宏"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "齋藤悠"
+    },
+    {
+     "role": "音楽",
+     "name": "宮崎誠"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "A-1 Pictures / Psyde Kick Studio"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "幸山厘役が豊崎愛生に決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "TVアニメ「ふつうの軽音部」公式サイト",
+     "url": "https://futsunokeionbu.com"
+    },
+    {
+     "name": "映画.com（2026年12月21日）",
+     "url": "https://anime.eiga.com/news/128159/"
+    }
+   ]
+  },
+  "Q141156485": {
+   "seasons": [
+    {
+     "start": "2027-08-06",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作・総合プロデューサー",
+     "name": "尾田栄一郎"
+    },
+    {
+     "role": "監督",
+     "name": "小山保徳"
+    },
+    {
+     "role": "脚本",
+     "name": "中山智博"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "公開日が2027年8月6日に決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "映画.com（2026年12月21日）",
+     "url": "https://anime.eiga.com/news/128143/"
+    },
+    {
+     "name": "玩具人（2026年12月20日）",
+     "url": "https://www.toy-people.com/jp/?p=117953"
+    }
+   ]
+  },
+  "new-haikyu-vs-the-little-giant": {
+   "title": "劇場版ハイキュー!! VS 小さな巨人",
+   "en": "Haikyu!! VS The Little Giant",
+   "type": "アニメ映画",
+   "basedOn": [
+    {
+     "id": "Q326642",
+     "title": "ハイキュー!!"
+    }
+   ],
+   "officialSite": "https://haikyu.jp/movie/",
+   "seasons": [
+    {
+     "start": "2027-06-04",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "cast": [
+    {
+     "role": "日向翔陽",
+     "name": "村瀬歩"
+    },
+    {
+     "role": "影山飛雄",
+     "name": "石川界人"
+    },
+    {
+     "role": "澤村大地",
+     "name": "日野聡"
+    },
+    {
+     "role": "菅原孝支",
+     "name": "入野自由"
+    },
+    {
+     "role": "月島蛍",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "星海光来",
+     "name": "花江夏樹"
+    },
+    {
+     "role": "昼神幸郎",
+     "name": "宮崎遊"
+    },
+    {
+     "role": "白馬芽生",
+     "name": "宮崎貴宜"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督・脚本",
+     "name": "満仲勧"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "岸田隆宏"
+    },
+    {
+     "role": "音楽",
+     "name": "未知瑠"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Production I.G"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-17",
+     "text": "公開日が2027年6月4日に決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "劇場版ハイキュー!! 公式サイト",
+     "url": "https://haikyu.jp/movie/"
+    },
+    {
+     "name": "映画.com（2026年12月21日）",
+     "url": "https://anime.eiga.com/news/128149/"
+    }
+   ]
+  },
+  "new-ultimate-exorcist-kiyoshi": {
+   "title": "悪祓士のキヨシくん",
+   "en": "Ultimate Exorcist Kiyoshi",
+   "type": "TVアニメ",
+   "seasons": [
+    {
+     "start": "2028"
+    }
+   ],
+   "cast": [
+    {
+     "role": "祓清",
+     "name": "波多野翔"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "臼井彰一"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "マッドハウス"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "2028年放送と主演の波多野翔が決定"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "映画.com（2026年12月21日）",
+     "url": "https://anime.eiga.com/news/128161/"
+    },
+    {
+     "name": "玩具人（2026年12月19日）",
+     "url": "https://www.toy-people.com/jp/?p=117925"
     }
    ]
   }
