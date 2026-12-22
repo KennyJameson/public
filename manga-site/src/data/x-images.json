@@ -1,0 +1,65 @@
+{
+ "_note": "X用の画像（/x-post/）に使う公式画像。キーはWikidataのアニメID。PR TIMES のプレスリリースの画像だけ。足し方と決まりは NEWS_GUIDE.md の 5-4。",
+ "works": {
+  "Q132449749": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/64643/4263/64643-4263-de98712c61a5025b97b658e006a4cdbc-1920x1080.jpg?width=1200&format=jpeg",
+   "credit": "©鎌池和馬/KADOKAWA/PROJECT-ITEM",
+   "from": "AbemaTV",
+   "release": "https://prtimes.jp/main/html/rd/p/000004263.000064643.html"
+  },
+  "Q116787865": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/64643/4386/64643-4386-46a219aefdb2182837f448af2951317d-1920x1080.jpg?width=1200&format=jpeg",
+   "credit": "©日向夏・イマジカインフォス／「薬屋のひとりごと」製作委員会",
+   "from": "AbemaTV",
+   "release": "https://prtimes.jp/main/html/rd/p/000004386.000064643.html"
+  },
+  "Q135218705": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/51825/747/51825-747-4fcbabe7f0471572462df3f9f85433d9-1909x2700.jpg?width=1200&format=jpeg",
+   "credit": "©那波なばな・Dr.Poro・少年画報社／朱色の仮面製作委員会",
+   "from": "HIKE",
+   "release": "https://prtimes.jp/main/html/rd/p/000000747.000051825.html"
+  },
+  "Q137759469": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/84062/151/84062-151-c7d563521b913888a46bf724c1c400d4-1909x2700.jpg?width=1200&format=jpeg",
+   "credit": "©大崎アイル・オーバーラップ／信者ゼロ製作委員会",
+   "from": "博報堂DYミュージック＆ピクチャーズ",
+   "release": "https://prtimes.jp/main/html/rd/p/000000151.000084062.html"
+  },
+  "Q142028773": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/32680/156/32680-156-9e206406bf660765da1b09b56baef3f9-1910x2700.jpg?width=1200&format=jpeg",
+   "credit": "©水上悟志・少年画報社／ツインエンジン",
+   "from": "ツインエンジン",
+   "release": "https://prtimes.jp/main/html/rd/p/000000156.000032680.html"
+  },
+  "Q124407941": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/16756/9085/16756-9085-6fb550ee95d79891f19047f37d806217-1000x1410.jpg?width=1200&format=jpeg",
+   "credit": "©裏地ろくろ／フロンティアワークス／ゾン俺製作委員会",
+   "from": "フロンティアワークス",
+   "release": "https://prtimes.jp/main/html/rd/p/000009085.000016756.html"
+  },
+  "Q138284603": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/86721/177/86721-177-4493037a02d825956b289cc8daa28dc1-1909x2700.png?width=1200&format=jpeg",
+   "credit": "©Minto Studio/weavin/おデブ悪女製作委員会",
+   "from": "インフィニット",
+   "release": "https://prtimes.jp/main/html/rd/p/000000177.000086721.html"
+  },
+  "Q132449638": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/7006/19655/7006-19655-3fabb0acd483bebebd85272d7d3b5d77-1500x2122.jpg?width=1200&format=jpeg",
+   "credit": "©白金透/KADOKAWA/姫騎士様のヒモ製作委員会",
+   "from": "KADOKAWA",
+   "release": "https://prtimes.jp/main/html/rd/p/000019655.000007006.html"
+  },
+  "Q141576973": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/25121/873/25121-873-cbd77ae1d179f69f055770ca8094c304-2880x1620.png?width=1200&format=jpeg",
+   "credit": "©MIXI",
+   "from": "MIXI",
+   "release": "https://prtimes.jp/main/html/rd/p/000000873.000025121.html"
+  },
+  "Q140044362": {
+   "src": "https://prcdn.freetls.fastly.net/release_image/42572/1031/42572-1031-f5e58c98138a90ddb82c4545d43e9931-1909x2700.jpg?width=1200&format=jpeg",
+   "credit": "©グッドスマイルカンパニー・ライデンフィルム／DANDIVINE Project",
+   "from": "グッドスマイルカンパニー",
+   "release": "https://prtimes.jp/main/html/rd/p/000001031.000042572.html"
+  }
+ }
+}
