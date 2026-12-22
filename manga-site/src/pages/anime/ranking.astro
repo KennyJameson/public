@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import { seasonLabel, buttonsOf } from '../../lib/season';
 import { ogPath } from '../../lib/og-cards';
 import { dateText } from '../../lib/official';
-import { pvOf, thumbWebp, thumbJpg } from '../../lib/pv';
+import { pvOf, thumbMqWebp, thumbMqJpg } from '../../lib/pv';
 import { rankRows, rankingSeason, activeWeights, rankingUpdatedAt, type Ranked } from '../../lib/ranking';
 
 const s = rankingSeason();
@@ -68,8 +68,8 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
                   {pv ? (
                     <button type="button" class="rk-thumb" data-rk-pv={pv.id} data-rk-title={`${r.title} ${pv.title}`} aria-label={`${r.title} ${pv.title}を再生`}>
                       <picture>
-                        <source srcset={thumbWebp(pv.id)} type="image/webp" />
-                        <img src={thumbJpg(pv.id)} width="480" height="360" alt="" loading={n <= 3 ? 'eager' : 'lazy'} />
+                        <source srcset={thumbMqWebp(pv.id)} type="image/webp" />
+                        <img src={thumbMqJpg(pv.id)} width="320" height="180" alt="" loading={n <= 3 ? 'eager' : 'lazy'} />
                       </picture>
                       <span class={`rk-no ${n <= 3 ? `g${n}` : ''}`}>{n}</span>
                       <span class="rk-play" aria-hidden="true"></span>

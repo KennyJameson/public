@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import { seiyuList, seiyuHref, coStarsOf, indexableSeiyu, type Seiyu } from '../../lib/cast';
 import { animeOf } from '../../lib/franchise';
-import { pvOf, thumbWebp, thumbJpg } from '../../lib/pv';
+import { pvOf, thumbMqWebp, thumbMqJpg } from '../../lib/pv';
 
 export function getStaticPaths() {
   return seiyuList.map((s) => ({ params: { seiyu: s.slug }, props: { s } }));
@@ -41,7 +41,7 @@ const description = `声優・${N}${s.kana ? `（${s.kana}）` : ''}さんが出
               <li>
                 <a href={`/${x.f.slug}/anime/`} class="sw-row">
                   {x.pv ? (
-                    <span class="sw-th"><picture><source srcset={thumbWebp(x.pv.id)} type="image/webp" /><img src={thumbJpg(x.pv.id)} width="480" height="360" alt="" loading="lazy" /></picture></span>
+                    <span class="sw-th"><picture><source srcset={thumbMqWebp(x.pv.id)} type="image/webp" /><img src={thumbMqJpg(x.pv.id)} width="320" height="180" alt="" loading="lazy" /></picture></span>
                   ) : (
                     <span class="sw-th sw-none">PV準備中</span>
                   )}

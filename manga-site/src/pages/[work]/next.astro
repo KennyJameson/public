@@ -7,6 +7,7 @@ import { franchises, workHref, animeOf, bestVodOf, vodGroupsOf, ym, type Franchi
 import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
 import { latestOf, latestHref, jpDate } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
+import { lastRangeOf, rangeOf } from '../../lib/source-range';
 import { hasSequelPage, sequelOf, sequelOnAir, sequelLabel, sequelAnswer, statusText, ymdLabel, shortDate, hasStarted, sequelFranchises, sequelHref } from '../../lib/sequels';
 import { dateText } from '../../lib/official';
 import NextOnAir from '../../components/NextOnAir.astro';
@@ -40,8 +41,12 @@ const gapLabel = gap && gap > 0 ? (gap >= 12 ? `約${Math.floor(gap / 12)}年${g
 // 原作の続き
 const latest = latestOf(f);
 const mainSeries = latest?.series[0];
-const nextVol = s.coveredTo ? s.coveredTo.volume + (s.coveredTo.midway ? 0 : 1) : null;
-const coveredText = s.coveredTo ? `アニメは原作${s.coveredTo.volume}巻${s.coveredTo.note ? `の${s.coveredTo.note}` : 'まで'}。続きは${nextVol}巻${s.coveredTo.midway ? 'の途中' : ''}から読めます。` : '';
+// 何巻までか：sequels.json に無ければ、作品ページと同じ source-range のデータを使う
+const range = lastRangeOf(f);
+const covered = s.coveredTo ?? (range ? { volume: range.volume, note: range.chapter, midway: range.partial } : null);
+const book = !s.coveredTo && rangeOf(f)?.book === '小説' ? '原作小説' : '原作';
+const nextVol = covered ? covered.volume + (covered.midway ? 0 : 1) : null;
+const coveredText = covered ? `アニメは${book}${covered.volume}巻${covered.note ? `の${covered.note}` : covered.midway ? 'の途中まで' : 'まで'}。続きは${nextVol}巻${covered.midway ? 'の途中' : ''}から読めます。` : '';
 const cast = s.newCast ?? [];
 const songs = [['OP', s.op], ['ED', s.ed]].filter(([, v]) => v) as [string, string][];
 
