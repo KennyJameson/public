@@ -180,18 +180,27 @@ for (const w of targets) {
 }
 
 // ---- YouTube：公式PVの再生数（50本ずつ。1回で1ユニット、1日の無料枠は1万ユニット）----
-const YT_KEY = process.env.YOUTUBE_API_KEY ?? '';
+const YT_KEY = (process.env.YOUTUBE_API_KEY ?? '').trim();
 const pvWorks = (await read('src/data/pv.json', { works: {} })).works;
 const pvIds = [...new Set(targets.flatMap((w) => (pvWorks[w.id] ?? (w.officialKey ? pvWorks[w.officialKey] : undefined))?.videos?.map((v) => v.id) ?? []))];
 // 取れなかった日は前回の値を使う。ただし7日より古い値は使わない（YouTubeの規約：保存は30日まで）
 let pv = prev.pv && Date.parse(prev.pv.fetchedAt) > Date.now() - 7 * 86400e3 ? prev.pv : undefined;
+// 取得の結果（ranking.json の pvStatus で、公開後にうまくいったか見分ける。キーそのものは書かない）
+let pvStatus = YT_KEY ? 'ok' : 'no-key';
 if (YT_KEY && pvIds.length) {
   const views = {}, dates = {};
   let ok = true;
   for (let i = 0; i < pvIds.length && ok; i += 50) {
     try {
       const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&maxResults=50&id=${pvIds.slice(i, i + 50).join(',')}`, { headers: { 'X-Goog-Api-Key': YT_KEY } });
-      if (!res.ok) { console.warn(`YouTube ${res.status}`); ok = false; break; }
+      if (!res.ok) {
+        const err = (await res.json().catch(() => ({}))).error;
+        const reason = err?.details?.find((d) => d.reason)?.reason ?? err?.errors?.[0]?.reason ?? '';
+        pvStatus = `error ${res.status} ${reason}`.trim();
+        console.warn(`YouTube ${pvStatus}`);
+        ok = false;
+        break;
+      }
       // 非公開・削除された動画は返ってこないので、そのまま一覧から外れる
       for (const x of (await res.json()).items ?? []) {
         if (!x.statistics?.viewCount) continue;
@@ -200,6 +209,7 @@ if (YT_KEY && pvIds.length) {
         if (x.snippet?.publishedAt) dates[x.id] = new Date(Date.parse(x.snippet.publishedAt) + 9 * 3600e3).toISOString().slice(0, 10);
       }
     } catch (e) {
+      pvStatus = 'error network';
       console.warn(`YouTube: ${e.message}`);
       ok = false;
     }
@@ -214,5 +224,6 @@ await saveState('ranking.json', {
   annict,
   anilist,
   pv,
+  pvStatus,
 });
 console.log(`ランキング: 対象${targets.length}作品 / Annict ${ANNICT_TOKEN ? `${annictDone}作品` : 'トークン未設定のためスキップ'} / AniList ${anilistDone}作品 / Wikipedia ${wikiDone}件更新 / PV再生数 ${YT_KEY ? `${Object.keys(pv?.views ?? {}).length}本` : 'キー未設定のためスキップ'}`);
