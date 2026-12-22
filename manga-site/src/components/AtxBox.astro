@@ -1,0 +1,45 @@
+---
+// 「AT-X（スカパー！）で見る」箱。AT-Xでの放送を公式サイトで確認できた、放送中・放送予定の作品だけに出す。
+// 作品ページ（title）と季節の一覧（label）で使う。リンクは affiliate.json の skyperfectv（承認済みが無ければ何も出さない）。
+// 料金は スカパー！公式のAT-Xのページで確認（2026-12-22）https://www.skyperfectv.co.jp/plan/channel/basic/5033301
+import affiliate from '../data/affiliate.json';
+import { pickAffiliate } from '../lib/anime';
+import type { AtxRow } from '../lib/atx';
+interface Props { rows: AtxRow[]; title?: string; label?: string }
+const { rows, title, label } = Astro.props;
+const sky = pickAffiliate((affiliate as any).services.skyperfectv);
+---
+{sky && rows.length > 0 && (
+  <section class="section" id="atx">
+    <div class="buy-box">
+      <h2>{title ? `『${title}』をAT-Xで見るなら` : `AT-Xで放送する${label}アニメ【${rows.length}作品】`}</h2>
+      <p class="buy-lead">アニメ専門チャンネル「AT-X」でも放送されます。AT-Xは、スカパー！に加入すると見られます。</p>
+      {[rows.slice(0, 8), rows.slice(8)].map((part, i) => {
+        if (part.length === 0) return null;
+        const list = (
+          <ul class="atx-list">
+            {part.map((r) => (
+              <li>{r.href ? <a href={r.href}>{r.title}</a> : <b>{r.title}</b>}<span>{r.when ?? '時間は公式サイトで確認'}</span></li>
+            ))}
+          </ul>
+        );
+        return i === 0 ? list : <details class="atx-more"><summary>残り{part.length}作品を見る</summary>{list}</details>;
+      })}
+      <div class="buy-row">
+        <span class="buy-kind">加入した月は0円</span>
+        <h3>スカパー！（AT-X）</h3>
+        <p>翌月から月額2,609円（AT-X 2,180円＋基本料429円、税込）</p>
+        <a class="btn" href={sky.url} rel="nofollow sponsored noopener" target="_blank">{sky.pixel && <img src={sky.pixel} height="1" width="1" border="0" alt="" />}スカパー！公式サイトを見る</a>
+      </div>
+      <p class="buy-note">広告リンクを含みます。視聴には、スカパー！を受信できるテレビとアンテナなどの環境が必要です。料金は12月22日に公式サイトで確認しました。放送時間・料金・条件は変わることがあるので、公式サイトでご確認ください。</p>
+    </div>
+  </section>
+)}
+
+<style>
+  .atx-list { list-style: none; margin: 8px 0 0; padding: 0; font-size: 14px; }
+  .atx-list li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+  .atx-more summary { padding: 12px 0; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .atx-more .atx-list { margin-top: 0; }
+  .atx-list span { font-size: 12px; color: var(--sub); }
+</style>

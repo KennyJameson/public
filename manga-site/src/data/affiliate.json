@@ -187,6 +187,20 @@
         }
       ]
     },
+    "skyperfectv": {
+      "_note": "スカパー！（AT-Xなどの専門チャンネル）。配信サービスではないので vod.json には無い。AT-Xで放送する作品だけに出す（components/AtxBox.astro・lib/atx.ts）。NAINSの広告コードは url と pixel をそのまま使う（変えると対象外になることがある）",
+      "candidates": [
+        {
+          "asp": "nains",
+          "program": "2045696",
+          "reward": 3982,
+          "status": "承認済",
+          "url": "//ck.jp.ap.valuecommerce.com/servlet/referral?sid=3793661&pid=892783891",
+          "note": "NAINS 広告ID 2585177（自由テキスト・スマートフォン用、12/22ユーザー提供）。単価は12/19時点。自分でクリックしない",
+          "pixel": "//ad.jp.ap.valuecommerce.com/servlet/gifbanner?sid=3793661&pid=892783891"
+        }
+      ]
+    },
     "itsudemo": {
       "_note": "いつでも書店（月額でポイントがもらえる電子書籍ストア。読み放題ではない）。表示は MangaBuyBox。特典がコースで違うので、選ばれる候補を変えたら MangaBuyBox の説明文も直す",
       "candidates": [

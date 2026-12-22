@@ -10,7 +10,7 @@ type VodEntry = { name: string; url: string; officialUrl: string; affiliate: { a
 /** buttonText: 案件で指定されたボタン文言（あればこれを使う） / ngWords: 案件で使ってはいけない言葉（「無料」など） */
 /** banner: ASPの公式バナー素材（画像URL・サイズ・計測用の1x1画像）。あるときだけアニメページの「結論」にバナーを出す */
 export type AffBanner = { img: string; width: number; height: number; alt?: string; pixel?: string };
-type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[]; banner?: AffBanner };
+type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[]; banner?: AffBanner; pixel?: string };
 type AffService = { lock?: boolean; confirmedOnly?: boolean; candidates: AffCandidate[] };
 
 /** affiliate.json から「承認済みで一番単価が高いリンク」を選ぶ。無ければ null（公式URLのまま） */

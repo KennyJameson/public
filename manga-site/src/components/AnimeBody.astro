@@ -19,6 +19,8 @@ import Timeline from './Timeline.astro';
 import Popularity from './Popularity.astro';
 import ShortToc from './ShortToc.astro';
 import OfficialInfo from './OfficialInfo.astro';
+import AtxBox from './AtxBox.astro';
+import { atxOf } from '../lib/atx';
 import Awards from './Awards.astro';
 import ThemeSongs from './ThemeSongs.astro';
 import NextOnAir from './NextOnAir.astro';
@@ -260,6 +262,8 @@ import WorkTabs from './WorkTabs.astro';
     <RelatedGoods slug={f.slug} title={T} />
 
     <VodBuyBox f={f} title={T} all={svcAll} some={svcSome} multi={groups.length > 1} />
+
+    <AtxBox title={T} rows={atxOf(f)} />
 
     <Awards f={f} />
 
