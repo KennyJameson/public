@@ -9,8 +9,18 @@ import { studioHref, mainStudioNamesOf, findStudio } from '../lib/studios';
 import { awardsOf } from '../lib/extras';
 import { animeOf, kanaOf, richOf, introOf, latestVolumeNo, startLabel, type Franchise } from '../lib/franchise';
 import { seasonHeadOf } from '../lib/season-head';
-interface Props { f: Franchise; h1: string; sub?: string[]; /** PVの下に「制作 MAPPA」の行（制作会社ページへ）を出す */ studioBar?: boolean }
-const { f, h1, sub = [], studioBar = false } = Astro.props;
+import { whereAnswerOf } from '../lib/where';
+import WhereLine from './WhereLine.astro';
+interface Props {
+  f: Franchise;
+  h1: string;
+  sub?: string[];
+  /** タイトルの下に「どこで見れる？」の答えを出す（アニメのタブだけ） */
+  whereLine?: boolean;
+  /** PVの下に「制作 MAPPA」の行（制作会社ページへ）を出す */
+  studioBar?: boolean;
+}
+const { f, h1, sub = [], whereLine = false, studioBar = false } = Astro.props;
 const T = f.title;
 const works = animeOf(f);
 const rich = richOf(f);
@@ -42,6 +52,8 @@ const pvList = works
 const latestNews = latestNewsOf(f.slug);
 // 放送開始の前後だけ：いつから・どこで（公式サイトで確認した情報だけ）
 const sh = seasonHeadOf(f);
+// 「どこで見れる？」の答え（配信を公式で確認できた作品だけ）
+const where = whereLine ? whereAnswerOf(f) : null;
 ---
 <section class="section card page-head work-head-common" id="intro">
   {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
@@ -50,9 +62,10 @@ const sh = seasonHeadOf(f);
   {sh && (
     <div class="season-head">
       <p class="season-head-when">{sh.name !== T && <span>{sh.name}</span>}<b>{sh.when}</b></p>
-      {sh.services.length > 0 && <p class="season-head-where">配信：{sh.services.join('・')}{sh.more > 0 && ` ほか${sh.more}サービス`}　<a href="#where">配信先を見る ›</a></p>}
+      {sh.services.length > 0 && !where?.fromSeason && <p class="season-head-where">配信：{sh.services.join('・')}{sh.more > 0 && ` ほか${sh.more}サービス`}{!where && <>　<a href="#where">配信先を見る ›</a></>}</p>}
     </div>
   )}
+  {whereLine && <WhereLine f={f} answer={where} />}
   {pvList.length > 0 && <PvBlock videos={pvList} title={T} />}
   {barStudios.length > 0 && (
     <div class="studio-bar">

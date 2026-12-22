@@ -1000,6 +1000,12 @@ html.pvm-open { overflow: hidden; }
 .season-head-when b { color: var(--accent-text); }
 .season-head-where { font-size: 14px; line-height: 1.6; margin-top: 4px; }
 .season-head-where a { font-weight: 700; white-space: nowrap; }
+.where-line { display: block; margin-top: 12px; padding: 12px; background: var(--warm); border-radius: var(--radius); color: inherit; text-decoration: none; line-height: 1.6; }
+.where-line-q { display: inline-block; margin-right: 8px; font-size: 14px; font-weight: 700; color: var(--accent-text); }
+.where-line-a { font-size: 16px; }
+.where-line-a b span, .where-line .nw { display: inline-block; }
+.where-line-sub { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 14px; }
+.where-line-more { flex: none; margin-left: auto; font-weight: 700; text-decoration: underline; }
 .news-box { margin-top: 16px; border: 2px solid var(--ink); border-radius: var(--radius-row); padding: 12px; }
 .news-box-lbl { font-size: 12px; font-weight: 700; color: var(--accent-text); line-height: 1.6; }
 .news-box-title { display: block; font-weight: 700; font-size: 14px; line-height: 1.5; text-decoration: none; margin-top: 4px; }
