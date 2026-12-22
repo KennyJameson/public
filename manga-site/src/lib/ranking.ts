@@ -18,7 +18,8 @@ const data = rankingData as {
   annict?: Record<string, SeasonEntry>;
   anilist?: Record<string, SeasonEntry>;
 };
-/** 月に1回、キーワードプランナーで調べた「作品名」の月間検索数（作品ID → 回数）。幅でしか出ないときは真ん中の値を入れる */
+/** 月に1回、キーワードプランナーで調べた「作品名」の月間検索数（作品ID → 回数）。
+ * 「1万〜10万」のような幅でしか出ないので、幅の下の数（10000）を入れる。やり方は RANKING_KEYWORDS_GUIDE.md */
 const keywords = keywordData as { month: string | null; works: Record<string, number> };
 
 /** want: Annictの登録者数の合計 / an: その7日間の伸び / kw: 月間検索数 / wiki: Wikipedia閲覧数（普段より減っていたら割り引く）/ al: AniListの登録者数の合計 */
@@ -26,6 +27,8 @@ export const WEIGHTS = { want: 30, an: 15, kw: 25, wiki: 20, al: 10 } as const;
 type K = keyof typeof WEIGHTS;
 export const rankingUpdatedAt = data.fetchedAt;
 export const keywordMonth = keywords.month;
+/** 検索数 → 段階の点。10〜100＝0、100〜1000＝1、1000〜1万＝2、1万〜10万＝3、10万〜100万＝4（10倍で1段階）。幅でしかわからない数字に細かい差をつけないため */
+const kwStep = (v: number) => Math.max(0, Math.log10(Math.max(v, 1)) - 1);
 
 export type Ranked = {
   row: SeasonRow;
@@ -136,9 +139,9 @@ export const rankRows = (rows: SeasonRow[]): Ranked[] => {
   // 検索数は、その季節の作品の3割以上を調べてあるときだけ使う（季節が変わった直後に、前の季節の数字だけで決まらないように）
   const kwOn = base.filter((b) => b.kw !== null).length >= Math.max(1, base.length * 0.3);
   const midOf = (f: (b: (typeof base)[number]) => number | null) => median(base.map(f).filter((v): v is number => v !== null && v > 0));
-  const mid = { want: midOf((b) => b.want), kw: midOf((b) => b.kw), wiki: midOf((b) => (b.hasWiki ? b.wikiAdj : null)), al: midOf((b) => b.al) };
+  const mid = { want: midOf((b) => b.want), kw: midOf((b) => (b.kw === null ? null : kwStep(b.kw))), wiki: midOf((b) => (b.hasWiki ? b.wikiAdj : null)), al: midOf((b) => b.al) };
   const val = (b: (typeof base)[number], k: K) =>
-    ({ want: b.want ?? mid.want, an: b.anUp, kw: kwOn ? b.kw ?? mid.kw : 0, wiki: b.hasWiki ? b.wikiAdj : mid.wiki, al: b.al ?? mid.al })[k];
+    ({ want: b.want ?? mid.want, an: b.anUp, kw: !kwOn ? 0 : b.kw === null ? mid.kw : kwStep(b.kw), wiki: b.hasWiki ? b.wikiAdj : mid.wiki, al: b.al ?? mid.al })[k];
   const keys = Object.keys(WEIGHTS) as K[];
   const max = Object.fromEntries(keys.map((k) => [k, Math.max(0, ...base.map((b) => val(b, k)))])) as Record<K, number>;
   const weight = weightsNow(keys.filter((k) => max[k] > 0), Math.max(0, ...base.map((b) => b.anSpan)));
