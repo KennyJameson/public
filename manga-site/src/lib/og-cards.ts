@@ -23,7 +23,7 @@ const parentCard = (f: Franchise): OgCard => {
   const chips: OgCard['chips'] = [];
   // 放送開始の前後だけ、ページのタイトルと同じく「第2期・1月18日放送開始」を出す
   const sh = seasonHeadOf(f);
-  if (sh) {
+  if (sh && !sh.derived) {
     chips.push({ text: `${sh.short} ${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}`, tone: 'orange' });
     if (sh.services.length) chips.push({ text: `配信 ${sh.services.slice(0, 2).join('・')}${sh.services.length + sh.more > 2 ? ' ほか' : ''}` });
     return { kicker: sh.future ? 'いつから？放送日・配信先' : '放送日・配信先', title: sh.name, chips, date: checked(parentLastmod(f)) };
