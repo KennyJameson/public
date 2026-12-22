@@ -2,7 +2,7 @@
 // 英語版の作品ページ /en/<slug>/。英語の文章と米国の配信先は src/data/en/<作品キー>.json（定期実行が追加）
 // それがそろうまでは noindex（データだけの薄いページを検索に出さない）
 import BaseEn from '../../layouts/BaseEn.astro';
-import { enWorks, enBySlug, enHref, pvOfEn, studiosOfEn, watchOrderOf, typeEn, yearOf, indexableEn } from '../../lib/en';
+import { enWorks, enBySlug, enHref, pvOfEn, studiosOfEn, watchOrderOf, typeEn, yearOf, indexableEn, enStartOf, enLineupOf, dateEn } from '../../lib/en';
 import { thumbWebp, thumbJpg } from '../../lib/pv';
 
 export function getStaticPaths() {
@@ -23,17 +23,24 @@ const hasManga = w.f.originals.length > 0;
 const fmtDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
 const fmtMonth = (d: string) => (d.endsWith('-01-01') ? d.slice(0, 4) : new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'short', timeZone: 'UTC' }));
 const us = c?.us ?? [];
+const lineup = enLineupOf(w);
+// これから始まる・始まったばかりの季節アニメは、日本での開始日をタイトルと答えの箱に出す（公式サイトで確認した日付だけ）
+const start = enStartOf(w);
+const heading = start ? `${start.name}: Release Date, Where to Watch & Guide` : `${w.en}: Where to Watch, Watch Order & Guide`;
+const description = start
+  ? `${start.name} ${start.future ? 'starts' : 'started'} in Japan ${start.start.length >= 10 ? 'on' : 'in'} ${start.date}. Where to watch it in the US, the story, the studio and what Japanese sources say, checked against official sites.`
+  : `Where to watch ${w.en} in the US, the watch order, the studio behind it and more, checked against official sources.`;
 const titleOf = (x: (typeof order)[number]) => x.en || x.title;
 ---
 <BaseEn
-  title={`${w.en}: Where to Watch, Watch Order & Guide`}
-  description={`Where to watch ${w.en} in the US, the watch order, the studio behind it and more, checked against official sources.`}
+  title={heading}
+  description={description}
   jaPath={`/${w.slug}/anime/`}
   noindex={!indexableEn(w)}
   breadcrumbs={[{ name: w.en }]}
 >
   <article class="container en-work">
-    <h1>{w.en}: Where to Watch, Watch Order &amp; Guide</h1>
+    <h1>{heading}</h1>
     <p class="jp">Japanese title: <span lang="ja">{w.f.title}</span></p>
     <div class="en-tags">
       {firstType && <span>{typeEn(firstType)}</span>}
@@ -51,6 +58,14 @@ const titleOf = (x: (typeof order)[number]) => x.en || x.title;
       </>
     )}
 
+    {start && (
+      <div class="en-answer">
+        <p class="q">When does {start.name} start?</p>
+        <p class="a">{start.date} in Japan</p>
+        <p class="m">{start.future ? 'Scheduled' : 'Started'}, checked on the official Japanese site. Late-night slots can fall on the next calendar day.</p>
+      </div>
+    )}
+
     <div class="en-answer">
       <p class="q">Where can I watch it in the US?</p>
       {us.length > 0 ? (
@@ -59,9 +74,15 @@ const titleOf = (x: (typeof order)[number]) => x.en || x.title;
           <p class="m">Checked on the official site: {fmtDate(us[0].checkedAt)}</p>
           <a class="btn btn-free" href={us[0].url} rel="sponsored nofollow noopener" target="_blank">Watch on {us[0].service}</a>
         </>
+      ) : lineup ? (
+        <>
+          <p class="a">{lineup.start ? `${lineup.start > today ? 'Coming to' : 'Announced for'} ${lineup.service} on ${dateEn(lineup.start)}` : `Announced for ${lineup.service}`}</p>
+          <p class="m">From {lineup.service}'s line-up announcement ({lineup.region}). Checked: {fmtDate(lineup.checkedAt)}</p>
+          <a class="btn btn-free" href={lineup.url} rel="nofollow noopener" target="_blank">See {lineup.service}'s line-up</a>
+        </>
       ) : c?.usNoneCheckedAt ? (
         <>
-          <p class="a">Not streaming in the US right now</p>
+          <p class="a">{start?.future ? 'No US streaming service announced yet' : 'Not streaming in the US right now'}</p>
           <p class="m">Checked: {fmtDate(c.usNoneCheckedAt)}</p>
         </>
       ) : (
@@ -117,11 +138,12 @@ const titleOf = (x: (typeof order)[number]) => x.en || x.title;
 
     <a class="btn en-ja" href={`/${w.slug}/anime/`} hreflang="ja" lang="ja">日本語版で見る（{w.f.title}）</a>
 
-    {(c?.sources?.length || us.some((x) => x.source)) && (
+    {(c?.sources?.length || lineup || us.some((x) => x.source)) && (
       <details class="en-src">
         <summary>Sources{c?.updatedAt && ` · Updated ${fmtDate(c.updatedAt)}`}</summary>
         <ul>
           {c?.sources?.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a></li>)}
+          {lineup?.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.name}</a></li>)}
           {us.filter((x) => x.source).map((x) => <li><a href={x.source} rel="nofollow noopener" target="_blank">{x.service} (US availability)</a></li>)}
         </ul>
       </details>
