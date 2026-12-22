@@ -1,6 +1,7 @@
 ---
 // Xの公式埋め込みで感想ポストを表示する（APIもお金も不要）
 import { xPosts } from '../lib/intros';
+import XWidgets from './XWidgets.astro';
 interface Props { id?: string; ids?: string[]; title: string; max?: number; /** はじめから見せる件数（残りは「もっと見る」でたたむ） */ visible?: number;
   /** アニメの感想だけ／漫画の感想だけ（未指定＝全部）。media の無いポストはアニメの感想として扱う */ media?: 'anime' | 'manga' }
 const { id, ids = [], title, max = 6, visible, media } = Astro.props;
@@ -34,6 +35,6 @@ const urls = [...new Set(posts.map((p) => toEmbed(p.url)).filter(Boolean) as str
         </div>
       </details>
     )}
-    <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+    <XWidgets />
   </section>
 )}

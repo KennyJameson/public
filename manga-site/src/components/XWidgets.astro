@@ -1,0 +1,18 @@
+---
+// X公式の埋め込みスクリプト（widgets.js）を読み込む。重いので、ポストが画面の近くに来るまで読み込まない。
+// 読み込む前は blockquote の中のリンク（Xのポストへ）がそのまま見える。
+---
+<script>
+  const posts = document.querySelectorAll('.twitter-tweet');
+  if (posts.length > 0) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      const s = document.createElement('script');
+      s.src = 'https://platform.twitter.com/widgets.js';
+      s.async = true;
+      document.head.append(s);
+    }, { rootMargin: '1200px 0px' }); // 1〜2画面ぶん手前で読み始めて、着くころには表示されているように
+    posts.forEach((p) => io.observe(p));
+  }
+</script>

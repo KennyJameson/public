@@ -6,7 +6,7 @@
 // 【規約】YouTubeプレーヤーの「上」には文字・枠を一切重ねない。巨大な順位の数字は動画の「後ろ」にもぐらせて、
 //   重なって見える演出にしている（z-indexは 文字 < 動画）。作品名とボタンは動画の外に置く。
 // 「次に流れるPV」のサムネはタップでその場の動画が切り替わる（サムネは再生のためだけに使う）。
-import { thumbJpg, thumbWebp, type Pv } from '../lib/pv';
+import { thumbJpg, thumbWebp, thumbMqJpg, thumbMqWebp, type Pv } from '../lib/pv';
 // 無料イッキ見カレンダーでも使う：big（大きい数字）・no（作品名の前の小さい札）・unit・各文言を差し替えられる
 interface Item { rank: number; title: string; href: string; pv: Pv; big?: string; no?: string }
 interface Props { items: Item[]; label: string; moreHref?: string; moreText?: string; nextTitle?: string; unit?: string; thumbLabel?: string; goText?: string; goExternal?: boolean;
@@ -60,8 +60,8 @@ const data = JSON.stringify(items.map((x) => ({ big: bigOf(x), no: noOf(x), titl
             <button type="button" class={i === 0 ? 'on' : undefined} data-hp-pick={i} aria-label={`${x.title} ${x.pv.title}${playText}`}>
               <span class="th">
                 <picture>
-                  <source srcset={thumbWebp(x.pv.id)} type="image/webp" />
-                  <img src={thumbJpg(x.pv.id)} width="480" height="360" alt="" loading="lazy" decoding="async" />
+                  <source srcset={thumbMqWebp(x.pv.id)} type="image/webp" />
+                  <img src={thumbMqJpg(x.pv.id)} width="320" height="180" alt="" loading="lazy" decoding="async" />
                 </picture>
               </span>
               <span class="bar"><i></i></span>

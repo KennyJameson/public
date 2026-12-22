@@ -15,7 +15,7 @@ const files = (await readdir(dir).catch(() => [])).filter((f) => f.endsWith('.js
 const errors = [];
 for (const f of files) {
   const err = (m) => errors.push(`${f}: ${m}`);
-  if (!/^Q\d+\.json$/.test(f)) err('ファイル名は作品キー（例 Q55522899.json）');
+  if (!/^(Q\d+|new-[a-z0-9-]+)\.json$/.test(f)) err('ファイル名は作品キー（例 Q55522899.json・new-demons-crest.json）');
   let c;
   try { c = JSON.parse(await readFile(`${dir}/${f}`, 'utf8')); } catch (e) { err(`JSONが読めない: ${e.message}`); continue; }
   for (const k of Object.keys(c)) if (!['title', 'sections', 'us', 'usNoneCheckedAt', 'sources', 'updatedAt'].includes(k)) err(`知らない項目: ${k}`);
