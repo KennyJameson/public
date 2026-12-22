@@ -61,6 +61,7 @@ npm run build    # dist/ に出力
 2. Pages の「環境変数」に `RAKUTEN_APP_ID`・`RAKUTEN_ACCESS_KEY`（任意で `RAKUTEN_AFFILIATE_ID`）を登録（暗号化）
 3. Pages の「デプロイフック」を作成し、URLを控える
 4. Workers を1つ作り、`cloudflare/daily-rebuild-worker.js` を貼り付け、シークレット `DEPLOY_HOOK_URL` に3のURLを登録、Cron `0 18 * * *`（日本時間 3:00）を追加
+   - 朝3時の更新が出ない時は、まずこの Worker の「設定 > トリガーイベント」に Cron が残っているかを見る（2026-12-23 に消えていて、3時のビルドが走らなかった）
 
 5. 今期アニメランキング（/anime/ranking/）用の環境変数（どれも任意。無い数字は外して、ある数字だけで100点にする）
    - `YOUTUBE_API_KEY`：Google Cloud で YouTube Data API v3 を有効にして作ったAPIキー（無料枠 1日1万ユニット。1日数ユニットしか使わない）
