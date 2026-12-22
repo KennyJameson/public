@@ -17,8 +17,7 @@
 .home-dark .hero-find svg { width: 18px; height: 18px; color: #fff; }
 .home-dark .hero-find small { display: none; }
 .home-dark .hero-find a::after { content: ""; width: 6px; height: 6px; margin-left: 2px; border-top: 2px solid var(--accent); border-right: 2px solid var(--accent); transform: rotate(45deg); }
-.home-dark .hero-svc-row a { background: var(--base-2); border-color: var(--hair); border-radius: 8px; }
-.home-dark .hero-svc-row a.is-top { border-color: var(--accent); }
+.home-dark .hero-svc-row a, .home-dark .hero-svc-row a.is-top { background: var(--base-2); border-color: transparent; border-radius: 8px; }
 .home-dark .hero-search input { border-radius: 8px 0 0 8px; }
 .home-dark .hero-search button { background: #242d39; border-radius: 0 8px 8px 0; box-shadow: none; }
 
@@ -41,7 +40,7 @@
 /* 横に流れるカード */
 .hu .hu-rail { display: flex; gap: 8px; overflow-x: auto; padding: 0 var(--in); scroll-padding-inline: var(--in); scroll-snap-type: x proximity; scrollbar-width: none; }
 .hu-rail::-webkit-scrollbar { display: none; }
-.hu-rail > li { flex: 0 0 200px; min-width: 0; scroll-snap-align: start; border: 1px solid var(--hair); border-radius: 8px; overflow: hidden; background: var(--base-2); }
+.hu-rail > li { flex: 0 0 200px; min-width: 0; scroll-snap-align: start; border-radius: 8px; overflow: hidden; background: var(--base-2); }
 .hu .pvt { border-radius: 0; background: #0f1926; }
 .hu .pvt-none { color: var(--tx2); }
 .hu .hu-tile { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 8px 16px; overflow: hidden; background: #243040; font-size: 16px; font-weight: 900; line-height: 1.4; text-align: center; word-break: auto-phrase; }
@@ -56,7 +55,7 @@
 
 /* 配信サービス */
 .hu .hu-svc { display: grid; gap: 8px; padding: 0 var(--in); }
-.hu-svc li { border: 1px solid var(--hair); display: grid; grid-template-columns: minmax(0, 1fr) 136px; align-items: center; column-gap: 16px; padding: 16px; border-radius: 8px; background: var(--base-2); }
+.hu-svc li { display: grid; grid-template-columns: minmax(0, 1fr) 136px; align-items: center; column-gap: 16px; padding: 16px; border-radius: 8px; background: var(--base-2); }
 .hu-svc .name { font-size: 14px; line-height: 1.5; }
 .hu-svc .trial { grid-column: 1; font-size: 26px; font-weight: 900; line-height: 1.3; }
 .hu-svc .s { grid-column: 1; }
@@ -81,7 +80,7 @@
 .hu-chips small { font-size: 12px; font-weight: 400; color: var(--tx2); }
 .hu-num a { min-width: 112px; align-items: center; font-size: 26px; font-weight: 900; }
 .hu .hu-kana { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 0 var(--in); }
-.hu-kana a { border: 1px solid var(--hair); display: grid; place-items: center; height: 56px; border-radius: 8px; background: var(--base-2); font-size: 20px; font-weight: 700; }
+.hu-kana a { display: grid; place-items: center; height: 56px; border-radius: 8px; background: var(--base-2); font-size: 20px; font-weight: 700; }
 
 /* 安全 */
 .hu-safe { margin-top: 24px; }
@@ -107,7 +106,7 @@
   .hu-rail > li { flex-basis: 256px; }
   .hu-wide .hu-rail > li { flex-basis: 312px; }
   .hu .hu-svc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .hu-svc li { border: 1px solid var(--hair); padding: 24px; grid-template-columns: 1fr; }
+  .hu-svc li { padding: 24px; grid-template-columns: 1fr; }
   .hu-svc .name { font-size: 16px; }
   .hu-svc .trial { font-size: 33px; }
   .hu-svc .btn { grid-column: 1; grid-row: auto; margin-top: 16px; }
