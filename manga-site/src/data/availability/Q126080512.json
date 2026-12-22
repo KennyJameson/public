@@ -1,0 +1,32 @@
+{
+ "title": "光が死んだ夏",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題",
+  "netflix": "見放題",
+  "abema": "配信中"
+ },
+ "others": [
+  "Disney+",
+  "FOD",
+  "アニメ放題",
+  "バンダイチャンネル",
+  "WOWOWオンデマンド",
+  "TELASA"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト ON AIR（配信情報）",
+   "url": "https://hikanatsu-anime.com/onair/"
+  },
+  {
+   "name": "Netflix 作品ページ（日本）",
+   "url": "https://www.netflix.com/jp-en/title/81948057"
+  }
+ ]
+}

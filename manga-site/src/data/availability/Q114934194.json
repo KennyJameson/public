@@ -1,0 +1,18 @@
+{
+ "title": "とんでもスキルで異世界放浪メシ",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "netflix": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0100101"
+  },
+  {
+   "name": "Netflix 作品ページ（日本）",
+   "url": "https://www.netflix.com/jp-en/title/81672787"
+  }
+ ]
+}
