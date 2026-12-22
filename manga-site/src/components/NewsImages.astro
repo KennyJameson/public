@@ -9,7 +9,7 @@ const { images, alts, en = false } = Astro.props;
   {images.map((m, i) => (
     <figure class="news-img">
       <img src={m.src} width={m.width} height={m.height} alt={alts?.[i] ?? m.alt} loading="lazy" decoding="async" />
-      <figcaption>{alts?.[i] ?? m.alt}<br />{m.credit}<br />{en ? 'Press material via ' : '画像提供：'}<a href={m.release} target="_blank" rel="noopener">{en ? 'PR TIMES (Japanese)' : `${m.from}（PR TIMES）`}</a></figcaption>
+      <figcaption>{alts?.[i] ?? m.alt}<br />{m.credit}{m.release && <><br />{en ? 'Press material via ' : '画像提供：'}<a href={m.release} target="_blank" rel="noopener">{en ? 'PR TIMES (Japanese)' : `${m.from}（PR TIMES）`}</a></>}{m.credits?.map((c) => <><br />{c.work}：{c.credit}（<a href={c.release} target="_blank" rel="noopener">PR TIMES</a>）</>)}</figcaption>
     </figure>
   ))}
 </div>
