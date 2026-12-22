@@ -8,6 +8,7 @@ import { dateLabel } from '../lib/offers';
 import { campaignsCheckedAt } from '../lib/anime';
 import { featuredFranchises } from '../lib/featured';
 import { rankRows, rankingSeason } from '../lib/ranking';
+import MioCard from '../components/MioCard.astro';
 import HeroPv from '../components/HeroPv.astro';
 import { pvOf, pvOfWork, pvOfFranchise, ctaOfFranchise } from '../lib/pv';
 import PvThumb from '../components/PvThumb.astro';
@@ -188,6 +189,10 @@ const homeNews = newsItems.slice(0, 4);
       </div>
     </section>
   )}
+
+  <section class="band mio-band" id="mio">
+    <div class="container"><MioCard /></div>
+  </section>
 
   <section class="band band-warm" id="trial">
     <div class="container">
