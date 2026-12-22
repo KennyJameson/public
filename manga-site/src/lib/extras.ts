@@ -73,13 +73,19 @@ export const dateLabel = (d: string) => {
 };
 export const timelineOf = (f: Franchise): Event[] => {
   const ev: Event[] = [];
-  const o = origOf(f)[0];
+  // 映画の「原作」にTVアニメが入っている作品があるので、アニメは原作として数えない。
+  // Wikidataの原作にアニメの放送日が入っていることもあるので、最初のアニメと同じ月か、それより後の日付は使わない
+  const firstAnime = animeOf(f).map((w) => w.start).filter(Boolean).sort()[0];
   const mw = mangaWorkOf(f);
-  const start = o?.start ?? mw?.start;
-  const end = o?.end ?? mw?.end;
-  const origName = f.originals[0]?.title ?? f.title;
-  if (start) ev.push({ date: start, label: `原作『${origName}』の発表・連載開始` });
-  if (end) ev.push({ date: end, label: `原作『${origName}』が完結` });
+  const books = [...f.originals, { id: f.key, title: f.title }].filter((x, i, a) => !(x.id in extra.anime) && a.findIndex((y) => y.id === x.id) === i);
+  // コラボ作品などで別の作品の原作も入っているときは、題名が同じものだけを見る
+  const same = books.filter((x) => x.title === f.title && x.id in extra.originals);
+  const orig = (same.length ? same : books)
+    .map((x) => ({ title: x.title, start: extra.originals[x.id]?.start ?? null, end: extra.originals[x.id]?.end ?? null }))
+    .concat(mw ? [{ title: f.title, start: mw.start ?? null, end: mw.end ?? null }] : [])
+    .find((x) => x.start && !(firstAnime && x.start.slice(0, 7) >= firstAnime.slice(0, 7)));
+  if (orig?.start) ev.push({ date: orig.start, label: `原作『${orig.title}』の発表・連載開始` });
+  if (orig?.end) ev.push({ date: orig.end, label: `原作『${orig.title}』が完結` });
   for (const w of animeOf(f)) if (w.start) ev.push({ date: w.start, label: `${w.type}『${w.title}』`, href: `/${f.slug}/anime/#${w.id}` });
   const m = mangaOf(f);
   if (m?.latest?.salesDate) {
