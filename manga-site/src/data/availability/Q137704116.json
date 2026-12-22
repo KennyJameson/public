@@ -1,0 +1,27 @@
+{
+ "title": "北斗の拳 拳王軍ザコたちの挽歌",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "配信中",
+  "danime": "配信中",
+  "prime": "配信中",
+  "hulu": "配信中",
+  "abema": "配信中"
+ },
+ "others": [
+  "FOD",
+  "バンダイチャンネル",
+  "アニメタイムズ"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0251557"
+  },
+  {
+   "name": "アニメ公式サイト",
+   "url": "https://zakoban.com/"
+  }
+ ]
+}

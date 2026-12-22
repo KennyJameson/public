@@ -1,0 +1,17 @@
+{
+ "title": "サンダー3",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "netflix": "独占配信"
+ },
+ "sources": [
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/82736186"
+  },
+  {
+   "name": "アニメ公式サイト お知らせ",
+   "url": "https://thunder3-anime.com/news/post-60"
+  }
+ ]
+}
