@@ -1,0 +1,130 @@
+/*
+  トップページのヒーローより下（2026-12-23）
+  参考：コミックナタリー（ニュースは1本目だけ大きく＋本文の出だし）／BRUTUS（大きい見出し・太い線・余白）／Letterboxd（作品は枠なしで画像を詰める・索引は文字だけ）
+  枠つきカード・角丸・中央ぞろえの見出しは使わない。区切りは線と余白だけ
+*/
+.hb { --rule: 4px solid var(--ink); font-feature-settings: "palt"; }
+.hb a { text-decoration: none; }
+.hb h2, .hb h3, .hb-newslist a, .hb-lead-text, .mio-wide .mio-s { word-break: auto-phrase; }
+.hb h3 a:hover, .hb li a:hover { text-decoration: underline; text-decoration-color: currentColor; }
+:where(.hb) :where(ul, ol) { list-style: none; margin: 0; padding: 0; }
+.hb .pvt { border-radius: 0; }
+.hb-sec { padding: 56px 0; }
+
+/* 見出し：左ぞろえの大きい字と太い線。右に一覧へのリンク */
+.hb-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding-top: 12px; margin-bottom: 24px; border-top: var(--rule); }
+.hb-head h2 { font-size: 26px; font-weight: 900; line-height: 1.3; letter-spacing: .01em; }
+.hb-head h2 span { display: inline-block; }
+.hb-head > a { flex: none; font-size: 14px; line-height: 34px; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 4px; }
+
+/* ニュース */
+.hb-lead h3 { margin-top: 12px; font-size: 20px; font-weight: 900; line-height: 1.5; }
+.hb-lead-text { margin-top: 8px; font-size: 14px; line-height: 1.8; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hb-lead > .pvt { width: calc(100% + var(--pad) * 2); margin: 0 calc(var(--pad) * -1); }
+.hb-date { margin-top: 4px; font-size: 12px; line-height: 1.6; color: var(--sub); }
+.hb-newslist { margin-top: 24px; }
+.hb-newslist li { display: grid; grid-template-columns: minmax(0, 1fr) 112px; gap: 16px; align-items: start; padding: 12px 0; border-top: 1px solid var(--line); }
+.hb-newslist li > .pvt { order: 2; }
+.hb-newslist a { display: block; font-size: 14px; font-weight: 700; line-height: 1.6; }
+
+/* みお：写真を帯の左端・上端にぴったり付ける */
+.hb-mio { background: var(--cream); }
+.mio.mio-wide { grid-template-columns: 144px minmax(0, 1fr); gap: 0 16px; align-items: center; padding: 0; background: none; border: 0; border-radius: 0; }
+.mio-wide > img { width: calc(144px + var(--pad)); max-width: none; height: 184px; margin-left: calc(var(--pad) * -1); border-radius: 0; }
+.mio-wide .mio-k { display: none; }
+.mio-wide .mio-t { margin: 0 0 8px; font-size: 20px; font-weight: 900; }
+.mio-wide .mio-t span { display: inline-block; }
+.mio-wide .mio-s { text-wrap: balance; }
+.mio-wide .mio-btns { padding: 16px 0 24px; gap: 0 16px; }
+.mio-wide .mio-btns .btn { justify-content: space-between; padding: 0; background: none; color: var(--ink); border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; }
+.mio-wide .mio-btns .btn::after { content: ""; width: 7px; height: 7px; margin-right: 4px; border-top: 2px solid; border-right: 2px solid; transform: rotate(45deg); }
+
+/* 配信サービス：料金表 */
+.hb-price li { display: grid; grid-template-columns: minmax(0, 1fr) 136px; gap: 4px 16px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+.hb-price li:first-child { padding-top: 0; border-top: 0; }
+.hb-price .name { font-size: 14px; font-weight: 700; line-height: 1.5; }
+.hb-price .trial { grid-column: 1; font-size: 26px; font-weight: 900; line-height: 1.3; }
+.hb-price .price { grid-column: 1; font-size: 14px; line-height: 1.6; color: var(--sub); }
+.hb-price .price span + span::before { content: "／"; }
+.hb-price .btn { grid-column: 2; grid-row: 1 / span 3; width: 100%; padding: 0; border-radius: 0; }
+.hb-note { margin-top: 16px; font-size: 12px; line-height: 1.8; color: var(--sub); }
+.hb-note a, .hb-safe p a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 注目のアニメ：枠なしで画像を並べる */
+.hb-dark { --rule: 4px solid #fff; background: var(--ink); color: #fff; }
+.hb-dark a { color: #fff; }
+.hb-works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 8px; }
+.hb-works li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; align-content: start; }
+.hb-works .pvt { grid-column: 1 / -1; }
+.hb-works .pvt-none { background: #3f4954; color: #b9c0c7; }
+.hb-works .no { font-size: 33px; font-weight: 900; line-height: 1; min-width: 22px; font-variant-numeric: tabular-nums; }
+.hb-works h3 { font-size: 14px; line-height: 1.5; }
+.hb-works p { margin-top: 4px; font-size: 12px; line-height: 1.6; color: #b9c0c7; }
+
+/* 新しく紹介した作品：題名を続けて流す */
+.hb-titles { font-size: 16px; font-weight: 700; line-height: 2.1; }
+.hb-titles li { display: inline-block; }
+.hb-titles li:not(:last-child)::after { content: "／"; margin: 0 4px; font-weight: 400; color: #a9afb5; }
+
+/* 探す：文字だけの索引 */
+.hb-find { padding-top: 0; }
+.hb-index { display: grid; gap: 40px; }
+.hb-index h3 { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--ink); font-size: 16px; }
+.hb-index h3 a { font-size: 14px; font-weight: 400; text-decoration: underline; text-decoration-color: currentColor; text-underline-offset: 4px; }
+.hb-index .years { display: grid; grid-template-columns: repeat(4, 1fr); padding-top: 8px; }
+.hb-index .years a { display: block; font-size: 26px; font-weight: 900; line-height: 48px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.hb-index .studios a { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 10px 0; font-size: 16px; font-weight: 700; line-height: 24px; border-bottom: 1px solid var(--line); }
+.hb-index .studios small { flex: none; font-size: 12px; font-weight: 400; color: var(--sub); }
+.hb-index .kana { display: grid; grid-template-columns: repeat(5, 1fr); padding-top: 8px; }
+.hb-index .kana a { display: block; font-size: 26px; font-weight: 900; line-height: 48px; }
+
+/* 安全 */
+.hb-safety { padding-top: 0; }
+.hb-safe { display: grid; gap: 32px; }
+.hb-safe h3 { font-size: 16px; }
+.hb-safe p { margin-top: 8px; font-size: 14px; line-height: 1.8; }
+.hb-safe img { width: 240px; height: auto; margin-top: 16px; }
+.hb-safe .hb-note { font-size: 12px; }
+.hb-pr { margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--line); }
+
+@media (min-width: 768px) {
+  .hb-sec { padding: 96px 0; }
+  .hb-find, .hb-safety { padding-top: 0; }
+  .hb-head { padding-top: 16px; margin-bottom: 40px; }
+  .hb-head h2 { font-size: 48px; line-height: 1.2; letter-spacing: -.01em; }
+  .hb-head > a { font-size: 16px; line-height: 48px; }
+
+  .hb-news { display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: 40px; }
+  .hb-lead > .pvt { width: 100%; margin: 0; }
+  .hb-lead h3 { margin-top: 16px; font-size: 26px; line-height: 1.45; }
+  .hb-lead-text { font-size: 16px; -webkit-line-clamp: 6; }
+  .hb-date { font-size: 14px; }
+  .hb-newslist { margin-top: 0; }
+  .hb-newslist li:first-child { padding-top: 0; border-top: 0; }
+
+  .mio.mio-wide { grid-template-columns: 320px minmax(0, 1fr); column-gap: 40px; align-items: stretch; }
+  .mio-wide > img { width: 320px; height: 320px; margin: 0; grid-row: 1 / span 2; }
+  .mio-wide .mio-body { align-self: end; padding: 0 0 24px; }
+  .mio-wide .mio-t { font-size: 33px; }
+  .mio-wide .mio-s { font-size: 16px; }
+  .mio-wide .mio-btns { grid-column: 2; align-self: start; padding: 0; column-gap: 24px; }
+
+  .hb-price li, .hb-price li:first-child { grid-template-columns: 200px 1fr 1fr 200px; gap: 24px; padding: 24px 0; }
+  .hb-price li:first-child { padding-top: 0; }
+  .hb-price .name { font-size: 20px; }
+  .hb-price .trial { grid-column: auto; font-size: 33px; }
+  .hb-price .price { grid-column: auto; }
+  .hb-price .price span { display: block; }
+  .hb-price .price span + span::before { content: none; }
+  .hb-price .btn { grid-column: auto; grid-row: auto; }
+
+  .hb-works { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 8px; }
+  .hb-works .no { font-size: 48px; min-width: 32px; line-height: .9; }
+  .hb-works h3 { font-size: 16px; }
+
+  .hb-titles { font-size: 20px; }
+  .hb-index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .hb-index .years { grid-template-columns: repeat(2, 1fr); }
+  .hb-index .years a, .hb-index .kana a { font-size: 33px; line-height: 64px; }
+  .hb-safe { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+}

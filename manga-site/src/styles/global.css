@@ -396,23 +396,11 @@ td.cta { width: 1%; }
 .panel-grid.studios a { height: 100%; min-height: 44px; padding: 4px 8px; line-height: 1.4; text-align: center; }
 .panel .more-wrap { margin: 0; padding: 0 var(--pad) 12px; }
 
-/* 安全：四角いタイル＋キャプション（無印良品型） */
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.tile .ph { aspect-ratio: 1.618 / 1; background: var(--cream); display: grid; place-items: center; }
-.tile .ph-mark { background: #fff; border: 1px solid var(--line); padding: 0 8px; }
-.tile .ph-mark img { width: 100%; height: auto; }
-.tile .ph-img { overflow: hidden; }
-.tile .ph-img img { width: 100%; height: 100%; object-fit: cover; }
-.tile .mark-note { margin-top: 4px; font-size: 12px; line-height: 1.6; }
-.tile .mark-note a { color: var(--ink); }
-.tile h3 { font-size: 14px; margin-top: 8px; line-height: 1.5; }
-.tile p { font-size: 12px; color: var(--sub); margin-top: 2px; line-height: 1.6; }
 .box-note { background: var(--gray); padding: 12px var(--pad); font-size: 12px; color: var(--sub); margin-top: 16px; line-height: 1.7; }
 
 @media (min-width: 721px) {
   .header-nav .pc { display: flex; }
   .rank-scroll { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: repeat(2, 1fr); overflow: visible; margin: 0; padding: 0; }
-  .tiles { grid-template-columns: repeat(2, 1fr); }
   .panel-grid { grid-template-columns: repeat(8, 1fr); }
   .panel-grid.kana { grid-template-columns: repeat(10, 1fr); }
   .panel-grid.studios { grid-template-columns: repeat(4, 1fr); }
@@ -1142,7 +1130,6 @@ html.pvm-open { overflow: hidden; }
 /* 案内役みおの公式SNS（MioCard.astro） */
 .mio { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-row); }
 .mio img { width: 112px; height: 112px; object-fit: cover; border-radius: var(--radius); }
-.mio-band { padding-top: 0; }
 .mio-k { font-size: 12px; font-weight: 700; line-height: 1.4; color: var(--accent-text); }
 .mio .mio-t { margin: 4px 0; font-size: 16px; }
 .mio-s { font-size: 14px; line-height: 1.6; }

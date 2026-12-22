@@ -1,7 +1,7 @@
 ---
 // 一覧やカードに出す公式PVのサムネイル。タップすると下からプレーヤーが出てその場で再生（PvModal）。
 // YouTubeの規約：サムネイルは加工しない・タップしたら必ず再生する。作品ページへのリンク画像にはしない。
-import { thumbMqWebp, thumbMqJpg, type Pv } from '../lib/pv';
+import { thumbMqWebp, thumbMqJpg, thumbWebp, thumbJpg, type Pv } from '../lib/pv';
 interface Props {
   pv?: Pv | null;
   /** 作品名 */
@@ -15,9 +15,11 @@ interface Props {
   when?: string;
   /** PVが無いときに灰色の枠を出す文字。無ければ何も出さない */
   fallback?: string;
+  /** 大きく出すとき（トップのニュースの1本目）。480px幅の画像を使う */
+  large?: boolean;
   class?: string;
 }
-const { pv, work, href, cta, label = false, when, fallback, class: cls = '' } = Astro.props;
+const { pv, work, href, cta, label = false, when, fallback, large = false, class: cls = '' } = Astro.props;
 ---
 {pv ? (
   <button
@@ -33,8 +35,8 @@ const { pv, work, href, cta, label = false, when, fallback, class: cls = '' } = 
     aria-label={`${work} ${pv.title}を再生`}
   >
     <picture>
-      <source srcset={thumbMqWebp(pv.id)} type="image/webp" />
-      <img src={thumbMqJpg(pv.id)} width="320" height="180" alt="" loading="lazy" decoding="async" />
+      <source srcset={large ? thumbWebp(pv.id) : thumbMqWebp(pv.id)} type="image/webp" />
+      <img src={large ? thumbJpg(pv.id) : thumbMqJpg(pv.id)} width={large ? 480 : 320} height={large ? 360 : 180} alt="" loading="lazy" decoding="async" />
     </picture>
     {label && <span class="pv-label">公式PV</span>}
     <span class="pv-play sm" aria-hidden="true"></span>
