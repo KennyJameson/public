@@ -230,7 +230,7 @@ export const buttonsOf = (r: SeasonRow) => {
   return out.slice(0, 4);
 };
 
-/** 狭いボタンに入れる短い名前 */
+/** 一覧に並べるときの短い名前 */
 const shortName: Record<string, string> = { prime: 'Prime Video', abema: 'ABEMA' };
 /** 「配信（最速）」→「最速」、「見放題（先行）」→「見放題・先行」、「独占配信」→「独占」、「配信」→ なし */
 const statusLabel = (status: string, tag?: string) => {
@@ -242,7 +242,7 @@ const statusLabel = (status: string, tag?: string) => {
 export type VodLink = { k: string; name: string; url: string; label: string };
 
 /**
- * 確認できた配信先を全部（VodAll.astro 用）。paid＝報酬がつくサービス（上に目立つボタン）、free＝それ以外（控えめなリンク）、
+ * 確認できた配信先を全部（VodAll.astro 用）。paid＝報酬がつくサービス（先頭に出す）、free＝それ以外、
  * others＝リンクを持っていないサービスの名前。どちらも 最速・独占・先行 → ふつう → 有料レンタル の順、同じなら報酬の高い順。
  */
 export const vodAllOf = (r: SeasonRow) => {

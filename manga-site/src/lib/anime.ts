@@ -65,7 +65,7 @@ export const vodUrl = (k: string, title?: string | null) =>
     ? workUrlOf[k](title)
     : vodInfo[k].url);
 
-/** 報酬がつくリンクのあるサービスか（承認済みのASPリンク、または Prime Video＝Amazonアソシエイト）。配信ボタンを目立たせる・rel=sponsored をつけるかの判断に使う */
+/** 報酬がつくリンクのあるサービスか（承認済みのASPリンク、または Prime Video＝Amazonアソシエイト）。配信先の先頭に出す・rel=sponsored をつけるかの判断に使う */
 export const isPaid = (k: string) => !!vodInfo[k]?.affiliate || !!workUrlOf[k];
 
 /** 無料体験があるサービスを先頭にした表示順 */
