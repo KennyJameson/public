@@ -6,8 +6,10 @@ import { hasLatestPage } from '../lib/latest';
 import { sequelOf } from '../lib/sequels';
 import { studios, indexableStudio } from '../lib/studios';
 import { seiyuList, seiyuHref, indexableSeiyu } from '../lib/cast';
+import { seasonCastPages } from '../lib/season-cast';
 import { newsItems, newsHref } from '../lib/news';
 import { newsEnItems, newsEnHref } from '../lib/news-en';
+import { enWorks, enHref, enLastmod, indexableEn } from '../lib/en';
 import { parentLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import { franchises, workHref, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
@@ -25,11 +27,16 @@ export const GET: APIRoute = ({ site }) => {
   add('/anime/ranking/', siteLastmod);
   add('/anime/ikkimi/', siteLastmod);
   add('/muryo/', siteLastmod);
+  for (const p of seasonCastPages()) add(`/anime/${p.slug}/seiyu/`, siteLastmod);
   if (newsItems.length) add('/news/', newsItems[0].date);
   for (const n of newsItems) add(newsHref(n), n.checkedAt > n.date ? n.checkedAt : n.date);
   // 英語版ニュース（index）
   if (newsEnItems.length) add('/en/news/', newsEnItems[0].ja.date);
   for (const e of newsEnItems) add(newsEnHref(e), e.checkedAt > e.ja.date ? e.checkedAt : e.ja.date);
+  // 英語版の作品ページ（英文と米国配信の確認がそろったものだけ）
+  const en = enWorks.filter(indexableEn);
+  if (en.length) add('/en/');
+  for (const w of en) add(enHref(w), enLastmod(w));
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
   // /manga/list/<行>/ はnoindexの漫画の名前が並ぶだけなので入れない
   for (const f of franchises) {

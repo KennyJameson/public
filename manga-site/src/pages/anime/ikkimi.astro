@@ -3,7 +3,7 @@
 // 自動分は毎日3時のビルドで公式チャンネルのRSSから拾う（scripts/fetch-ikkimi.mjs）。手入力分は src/data/ikkimi.json。
 // 違法アップロードは載せない。終了・残り日数はブラウザでもその場で判定し直す。
 import Base from '../../layouts/Base.astro';
-import { ikkimiItems, endText, videoUrl, ikkimiFetchedAt } from '../../lib/ikkimi';
+import { ikkimiItems, endText, videoUrl, ikkimiFetchedAt, broadcasts, dayText, timeText, isNewYear } from '../../lib/ikkimi';
 import { hm } from '../../lib/extras';
 import PvThumb from '../../components/PvThumb.astro';
 import HeroPv from '../../components/HeroPv.astro';
@@ -11,8 +11,18 @@ import HeroPv from '../../components/HeroPv.astro';
 const items = ikkimiItems();
 const now = new Date(Date.now() + 9 * 3600e3);
 const ymd = `${now.getUTCMonth() + 1}月${now.getUTCDate()}日`;
-const title = `無料イッキ見カレンダー【${ymd}更新】公式YouTubeで全話無料のアニメ`;
-const description = `アニメ会社の公式YouTubeチャンネルが期間限定で全話無料公開しているアニメを、終了が近い順にまとめました。いま${items.length}作品。いつまで見られるか・全部見るのに何時間かも毎日自動で更新しています。`;
+// 無料の一挙放送（ABEMA・ニコニコ生放送など）。あるときだけ見出し・タイトルに出す
+const live = broadcasts();
+const ny = isNewYear();
+const liveName = ny ? '年末年始の無料一挙放送' : '無料の一挙放送';
+const services = [...new Set(live.map((x) => x.service))];
+const days = [...new Map(live.flatMap((x) => x.slots.map((s) => ({ day: dayText(s.start), start: s.start, x }))).sort((a, b) => a.start.localeCompare(b.start)).map((e) => [e.day, e.start])).keys()]
+  .map((day) => {
+    const rows = live.flatMap((x) => { const s = x.slots.find((k) => dayText(k.start) === day); return s ? [{ x, s }] : []; }).sort((a, b) => a.s.start.localeCompare(b.s.start));
+    return { day, until: rows[0].s.start.slice(0, 10), rows };
+  });
+const title = live.length ? `${ny ? '年末年始' : ''}アニメ無料一挙放送・イッキ見カレンダー【${ymd}更新】${services.join('・')}・YouTube` : `無料イッキ見カレンダー【${ymd}更新】公式YouTubeで全話無料のアニメ`;
+const description = live.length ? `${live.slice().sort((a, b) => (b.thumb ? 1 : 0) - (a.thumb ? 1 : 0)).slice(0, 4).map((x) => x.title).join('・')}など、${services.join('・')}で無料一挙放送されるアニメ${live.length}作品の日時・何話まで・いつまで無料かを日付順にまとめました。公式YouTubeの期間限定 全話無料${items.length}作品も。` : `アニメ会社の公式YouTubeチャンネルが期間限定で全話無料公開しているアニメを、終了が近い順にまとめました。いま${items.length}作品。いつまで見られるか・全部見るのに何時間かも毎日自動で更新しています。`;
 const isFuture = (s: string | null) => !!s && new Date(s).getTime() > Date.now();
 // ヒーロー：サムネイルのある作品を終了が近い順に（数字は残り日数。毎日3時の更新時点）
 const daysLeft = (iso: string) => Math.max(0, Math.floor((new Date(iso).getTime() - Date.now()) / 86400e3));
@@ -25,12 +35,42 @@ const data = JSON.stringify(items.map((x) => ({ key: x.key, end: x.end, start: x
 <Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '無料イッキ見カレンダー' }]}>
   {hero.length > 0 && <HeroPv items={hero} label="公式YouTubeで無料公開中・のこり日数" unit="日" thumbLabel="公式・無料公開" nextTitle="いま無料で見られるアニメ" moreHref="#list" moreText="一覧で見る ›" goText="公式YouTubeで見る（無料）›" goExternal={true} />}
   <div class="container">
-    <h1>無料イッキ見カレンダー</h1>
-    <p class="ik-lead">公式YouTubeの「期間限定 全話無料」まとめ</p>
-    <p class="muted">アニメ会社・公式配信チャンネルが<b>期間限定で無料公開している作品だけ</b>を、終了が近い順に載せています。毎日3時に自動で更新（最終確認：{ikkimiFetchedAt ? endText(ikkimiFetchedAt).replace(/^.*?(\d+月)/, '$1') : ymd}）。違法アップロードは載せません。</p>
+    <h1>{live.length > 0 ? `${ny ? '年末年始の' : ''}アニメ無料一挙放送・イッキ見カレンダー` : '無料イッキ見カレンダー'}</h1>
+    <p class="ik-lead">{live.length > 0 ? `${services.join('・')}・公式YouTubeの無料アニメまとめ` : '公式YouTubeの「期間限定 全話無料」まとめ'}</p>
+    <p class="muted">公式が<b>期間限定で無料公開している作品だけ</b>を載せています。毎日自動で更新（最終確認：{ikkimiFetchedAt ? endText(ikkimiFetchedAt).replace(/^.*?(\d+月)/, '$1') : ymd}）。違法アップロードは載せません。</p>
+
+    {live.length > 0 && (
+      <section class="section" id="live">
+        <h2 class="section-title">{liveName}（<span data-lv-count>{live.length}</span>作品）</h2>
+        <p class="muted">日時は日本時間です。作品名を押すと、くわしい放送時間といつまで無料かが見られます。</p>
+        <div class="card lv-cal">
+          {days.map((d) => (
+            <div class="lv-day" data-lv-day={d.until}>
+              <p class="lv-date"><b>{d.day}</b><span class="lv-today" hidden>今日</span></p>
+              <ul>{d.rows.map(({ x, s }) => <li><span class="lv-time">{timeText(s.start) || '未発表'}</span><a href={`#${x.key}`}>{x.title}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="stack lv-list">
+          {live.map((x) => (
+            <article class="card ik-card" id={x.key} data-lv data-start={x.slots[0].start} data-air={x.airEnd} data-end={x.end}>
+              {x.thumb && <PvThumb pv={x.thumb} work={x.title} href={x.href} label />}
+              <p class="ik-tags"><span class="ik-left" data-lv-state></span><span class="tag tag-ink">{x.service}</span></p>
+              <h3 class="ik-title">{x.href ? <a href={x.href}>{x.title}</a> : x.title}</h3>
+              <p class="ik-end">{x.parts}</p>
+              <ul class="lv-slots">{x.slots.map((s) => <li><b>{dayText(s.start).replace('月', '/').replace('日（', '（')}{timeText(s.start) && `${timeText(s.start)}〜`}</b><span>{s.url && s.url !== x.url ? <a href={s.url} target="_blank" rel="noopener">{s.label}</a> : s.label}</span></li>)}</ul>
+              <p class="lv-free">{x.free}</p>
+              {x.channel !== x.service && <p class="muted">チャンネル：{x.channel}</p>}
+              <div class="ik-btns"><a class="btn btn-free" href={x.url} target="_blank" rel="noopener">{x.service}で見る（無料）</a></div>
+              <p class="note">出典：{x.sources.map((s, i) => <>{i > 0 && '、'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>)}（{Number(x.checkedAt.slice(5, 7))}月{Number(x.checkedAt.slice(8))}日確認）</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section class="section" id="list">
-      <h2 class="section-title">いま無料で見られる（<span data-ik-count>{items.filter((x) => !isFuture(x.start)).length}</span>作品）</h2>
+      <h2 class="section-title">{live.length > 0 ? '公式YouTubeで' : ''}いま無料で見られる（<span data-ik-count>{items.filter((x) => !isFuture(x.start)).length}</span>作品）</h2>
       {items.length === 0 && <p class="card">いま見つかっている無料公開はありません。新しい公開は毎日自動で追加されます。</p>}
       <div class="stack">
         {items.map((x) => (
@@ -63,7 +103,7 @@ const data = JSON.stringify(items.map((x) => ({ key: x.key, end: x.end, start: x
       <h2 class="section-title">このページに載せる条件</h2>
       <ul class="note ik-rules">
         <li>アニメ会社・製作委員会・公式配信チャンネルが公開しているもの、または公式サイト・ニュースで告知されたものだけを載せています。</li>
-        <li>公開期間は各動画のタイトル・告知に書かれた日時（日本時間）です。予告なく変わることがあるので、最新は各公式チャンネルでご確認ください。</li>
+        <li>公開期間は各動画のタイトル・告知に書かれた日時（日本時間）です。予告なく変わることがあるので、最新は各公式ページでご確認ください。</li>
         <li>個人がアップロードした動画（違法アップロード）は載せません。違法サイトの危険性は<a href="/kaizokuban/">こちら</a>。</li>
       </ul>
       <p><a href="/muryo/">アニメを無料で見る方法（無料サイト一覧）</a></p>
@@ -83,6 +123,21 @@ const data = JSON.stringify(items.map((x) => ({ key: x.key, end: x.end, start: x
   .ik-end { margin: 0; }
   .ik-btns { display: grid; gap: 8px; margin-top: 4px; }
   .ik-btns .btn { width: 100%; }
+  .lv-cal { display: grid; gap: 12px; margin-top: 8px; }
+  .lv-day { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .lv-day:last-child { padding-bottom: 0; border-bottom: 0; }
+  .lv-day[hidden] { display: none; }
+  .lv-date { margin: 0; display: flex; gap: 8px; align-items: center; }
+  .lv-today { font-size: 12px; font-weight: 700; color: #fff; background: var(--accent-text); border-radius: 4px; padding: 1px 6px; }
+  .lv-today[hidden] { display: none; }
+  .lv-day ul, .lv-slots { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .lv-day li { display: grid; grid-template-columns: 56px 1fr; gap: 8px; }
+  .lv-time { font-variant-numeric: tabular-nums; color: var(--ink); }
+  .lv-list { margin-top: 16px; }
+  .lv-list .ik-card { scroll-margin-top: 80px; }
+  .lv-slots li { display: grid; grid-template-columns: 136px 1fr; gap: 8px; font-size: 14px; line-height: 1.6; }
+  .lv-slots b { white-space: nowrap; }
+  .lv-free { margin: 0; font-weight: 700; }
   .ik-rules { padding-left: 1.2em; line-height: 1.8; }
   .ik-card.ik-over { display: none; }
 </style>
@@ -100,6 +155,24 @@ const data = JSON.stringify(items.map((x) => ({ key: x.key, end: x.end, start: x
       var left = el.querySelector('[data-ik-left]');
       left.textContent = days < 1 ? '今日で終了' : days <= 7 ? 'あと' + days + '日で終了' : 'あと' + days + '日';
     });
+    // 一挙放送：始まる前・放送中・放送後の無料期間を、開いた時刻で判定
+    var jst = function (t) { return new Date(t + 9 * 3600e3).toISOString().slice(0, 10); };
+    var today = jst(now), live = 0;
+    document.querySelectorAll('[data-lv]').forEach(function (el) {
+      var t = function (k) { return new Date(el.getAttribute(k)).getTime(); };
+      var s = t('data-start'), e = t('data-end');
+      if (e <= now) { el.classList.add('ik-over'); return; }
+      live++;
+      var n = Math.round((new Date(jst(s)) - new Date(today)) / 86400e3);
+      el.querySelector('[data-lv-state]').textContent = now >= t('data-air') ? '放送後の無料期間' : now >= s ? '放送期間中' : n < 1 ? '今日スタート' : n === 1 ? '明日スタート' : 'あと' + n + '日でスタート';
+    });
+    document.querySelectorAll('[data-lv-day]').forEach(function (el) {
+      var d = el.getAttribute('data-lv-day');
+      if (d < today) el.hidden = true;
+      if (d === today) el.querySelector('.lv-today').hidden = false;
+    });
+    var lc = document.querySelector('[data-lv-count]');
+    if (lc) lc.textContent = live;
     var c = document.querySelector('[data-ik-count]');
     if (c) c.textContent = shown;
   })();

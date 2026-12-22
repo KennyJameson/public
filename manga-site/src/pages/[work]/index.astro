@@ -17,7 +17,8 @@ import { officialOf } from '../../lib/official';
 import { sameStudioOf } from '../../lib/studios';
 import PvBlock from '../../components/PvBlock.astro';
 import { pvOf } from '../../lib/pv';
-import { timelineOf, similarOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
+import { timelineOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
+import { nextPicksOf } from '../../lib/similar';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import { latestOf, latestHref, jpDate } from '../../lib/latest';
@@ -100,7 +101,7 @@ const extras = [
   awardsOf(f).length > 0 && { id: 'awards', label: '受賞歴・ランキング' },
   pageviewsOf(f) && { id: 'popularity', label: '人気の推移' },
   authorWorksOf(f).length > 0 && { id: 'author', label: '作者の作品を年代順に' },
-  similarOf(f).length > 0 && { id: 'similar', label: '次に見る・読むならこれ' },
+  nextPicksOf(f).length >= 2 && { id: 'similar', label: `${T}の次に見るなら` },
 ];
 // 公式サイトで確認した情報
 const officials = works.map(officialOf).filter(Boolean);

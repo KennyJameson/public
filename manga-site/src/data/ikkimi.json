@@ -64,5 +64,440 @@
     }
    ]
   }
+ ],
+ "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
+ "broadcasts": [
+  {
+   "key": "abema-jujutsu-2026-12",
+   "title": "呪術廻戦",
+   "parts": "第1期〜第3期（#1〜59）・劇場版 呪術廻戦 0",
+   "service": "ABEMA",
+   "channel": "ABEMAアニメチャンネル2",
+   "slots": [
+    {
+     "start": "2026-12-22T18:00:00+09:00",
+     "label": "ここから12月24日（木）まで順番に放送"
+    }
+   ],
+   "airEnd": "2026-12-24T23:59:00+09:00",
+   "end": "2026-12-31T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/abema-anime-2/slots/9LviDYX3csWnRu",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
+    },
+    {
+     "name": "ABEMA プレスリリース（2026年12月4日・PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004371.000064643.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-souten-2026-12",
+   "title": "蒼天の拳",
+   "parts": "蒼天の拳・蒼天の拳 REGENESIS",
+   "service": "ABEMA",
+   "channel": "ABEMA アニメSPECIAL2チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-22T14:00:00+09:00",
+     "label": "蒼天の拳"
+    },
+    {
+     "start": "2026-12-23T03:00:00+09:00",
+     "label": "蒼天の拳（2回目）"
+    },
+    {
+     "start": "2026-12-23T16:00:00+09:00",
+     "label": "REGENESIS"
+    },
+    {
+     "start": "2026-12-24T04:00:00+09:00",
+     "label": "REGENESIS（2回目）"
+    }
+   ],
+   "airEnd": "2026-12-24T12:00:00+09:00",
+   "end": "2026-12-31T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/video/genre/animation",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "DELLOWS NEWS（蒼天の拳ほか6シリーズ）",
+     "url": "https://news.dellows.jp/1777151/"
+    }
+   ]
+  },
+  {
+   "key": "abema-rezero-2026-12",
+   "title": "Re:ゼロから始める異世界生活",
+   "parts": "1st〜4th season（#1〜85）・Memory Snow・氷結の絆",
+   "service": "ABEMA",
+   "channel": "アニメSPECIALチャンネル",
+   "slots": [
+    {
+     "start": "2026-12-23T07:00:00+09:00",
+     "label": "ここから12月26日（土）まで順番に放送"
+    }
+   ],
+   "airEnd": "2026-12-26T23:59:00+09:00",
+   "end": "2027-01-09T23:59:00+09:00",
+   "free": "放送後2週間は無料で見られます",
+   "url": "https://abema.tv/channels/special-plus-7/slots/9HhvuuGWZUoNib",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
+    },
+    {
+     "name": "ABEMA プレスリリース（2026年12月4日・PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004371.000064643.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-basilisk-2026-12",
+   "title": "バジリスク 〜甲賀忍法帖〜",
+   "parts": "甲賀忍法帖・桜花忍法帖",
+   "service": "ABEMA",
+   "channel": "ABEMA アニメSPECIAL2チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-24T16:00:00+09:00",
+     "label": "甲賀忍法帖"
+    },
+    {
+     "start": "2026-12-25T04:00:00+09:00",
+     "label": "甲賀忍法帖（2回目）"
+    },
+    {
+     "start": "2026-12-25T16:00:00+09:00",
+     "label": "桜花忍法帖"
+    },
+    {
+     "start": "2026-12-25T22:02:00+09:00",
+     "label": "桜花忍法帖（2回目）"
+    }
+   ],
+   "airEnd": "2026-12-26T06:00:00+09:00",
+   "end": "2027-01-01T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/video/genre/animation",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "DELLOWS NEWS（蒼天の拳ほか6シリーズ）",
+     "url": "https://news.dellows.jp/1777151/"
+    }
+   ]
+  },
+  {
+   "key": "abema-mushoku-2026-12",
+   "title": "無職転生 〜異世界行ったら本気だす〜",
+   "parts": "第1期〜第3期",
+   "service": "ABEMA",
+   "channel": "ABEMA",
+   "slots": [
+    {
+     "start": "2026-12-26T11:00:00+09:00",
+     "label": "無料公開スタート"
+    }
+   ],
+   "airEnd": "2026-12-31T23:59:00+09:00",
+   "end": "2026-12-31T23:59:00+09:00",
+   "free": "無料の終了日時は発表されていないので、早めがおすすめ",
+   "url": "https://abema.tv/video/genre/2026ye",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月4日・PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004371.000064643.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-kusuriya-2026-12",
+   "title": "薬屋のひとりごと",
+   "parts": "第1期〜第3期（#1〜60）",
+   "service": "ABEMA",
+   "channel": "ABEMAアニメチャンネル（12月27日はアニメチャンネル3）",
+   "slots": [
+    {
+     "start": "2026-12-26T14:00:00+09:00",
+     "label": "第3期 #1〜12"
+    },
+    {
+     "start": "2026-12-27T12:30:00+09:00",
+     "label": "第3期 #1〜12（2回目）"
+    },
+    {
+     "start": "2026-12-28T09:30:00+09:00",
+     "label": "第1期 #1〜12"
+    },
+    {
+     "start": "2026-12-28T15:30:00+09:00",
+     "label": "第1期 #13〜24"
+    },
+    {
+     "start": "2026-12-29T09:30:00+09:00",
+     "label": "第2期 #1〜12"
+    },
+    {
+     "start": "2026-12-29T15:00:00+09:00",
+     "label": "第2期 #13〜24"
+    }
+   ],
+   "airEnd": "2026-12-29T23:59:00+09:00",
+   "end": "2026-12-29T23:59:00+09:00",
+   "free": "放送後に無料で見られる期間は発表されていないので、放送時間に見るのが確実",
+   "url": "https://abema.tv/channels/abema-anime/slots/Aabs9h768ZqmWX",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
+    }
+   ]
+  },
+  {
+   "key": "nico-cinderellagray-2026-12",
+   "title": "ウマ娘 シンデレラグレイ",
+   "parts": "全23話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2026-12-26T18:00:00+09:00",
+     "label": "1〜13話（23:40終了予定）",
+     "url": "https://live.nicovideo.jp/watch/lv351918556"
+    },
+    {
+     "start": "2026-12-27T18:00:00+09:00",
+     "label": "14〜23話（22:30終了予定）",
+     "url": "https://live.nicovideo.jp/watch/lv351918565"
+    }
+   ],
+   "airEnd": "2026-12-27T22:30:00+09:00",
+   "end": "2027-01-03T22:30:00+09:00",
+   "free": "放送は登録なしで無料。見逃し（タイムシフト）は7日間・要アカウント",
+   "url": "https://live.nicovideo.jp/watch/lv351918556",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "電ファミニコゲーマー（2026年12月11日）",
+     "url": "https://news.denfaminicogamer.jp/news/2612113e"
+    }
+   ]
+  },
+  {
+   "key": "abema-hinotori-2026-12",
+   "title": "火の鳥",
+   "parts": "全13話",
+   "service": "ABEMA",
+   "channel": "ファミリー3チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-26T18:00:00+09:00",
+     "label": "全13話"
+    },
+    {
+     "start": "2026-12-27T08:00:00+09:00",
+     "label": "全13話（2回目）"
+    },
+    {
+     "start": "2026-12-27T14:30:00+09:00",
+     "label": "全13話（3回目）"
+    }
+   ],
+   "airEnd": "2026-12-27T20:00:00+09:00",
+   "end": "2027-01-03T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/family-anime-3/slots/8cZ1zHQUKVPEVd",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "DELLOWS NEWS（火の鳥・ジャングル大帝）",
+     "url": "https://news.dellows.jp/1793060/"
+    }
+   ]
+  },
+  {
+   "key": "abema-tensura-2026-12",
+   "title": "転生したらスライムだった件",
+   "parts": "第1期〜第4期（#1〜96）・転スラ日記・OAD・コリウスの夢",
+   "service": "ABEMA",
+   "channel": "アニメSPECIALチャンネル",
+   "slots": [
+    {
+     "start": "2026-12-27T09:00:00+09:00",
+     "label": "ここから2027年1月1日（金）まで順番に放送"
+    }
+   ],
+   "airEnd": "2027-01-01T23:59:00+09:00",
+   "end": "2027-01-04T23:59:00+09:00",
+   "free": "放送後3日間は無料で見られます",
+   "url": "https://abema.tv/channels/special-plus-7/slots/9Hhvw7btQqEhdH",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-shinchan-2026-12",
+   "title": "クレヨンしんちゃん",
+   "parts": "映画33作品とTVシリーズ",
+   "service": "ABEMA",
+   "channel": "クレヨンしんちゃん 公式無料チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-27T00:00:00+09:00",
+     "label": "この日から2027年1月8日（金）まで毎日放送（開始時刻は未発表）"
+    }
+   ],
+   "airEnd": "2027-01-08T23:59:00+09:00",
+   "end": "2027-01-08T23:59:00+09:00",
+   "free": "1月8日（金）までの期間限定チャンネル",
+   "url": "https://abema.tv/now-on-air/shinchan-special",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-oshinoko-2026-12",
+   "title": "【推しの子】",
+   "parts": "第1期〜第3期",
+   "service": "ABEMA",
+   "channel": "ABEMA",
+   "slots": [
+    {
+     "start": "2026-12-27T23:00:00+09:00",
+     "label": "無料公開スタート"
+    }
+   ],
+   "airEnd": "2026-12-31T23:59:00+09:00",
+   "end": "2026-12-31T23:59:00+09:00",
+   "free": "無料の終了日時は発表されていないので、早めがおすすめ",
+   "url": "https://abema.tv/video/genre/2026ye",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月4日・PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004371.000064643.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-jungle-2026-12",
+   "title": "ジャングル大帝",
+   "parts": "1965年版 全52話",
+   "service": "ABEMA",
+   "channel": "ファミリー3チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-28T18:00:00+09:00",
+     "label": "#1〜26",
+     "url": "https://abema.tv/channels/family-anime-3/slots/8frxzkjFUh8Xpj"
+    },
+    {
+     "start": "2026-12-29T06:00:00+09:00",
+     "label": "#1〜26（2回目）"
+    },
+    {
+     "start": "2026-12-29T18:00:00+09:00",
+     "label": "#27〜52",
+     "url": "https://abema.tv/channels/family-anime-3/slots/8cZ21BZATjaGWB"
+    },
+    {
+     "start": "2026-12-30T06:00:00+09:00",
+     "label": "#27〜52（2回目）"
+    }
+   ],
+   "airEnd": "2026-12-30T17:00:00+09:00",
+   "end": "2027-01-06T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/family-anime-3/slots/8frxzkjFUh8Xpj",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "DELLOWS NEWS（火の鳥・ジャングル大帝）",
+     "url": "https://news.dellows.jp/1793060/"
+    }
+   ]
+  },
+  {
+   "key": "abema-symphogear-2026-12",
+   "title": "戦姫絶唱シンフォギア",
+   "parts": "シリーズ全5作（無印・G・GX・AXZ・XV）",
+   "service": "ABEMA",
+   "channel": "ABEMA アニメSPECIAL2チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-29T22:00:00+09:00",
+     "label": "戦姫絶唱シンフォギア"
+    },
+    {
+     "start": "2026-12-30T10:00:00+09:00",
+     "label": "シンフォギアG"
+    },
+    {
+     "start": "2026-12-30T22:00:00+09:00",
+     "label": "シンフォギアGX"
+    },
+    {
+     "start": "2026-12-31T10:00:00+09:00",
+     "label": "シンフォギアAXZ"
+    },
+    {
+     "start": "2026-12-31T22:00:00+09:00",
+     "label": "シンフォギアXV"
+    }
+   ],
+   "airEnd": "2027-01-01T16:00:00+09:00",
+   "end": "2027-01-08T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/video/genre/animation",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "DELLOWS NEWS（蒼天の拳ほか6シリーズ）",
+     "url": "https://news.dellows.jp/1777151/"
+    }
+   ]
+  },
+  {
+   "key": "abema-kindaichi-2026-12",
+   "title": "金田一少年の事件簿",
+   "parts": "全148話",
+   "service": "ABEMA",
+   "channel": "なつかし90'sチャンネル",
+   "slots": [
+    {
+     "start": "2026-12-31T22:00:00+09:00",
+     "label": "ここから2027年1月3日（日）23:30まで年越しで放送"
+    }
+   ],
+   "airEnd": "2027-01-03T23:30:00+09:00",
+   "end": "2027-01-10T23:30:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/90s-anime-1/slots/8conPv58tA34zj",
+   "checkedAt": "2026-12-22",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
+    }
+   ]
+  }
  ]
 }

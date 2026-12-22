@@ -75,3 +75,7 @@ npm run build    # dist/ に出力
 
 配信状況の確認待ちリストは手元で `npm run fetch && npm run queue` を実行すると `review-queue.csv` に出ます。
 公式ページで確認した作品は `src/data/availability.json` に追記してください。
+
+## 作品データの点検
+
+ビルドの最後に `scripts/check-data.mjs` が、作品の取り違え・放送日や期の矛盾・配信先の食い違いを探して `/data/data-check.json` に書き出します（外部接続なし、見つけてもビルドは止めない）。毎朝の定期実行がこれを読み、公式サイトで確かめて直します。手順は `DATA_CHECK_GUIDE.md`。

@@ -5,7 +5,7 @@
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import { vodInfo, ctaLabel, campaignsCheckedAt } from '../lib/anime';
-import { ikkimiItems, endText, relayWorks, trialDays, trialServices } from '../lib/ikkimi';
+import { ikkimiItems, broadcasts, endText, relayWorks, trialDays, trialServices } from '../lib/ikkimi';
 import { dateLabel } from '../lib/offers';
 import PvThumb from '../components/PvThumb.astro';
 
@@ -14,6 +14,7 @@ const ym = `${now.getUTCFullYear()}年${now.getUTCMonth() + 1}月`;
 const title = `アニメ無料サイト一覧【${ym}】公式・合法でタダで見る方法と無料体験リレー計算機`;
 const description = 'アニメを無料で見られる公式・合法のサイトだけを一覧にしました。公式YouTubeの期間限定全話無料、登録なしの無料配信、見たい作品から「どの無料体験を使えば見終わるか」がわかる計算機つき。違法サイトの見分け方も解説します。';
 const ikkimi = ikkimiItems();
+const live = broadcasts();
 const works = relayWorks();
 const svc = trialServices.map((k) => ({ key: k, name: vodInfo[k].name, days: trialDays(k), trial: vodInfo[k].trial, price: vodInfo[k].price, url: vodInfo[k].url, cta: ctaLabel(k, `${vodInfo[k].name}の無料体験へ`), aff: vodInfo[k].affiliate?.reward ?? 0, source: vodInfo[k].campaigns.find((c) => c.source)?.source ?? null }));
 const noTrial = Object.keys(vodInfo).filter((k) => !trialServices.includes(k)).map((k) => vodInfo[k]);
@@ -43,7 +44,7 @@ const faq = [
       <h2 class="section-title">結論：目的別の早見表</h2>
       <div class="card">
         <dl class="mu-answer">
-          <div><dt>今すぐ・登録なしで全話タダで見たい</dt><dd>公式YouTubeの期間限定公開 → <a href="/anime/ikkimi/">無料イッキ見カレンダー</a>（いま{ikkimi.length}作品）</dd></div>
+          <div><dt>今すぐ・登録なしで全話タダで見たい</dt><dd>公式YouTubeの期間限定公開 → <a href="/anime/ikkimi/">無料イッキ見カレンダー</a>（いま{ikkimi.length}作品）{live.length > 0 && <><br />ABEMAなどの無料一挙放送 → <a href="/anime/ikkimi/#live">放送日時の一覧</a>（{live.length}作品）</>}</dd></div>
           <div><dt>見たい作品が決まっている</dt><dd>配信サービスの無料体験 → <a href="#relay">リレー計算機</a>で、どれを使えば見終わるか調べる</dd></div>
           <div><dt>放送中の最新話だけ見たい</dt><dd>テレビ局の見逃し配信（TVer）や、ABEMAの無料配信 → <a href="#free">登録なしの公式サービス</a></dd></div>
           <div><dt>違法サイトかどうか心配</dt><dd><a href="#safe">見分け方</a>と<a href="/kaizokuban/">海賊版の危険性</a></dd></div>
