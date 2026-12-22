@@ -8,11 +8,11 @@
 //     THREADS_TOKEN      Threads の長期アクセストークン（最初の1回だけ。以降は KV に保存して自動更新。切れたら新しいものに入れ替える）
 //                        必要な権限は threads_basic と threads_content_publish
 //   KV バインド: TOKENS（Threads のトークンを保存。無料枠で足りる）
-//   トリガー > Cron（1本に5つの時刻をまとめる。Cron は UTC、下は日本時間）: `19 0,5,10,12,22 * * *`
+//   トリガー > Cron（1本に6つの時刻をまとめる。Cron は UTC、下は日本時間）: `19 0,5,10,12,13,22 * * *`
 //      7:19 季節アニメの作品紹介（1日1作品。順番は pickIntro。データが無い日は開幕カウントダウン）
-//      9:19・14:19・21:19 新着ニュースを1本（投稿済みは自分の投稿一覧を見て飛ばす。新しい記事が無ければ投稿なし）
-//        日曜の21:19は「今週のランキング」の記事だけ。みお動画を出した日の21:19は、Threads のニュースを休む
-//     19:19 今夜のアニメ
+//      9:19（毎日）・14:19（火・木・土）新着ニュースを1本（投稿済みは自分の投稿一覧を見て飛ばす。新しい記事が無ければ投稿なし）
+//     21:19 日曜だけ「今週のランキング」の記事。ほかの曜日は投稿なし
+//     19:19 今夜のアニメ。12/26〜1/8は22:19と1日ごとに交互に出して比べる（tonightHour）
 //     X は Buffer から、同じ時間表で投稿する（この Worker は使わない）
 //   片方だけ使うときは、使わない方のシークレットを入れなければ投稿しない。
 //   つながっているかは、ブラウザで Worker のURLを開くと一番上に出る（投稿はされない）。
@@ -251,9 +251,17 @@ async function postThreads(token, fullText, link) {
 // 日本時間の「時」ごとの投稿
 const INTRO = 7;
 const TONIGHT = 19;
-const NIGHT_NEWS = 21;
-const isNews = (hour) => [9, 14, NIGHT_NEWS].includes(hour);
-const isRanking = (hour) => hour === NIGHT_NEWS && jstToday().wd === 0;
+const RANKING = 21;
+const isRanking = (hour) => hour === RANKING;
+const isNews = (hour) => [9, 14, RANKING].includes(hour);
+/** 今夜のアニメを出す「時」。比べる2週間は1日ごとに22時と19時を入れ替える（2週間で、どの曜日も両方を1回ずつ試せる） */
+export const tonightHour = (ymd) => (ymd >= '2026-12-26' && ymd <= '2027-01-08' && daysTo('2026-12-26', ymd) % 2 === 0 ? 22 : TONIGHT);
+/** この「時」に投稿するか。昼のニュースは火・木・土、21時は日曜のランキングだけ */
+export function isSlot(hour, { ymd, wd } = jstToday()) {
+  if (hour === 14) return [2, 4, 6].includes(wd);
+  if (hour === RANKING) return wd === 0;
+  return hour === INTRO || hour === 9 || hour === tonightHour(ymd);
+}
 const loadData = () => fetch('https://anime-net.com/data/social.json').then((r) => r.json());
 const log = (e) => console.log(String(e));
 
@@ -265,15 +273,8 @@ async function runBluesky(hour, env, data, introduced) {
   if (p?.text) await postBluesky(s, p.text, p.link, p.image);
 }
 
-/** 今日の20時以降に動画（みお）を出しているか */
-async function videoTonight(token) {
-  const j = await threadsApi('me/threads', { fields: 'media_type,timestamp', limit: '10', access_token: token });
-  return (j.data ?? []).some((x) => x.media_type === 'VIDEO' && Date.now() - Date.parse(x.timestamp) < 3 * 3600 * 1000);
-}
-
 async function runThreads(hour, env, data, introduced) {
   const token = await threadsToken(env);
-  if (hour === NIGHT_NEWS && !isRanking(hour) && (await videoTonight(token))) return;
   const p = isNews(hour) ? buildNews(data, (await threadsPostedTexts(token)).flatMap((t) => t.match(/https:\/\/\S+/g) ?? []), 480, isRanking(hour))[0]
     : hour === INTRO ? buildIntro(data, introduced, 500, undefined, threadsChars) ?? buildCountdown(data, 500, undefined, threadsChars)
     : { text: buildText(data, 500, threadsChars) };
@@ -284,7 +285,7 @@ async function runThreads(hour, env, data, introduced) {
 
 /** hour は日本時間の「時」。片方が失敗しても、もう片方は投稿する */
 export async function run(hour, env) {
-  if (!isNews(hour) && hour !== INTRO && hour !== TONIGHT) return;
+  if (!isSlot(hour)) return;
   const data = await loadData();
   // 紹介する作品は1回だけ選び、Bluesky と Threads で同じ作品にする
   const introduced = hour === INTRO && data.intro ? await introducedUrls(env.BSKY_HANDLE ?? '') : [];
@@ -310,8 +311,8 @@ export default {
     const parts = [
       ['Threads', await threadsStatus(env)],
       ['7:19 季節アニメの紹介（まだ紹介していない作品から）', (buildIntro(data, introduced, 300) ?? buildCountdown(data, 300))?.text],
-      ['9:19・14:19・21:19 新着ニュース（いちばん新しい記事。投稿済みは飛ばす）', buildNews(data, [], 300)[0]?.text],
-      ['19:19 今夜のアニメ', buildText(data, 300)],
+      ['9:19（毎日）・14:19（火木土）新着ニュース（いちばん新しい記事。投稿済みは飛ばす）', buildNews(data, [], 300)[0]?.text],
+      [`${tonightHour(jstToday().ymd)}:19 今夜のアニメ`, buildText(data, 300)],
     ];
     return new Response(parts.map(([k, t]) => `【${k}】\n${t ?? '今日の投稿はありません'}`).join('\n\n----\n\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   },
