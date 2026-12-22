@@ -1,0 +1,35 @@
+{
+ "title": "薬屋のひとりごと",
+ "seasons": [
+  {
+   "label": "第1期",
+   "start": "2023-10-22",
+   "episodes": 24
+  },
+  {
+   "label": "第2期",
+   "start": "2025-01-10",
+   "episodes": 24
+  }
+ ],
+ "works": {
+  "Q140411994": {
+   "note": "映画だけのオリジナルストーリー"
+  }
+ },
+ "sources": [
+  {
+   "name": "ぴあ（第1期・第2期）",
+   "url": "https://lp.p.pia.jp/article/news/440242/index.html"
+  },
+  {
+   "name": "リアルサウンド（劇場版）",
+   "url": "https://realsound.jp/movie/2026/12/post-2614213.html/amp"
+  },
+  {
+   "name": "Wikipedia英語版（放送日・話数）",
+   "url": "https://en.wikipedia.org/wiki/List_of_The_Apothecary_Diaries_episodes"
+  }
+ ],
+ "checkedAt": "2026-12-22"
+}

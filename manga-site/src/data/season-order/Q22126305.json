@@ -1,0 +1,91 @@
+{
+ "title": "進撃の巨人",
+ "seasons": [
+  {
+   "label": "Season 1",
+   "start": "2013-04-07",
+   "episodes": 25
+  },
+  {
+   "label": "Season 2",
+   "start": "2017-04-01",
+   "episodes": 12
+  },
+  {
+   "label": "Season 3",
+   "name": "前半",
+   "start": "2018-07-23",
+   "episodes": 12
+  },
+  {
+   "label": "Season 3",
+   "name": "後半（Part.2）",
+   "start": "2019-04-29",
+   "episodes": 10
+  },
+  {
+   "label": "The Final Season",
+   "name": "Part 1",
+   "start": "2020-12-07",
+   "episodes": 16
+  },
+  {
+   "label": "The Final Season",
+   "name": "Part 2",
+   "start": "2022-01-10",
+   "episodes": 12
+  },
+  {
+   "label": "The Final Season",
+   "name": "完結編（前編）",
+   "start": "2023-03-04",
+   "note": "第88〜90話にあたる特別番組"
+  },
+  {
+   "label": "The Final Season",
+   "name": "完結編（後編）",
+   "start": "2023-11-05",
+   "note": "第91〜94話にあたる最終回"
+  }
+ ],
+ "works": {
+  "Q142591079": {
+   "skip": "総集編",
+   "note": "Season 1の第1〜13話"
+  },
+  "Q142591081": {
+   "skip": "総集編",
+   "note": "Season 1の第14〜25話"
+  },
+  "Q142591084": {
+   "skip": "総集編",
+   "note": "Season 1〜3（59話分）"
+  },
+  "Q130598228": {
+   "skip": "総集編",
+   "note": "完結編の前編・後編を1本の映画にしたもの"
+  },
+  "Q142591077": {
+   "skip": "OVA"
+  }
+ },
+ "sources": [
+  {
+   "name": "ABEMA TIMES（放送時期・劇場版）",
+   "url": "https://times.abema.tv/articles/-/10024303"
+  },
+  {
+   "name": "ABEMA TIMES（完結編）",
+   "url": "https://times.abema.tv/articles/-/10024294"
+  },
+  {
+   "name": "ファミ通.com（劇場版 完結編）",
+   "url": "https://www.famitsu.com/article/202408/14512"
+  },
+  {
+   "name": "Wikipedia英語版（放送日・話数）",
+   "url": "https://en.wikipedia.org/wiki/List_of_Attack_on_Titan_episodes"
+  }
+ ],
+ "checkedAt": "2026-12-22"
+}
