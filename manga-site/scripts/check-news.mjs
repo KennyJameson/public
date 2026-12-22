@@ -1,7 +1,7 @@
 // ニュース記事（src/data/news/<slug>.json と英語版 src/data/news-en/<slug>.json）が NEWS_GUIDE.md のルールどおりか確かめる。
 // 定期実行は push する前に必ず実行し、NG の記事は出さない（直せないなら消して次の回に回す）。
 // 使い方: node scripts/check-news.mjs   → 問題があれば一覧を出して終了コード1
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, stat } from 'node:fs/promises';
 
 const DIR = 'src/data/news';
 const EN_DIR = 'src/data/news-en';
@@ -14,12 +14,12 @@ const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
 const str = (v) => typeof v === 'string' && v.trim().length > 0;
 const len = (v) => [...String(v ?? '')].length;
 const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'publishedAt', 'xPosts', 'checkedAt', 'sources', 'credit'];
+const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'images', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'publishedAt', 'xPosts', 'checkedAt', 'sources', 'credit'];
 const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', '第1話', 'その他'];
 /** 第1話の反応まとめ（EP1_GUIDE.md）。英語版は作らない。感想は放送の数日後に足すので、最初は0件でよい */
 const EP1 = '第1話';
 const EP1_MIN = 3; // 題名に「反応・感想」と書いてよい件数
-const EN_KEYS = ['slug', 'work', 'tag', 'title', 'headline', 'description', 'videoTitle', 'videoChannel', 'lead', 'factsTitle', 'facts', 'linkNames', 'sections', 'sourceNames', 'checkedAt'];
+const EN_KEYS = ['slug', 'work', 'tag', 'title', 'headline', 'description', 'videoTitle', 'videoChannel', 'imageAlts', 'lead', 'factsTitle', 'facts', 'linkNames', 'sections', 'sourceNames', 'checkedAt'];
 
 const errors = [];
 const readJson = async (path, err) => {
@@ -80,6 +80,23 @@ for (const f of files) {
     if (prev && prev !== slug) err(`xPosts のポストが別の記事（${prev}）でも使われている: ${u}`);
     if (postId(u)) seenPost.set(postId(u), slug);
   }
+  // プレスリリース（PR TIMES）の公式画像。無くてもよい
+  const imgs = n.images ?? [];
+  if (!Array.isArray(imgs) || imgs.length > 2) err('images は2枚まで');
+  for (const [i, m] of (Array.isArray(imgs) ? imgs : []).entries()) {
+    if (m?.src !== `/images/news/${slug}-${i + 1}.webp`) err(`images[${i}].src は /images/news/${slug}-${i + 1}.webp（scripts/add-news-image.mjs で作る）`);
+    else {
+      const st = await stat(`public${m.src}`).catch(() => null);
+      if (!st) err(`images[${i}] のファイルが無い: public${m.src}`);
+      else if (st.size > 300 * 1024) err(`images[${i}] が重い（${Math.round(st.size / 1024)}KB、300KBまで）`);
+    }
+    if (!(m?.width >= 400) || !(m?.height > 0)) err(`images[${i}] の width・height（横400px以上）が必要`);
+    if (!str(m?.alt)) err(`images[${i}].alt（何の画像か）が必要`);
+    if (!/[©ⓒ]|\([cC]\)/.test(m?.credit ?? '')) err(`images[${i}].credit に、リリースに書かれた権利表記（©…）が必要`);
+    if (!str(m?.from)) err(`images[${i}].from（リリースを出した会社名）が必要`);
+    if (!/^https:\/\/prtimes\.(?:jp|com)\/main\/html\/rd\/p\/[\d.]+\.html$/.test(m?.release ?? '')) err(`images[${i}].release は PR TIMES のリリースのURL`);
+    else if (!(n.sources ?? []).some((s) => s?.url === m.release)) err(`images[${i}].release のURLを sources にも入れる`);
+  }
   // 本文
   if (!Array.isArray(n.lead) || n.lead.length < 1 || n.lead.length > 3 || !n.lead.every(str)) err('lead は1〜3段落');
   if (n.facts !== undefined && (!Array.isArray(n.facts) || n.facts.length < 3 || !n.facts.every((r) => Array.isArray(r) && r.length === 2 && r.every(str)))) err('facts は [項目, 中身] を3つ以上');
@@ -115,6 +132,7 @@ for (const f of files) {
   if (!Array.isArray(e.sections) || e.sections.length < 2) eerr('sections は2個以上');
   if (Array.isArray(e.linkNames) && e.linkNames.length !== links.length) eerr('linkNames の数が日本語版 links と違う');
   if (Array.isArray(e.sourceNames) && e.sourceNames.length !== src.length) eerr('sourceNames の数が日本語版 sources と違う');
+  if (imgs.length && !(Array.isArray(e.imageAlts) && e.imageAlts.length === imgs.length && e.imageAlts.every(str))) eerr('imageAlts（画像の説明・英語）を images と同じ数だけ入れる');
   if (Array.isArray(e.facts) && Array.isArray(n.facts) && e.facts.length < n.facts.length - 1) eerr('facts が日本語版より少なすぎる');
   const { slug: _s, ...rest } = e;
   if (CJK.test(JSON.stringify(rest))) eerr('日本語の文字がある（英語かローマ字にする）');

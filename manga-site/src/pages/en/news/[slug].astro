@@ -5,6 +5,7 @@ import { newsEnItems, newsEnBySlug, newsEnHref, enDate, ctaOf } from '../../../l
 import { newsHref, toTweetEmbed } from '../../../lib/news';
 import { thumbWebp, thumbJpg, embedUrl, uploadDate } from '../../../lib/pv';
 import { newsImages } from '../../../lib/news-image';
+import NewsImages from '../../../components/NewsImages.astro';
 import XWidgets from '../../../components/XWidgets.astro';
 
 export function getStaticPaths() {
@@ -52,6 +53,7 @@ const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" 
         </>
       )}
       {e.lead.map((p) => <p>{p}</p>)}
+      {n.images && <NewsImages images={n.images} alts={e.imageAlts} en />}
     </section>
 
     {e.facts && e.facts.length > 0 && (
@@ -98,7 +100,7 @@ const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" 
 
     <div class="en-src">
       <p>Sources (checked {enDate(e.checkedAt)}): {n.sources.map((s, i) => (<>{i > 0 && ' / '}<a href={s.url} target="_blank" rel="noopener">{e.sourceNames?.[i] ?? s.name}</a></>))}</p>
-      <p>Written by anime-net from the official announcements and reports above. Videos and posts are shown with YouTube's and X's official embeds.</p>
+      <p>Written by anime-net from the official announcements and reports above. Videos and posts are shown with YouTube's and X's official embeds.{n.images?.length && ' Images are official press materials; all rights belong to their respective owners.'}</p>
       {n.credit && <p>{n.credit}</p>}
     </div>
   </article>
