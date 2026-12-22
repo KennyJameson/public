@@ -3,6 +3,7 @@
 import { enPathOf } from '../lib/en';
 import Base from '../layouts/Base.astro';
 import XPosts from './XPosts.astro';
+import WorkNews from './WorkNews.astro';
 import ShareButtons from './ShareButtons.astro';
 import VodCampaigns from './VodCampaigns.astro';
 import WatchTime from './WatchTime.astro';
@@ -146,6 +147,7 @@ import WorkTabs from './WorkTabs.astro';
     <WorkHead f={f} h1={`『${T}』アニメのこと、ぜんぶ`} whereLine studioBar />
     {withTabs && <WorkTabs f={f} on="anime" />}
     <ShortToc items={[
+      { ids: ['news'], label: 'ニュース' },
       { ids: ['voices'], label: '感想' },
       { ids: ['studio'], label: '制作会社' },
       { ids: ['order'], label: '見る順番' },
@@ -156,6 +158,8 @@ import WorkTabs from './WorkTabs.astro';
       { ids: ['awards'], label: '受賞歴' },
       { ids: ['similar'], label: '次に見るなら' },
     ]} />
+
+    <WorkNews f={f} />
 
     <XPosts ids={[f.key, ...f.anime]} title={T} max={8} visible={3} media="anime" />
 
