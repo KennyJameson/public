@@ -7,7 +7,8 @@ anime-net.com（アニメネット）の作品ページに、オリジナルの�
 
 ## 1. 作業する作品を選ぶ
 1. WebFetch で `https://anime-net.com/data/intro-queue.txt` を読む（「本文をそのまま返して」と頼む）。
-   - 1行1作品、タブ区切り: `key  slug  title  score  info`。上から人気順。
+   - 1行1作品、タブ区切り: `key  slug  title  score  info`。先頭はもうすぐ始まる・始まったばかりの季節のアニメ（info が `【2027冬アニメ】` のように始まる。季節は自動で切り替わる）、その下は人気順。
+   - 季節のアニメは放送前で情報が少ないことがある。公式サイトとアニメハックで確かめられる事実だけで書き、足りなければ3パートでよい（あらすじは必ず入れる）。
 2. 最新の main で、`manga-site/src/data/intros/<key>.json` があるか、古い `manga-site/src/data/intros.json` の `works` にある key は飛ばす。
 3. 上から25作品を選ぶ。
 

@@ -4,8 +4,11 @@
 // 収益の柱は動画配信なので、最近のアニメほど高く（配信されていることが多い）、
 // 国内の定額配信にほぼ無いスタジオジブリ作品や、アニメ化されていない漫画は低くする。
 // 閲覧数がまだ取れていない作品は、Wikidata の sitelinks（言語版の数）で並べる。
+// ただし、もうすぐ始まる・始まったばかりの季節のアニメ（例: 12月〜2月は冬アニメ）は人気に関係なく先頭に置く。
+// 新作は閲覧数がまだ無く、人気順だけだとリストに入らないため（2026-12-22）。
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { loadAvailability } from './lib/availability.mjs';
+import { focusSeason, seasonAnimeIds } from './lib/season.mjs';
 
 const read = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
 const fr = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
@@ -38,25 +41,29 @@ const score = (g) => {
   return verified + Math.round(recentViews(g.key) * k) + links;
 };
 
+const season = focusSeason();
+const seasonIds = await seasonAnimeIds(season, [...anime.values()]);
+const inFocus = (g) => !g.mangaOnly && g.anime.some((id) => seasonIds.has(id));
+
 const clean = (s) => String(s ?? '').replace(/[\t\n]/g, ' ');
 const rows = fr
   .filter((g) => !intros[g.key])
-  .map((g) => ({ g, s: score(g) }))
-  .sort((a, b) => b.s - a.s || a.g.key.localeCompare(b.g.key))
+  .map((g) => ({ g, s: score(g), focus: inFocus(g) }))
+  .sort((a, b) => b.focus - a.focus || b.s - a.s || a.g.key.localeCompare(b.g.key))
   .slice(0, N)
-  .map(({ g, s }) => {
+  .map(({ g, s, focus }) => {
     const m = mangaWorks.get(g.key);
     const ws = g.anime.map((id) => anime.get(id)).filter(Boolean);
     const info = g.mangaOnly
       ? `漫画（アニメ化なし）。作者:${m?.authors.join('、') || '不明'}`
       : `アニメ${ws.length}作品（${ws.slice(0, 3).map((w) => w.title).join('、')}）。原作:${g.originals.map((o) => o.title).join('、') || 'オリジナル'}`;
-    return [g.key, g.slug, clean(g.title), s, clean(info)].join('\t');
+    return [g.key, g.slug, clean(g.title), s, clean(focus ? `【${season.label}】${info}` : info)].join('\t');
   });
 
-const head = '# 紹介文がまだ無い作品（人気順）。列: key\tslug\ttitle\tscore\tinfo';
+const head = `# 紹介文がまだ無い作品（${season.label}が先頭→人気順）。列: key\tslug\ttitle\tscore\tinfo`;
 await mkdir('public/data', { recursive: true });
 await writeFile('public/data/intro-queue.txt', [head, ...rows].join('\n') + '\n');
-console.log(`紹介文の作業リスト ${rows.length}件（紹介文あり ${Object.keys(intros).length}件）`);
+console.log(`紹介文の作業リスト ${rows.length}件（先頭に${season.label} ${rows.filter((r) => r.includes(`\t【${season.label}】`)).length}件、紹介文あり ${Object.keys(intros).length}件）`);
 
 // ---- 紹介文の書き直しリスト（public/data/intro-rewrite-queue.txt）----
 // 2026-12-19 紹介文を「5パート・見出しつき（sections）」に変更。古い形式（text だけ）の紹介文がある作品を人気順に並べる。
