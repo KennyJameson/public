@@ -10,7 +10,7 @@
 //   KV バインド: TOKENS（Threads のトークンを保存。無料枠で足りる）
 //   トリガー > Cron（1本に7つの時刻をまとめる。Cron は UTC、下は日本時間）: `19 0,5,8,10,12,13,22 * * *`
 //      7:19 「海外の声」のための枠（まだ投稿なし）
-//     17:19 季節アニメの作品紹介（1日1作品。順番は pickIntro。データが無い日は開幕カウントダウン）
+//     17:19 季節アニメの作品紹介（1日1作品。順番は pickIntro）→ 全部紹介し終わったら開幕カウントダウン（14日前から）→ それも無い日は一気見アニメ紹介（pickBinge）
 //      9:19（毎日）・14:19（火・木・土）新着ニュースを1本（投稿済みは自分の投稿一覧を見て飛ばす。新しい記事が無ければ投稿なし）
 //     21:19 日曜だけ「今週のランキング」の記事。ほかの曜日は投稿なし
 //     19:19 今夜のアニメ。12/26〜1/8は22:19と1日ごとに交互に出して比べる（tonightHour）
@@ -100,12 +100,44 @@ export function buildIntro(data, posted, max, today = jstToday().ymd, len = char
   return { text: text(story), link: { uri: w.url, title: `『${w.title}』あらすじ・放送日・配信先｜アニメネット`, description: sentences[0] ?? '' }, image: w.image };
 }
 
+/**
+ * 一気見アニメ紹介で今日出す作品：続編が始まる前のもの（始まるのが近い順）→ 1期だけで見終わるもの → ほか、の順で、それぞれ人気順。
+ * 季節アニメの紹介で出した作品と、もう一気見で出した作品は飛ばす。src/pages/x-post.astro の pickBinge と同じ決まり。変えるときは両方直す
+ */
+export function pickBinge(works, today, posted) {
+  const done = posted.map((u) => u.replace(/#.*$/, ''));
+  const group = (w) => (w.next && w.next.start > today ? 0 : w.single ? 1 : 2);
+  return works.filter((w) => !done.includes(w.url.replace(/#.*$/, '')))
+    .sort((a, b) => group(a) - group(b) || (group(a) === 0 ? a.next.start.localeCompare(b.next.start) : 0) || b.views - a.views)[0] ?? null;
+}
+
+/** 「約4時間50分」。10分単位に丸める */
+export const aboutTime = (min) => { const m = Math.round(min / 10) * 10; return `約${Math.floor(m / 60)}時間${m % 60 ? `${m % 60}分` : ''}`; };
+
+/** 一気見アニメ紹介の投稿文 */
+export function buildBinge(data, posted, max, today = jstToday().ymd, len = chars) {
+  const w = pickBinge(data.binge ?? [], today, posted);
+  if (!w) return null;
+  const sentences = w.story.replace(/\s+/g, '').match(/.+?。(?![」』）])|.+$/g) ?? [];
+  const [, m, d] = w.checkedAt.split('-').map(Number);
+  const text = (story) => [
+    '🍿一気見アニメ紹介', `『${w.title}』`, `＼${w.heading}／`, '', story, '',
+    `⏱${w.year}年・${w.label}全${w.episodes}話・${aboutTime(w.minutes)}`,
+    ...(w.next && w.next.start > today ? [`🆕${w.next.label}は${w.next.start.length < 10 ? `${Number(w.next.start.slice(5, 7))}月` : jpDate(w.next.start)}スタート`] : []),
+    `📺見放題 ${w.services.slice(0, 2).join('・')}${w.services.length > 2 ? 'ほか' : ''}（${m}/${d}確認）`,
+    `くわしく👉 ${w.url}`, '#アニメ',
+  ].join('\n');
+  const fit = [sentences.slice(0, 2).join(''), sentences[0] ?? ''].find((x) => len(text(x)) <= max);
+  const story = fit ?? [...sentences[0]].slice(0, max - len(text('')) - 1).join('') + '…';
+  return { text: text(story), link: { uri: w.url, title: `『${w.title}』あらすじ・配信先｜アニメネット`, description: sentences[0] ?? '' }, image: w.image };
+}
+
 /** これまでに作品紹介で出した作品のURL（Bluesky の投稿一覧から。ログイン不要）。読めなければ止める（同じ作品を二重に出さないため） */
 async function introducedUrls(handle) {
   const urls = [];
   let cursor = '';
-  // 1日5本ほど投稿するので、300本でおよそ2か月分
-  for (let i = 0; i < 3; i++) {
+  // 1日5本ほど投稿するので、1,000本でおよそ半年分（冬アニメ紹介＋一気見で80日ほど続くので、2か月分では足りず同じ作品がまた出る）
+  for (let i = 0; i < 10; i++) {
     const r = await fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${encodeURIComponent(handle)}&limit=100${cursor && `&cursor=${encodeURIComponent(cursor)}`}`);
     if (!r.ok) throw new Error(`bluesky feed: HTTP ${r.status}`);
     const j = await r.json();
@@ -269,7 +301,7 @@ const log = (e) => console.log(String(e));
 async function runBluesky(hour, env, data, introduced) {
   const s = await loginBluesky(env);
   const p = isNews(hour) ? buildNews(data, await postedUrls(s), 300, isRanking(hour))[0]
-    : hour === INTRO ? buildIntro(data, introduced, 300) ?? buildCountdown(data, 300)
+    : hour === INTRO ? buildIntro(data, introduced, 300) ?? buildCountdown(data, 300) ?? buildBinge(data, introduced, 300)
     : { text: buildText(data, 300) };
   if (p?.text) await postBluesky(s, p.text, p.link, p.image);
 }
@@ -277,7 +309,7 @@ async function runBluesky(hour, env, data, introduced) {
 async function runThreads(hour, env, data, introduced) {
   const token = await threadsToken(env);
   const p = isNews(hour) ? buildNews(data, (await threadsPostedTexts(token)).flatMap((t) => t.match(/https:\/\/\S+/g) ?? []), 480, isRanking(hour))[0]
-    : hour === INTRO ? buildIntro(data, introduced, 500, undefined, threadsChars) ?? buildCountdown(data, 500, undefined, threadsChars)
+    : hour === INTRO ? buildIntro(data, introduced, 500, undefined, threadsChars) ?? buildCountdown(data, 500, undefined, threadsChars) ?? buildBinge(data, introduced, 500, undefined, threadsChars)
     : { text: buildText(data, 500, threadsChars) };
   // Bluesky だけ失敗した次の日は同じ作品が選ばれるので、Threads に出ていれば飛ばす
   if (p?.image && (await onThreads(token, p.text))) return;
@@ -311,7 +343,7 @@ export default {
     const introduced = await introducedUrls(env.BSKY_HANDLE ?? '').catch(() => []);
     const parts = [
       ['Threads', await threadsStatus(env)],
-      ['17:19 季節アニメの紹介（まだ紹介していない作品から）', (buildIntro(data, introduced, 300) ?? buildCountdown(data, 300))?.text],
+      ['17:19 季節アニメの紹介（まだ紹介していない作品から。終わったら一気見アニメ紹介）', (buildIntro(data, introduced, 300) ?? buildCountdown(data, 300) ?? buildBinge(data, introduced, 300))?.text],
       ['9:19（毎日）・14:19（火木土）新着ニュース（いちばん新しい記事。投稿済みは飛ばす）', buildNews(data, [], 300)[0]?.text],
       [`${tonightHour(jstToday().ymd)}:19 今夜のアニメ`, buildText(data, 300)],
     ];

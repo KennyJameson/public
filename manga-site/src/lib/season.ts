@@ -12,6 +12,9 @@ import rankingData from '../data/catalog/ranking.json';
 type AnnictEntry = { title: string; season: string; start?: string; workId?: string; label?: string };
 const annictEntries = Object.values(((rankingData as { annict?: Record<string, AnnictEntry> }).annict ?? {}) as Record<string, AnnictEntry>);
 
+/** Annict に、期の名前（第2期・Ⅱ など）つきの季節が載っている作品か */
+export const annictLabeled = (id: string) => annictEntries.some((x) => x.workId === id && x.label);
+
 export const wdNames = ['日', '月', '火', '水', '木', '金', '土'];
 const seasonNames = ['冬', '春', '夏', '秋'];
 const seasonSlugs = ['winter', 'spring', 'summer', 'autumn'];
@@ -31,7 +34,8 @@ export const parseSeasonSlug = (s: string) => {
   const m = s.match(/^(\d{4})-(winter|spring|summer|autumn)$/);
   return m ? { y: Number(m[1]), q: seasonSlugs.indexOf(m[2]) } : null;
 };
-export const currentQuarter = () => quarterOf(jstToday())!;
+// quarterOf は「1月1日」を年だけの意味とみなして null を返すので、今日の日付には使わない（1月1日にビルドが止まる）
+export const currentQuarter = () => { const [y, m] = jstToday().split('-').map(Number); return { y, q: Math.floor((m - 1) / 3) }; };
 
 export type SvcLink = { k: string; name: string; url: string; status: string; trial: boolean };
 export type Slot = { service: string; day: number; time?: string; tag?: string; url?: string };
