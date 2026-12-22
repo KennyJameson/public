@@ -9,6 +9,7 @@ import AnimeWhere from './AnimeWhere.astro';
 import VodRows from './VodRows.astro';
 import AnimeMap from './AnimeMap.astro';
 import StudioWorks from './StudioWorks.astro';
+import Similar from './Similar.astro';
 import VodBuyBox from './VodBuyBox.astro';
 import Timeline from './Timeline.astro';
 import Popularity from './Popularity.astro';
@@ -145,6 +146,7 @@ import { hm } from '../lib/extras';
       { ids: ['map', 'amazon'], label: '原作' },
       { ids: ['studio'], label: '制作会社' },
       { ids: ['awards'], label: '受賞歴' },
+      { ids: ['similar'], label: '次に見るなら' },
     ]} />
 
     <XPosts ids={[f.key, ...f.anime]} title={T} max={8} visible={3} media="anime" />
@@ -297,6 +299,8 @@ import { hm } from '../lib/extras';
         </div>
       </details>
     )}
+
+    <Similar f={f} />
 
   </div>
   <Fragment slot="sources">

@@ -1,20 +1,31 @@
 ---
-// 次に見る・読むならこれ（ジャンル・作者・制作会社が近い作品）
-import { similarOf } from '../lib/extras';
+// 作品ページのいちばん下「〇〇の次に見るなら」。テーマ・雰囲気が近い作品を6つ（選び方は lib/similar.ts）
+import { nextPicksOf } from '../lib/similar';
 import { animeOf, type Franchise } from '../lib/franchise';
 import PvThumb from './PvThumb.astro';
 import { pvOfFranchise, ctaOfFranchise } from '../lib/pv';
 const { f } = Astro.props as { f: Franchise };
-const list = similarOf(f);
+// 選んだ6つの中では、公式PVをその場で見られる作品を先に並べる
+const picks = nextPicksOf(f, 6);
+const list = [...picks.filter((p) => pvOfFranchise(p.f)), ...picks.filter((p) => !pvOfFranchise(p.f))];
 ---
-{list.length > 0 && (
+{list.length >= 2 && (
   <section class="section" id="similar">
-    <h2 class="section-title">『{f.title}』が好きな人に。次に見る・読むならこれ</h2>
-    <ul class="similar-list">
-      {list.map((s) => (
-        <li class={`card ${animeOf(s.f).length ? 'with-pvt' : ''}`}>{animeOf(s.f).length > 0 && <PvThumb pv={pvOfFranchise(s.f)} work={s.f.title} href={s.href} cta={ctaOfFranchise(s.f)} fallback="PV準備中" />}<div class="pvt-body"><a href={s.href}>{s.f.title}</a><span class="tags">{s.reasons.map((r) => <span class="tag">{r}</span>)}</span></div></li>
+    <h2 class="section-title">『{f.title}』の次に見るなら</h2>
+    <p class="next-lead">雰囲気やテーマが近い作品を選びました。</p>
+    <ul class="next-grid">
+      {list.map((p) => (
+        <li class="next-card">
+          {animeOf(p.f).length > 0 && <PvThumb pv={pvOfFranchise(p.f)} work={p.f.title} href={p.href} cta={ctaOfFranchise(p.f)} fallback="PV準備中" />}
+          <a class="next-body" href={p.href}>
+            <b>{p.f.title}</b>
+            {p.hook && <span class="next-hook">{p.hook}</span>}
+            <span class="next-why">{p.reasons.map((r) => <span>{r}</span>)}</span>
+            {p.vod && <em class="studio-tag">{p.vod}</em>}
+          </a>
+        </li>
       ))}
     </ul>
-    <p class="note">ジャンル・作者・制作会社が近い作品を自動で選んでいます。<a href="/recommend/">好みから診断する</a></p>
+    <p class="note"><a href="/recommend/">好みから診断する</a></p>
   </section>
 )}
