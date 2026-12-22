@@ -1,0 +1,29 @@
+{
+ "title": "魔法の姉妹ルルットリリィ",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "アニメ放題",
+  "FOD",
+  "J:COM STREAM",
+  "TELASA",
+  "バンダイチャンネル",
+  "milplus",
+  "ニコニコチャンネル",
+  "カンテレドーガ",
+  "ビデオマーケット",
+  "music.jp"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト On Air",
+   "url": "https://www.luluttolilly.com/onair/"
+  }
+ ]
+}
