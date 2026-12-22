@@ -54,6 +54,13 @@ const fixTitle = (w) => (titleOverrides[w.id] ? { ...w, title: titleOverrides[w.
 const prev = await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] });
 const prevById = new Map(prev.works.map((w) => [w.id, w]));
 
+/** 前回公開したデータのまま終わる */
+const usePrev = async (reason) => {
+  console.warn(`${reason}。前回のデータを使います`);
+  await saveState('anime.json', { ...prev, works: prev.works.map(fixTitle) });
+  process.exit(0);
+};
+
 const works = {};
 for (const [qid, typeLabel] of Object.entries(TYPES)) {
   let rows;
@@ -61,10 +68,9 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
     rows = await run(qid);
   } catch (e) {
     // 取得に失敗しても、前回公開したデータのままビルドを続ける
-    console.warn(`${e.message}。前回のデータを使います`);
-    await saveState('anime.json', { ...prev, works: prev.works.map(fixTitle) });
-    process.exit(0);
+    await usePrev(e.message);
   }
+  if (rows.length === 0) await usePrev(`${typeLabel} が0件でした`);
   for (const r of rows) {
     const id = qidOf(r.item.value);
     const w = (works[id] ??= {
@@ -95,6 +101,11 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
   console.log(`${typeLabel}: ${rows.length}行`);
   await sleep(2000);
 }
+
+// Wikidataが途中までの結果を返したときに、作品がまとめて消えないようにする（前回の95%を下回ったら使わない）
+const prevCount = prev.works.filter((w) => !w.manual).length;
+const gotCount = Object.values(works).filter((w) => !/^Q\d+$/.test(w.title)).length;
+if (gotCount < prevCount * 0.95) await usePrev(`取れた作品が少なすぎます（今回${gotCount}件・前回${prevCount}件）`);
 
 // Wikidataは返す順番が毎回変わる。原作の先頭で作品のまとまりとURLが、制作会社の先頭で主な制作会社が決まるので、前回と同じ順番にそろえる（新しいものは後ろ）
 const keepOrder = (list, before, key) => {
