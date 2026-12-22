@@ -58,7 +58,7 @@ const soon = [...upcomingAll.filter(hasMonth), ...upcomingAll.filter((w) => !has
   .slice(0, 6)
   .map((w) => {
     const f = franchiseOfAnime.get(w.id);
-    return { w, href: f ? workHref(f) : '/anime/upcoming/', when: startLabel(w).replace('（予定）', '') + (hasMonth(w) ? '〜' : ''), mono: [...w.title.replace(/^(映画|劇場版)\s*/, '')][0] };
+    return { w, href: f ? workHref(f) : '/anime/upcoming/', when: startLabel(w).replace('（予定）', '') + (hasMonth(w) ? '〜' : '') };
   });
 // ヒーローのPV：今期アニメランキングの順に、公式PVがある作品の最新PVを最大10本。足りなければ注目のアニメの順
 const newestPv = (ws: Parameters<typeof pvOf>[0][]) => ws.flatMap((w) => pvOf(w) ?? []).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
@@ -92,13 +92,10 @@ const heroFind = [
   { href: '/recommend/', label: '作品診断', sub: '次の1本を探す', icon: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>' },
 ];
 const homeNews = newsItems.slice(0, 7);
-// ニュース：いちばん新しい1本を大きく、残りは小さい画像つきの見出しだけ
-const [leadNews, ...restNews] = homeNews;
-const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : leadNews.description).replace(/\*\*/g, '') : '';
 ---
 <Base
   ogType="website"
-  bodyClass="home"
+  bodyClass="home home-dark"
   title="そのアニメのこと、ぜんぶここにある。あらすじ・声優・制作会社・配信先"
   description="好きなアニメのあらすじ、声優、制作会社、見る順番、どこで見れるかまで、公式で確認した情報をまとめています。制作会社や声優から次に見る1本も探せます。原作漫画の最新刊も。"
 >
@@ -146,166 +143,167 @@ const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : le
         </div>
       </div>
     </div>
-    {soon.length > 0 && (
-      <div class="hero-soon">
-        <div class="container">
-          <div class="hero-soon-head">
-            <h2>もうすぐ放送</h2>
-            <a href="/anime/upcoming/">放送予定{upcomingAll.length}作品 ›</a>
-          </div>
-          <div class="hero-rail">
-            {soon.map(({ w, href, when, mono }, i) => {
-              const pv = pvOfWork(w);
-              const f = franchiseOfAnime.get(w.id);
-              return (
-                <div class={`soon-card c${(i % 5) + 1}`}>
-                  {pv ? (
-                    <PvThumb pv={pv} work={w.title} href={href} cta={f ? ctaOfFranchise(f) : null} label when={when} />
-                  ) : (
-                    <div class="key"><span class="mono" aria-hidden="true">{mono}</span><span class="when">{when}</span></div>
-                  )}
-                  <a class="t card-link" href={href}>{w.title.normalize('NFKC')}</a>
-                  <p class="k">{w.type}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </div>
-    )}
   </section>
 
-  {/* ヒーローより下（2026-12-23）。参考：コミックナタリー＝ニュースの大小、BRUTUS＝大きい見出しと太い線・みおの欄、Letterboxd＝枠のない作品の並びと索引。見た目は styles/home.css */}
-  <div class="hb">
-    {leadNews && (
-      <section class="hb-sec" id="news">
-        <div class="container">
-          <div class="hb-head"><h2>アニメのニュース</h2><a href="/news/">ニュース一覧</a></div>
-          <div class="hb-news">
-            <article class="hb-lead">
-              <PvThumb pv={leadNews.video ?? null} work={leadNews.headline} href={newsHref(leadNews)} fallback="PV準備中" large />
-              <h3><a href={newsHref(leadNews)}>{leadNews.title}</a></h3>
-              <p class="hb-lead-text">{leadText}</p>
-              <p class="hb-date">{mdLabel(leadNews.date)}</p>
-            </article>
-            <ul class="hb-newslist">
-              {restNews.map((n) => (
-                <li>
-                  <PvThumb pv={n.video ?? null} work={n.headline} href={newsHref(n)} fallback="PV準備中" />
-                  <div>
-                    <a href={newsHref(n)}>{n.title}</a>
-                    <p class="hb-date">{mdLabel(n.date)}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-    )}
-
-    <section class="hb-mio" id="mio">
-      <div class="container"><MioCard class="mio-wide" /></div>
-    </section>
-
-    <section class="hb-sec" id="trial">
-      <div class="container">
-        <div class="hb-head"><h2><span>無料で始められる</span><span>配信サービス</span></h2></div>
-        <ul class="hb-price">
-          {trialKeys.map((k) => {
-            const v = vodInfo[k];
-            const bonus = bonusOf(k);
+  {/* ヒーローより下（2026-12-23・U-NEXT風）。紺がかった黒の地に、下に文字の付いたカードの列を横に流す。見た目は styles/home.css */}
+  <div class="hu">
+    {soon.length > 0 && (
+      <section class="hu-row" id="soon">
+        <div class="hu-head"><h2><a href="/anime/upcoming/">もうすぐ放送<small>{upcomingAll.length}作品</small><i aria-hidden="true"></i></a></h2></div>
+        <ul class="hu-rail">
+          {soon.map(({ w, href, when }) => {
+            const f = franchiseOfAnime.get(w.id);
+            const title = w.title.normalize('NFKC');
+            const pv = pvOfWork(w);
             return (
               <li>
-                <p class="name">{v.name}</p>
-                <p class="trial">{v.trial!.replace(/^初回/, '')}</p>
-                <p class="price">{v.price && <span>{v.price}</span>}<span>{bonus ? `${bonus}付き` : '初回のみ'}</span></p>
-                <a class="btn" href={v.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(k, '無料で試す')}</a>
+                {pv ? <PvThumb pv={pv} work={w.title} href={href} cta={f ? ctaOfFranchise(f) : null} /> : <a class="hu-tile" href={href} tabindex="-1" aria-hidden="true">{title}</a>}
+                <div class="b"><p class="when">{when}</p><a class="t" href={href}>{title}</a></div>
               </li>
             );
           })}
         </ul>
-        <p class="hb-note">無料体験は初めて登録する人が対象です。条件はサービスごとに違うので、公式ページで確認してください。（{dateLabel(campaignsCheckedAt)} 公式ページで確認）</p>
-      </div>
-    </section>
+      </section>
+    )}
 
     {featured.length > 0 && (
-      <section class="hb-sec hb-dark" id="featured">
-        <div class="container">
-          <div class="hb-head"><h2>いま注目のアニメ</h2><a href="/anime/">アニメ一覧</a></div>
-          <ol class="hb-works">
-            {featured.map(({ f, subs, meta }, i) => (
+      <section class="hu-row" id="featured">
+        <div class="hu-head"><h2><a href="/anime/">いま注目のアニメ<i aria-hidden="true"></i></a></h2></div>
+        <ol class="hu-rail hu-rank">
+          {featured.map(({ f, subs, meta }, i) => {
+            const pv = pvOfFranchise(f);
+            return (
               <li>
-                <PvThumb pv={pvOfFranchise(f)} work={f.title} href={`/${f.slug}/anime/`} cta={ctaOfFranchise(f)} fallback="PV準備中" />
-                <span class="no">{i + 1}</span>
-                <div>
-                  <h3><a href={`/${f.slug}/anime/`}>{f.title}</a></h3>
-                  <p>{meta}{subs > 0 && <><br />見放題 {subs}サービス</>}</p>
-                </div>
+                {pv ? <PvThumb pv={pv} work={f.title} href={`/${f.slug}/anime/`} cta={ctaOfFranchise(f)} /> : <a class="hu-tile" href={`/${f.slug}/anime/`} tabindex="-1" aria-hidden="true">{f.title}</a>}
+                <div class="b"><span class="no">{i + 1}</span><div><a class="t" href={`/${f.slug}/anime/`}>{f.title}</a><p class="s">{subs > 0 ? `見放題 ${subs}サービス` : meta}</p></div></div>
               </li>
-            ))}
-          </ol>
-        </div>
+            );
+          })}
+        </ol>
       </section>
     )}
+
+    {homeNews.length > 0 && (
+      <section class="hu-row hu-wide" id="news">
+        <div class="hu-head"><h2><a href="/news/">アニメのニュース<i aria-hidden="true"></i></a></h2></div>
+        <ul class="hu-rail">
+          {homeNews.map((n) => (
+            <li>
+              <PvThumb pv={n.video ?? null} work={n.headline} href={newsHref(n)} fallback="PV準備中" large />
+              <div class="b"><a class="t" href={newsHref(n)}>{n.title}</a><p class="s">{mdLabel(n.date)}</p></div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <section class="hu-row" id="trial">
+      <div class="hu-head"><h2>無料で始められる配信サービス</h2></div>
+      <ul class="hu-svc">
+        {trialKeys.map((k) => {
+          const v = vodInfo[k];
+          const bonus = bonusOf(k);
+          return (
+            <li>
+              <p class="name">{v.name}</p>
+              <p class="trial">{v.trial!.replace(/^初回/, '')}</p>
+              <p class="s">{v.price && `${v.price}・`}{bonus ? `${bonus}付き` : '初回のみ'}</p>
+              <a class="btn" href={v.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(k, '無料で試す')}</a>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="hu-note">無料体験は初めて登録する人が対象です。条件はサービスごとに違うので、公式ページで確認してください。（{dateLabel(campaignsCheckedAt)} 公式ページで確認）</p>
+    </section>
 
     {newIntros.length > 0 && (
-      <section class="hb-sec" id="new-intros">
-        <div class="container">
-          <div class="hb-head"><h2>新しく紹介した作品</h2></div>
-          <ul class="hb-titles">
-            {newIntros.map((f) => <li><a href={workHref(f)}>{f.title}</a></li>)}
-          </ul>
-        </div>
+      <section class="hu-row" id="new-intros">
+        <div class="hu-head"><h2>新しく紹介した作品</h2></div>
+        <ul class="hu-rail">
+          {newIntros.map((f) => {
+            const pv = pvOfFranchise(f);
+            return (
+              <li>
+                {pv ? <PvThumb pv={pv} work={f.title} href={workHref(f)} cta={ctaOfFranchise(f)} /> : <a class="hu-tile" href={workHref(f)} tabindex="-1" aria-hidden="true">{f.title}</a>}
+                <div class="b"><a class="t" href={workHref(f)}>{f.title}</a></div>
+              </li>
+            );
+          })}
+        </ul>
       </section>
     )}
 
-    {(recentYears.length > 0 || kanaLinks.length > 0 || topStudios.length > 0) && (
-      <section class="hb-sec hb-find" id="find">
-        <div class="container">
-          <div class="hb-head"><h2>アニメ・漫画を探す</h2></div>
-          <div class="hb-index">
-            {recentYears.length > 0 && (
-              <div>
-                <h3>放送年から<a href="/anime/">すべての年</a></h3>
-                <ul class="years">{recentYears.map((y) => <li><a href={`/anime/year/${y}/`}>{y}</a></li>)}</ul>
-              </div>
-            )}
-            {topStudios.length > 0 && (
-              <div>
-                <h3>制作会社から<a href="/studio/">制作会社一覧</a></h3>
-                <ul class="studios">{topStudios.map((s) => <li><a href={`/studio/${s.slug}/`}>{s.name}<small>{s.works.length}作品</small></a></li>)}</ul>
-              </div>
-            )}
-            {kanaLinks.length > 0 && (
-              <div>
-                <h3>漫画を50音から<a href="/manga/">漫画一覧</a></h3>
-                <ul class="kana">{kanaLinks.map((r) => <li><a href={`/manga/list/${r.key}/`}>{r.label.replace('行', '')}</a></li>)}</ul>
-              </div>
-            )}
-          </div>
-        </div>
+    <section class="hu-mio" id="mio"><MioCard class="mio-wide" /></section>
+
+    {topStudios.length > 0 && (
+      <section class="hu-row" id="find">
+        <div class="hu-head"><h2><a href="/studio/">制作会社から探す<small>{allStudios.filter(indexableStudio).length}社</small><i aria-hidden="true"></i></a></h2></div>
+        <ul class="hu-rail hu-chips">
+          {topStudios.map((s) => <li><a href={`/studio/${s.slug}/`}>{s.name}<small>{s.works.length}作品</small></a></li>)}
+        </ul>
+      </section>
+    )}
+    {recentYears.length > 0 && (
+      <section class="hu-row">
+        <div class="hu-head"><h2><a href="/anime/">放送年から探す<i aria-hidden="true"></i></a></h2></div>
+        <ul class="hu-rail hu-chips hu-num">
+          {recentYears.map((y) => <li><a href={`/anime/year/${y}/`}>{y}</a></li>)}
+        </ul>
+      </section>
+    )}
+    {kanaLinks.length > 0 && (
+      <section class="hu-row">
+        <div class="hu-head"><h2><a href="/manga/">漫画を50音から探す<small>{mangaCount.toLocaleString()}作品</small><i aria-hidden="true"></i></a></h2></div>
+        <ul class="hu-kana">
+          {kanaLinks.map((r) => <li><a href={`/manga/list/${r.key}/`}>{r.label.replace('行', '')}</a></li>)}
+        </ul>
       </section>
     )}
 
-    <section class="hb-sec hb-safety" id="safety">
-      <div class="container">
-        <div class="hb-head"><h2>安全に楽しむために</h2></div>
-        <div class="hb-safe">
-          <div>
-            <h3>海賊版サイトは使わない</h3>
-            <p>無断で公開しているサイトには、ウイルス感染や個人情報が抜き取られる危険があります。</p>
-            <p><a href="/kaizokuban/">刑罰や実際の事件を見る</a></p>
-          </div>
-          <div>
-            <h3>正規版の目印「ABJマーク」</h3>
-            <p>出版社などから許可を得て配信している電子書店・配信サービスに付いている目印です。</p>
-            <img src="/images/safety/abj-mark.webp" width="400" height="90" alt="ABJマークの見本（ABJ = Authorized Books of Japan）" loading="lazy" />
-            <p class="hb-note">画像はマークの見本です。当サイトは配信サービスではなく、ABJマークの使用許諾を受けたサービスではありません。<a href="https://aebs.or.jp/ABJ_mark.html" target="_blank" rel="noopener">ABJマークについて（公式）</a></p>
-          </div>
+    <section class="hu-row hu-safe" id="safety">
+      <div class="hu-head"><h2>安全に楽しむために</h2></div>
+      <div>
+        <div>
+          <h3>海賊版サイトは使わない</h3>
+          <p>無断で公開しているサイトには、ウイルス感染や個人情報が抜き取られる危険があります。<a href="/kaizokuban/">刑罰や実際の事件を見る</a></p>
         </div>
-        <p class="hb-note hb-pr">当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用で運営者が報酬を受け取ることがあります。掲載順は報酬額ではなく、無料で見られる範囲とお得さで決めています。運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
+        <div>
+          <h3>正規版の目印「ABJマーク」</h3>
+          <p>出版社などから許可を得て配信している電子書店・配信サービスに付いている目印です。</p>
+          <img src="/images/safety/abj-mark.webp" width="400" height="90" alt="ABJマークの見本（ABJ = Authorized Books of Japan）" loading="lazy" />
+          <p class="hu-note">画像はマークの見本です。当サイトは配信サービスではなく、ABJマークの使用許諾を受けたサービスではありません。<a href="https://aebs.or.jp/ABJ_mark.html" target="_blank" rel="noopener">ABJマークについて（公式）</a></p>
+        </div>
       </div>
+      <p class="hu-note">当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用で運営者が報酬を受け取ることがあります。掲載順は報酬額ではなく、無料で見られる範囲とお得さで決めています。運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
     </section>
   </div>
+  <script>
+    // 横に流れる列の「前へ・次へ」（マウスで使う人向け。スマホは指で流す）
+    document.querySelectorAll<HTMLElement>('.hu-row').forEach((row) => {
+      const rail = row.querySelector<HTMLElement>('.hu-rail');
+      const head = row.querySelector('.hu-head');
+      if (!rail || !head) return;
+      const box = document.createElement('span');
+      box.className = 'hu-nav';
+      const btns = [-1, 1].map((d) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.ariaLabel = d < 0 ? '前へ' : '次へ';
+        b.className = d < 0 ? 'prev' : 'next';
+        b.onclick = () => rail.scrollBy({ left: d * rail.clientWidth * 0.7, behavior: 'smooth' });
+        box.append(b);
+        return b;
+      });
+      const sync = () => {
+        const max = rail.scrollWidth - rail.clientWidth - 2;
+        box.hidden = max <= 0;
+        btns[0].disabled = rail.scrollLeft <= 2;
+        btns[1].disabled = rail.scrollLeft >= max;
+      };
+      rail.addEventListener('scroll', sync, { passive: true });
+      addEventListener('resize', sync);
+      head.append(box);
+      sync();
+    });
+  </script>
 </Base>
