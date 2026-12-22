@@ -21,9 +21,14 @@ export const pvOf = (w: CatalogWork): Pv[] | null => {
   const e = works[w.id] ?? (w.officialKey ? works[w.officialKey] : undefined);
   return e ? e.videos.slice(0, 3) : null;
 };
+/** 確認済みのPVを全部（新しい順）。見る順番で期ごとのPVを探すときに使う */
+export const allPvOf = (w: CatalogWork): Pv[] =>
+  [...((works[w.id] ?? (w.officialKey ? works[w.officialKey] : undefined))?.videos ?? [])].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 export const thumbWebp = (id: string) => `https://i.ytimg.com/vi_webp/${id}/hqdefault.webp`;
 export const thumbJpg = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 export const embedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}`;
+/** 構造化データ（VideoObject）の uploadDate。日付だけだとSearch Consoleで「タイムゾーンがありません」になるので日本時間を付ける */
+export const uploadDate = (date: string) => `${date}T00:00:00+09:00`;
 
 // ── サイト全体のサムネイル用（2026-12-19） ──
 import { animeOf, bestVodOf, type Franchise } from './franchise';

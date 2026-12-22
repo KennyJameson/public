@@ -2,7 +2,7 @@
 // アニメページ「制作会社」欄のすぐ下に置く「『〇〇』を見るなら」箱。
 // 公式ページで見放題を確認できたサービスだけを並べる（アフィリエイト承認済み→無料体験ありの順、最大3つ）。
 // 見放題が無くても、公式で配信（最速・先行・レンタルなど）を確認できたサービスがあればそれを並べる。どちらも無い作品は「公式で探す」形。ボタンは vodInfo の url（承認済みアフィリエイトがあればそのリンク）
-import { vodInfo, vodOrder, ctaLabel, vodUrl } from '../lib/anime';
+import { vodInfo, vodOrder, ctaLabel, vodUrl, confirmedOnly } from '../lib/anime';
 import { vodGroupsOf, noVodCheckedAt, type Franchise } from '../lib/franchise';
 interface Props { f: Franchise; title: string; all: string[]; some: string[]; multi: boolean }
 const { f, title, all, some, multi } = Astro.props;
@@ -16,7 +16,7 @@ const rows = [...all.map((k) => ({ k, full: true })), ...some.map((k) => ({ k, f
     || Number(b.full) - Number(a.full)
     || Number(!!vodInfo[b.k].trial) - Number(!!vodInfo[a.k].trial))
   .slice(0, 3);
-// 見放題の確認が無い作品：アフィリエイト承認済みのサービスを「公式で探す」形で出す（配信していると言い切らない）
+// 見放題の確認が無い作品：アフィリエイト承認済みのサービスを「公式で探す」形で出す（配信していると言い切らない）。広告のルールで「配信中の作品だけ紹介できる」サービスは出さない
 const unknown = rows.length === 0;
 const noneAt = noVodCheckedAt(f);
 const lead = hasUnlimited ? '公式ページで見放題を確認できたサービスです。'
@@ -25,7 +25,7 @@ const lead = hasUnlimited ? '公式ページで見放題を確認できたサー
   : groups.length ? '下のサービスでの配信は確認できていません。最新の状況は公式ページで作品名を検索してください。'
   : 'この作品の配信状況は確認中です。各サービスの公式ページで作品名を検索してください。';
 const list = unknown
-  ? Object.keys(vodInfo).filter((k) => vodInfo[k].affiliate).slice(0, 3).map((k) => ({ k, full: false }))
+  ? Object.keys(vodInfo).filter((k) => vodInfo[k].affiliate && !confirmedOnly(k)).slice(0, 3).map((k) => ({ k, full: false }))
   : rows;
 ---
 {list.length > 0 && (

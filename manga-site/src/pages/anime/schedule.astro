@@ -22,7 +22,6 @@ const curPage = pages.find((p) => p.y === cur.y && p.q === cur.q);
 const nextPage = pages.find((p) => p.y * 4 + p.q === cur.y * 4 + cur.q + 1);
 const label = seasonLabel(cur.y, cur.q);
 import PvThumb from '../../components/PvThumb.astro';
-import VodAll from '../../components/VodAll.astro';
 import { pvOfWork } from '../../lib/pv';
 const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[] }) => { const s = r.services.find((x) => x.trial); return s ? { name: s.name, url: s.url } : null; };
 ---
@@ -43,10 +42,12 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
             {r.broadcast && <p class="muted sc-bc">{r.broadcast}</p>}
             {r.slots[0] && <p class="sc-bc">{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} {r.slots[0].service}</p>}
             </div>
-            {r.services.length + r.others.length > 0 ? (
-              <div class="sc-svc pvt-full"><VodAll row={r} /></div>
+            {r.services.length > 0 ? (
+              <div class="sc-svc pvt-full">
+                {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
+              </div>
             ) : (
-              <p class="muted pvt-full">配信サービスは未発表です。</p>
+              <p class="muted pvt-full">{r.others.length ? `配信：${r.others.join('・')}` : '配信サービスは未発表です。'}</p>
             )}
           </article>
         ))}
@@ -101,7 +102,9 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
   .sc-ex { display: inline-block; font-size: 12px; color: var(--accent-text); border: 1px solid var(--accent); border-radius: 2px; padding: 1px 6px; margin-left: 4px; }
   .sc-title { margin: 0; font-size: 16px; line-height: 1.5; }
   .sc-bc { margin: 0; font-size: 14px; }
-  .sc-svc { margin-top: 4px; }
+  .sc-svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 4px; }
+  .sc-svc .btn { display: grid; place-items: center; text-align: center; white-space: normal; word-break: break-all; min-height: 48px; height: auto; padding: 4px 8px; line-height: 1.3; font-size: 14px; }
+  .sc-svc small { font-size: 12px; font-weight: 400; }
   .sc-tabs { display: grid; grid-template-columns: repeat(7, 1fr); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; margin-bottom: 8px; }
   .sc-tabs button { height: 40px; border: 0; border-right: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
   .sc-tabs button:last-child { border-right: 0; }

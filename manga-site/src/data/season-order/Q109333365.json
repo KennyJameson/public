@@ -1,0 +1,47 @@
+{
+ "title": "SPY×FAMILY",
+ "seasons": [
+  {
+   "label": "Season 1",
+   "name": "第1クール",
+   "start": "2022-04-09",
+   "episodes": 12
+  },
+  {
+   "label": "Season 1",
+   "name": "第2クール",
+   "start": "2022-10-01",
+   "episodes": 13
+  },
+  {
+   "label": "Season 2",
+   "start": "2023-10-07",
+   "episodes": 12
+  },
+  {
+   "label": "Season 3",
+   "start": "2025-10-04",
+   "episodes": 13
+  }
+ ],
+ "works": {
+  "Q117305646": {
+   "note": "映画だけのオリジナルストーリー"
+  }
+ },
+ "sources": [
+  {
+   "name": "オリコン（各期の放送時期・話数）",
+   "url": "https://life.oricon.co.jp/rank-svod/special/column/spy-family-season3/"
+  },
+  {
+   "name": "映画.com",
+   "url": "https://eiga.com/movie/98609/"
+  },
+  {
+   "name": "Wikipedia英語版（放送日・話数）",
+   "url": "https://en.wikipedia.org/wiki/Spy_%C3%97_Family_(TV_series)"
+  }
+ ],
+ "checkedAt": "2026-12-22"
+}

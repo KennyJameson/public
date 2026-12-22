@@ -1,0 +1,57 @@
+{
+ "title": "呪術廻戦",
+ "seasons": [
+  {
+   "label": "第1期",
+   "start": "2020-10-03",
+   "episodes": 24
+  },
+  {
+   "label": "第2期",
+   "name": "懐玉・玉折／渋谷事変",
+   "start": "2023-07-06",
+   "episodes": 23
+  },
+  {
+   "label": "第3期",
+   "name": "死滅回游 前編",
+   "start": "2026-01-08",
+   "episodes": 12
+  }
+ ],
+ "works": {
+  "Q109914608": {
+   "note": "第1期より前の話。主人公は乙骨憂太"
+  },
+  "Q142591103": {
+   "skip": "総集編",
+   "note": "第2期「懐玉・玉折」を1本にまとめたもの"
+  },
+  "Q142591105": {
+   "skip": "総集編"
+  },
+  "Q136436677": {
+   "skip": "総集編",
+   "note": "第2期「渋谷事変」の再編集と、第3期の第1・2話"
+  }
+ },
+ "sources": [
+  {
+   "name": "TVアニメ「呪術廻戦」公式サイト",
+   "url": "https://jujutsukaisen.jp/episodes/"
+  },
+  {
+   "name": "アニメ！アニメ！（見る順番の記事）",
+   "url": "https://animeanime.jp/article/2025/12/17/94516.html"
+  },
+  {
+   "name": "映画.com",
+   "url": "https://eiga.com/movie/104540/"
+  },
+  {
+   "name": "Wikipedia英語版（放送日）",
+   "url": "https://en.wikipedia.org/wiki/List_of_Jujutsu_Kaisen_episodes"
+  }
+ ],
+ "checkedAt": "2026-12-22"
+}

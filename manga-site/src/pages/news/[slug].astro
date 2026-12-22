@@ -57,9 +57,6 @@ const ld = JSON.stringify({
     <section class="section card stack page-head">
       <p class="news-meta"><span class="news-tag">{n.tag}</span><time datetime={n.date}>{ymdLabel(n.date)}</time>{en && <a class="news-en" href={newsEnHref(en)} hreflang="en" lang="en">English</a>}</p>
       <h1>{n.title}</h1>
-      {official && n.officialTop && (
-        <div class="news-xpost"><blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={official}>公式Xのポストを読み込み中…</a></blockquote></div>
-      )}
       {n.video && <PvBlock videos={[{ ...n.video, work: workName ?? '' }]} title={workName ?? ''} />}
       {n.lead.map((p) => <p>{p}</p>)}
     </section>
@@ -70,13 +67,6 @@ const ld = JSON.stringify({
         <div class="x-posts">
           {reactions.map((u) => <blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={u}>Xのポストを読み込み中…</a></blockquote>)}
         </div>
-      </section>
-    )}
-
-    {official && !n.officialTop && (
-      <section class="section">
-        <h2 class="section-title">公式Xの発表</h2>
-        <div class="x-posts"><blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={official}>Xのポストを読み込み中…</a></blockquote></div>
       </section>
     )}
 
@@ -102,6 +92,14 @@ const ld = JSON.stringify({
         </div>
       </section>
     ))}
+
+    {/* 公式Xは重く、読み込むと高さが変わるので、本文の下に置く（題名の下に置くとスマホの表示が遅くなり画面がズレる） */}
+    {official && (
+      <section class="section">
+        <h2 class="section-title">公式Xの発表</h2>
+        <div class="x-posts"><blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={official}>Xのポストを読み込み中…</a></blockquote></div>
+      </section>
+    )}
 
     {reactions.length > 0 && !voicesFirst && (
       <section class="section" id="voices">

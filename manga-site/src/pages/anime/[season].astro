@@ -4,13 +4,13 @@
 // 公式でまだ確認していない作品は「確認中」と出し、配信サービスの数には入れない。
 import Base from '../../layouts/Base.astro';
 import { ctaLabel } from '../../lib/anime';
-import { seasonPages, seasonLabel, seasonMonths, serviceCounts, currentQuarter, wdNames, jstToday, type SeasonRow } from '../../lib/season';
+import { seasonPages, seasonLabel, seasonMonths, currentQuarter, wdNames, buttonsOf, jstToday, type SeasonRow } from '../../lib/season';
+import { vodStats, seasonVodPages } from '../../lib/season-vod';
 import { dateText, news, officialOf } from '../../lib/official';
 import { seasonCastPages } from '../../lib/season-cast';
 import { ogPath } from '../../lib/og-cards';
 import { rankRows, rankingSeason } from '../../lib/ranking';
 import { seasonCalendar } from '../../lib/calendar';
-import VodAll from '../../components/VodAll.astro';
 import CalendarButtons from '../../components/CalendarButtons.astro';
 
 export function getStaticPaths() {
@@ -24,7 +24,10 @@ const thisMonth = jstToday().slice(0, 7);
 const isNow = cur.y === y && cur.q === q;
 const isNext = cur.y * 4 + cur.q + 1 === y * 4 + q;
 const confirmed = rows.filter((r) => r.confirmed);
-const counts = serviceCounts(confirmed);
+// 数え方は「配信サービス別の作品数」ページ（/service/）と同じ
+const vod = vodStats(rows, y, q);
+const counts = vod.stats.map((s) => ({ ...s, n: s.works.length }));
+const hasServicePage = seasonVodPages().some((p) => p.slug === Astro.props.slug);
 const max = counts[0]?.n ?? 1;
 const best = counts.find((c) => c.trial);
 const second = counts.find((c) => c.trial && c.k !== best?.k);
@@ -59,7 +62,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
       <section class="section">
         <h2 class="section-title">{isNow ? '今期' : label}いちばん多く見られるのは</h2>
         <div class="card ss-answer">
-          <p class="muted">配信される作品の数（公式サイトで確認済みの{confirmed.length}作品のうち）</p>
+          <p class="muted">配信される作品の数（公式サイトで配信先を確認できた{vod.known.length}作品のうち）</p>
           <p class="ss-best">{best.name} <em>{best.n}作品</em></p>
           <a class="btn btn-free" href={best.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(best.k, `${best.name}で${isNow ? '今期' : label}アニメを見る${best.trial ? `（${best.trial}）` : ''}`)}</a>
           {second && <a class="btn btn-outline" href={second.url} rel="sponsored nofollow noopener" target="_blank">{second.name}（{second.n}作品）も見る</a>}
@@ -77,6 +80,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
           ))}
         </div>
         <p class="note">「独占」「最速」の配信は下の一覧に印をつけています。</p>
+        {hasServicePage && <p><a class="btn btn-outline ss-wide" href={`/anime/${Astro.props.slug}/service/`}>どのサブスクで見るか、くわしく比べる</a></p>}
       </section>
     )}
 
@@ -131,10 +135,13 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
               {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
             </p>
             </div>
-            {r.services.length + r.others.length > 0 ? (
-              <div class="ss-svc pvt-full"><VodAll row={r} /></div>
+            {r.services.length > 0 ? (
+              <div class="ss-svc pvt-full">
+                {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
+                {r.services.length + r.others.length > 4 && <p class="muted ss-more">ほか{r.services.length + r.others.length - Math.min(4, r.services.length)}サービスでも配信</p>}
+              </div>
             ) : (
-              <p class="ss-wait pvt-full">{r.confirmed ? '配信サービスは未発表です（発表されたら追加します）' : '公式サイトで確認中です'}</p>
+              <p class="ss-wait pvt-full">{r.others.length ? `配信：${r.others.join('・')}` : r.confirmed ? '配信サービスは未発表です（発表されたら追加します）' : '公式サイトで確認中です'}</p>
             )}
           </article>
         ))}
@@ -204,7 +211,10 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
   .ss-tag.ex { background: #fff1ec; color: var(--accent-text); border: 1px solid var(--accent); padding: 3px 5px; }
   .ss-title { font-size: 16px; margin: 0; }
   .ss-facts { font-size: 14px; margin: 0; }
-  .ss-svc { margin-top: 4px; }
+  .ss-svc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 4px; }
+  .ss-svc .btn { display: grid; place-items: center; text-align: center; white-space: normal; word-break: break-all; min-height: 48px; height: auto; padding: 4px 8px; line-height: 1.3; font-size: 14px; }
+  .ss-svc small { font-size: 12px; font-weight: 400; }
+  .ss-more { grid-column: 1 / -1; font-size: 12px; margin: 0; }
   .ss-wait { font-size: 12px; color: var(--sub); background: var(--warm); padding: 4px 8px; border-radius: 2px; margin: 4px 0 0; }
 </style>
 
