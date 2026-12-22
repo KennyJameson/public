@@ -5,7 +5,8 @@
 // Annict・AniListは「その季節の作品一覧」から取るので、Wikidataで続編が別作品になっていない作品（第3期・第2クールなど）も拾える。
 // 対象は「前の季節〜2つ先の季節」に放送が始まる作品だけ（毎日100〜200本ほど）。
 // 登録者数は毎日の合計を残しておき、合計と、直近7日でどれだけ増えたかを順位に使う（配点は src/lib/ranking.ts）。
-// YouTubeの再生数は、ほかのデータと混ぜた点数にすることが規約で認められていないので集めない。
+// ・YouTube：公式PV（src/data/pv.json）の再生数（YouTube Data API、無料枠内。環境変数 YOUTUBE_API_KEY があるときだけ）
+//   ほかのデータと混ぜた点数にすることは規約で認められていないので、点数には入れず「PV再生数」タブの並び順だけに使う。毎日の値は残さず、最新の値で上書きする。
 import { readFile } from 'node:fs/promises';
 import { loadState, saveState } from './persist.mjs';
 import { makeMatcher } from './lib/match-work.mjs';
@@ -178,11 +179,40 @@ for (const w of targets) {
   await sleep(50);
 }
 
+// ---- YouTube：公式PVの再生数（50本ずつ。1回で1ユニット、1日の無料枠は1万ユニット）----
+const YT_KEY = process.env.YOUTUBE_API_KEY ?? '';
+const pvWorks = (await read('src/data/pv.json', { works: {} })).works;
+const pvIds = [...new Set(targets.flatMap((w) => (pvWorks[w.id] ?? (w.officialKey ? pvWorks[w.officialKey] : undefined))?.videos?.map((v) => v.id) ?? []))];
+// 取れなかった日は前回の値を使う。ただし7日より古い値は使わない（YouTubeの規約：保存は30日まで）
+let pv = prev.pv && Date.parse(prev.pv.fetchedAt) > Date.now() - 7 * 86400e3 ? prev.pv : undefined;
+if (YT_KEY && pvIds.length) {
+  const views = {}, dates = {};
+  let ok = true;
+  for (let i = 0; i < pvIds.length && ok; i += 50) {
+    try {
+      const res = await fetch(`https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&maxResults=50&id=${pvIds.slice(i, i + 50).join(',')}`, { headers: { 'X-Goog-Api-Key': YT_KEY } });
+      if (!res.ok) { console.warn(`YouTube ${res.status}`); ok = false; break; }
+      // 非公開・削除された動画は返ってこないので、そのまま一覧から外れる
+      for (const x of (await res.json()).items ?? []) {
+        if (!x.statistics?.viewCount) continue;
+        views[x.id] = Number(x.statistics.viewCount);
+        // 公開日（日本時間）。昔の期のPVを外すために使う
+        if (x.snippet?.publishedAt) dates[x.id] = new Date(Date.parse(x.snippet.publishedAt) + 9 * 3600e3).toISOString().slice(0, 10);
+      }
+    } catch (e) {
+      console.warn(`YouTube: ${e.message}`);
+      ok = false;
+    }
+  }
+  if (ok && Object.keys(views).length) pv = { fetchedAt: new Date().toISOString(), views, dates };
+}
+
 await saveState('ranking.json', {
   fetchedAt: new Date().toISOString(),
-  sources: ['Annict API', 'Wikimedia Pageviews API（日本語版Wikipedia）', 'AniList API'],
+  sources: ['Annict API', 'Wikimedia Pageviews API（日本語版Wikipedia）', 'AniList API', ...(pv ? ['YouTube Data API'] : [])],
   works,
   annict,
   anilist,
+  pv,
 });
-console.log(`ランキング: 対象${targets.length}作品 / Annict ${ANNICT_TOKEN ? `${annictDone}作品` : 'トークン未設定のためスキップ'} / AniList ${anilistDone}作品 / Wikipedia ${wikiDone}件更新`);
+console.log(`ランキング: 対象${targets.length}作品 / Annict ${ANNICT_TOKEN ? `${annictDone}作品` : 'トークン未設定のためスキップ'} / AniList ${anilistDone}作品 / Wikipedia ${wikiDone}件更新 / PV再生数 ${YT_KEY ? `${Object.keys(pv?.views ?? {}).length}本` : 'キー未設定のためスキップ'}`);

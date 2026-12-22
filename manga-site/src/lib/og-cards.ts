@@ -8,7 +8,8 @@ import { sequelOf, sequelLabel, statusText, ymdLabel, hasStarted } from './seque
 import { dateLabel } from './offers';
 import { seasonHeadOf } from './season-head';
 import { newsItems, type NewsItem } from './news';
-import { seasonPages, seasonLabel, serviceCounts } from './season';
+import { seasonPages, seasonLabel } from './season';
+import { vodStats } from './season-vod';
 import { rankRows, rankingSeason, rankingUpdatedAt } from './ranking';
 import { createHash } from 'node:crypto';
 import type { OgCard } from './og';
@@ -46,11 +47,11 @@ const clip = (s: string, n: number) => ([...s].length > n ? `${[...s].slice(0, n
 const newsCard = (n: NewsItem): OgCard => ({ kicker: 'アニメニュース', title: `${n.subject.replace(/^TVアニメ(?=『)/, '')}\n${n.short}`, chips: [{ text: n.tag, tone: 'orange' }], date: checked(n.checkedAt) });
 const seasonCard = (p: ReturnType<typeof seasonPages>[number]): OgCard => {
   const confirmed = p.rows.filter((r) => r.confirmed);
-  const top = serviceCounts(confirmed)[0];
+  const top = vodStats(p.rows, p.y, p.q).stats[0];
   return {
     kicker: '放送日・配信サービスまとめ',
     title: `${seasonLabel(p.y, p.q)}アニメ一覧`,
-    chips: [{ text: `全${p.rows.length}作品`, tone: 'orange' }, ...(top && top.n >= 10 ? [{ text: `${top.name} ${top.n}作品` }] : [])],
+    chips: [{ text: `全${p.rows.length}作品`, tone: 'orange' }, ...(top && top.works.length >= 10 ? [{ text: `${top.name} ${top.works.length}作品` }] : [])],
     date: checked(confirmed.map((r) => officialOf(r.work)?.checkedAt ?? '').sort().pop()),
   };
 };

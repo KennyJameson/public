@@ -5,8 +5,10 @@
 // ・第2クールなどで、前の季節の登録者数しかない作品も、合計は真ん中の値にする（放送済みの分の視聴者まで数えて、新作より大きく有利になるため）
 // ・まだ取れていない数字（検索数を入れる前など）があるときは、取れている数字だけで100点になるように配点を広げる
 // YouTubeの再生数は、ほかのデータと混ぜた独自の点数にすることが規約（Developer Policies III.E.4.h）で認められていないので入れない。
+// 再生数だけで並べた「PV再生数」の順位（pvRows）を別に出す。
 import rankingData from '../data/catalog/ranking.json';
 import keywordData from '../data/ranking-keywords.json';
+import { pvOf, type Pv } from './pv';
 import { seasonPages, jstToday, quarterOf, type SeasonRow } from './season';
 
 type Days = [string, number][];
@@ -17,10 +19,13 @@ const data = rankingData as {
   works: Record<string, RankingWork>;
   annict?: Record<string, SeasonEntry>;
   anilist?: Record<string, SeasonEntry>;
+  /** 公式PV（YouTube）の再生数と公開日。動画ID → 回数・日付 */
+  pv?: { fetchedAt: string; views: Record<string, number>; dates?: Record<string, string> };
 };
 /** 月に1回、キーワードプランナーで調べた「作品名」の月間検索数（作品ID → 回数）。
  * 「1万〜10万」のような幅でしか出ないので、幅の下の数（10000）を入れる。やり方は RANKING_KEYWORDS_GUIDE.md */
-const keywords = keywordData as { month: string | null; works: Record<string, number> };
+const keywords = keywordData as { month: string | null; works: Record<string, number>; up?: string[] };
+const kwUp = new Set(keywords.up ?? []);
 
 /** want: Annictの登録者数の合計 / an: その7日間の伸び / kw: 月間検索数 / wiki: Wikipedia閲覧数（普段より減っていたら割り引く）/ al: AniListの登録者数の合計 */
 export const WEIGHTS = { want: 30, an: 15, kw: 25, wiki: 20, al: 10 } as const;
@@ -50,6 +55,8 @@ export type Ranked = {
   anSpan: number;
   al: number | null;
   kw: number | null;
+  /** 検索数が3か月で1段階（10倍の幅）以上あがった作品。印を出すだけで、点数には入れない */
+  kwUp: boolean;
   /** Wikipedia閲覧数の前の7日からの伸び（0.5 = +50%）。数が少ない作品は null */
   growth: number | null;
 };
@@ -128,6 +135,7 @@ export const rankRows = (rows: SeasonRow[]): Ranked[] => {
         anSpan,
         al: totalOf(entryFor(anilistBy, row), row),
         kw: keywords.works[row.work.id] ?? (row.work.officialKey ? keywords.works[row.work.officialKey] : undefined) ?? null,
+        kwUp: kwUp.has(row.work.id) || (!!row.work.officialKey && kwUp.has(row.work.officialKey)),
         wiki7,
         wikiPrev7,
         wikiBase7,
@@ -155,6 +163,24 @@ export const rankRows = (rows: SeasonRow[]): Ranked[] => {
     .filter((x) => x.score >= 0.5 && (x.want || x.anUp > 0 || x.hasWiki || x.kw || x.al))
     .sort((a, b) => b.score - a.score || b.wiki7 - a.wiki7)
     .map((x, i) => ({ ...x, rank: i + 1 }));
+};
+
+export const pvUpdatedAt = data.pv?.fetchedAt ?? null;
+/** 公式PVの再生数の多い順。昔の期のPVと比べないように、放送開始の1年前から後に出たPVのうち、いちばん再生されている1本で比べる */
+export const pvRows = (list: Ranked[]): { x: Ranked; pv: Pv; views: number }[] => {
+  const views = data.pv?.views ?? {};
+  const dates = data.pv?.dates ?? {};
+  const out = list.flatMap((x) => {
+    const start = x.row.start ?? '';
+    const from = /^\d{4}/.test(start) ? `${Number(start.slice(0, 4)) - 1}${(start + '-01-01').slice(4, 10)}` : '';
+    const best = (pvOf(x.row.work) ?? [])
+      .filter((v) => views[v.id] && (dates[v.id] ?? v.date ?? '') >= (from || '9999'))
+      .sort((a, b) => views[b.id] - views[a.id])[0];
+    return best ? [{ x, pv: best, views: views[best.id] }] : [];
+  });
+  // 同じPVが2行に出ないように（同じ作品の別の行）
+  const seen = new Set<string>();
+  return out.sort((a, b) => b.views - a.views).filter((o) => (seen.has(o.pv.id) ? false : (seen.add(o.pv.id), true)));
 };
 
 /** いま使っている数字と、その配点 */

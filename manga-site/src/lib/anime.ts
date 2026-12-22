@@ -11,7 +11,7 @@ type VodEntry = { name: string; url: string; officialUrl: string; affiliate: { a
 /** banner: ASPの公式バナー素材（画像URL・サイズ・計測用の1x1画像）。あるときだけアニメページの「結論」にバナーを出す */
 export type AffBanner = { img: string; width: number; height: number; alt?: string; pixel?: string };
 type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[]; banner?: AffBanner };
-type AffService = { lock?: boolean; candidates: AffCandidate[] };
+type AffService = { lock?: boolean; confirmedOnly?: boolean; candidates: AffCandidate[] };
 
 /** affiliate.json から「承認済みで一番単価が高いリンク」を選ぶ。無ければ null（公式URLのまま） */
 export const pickAffiliate = (svc: AffService | undefined): AffCandidate | null => {
@@ -21,6 +21,9 @@ export const pickAffiliate = (svc: AffService | undefined): AffCandidate | null 
 };
 
 const affServices = (affiliate as { services: Record<string, AffService> }).services;
+
+/** 広告のルールで「配信中の作品だけ紹介できる」サービス（affiliate.json の confirmedOnly） */
+export const confirmedOnly = (k: string) => !!affServices[k]?.confirmedOnly;
 
 /** 配信サービス情報。url はアフィリエイトリンクがあればそれ、無ければ公式URL（サイト全体の配信ボタンはこの url を使う） */
 export const vodInfo: Record<string, VodEntry> = Object.fromEntries(

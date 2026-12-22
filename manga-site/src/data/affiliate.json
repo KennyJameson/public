@@ -77,6 +77,8 @@
       "candidates": []
     },
     "hulu": {
+      "confirmedOnly": true,
+      "_note": "配信していない作品での紹介は提携解除・成果却下の対象。配信を確認できた作品にだけ出す",
       "candidates": [
         {
           "asp": "janet",

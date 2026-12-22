@@ -1,0 +1,19 @@
+---
+// アニメネットの案内役「ミオ」のTikTok・Instagramの紹介（トップと今期ランキングに置く）
+// SNSの埋め込みは読み込まず、画像とリンクだけにしてページを軽く保つ
+import { mioTiktok, mioInstagram } from '../lib/social';
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<section class:list={['mio', cls]} aria-labelledby="mio-t">
+  <img src="/images/mio/mio.webp" width="320" height="320" alt="アニメネットの案内役ミオ" loading="lazy" decoding="async" />
+  <div class="mio-body">
+    <p class="mio-k">公式TikTok・Instagram</p>
+    <h2 class="mio-t" id="mio-t">ミオのアニメランキング</h2>
+    <p class="mio-s">アニメネットのAI案内役・ミオが、気になるアニメをショート動画で紹介します。</p>
+  </div>
+  <div class="mio-btns">
+    <a class="btn" href={mioTiktok} target="_blank" rel="noopener" data-ev="mio_tiktok">TikTokで見る</a>
+    <a class="btn" href={mioInstagram} target="_blank" rel="noopener" data-ev="mio_instagram">Instagramで見る</a>
+  </div>
+</section>
