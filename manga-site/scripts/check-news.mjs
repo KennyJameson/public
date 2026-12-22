@@ -14,8 +14,11 @@ const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
 const str = (v) => typeof v === 'string' && v.trim().length > 0;
 const len = (v) => [...String(v ?? '')].length;
 const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', 'その他'];
 const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'publishedAt', 'xPosts', 'checkedAt', 'sources', 'credit'];
+const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', '第1話', 'その他'];
+/** 第1話の反応まとめ（EP1_GUIDE.md）。英語版は作らない。感想は放送の数日後に足すので、最初は0件でよい */
+const EP1 = '第1話';
+const EP1_MIN = 3; // 題名に「反応・感想」と書いてよい件数
 const EN_KEYS = ['slug', 'work', 'tag', 'title', 'headline', 'description', 'videoTitle', 'videoChannel', 'lead', 'factsTitle', 'facts', 'linkNames', 'sections', 'sourceNames', 'checkedAt'];
 
 const errors = [];
@@ -62,6 +65,14 @@ for (const f of files) {
   const noReactions = !(Array.isArray(xp) && xp.length);
   if (noReactions && n.publishedAt === undefined) err('Xの反応なしで出す記事には publishedAt が必要（あとから反応を探す目印）');
   if (noReactions && /Xの(?:反応|感想)|への反応/.test(JSON.stringify(n))) err('xPosts が無いのに、文章で「Xの反応」に触れている');
+  const isEp1 = n.tag === EP1;
+  if (isEp1 !== slug.endsWith('-ep1')) err(`tag「${EP1}」の記事だけ、slug の最後を -ep1 にする`);
+  if (isEp1 && Array.isArray(xp)) {
+    const says = /反応|感想|評判|評価/.test(`${n.title}${n.headline}${n.short}${n.description}`);
+    if (xp.length < EP1_MIN && says) err(`感想が${EP1_MIN}件そろうまで、題名・見出し・説明に「反応・感想」と書かない（今 ${xp.length}件）`);
+    if (xp.length >= EP1_MIN && !/反応|感想/.test(n.title ?? '')) err('感想がそろったら、題名に「感想」か「反応」を入れる');
+    if (xp.length > 0 && xp.length < EP1_MIN) err(`感想は${EP1_MIN}件以上そろってから載せる（今 ${xp.length}件）`);
+  }
   for (const u of Array.isArray(xp) ? xp : []) {
     if (!TWEET.test(u)) err(`xPosts のURLの形がおかしい: ${u}`);
     if (postId(u) && postId(u) === postId(n.officialPost)) err('xPosts に公式の発表ポストが入っている');
@@ -81,7 +92,8 @@ for (const f of files) {
     if (s?.cta && (!str(s.cta.name) || !/^\/[^\s]*$/.test(s.cta.href ?? ''))) err(`sections[${i}].cta はサイト内リンク（/ で始まる href）`);
   }
   const body = [...(n.lead ?? []), ...(Array.isArray(secs) ? secs : []).flatMap((s) => [...(s?.p ?? []), ...(s?.ol ?? [])])].join('');
-  if (len(body) < 400) err(`本文（lead＋sections）が短い（今 ${len(body)}字、400字以上）`);
+  const minBody = isEp1 ? 200 : 400;
+  if (len(body) < minBody) err(`本文（lead＋sections）が短い（今 ${len(body)}字、${minBody}字以上）`);
   if (!(Array.isArray(secs) && secs.some((s) => s?.cta?.href?.startsWith(`/${n.franchise}/`)))) err(`作品ページ（/${n.franchise}/…）へのボタンが本文に無い`);
   const links = n.links ?? [];
   if (!Array.isArray(links) || links.length < 1 || !links.every((l) => str(l?.name) && https(l?.url))) err('links に公式サイト・公式Xのボタン（name と https の url）が必要');
@@ -91,6 +103,7 @@ for (const f of files) {
   if (Array.isArray(src) && !src.some((s) => /公式/.test(s?.name ?? ''))) err('sources に公式（名前に「公式」が入るもの）が1件以上必要');
 
   // 英語版
+  if (isEp1 && !enFiles.has(f)) continue;
   if (!enFiles.has(f)) { err(`英語版 news-en/${f} が無い`); continue; }
   const eerr = (m) => errors.push(`news-en/${f}: ${m}`);
   const e = await readJson(`${EN_DIR}/${f}`, eerr);
