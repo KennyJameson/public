@@ -1,0 +1,33 @@
+{
+ "title": "才女のお世話 高嶺の花だらけな名門校で、学院一のお嬢様（生活能力皆無）を陰ながらお世話することになりました",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "abema": "配信中",
+  "unext": "配信中",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "hulu": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題"
+ },
+ "others": [
+  "アニメ放題",
+  "アニメタイムズ",
+  "AnimeFesta",
+  "FOD",
+  "MBS動画イズム",
+  "J:COM STREAM",
+  "TELASA",
+  "バンダイチャンネル",
+  "ふらっと動画",
+  "milplus",
+  "TVer",
+  "ニコニコ"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://saijonoosewa-anime.com/#TopOnair"
+  }
+ ]
+}

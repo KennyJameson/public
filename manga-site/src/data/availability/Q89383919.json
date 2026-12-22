@@ -1,0 +1,32 @@
+{
+ "title": "攻殻機動隊 SAC_2045",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "netflix": "見放題",
+  "prime": "レンタル",
+  "dmmtv": "レンタル",
+  "danime": "レンタル",
+  "hulu": "レンタル",
+  "unext": "レンタル",
+  "lemino": "レンタル"
+ },
+ "others": [
+  "カンテレドーガ",
+  "J:COM STREAM",
+  "TELASA",
+  "ニコニコチャンネル",
+  "HAPPY!動画",
+  "バンダイチャンネル",
+  "ビデオマーケット",
+  "music.jp",
+  "milplus",
+  "ムービーフル",
+  "Rakuten TV"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト STREAMING",
+   "url": "https://www.ghostintheshell-sac2045.jp/streaming/"
+  }
+ ]
+}

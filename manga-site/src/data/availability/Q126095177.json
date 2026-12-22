@@ -1,0 +1,35 @@
+{
+ "title": "攻殻機動隊 THE GHOST IN THE SHELL",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "prime": "見放題",
+  "abema": "見放題",
+  "danime": "見放題",
+  "dmmtv": "見放題",
+  "netflix": "見放題",
+  "hulu": "見放題",
+  "unext": "見放題",
+  "lemino": "レンタル"
+ },
+ "others": [
+  "アニメ放題",
+  "FOD",
+  "J:COM STREAM",
+  "TELASA",
+  "Disney+",
+  "ニコニコチャンネル",
+  "バンダイチャンネル",
+  "milplus",
+  "カンテレドーガ",
+  "HAPPY!動画",
+  "ビデオマーケット",
+  "music.jp",
+  "ムービーフル"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト ON AIR",
+   "url": "https://www.theghostintheshell-anime.jp/on-air/"
+  }
+ ]
+}
