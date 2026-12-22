@@ -4,7 +4,8 @@
 // 公式でまだ確認していない作品は「確認中」と出し、配信サービスの数には入れない。
 import Base from '../../layouts/Base.astro';
 import { ctaLabel } from '../../lib/anime';
-import { seasonPages, seasonLabel, seasonMonths, serviceCounts, currentQuarter, wdNames, buttonsOf, type SeasonRow } from '../../lib/season';
+import { seasonPages, seasonLabel, seasonMonths, currentQuarter, wdNames, buttonsOf, type SeasonRow } from '../../lib/season';
+import { vodStats, seasonVodPages } from '../../lib/season-vod';
 import { dateText, news, officialOf } from '../../lib/official';
 import { rankRows, rankingSeason } from '../../lib/ranking';
 
@@ -17,7 +18,10 @@ const cur = currentQuarter();
 const isNow = cur.y === y && cur.q === q;
 const isNext = cur.y * 4 + cur.q + 1 === y * 4 + q;
 const confirmed = rows.filter((r) => r.confirmed);
-const counts = serviceCounts(confirmed);
+// 数え方は「配信サービス別の作品数」ページ（/service/）と同じ
+const vod = vodStats(rows, y, q);
+const counts = vod.stats.map((s) => ({ ...s, n: s.works.length }));
+const hasServicePage = seasonVodPages().some((p) => p.slug === Astro.props.slug);
 const max = counts[0]?.n ?? 1;
 const best = counts.find((c) => c.trial);
 const second = counts.find((c) => c.trial && c.k !== best?.k);
@@ -50,7 +54,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
       <section class="section">
         <h2 class="section-title">{isNow ? '今期' : label}いちばん多く見られるのは</h2>
         <div class="card ss-answer">
-          <p class="muted">配信される作品の数（公式サイトで確認済みの{confirmed.length}作品のうち）</p>
+          <p class="muted">配信される作品の数（公式サイトで配信先を確認できた{vod.known.length}作品のうち）</p>
           <p class="ss-best">{best.name} <em>{best.n}作品</em></p>
           <a class="btn btn-free" href={best.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(best.k, `${best.name}で${isNow ? '今期' : label}アニメを見る${best.trial ? `（${best.trial}）` : ''}`)}</a>
           {second && <a class="btn btn-outline" href={second.url} rel="sponsored nofollow noopener" target="_blank">{second.name}（{second.n}作品）も見る</a>}
@@ -68,6 +72,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
           ))}
         </div>
         <p class="note">「独占」「最速」の配信は下の一覧に印をつけています。</p>
+        {hasServicePage && <p><a class="btn btn-outline ss-wide" href={`/anime/${Astro.props.slug}/service/`}>どのサブスクで見るか、くわしく比べる</a></p>}
       </section>
     )}
 

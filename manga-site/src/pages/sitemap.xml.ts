@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { catalog, listedYears as years, yearOf } from '../lib/catalog';
 import { seasonPages } from '../lib/season';
+import { seasonVodPages } from '../lib/season-vod';
 import { hasLatestPage } from '../lib/latest';
 import { sequelOf } from '../lib/sequels';
 import { studios, indexableStudio } from '../lib/studios';
@@ -31,6 +32,7 @@ export const GET: APIRoute = ({ site }) => {
   if (newsEnItems.length) add('/en/news/', newsEnItems[0].ja.date);
   for (const e of newsEnItems) add(newsEnHref(e), e.checkedAt > e.ja.date ? e.checkedAt : e.ja.date);
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
+  for (const p of seasonVodPages()) add(`/anime/${p.slug}/service/`, siteLastmod);
   // /manga/list/<行>/ はnoindexの漫画の名前が並ぶだけなので入れない
   for (const f of franchises) {
     // アニメがある作品は /<slug>/anime/ だけ（/<slug>/ はそこへ移動するだけのページ）

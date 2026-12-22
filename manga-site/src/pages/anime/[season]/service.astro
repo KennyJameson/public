@@ -1,0 +1,180 @@
+---
+// 配信サービス別の作品数（例 /anime/2027-winter/service/）。「冬アニメ どのサブスク」「冬アニメ 配信 比較」で探す人向け。
+// 数字は lib/season-vod.ts が official.json・availability.json から毎日のビルドで数え直す。文章の中の数字もすべて自動。
+import Base from '../../../layouts/Base.astro';
+import { ctaLabel } from '../../../lib/anime';
+import { seasonLabel, seasonMonths, currentQuarter, type SeasonRow } from '../../../lib/season';
+import { seasonVodPages, type vodStats } from '../../../lib/season-vod';
+import { dateText } from '../../../lib/official';
+
+export function getStaticPaths() {
+  return seasonVodPages().map((p) => ({ params: { season: p.slug }, props: p }));
+}
+const { y, q, slug, vod } = Astro.props as { y: number; q: number; slug: string; vod: ReturnType<typeof vodStats> };
+const { rows, known, waiting, stats, pairs, notOnTop, exclusive, others, checkedAt } = vod;
+const label = seasonLabel(y, q);
+const cur = currentQuarter();
+const isNow = cur.y === y && cur.q === q;
+const total = known.length;
+const top = stats[0];
+const tops = stats.filter((s) => s.works.length === top.works.length);
+const topNames = tops.map((s) => s.name).join('・');
+const max = top.works.length;
+const early = stats.filter((s) => s.early > 0).sort((a, b) => b.early - a.early);
+const maxEarly = early[0]?.early ?? 1;
+const bestPairs = pairs.filter((p) => p.n === pairs[0].n);
+const pairText = bestPairs.slice(0, 2).map((p) => `「${p.a.name}＋${p.b.name}」`).join('か');
+const md = (s?: string | null) => (s ? dateText(s).replace(/^\d+年/, '').replace(/（.）/, '') : '');
+const whereOf = (r: SeasonRow) => [...r.services.map((s) => s.name), ...r.others.map((o) => o.replace(/（.*?）/g, ''))].slice(0, 4).join('・');
+const unannounced = waiting.filter((r) => r.confirmed);
+const unchecked = waiting.filter((r) => !r.confirmed);
+const title = `${label}アニメはどのサブスクで見る？配信サービス別の作品数を比較【${total}作品】`;
+const description = `${label}アニメ${total}作品の配信先を公式サイトで確認し、配信サービス別に数えました。いちばん多いのは${topNames}の${max}作品。最速・先行配信の数、2つ入るならどの組み合わせかも、毎日更新の数字でわかります。`;
+const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ`, href: `/anime/${slug}/` }, { name: '配信サービス別の作品数' }]}>
+  <div class="container">
+    <h1>{label}アニメはどのサブスクで見る？配信サービス別の作品数</h1>
+    <p class="muted">{y}年{seasonMonths(q)}に始まるアニメのうち、公式サイトで配信先を確認できた{total}作品を数えました。毎日更新{checkedAt ? `・最終確認 ${md(checkedAt)}` : ''}。</p>
+
+    <section class="section">
+      <h2 class="section-title">{isNow ? '今期' : label}いちばん多いのは{topNames}</h2>
+      <div class="card sv-answer">
+        <p class="sv-best">{topNames} <em>{max}作品</em><small>／{total}作品中</small></p>
+        <ul>
+          <li>1つだけ入るなら、{topNames}が{Math.round((max / total) * 100)}%の作品をカバーします。</li>
+          {pairs[0].n > max && <li>2つ入るなら、{pairText}で{pairs[0].n}作品まで増えます。</li>}
+          {early[0] && <li>最速・先行配信がいちばん多いのは、{early.filter((s) => s.early === maxEarly).map((s) => s.name).join('・')}（{maxEarly}作品）です。</li>}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="count">
+      <h2 class="section-title">配信サービス別の作品数</h2>
+      <ol class="sv-list">
+        {stats.map((s) => (
+          <li>
+            <p class="sv-head"><b>{stats.filter((x) => x.works.length > s.works.length).length + 1}位　{s.name}</b><span class="sv-n">{s.works.length}作品</span></p>
+            <span class="sv-bar"><span style={`width:${(s.works.length / total) * 100}%`}></span></span>
+            <p class="sv-sub">{s.price ?? '料金はプランによる'}・{s.trial ?? s.trialNote ?? '無料体験なし'}{s.paid > 0 && `・ほかに別料金（レンタルなど）${s.paid}作品`}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="note">棒の長さは、{total}作品のうち何作品が見られるかの割合です。</p>
+    </section>
+
+    {early.length > 0 && (
+      <section class="section" id="early">
+        <h2 class="section-title">最速・先行配信の作品数</h2>
+        <ol class="sv-list">
+          {early.map((s) => (
+            <li>
+              <p class="sv-head"><b>{s.name}</b><span class="sv-n">{s.early}作品</span></p>
+              <span class="sv-bar"><span style={`width:${(s.early / maxEarly) * 100}%`}></span></span>
+            </li>
+          ))}
+        </ol>
+        <p class="note">公式サイトに「最速」「先行」と書かれている作品の数です。同じ作品が複数のサービスで最速になることもあります。</p>
+      </section>
+    )}
+
+    <section class="section" id="pair">
+      <h2 class="section-title">2つ入るならこの組み合わせ</h2>
+      <div class="card">
+        {pairs.slice(0, 5).map((p) => <p class="sv-row"><span>{p.a.name}＋{p.b.name}</span><b>{p.n}作品</b></p>)}
+      </div>
+      <p class="note">両方で配信される作品は1回だけ数えています。</p>
+    </section>
+
+    {notOnTop.length > 0 && (
+      <section class="section" id="not-on-top">
+        <h2 class="section-title">{top.name}に名前がない作品</h2>
+        <div class="card">
+          {notOnTop.map((r) => <p class="sv-work">{r.href ? <a href={r.href}>{r.title}</a> : r.title}<span class="muted">配信：{whereOf(r)}</span></p>)}
+        </div>
+        <p class="note">{md(checkedAt)}までの公式発表をもとにしています。あとから配信先が増えることがあります。</p>
+      </section>
+    )}
+
+    {exclusive.length > 0 && (
+      <section class="section" id="exclusive">
+        <h2 class="section-title">独占配信の作品</h2>
+        <div class="card">
+          {exclusive.map((x) => <p class="sv-work">{x.row.href ? <a href={x.row.href}>{x.row.title}</a> : x.row.title}<span class="muted">{x.on.join('・')}{x.on.length > 1 && 'だけで配信'}</span></p>)}
+        </div>
+      </section>
+    )}
+
+    <section class="section" id="works">
+      <h2 class="section-title">サービスごとの作品リスト</h2>
+      {stats.map((s) => (
+        <details class="sv-det">
+          <summary>{s.name}<span>{s.works.length}作品</span></summary>
+          <ul>
+            {s.works.map(({ row, early: e }) => <li>{row.href ? <a href={row.href}>{row.title}</a> : row.title}{e && <span class="sv-tag">{e}</span>}</li>)}
+          </ul>
+          <a class="btn btn-free" href={s.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(s.k, `${s.name}を見てみる${s.trial ? `（${s.trial}）` : ''}`)}</a>
+        </details>
+      ))}
+      {others.length > 0 && <p class="note">このほか、{others.filter((o) => o.name !== 'TVer').slice(0, 6).map((o) => `${o.name}（${o.n}作品）`).join('、')}などでも配信されます。{others.some((o) => o.name === 'TVer') && `無料で見られるTVerは${others.find((o) => o.name === 'TVer')!.n}作品です。`}</p>}
+    </section>
+
+    {waiting.length > 0 && (
+      <section class="section" id="waiting">
+        <h2 class="section-title">まだ数に入っていない{waiting.length}作品</h2>
+        <details class="sv-det">
+          <summary>作品名を見る<span>{waiting.length}作品</span></summary>
+          {unannounced.length > 0 && <><p class="sv-sub">配信サービスが未発表</p><ul>{unannounced.map((r) => <li>{r.href ? <a href={r.href}>{r.title}</a> : r.title}</li>)}</ul></>}
+          {unchecked.length > 0 && <><p class="sv-sub">公式サイトで確認中</p><ul>{unchecked.map((r) => <li>{r.href ? <a href={r.href}>{r.title}</a> : r.title}</li>)}</ul></>}
+        </details>
+        <p class="note">配信先が発表されて確認できしだい、上の数字に加わります。</p>
+      </section>
+    )}
+
+    <section class="section" id="how">
+      <h2 class="section-title">数え方と引用について</h2>
+      <div class="card">
+        <p>各作品の公式サイトに書かれている配信サービスを、アニメネットが1作品ずつ確認して集計しています。対象は{label}に放送・配信が始まる{rows.length}作品で、劇場での先行上映は含みません。レンタルなど別料金の作品と、次の季節以降に配信が始まる作品は、サービスの数に入れていません。</p>
+        <p>この集計は、出典としてこのページへのリンクを入れていただければ、記事やSNSで自由に引用できます。</p>
+        <p class="sv-cite">出典：アニメネット「{label}アニメ 配信サービス別の作品数」{pageUrl}</p>
+      </div>
+    </section>
+
+    <p class="section"><a class="btn sv-wide" href={`/anime/${slug}/`}>{label}アニメの全作品一覧を見る</a></p>
+    <p class="note">配信予定は変わることがあります。最新の情報は各作品の公式サイトでご確認ください。</p>
+  </div>
+</Base>
+
+<style>
+  .sv-answer { border: 2px solid var(--accent); }
+  .sv-best { font-size: 20px; font-weight: 700; margin: 0 0 8px; }
+  .sv-best em { font-style: normal; color: var(--accent-text); }
+  .sv-best small { font-size: 14px; font-weight: 400; color: var(--sub); }
+  .sv-answer ul { margin: 0; padding-left: 1.2em; }
+  .sv-answer li + li { margin-top: 8px; }
+  .sv-list { list-style: none; margin: 0 0 16px; padding: 0; }
+  .sv-list li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .sv-head { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+  .sv-n { flex: none; font-weight: 700; }
+  .sv-bar { display: block; height: 8px; background: var(--warm); border-radius: 2px; overflow: hidden; }
+  .sv-bar span { display: block; height: 100%; background: var(--teal); }
+  .sv-sub { font-size: 14px; color: var(--sub); margin: 8px 0 0; }
+  .sv-row { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 8px 0; }
+  .sv-row b { flex: none; }
+  .sv-row + .sv-row, .sv-work + .sv-work { border-top: 1px solid var(--line); }
+  .sv-work { margin: 0; padding: 8px 0; }
+  .sv-work .muted { display: block; }
+  .card + .note { margin-top: 16px; }
+  .sv-det { border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; margin-bottom: 8px; }
+  .sv-det summary { min-height: 48px; display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; list-style: none; }
+  .sv-det summary::-webkit-details-marker { display: none; }
+  .sv-det summary::after { content: '＋'; }
+  .sv-det[open] summary::after { content: '−'; }
+  .sv-det summary span { margin-left: auto; }
+  .sv-det ul { margin: 0 0 16px; padding-left: 1.2em; }
+  .sv-det li { padding: 4px 0; }
+  .sv-det .btn, .sv-wide { width: 100%; height: auto; min-height: 48px; white-space: normal; text-align: center; line-height: 1.4; padding: 8px 16px; }
+  .sv-det .btn { margin-bottom: 16px; }
+  .sv-tag { display: inline-block; margin-left: 8px; padding: 4px 6px; font-size: 12px; line-height: 1; border-radius: 2px; background: #fff1ec; color: var(--accent-text); }
+  .sv-cite { font-size: 14px; background: var(--warm); padding: 8px 12px; overflow-wrap: anywhere; margin-bottom: 0; }
+</style>

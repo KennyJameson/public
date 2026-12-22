@@ -177,13 +177,6 @@ export const seasonPages = () => {
   return out;
 };
 
-/** 配信サービスごとの作品数（公式で確認したものだけ） */
-export const serviceCounts = (rows: SeasonRow[]) =>
-  vodOrder
-    .map((k) => ({ k, name: vodInfo[k].name, url: vodInfo[k].url, trial: vodInfo[k].trial, n: rows.filter((r) => r.services.some((s) => s.k === k)).length }))
-    .filter((x) => x.n > 0)
-    .sort((a, b) => b.n - a.n);
-
 /** いま放送中・これから2週間以内に始まる作品（今日のアニメ・曜日別スケジュール用） */
 export const weekRows = () => {
   const until = jstToday(14);
