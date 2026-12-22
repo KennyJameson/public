@@ -13,3 +13,13 @@ export async function loadAvailability(root = 'src/data') {
   }
   return out;
 }
+
+// 確認できずに飛ばした作品（src/data/availability/skipped/<key>.json）。作業リストで30日間うしろに回すためだけに使い、サイトには出さない。
+export async function loadSkipped(root = 'src/data') {
+  const dir = `${root}/availability/skipped`;
+  const out = {};
+  for (const f of await readdir(dir).catch(() => [])) {
+    if (f.endsWith('.json')) out[f.slice(0, -5)] = JSON.parse(await readFile(`${dir}/${f}`, 'utf8'));
+  }
+  return out;
+}
