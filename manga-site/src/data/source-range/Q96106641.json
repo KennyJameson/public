@@ -1,0 +1,26 @@
+{
+ "title": "マッシュル -MASHLE-",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 5,
+   "partial": true,
+   "chapter": "第38話まで"
+  },
+  {
+   "label": "第2期",
+   "volume": 8,
+   "chapter": "第74話まで"
+  }
+ ],
+ "basis": "media",
+ "checkedAt": "2026-12-22",
+ "sources": [
+  {
+   "name": "ABEMA TIMES「マッシュル」3期の記事",
+   "url": "https://times.abema.tv/articles/-/10070395"
+  }
+ ]
+}

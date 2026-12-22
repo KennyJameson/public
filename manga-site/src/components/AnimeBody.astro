@@ -8,6 +8,7 @@ import WatchTime from './WatchTime.astro';
 import AnimeWhere from './AnimeWhere.astro';
 import VodRows from './VodRows.astro';
 import AnimeMap from './AnimeMap.astro';
+import SourceRange from './SourceRange.astro';
 import StudioWorks from './StudioWorks.astro';
 import VodBuyBox from './VodBuyBox.astro';
 import Timeline from './Timeline.astro';
@@ -23,6 +24,7 @@ import { officialOf } from '../lib/official';
 import { ogPathOf } from '../lib/og-cards';
 import { seasonHeadOf } from '../lib/season-head';
 import { castOf } from '../lib/cast';
+import { hasRangeAnswer } from '../lib/source-range';
 import { studioHref, sameStudioOf } from '../lib/studios';
 import { timelineOf, pageviewsOf, watchTimeOf } from '../lib/extras';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../lib/sequels';
@@ -53,7 +55,7 @@ const titleParts = [
   introOf(f) || richOf(f)?.intro ? 'あらすじ' : null,
   castOf(f).length > 0 ? '声優' : null,
   '見る順番',
-  richData[f.slug] ? '何巻まで' : null,
+  hasRangeAnswer(f) ? '何巻まで' : null,
 ].filter(Boolean) as string[];
 if (titleParts.length < 3 && vodChecked) titleParts.push('配信先');
 if (titleParts.length < 3) titleParts.push('作品情報');
@@ -266,6 +268,7 @@ import { hm } from '../lib/extras';
         <AnimeMap anime={rich.anime} volumes={rich.volumes} title={T} slug={f.slug} />
       </div>
     )}
+    {!rich && <SourceRange f={f} />}
 
     {amazonItems.length > 0 && (
       <section class="section" id="amazon">
