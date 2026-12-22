@@ -11,3 +11,8 @@ https://:version.anime-net.pages.dev/*
 # CSS・JSはファイル名に中身のハッシュが入る（中身が変われば名前も変わる）ので、1年間ブラウザに保存してよい
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# 放送カレンダー（iPhoneなどのカレンダーアプリが読む）
+/calendar/*
+  Content-Type: text/calendar; charset=utf-8
+  X-Robots-Tag: noindex

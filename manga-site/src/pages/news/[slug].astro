@@ -6,7 +6,8 @@ import { newsItems, newsHref, ymdLabel, toTweetEmbed, type NewsItem } from '../.
 import { franchises, vodGroupsOf } from '../../lib/franchise';
 import VodBuyBox from '../../components/VodBuyBox.astro';
 import { vodOrder } from '../../lib/anime';
-import { thumbJpg } from '../../lib/pv';
+import { newsImages } from '../../lib/news-image';
+import GoogleFavorite from '../../components/GoogleFavorite.astro';
 import XWidgets from '../../components/XWidgets.astro';
 import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
 import NewsStudio from '../../components/NewsStudio.astro';
@@ -44,7 +45,7 @@ const ld = JSON.stringify({
   description: n.description,
   datePublished: `${n.date}T00:00:00+09:00`,
   dateModified: `${n.checkedAt}T00:00:00+09:00`,
-  image: n.video ? [thumbJpg(n.video.id)] : undefined,
+  image: await newsImages(n, site),
   mainEntityOfPage: new URL(newsHref(n), site).href,
   author: { '@type': 'Organization', name: 'アニメネット', url: new URL('/about/', site).href },
   publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
@@ -115,6 +116,8 @@ const ld = JSON.stringify({
     {f && workName && <VodBuyBox f={f} title={workName} all={svcAll} some={svcSome} multi={groups.length > 1} />}
 
     <NewsStudio n={n} work={workName} />
+
+    <GoogleFavorite />
 
     <p class="news-more"><a href="/news/">ほかのアニメニュースを見る ›</a></p>
   </div>
