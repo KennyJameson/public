@@ -1,5 +1,6 @@
 ---
 // 作品のアニメページ：配信サービス・見る順番・（わかる作品は）原作の何巻まで
+import { enPathOf } from '../lib/en';
 import Base from '../layouts/Base.astro';
 import XPosts from './XPosts.astro';
 import ShareButtons from './ShareButtons.astro';
@@ -129,6 +130,7 @@ import { hm } from '../lib/extras';
   description={description}
   noindex={!indexableAnime(f)}
   canonicalPath={`/${f.slug}/anime/`}
+  enPath={enPathOf(f)}
   ogImage={ogPathOf(f, 'parent')}
   rawTitle={T}
   breadcrumbs={[{ name: T }]}
