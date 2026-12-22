@@ -1,0 +1,45 @@
+---
+// 作品ページの「『〇〇』のニュース」：記事・公式で決まったこと・公式PVを新しい順に。何も無い作品では欄ごと出ない
+import { workNewsOf } from '../lib/work-news';
+import { mdLabel, ymdLabel } from '../lib/news';
+import type { Franchise } from '../lib/franchise';
+import PvThumb from './PvThumb.astro';
+interface Props { f: Franchise; /** はじめから見せる件数 */ visible?: number }
+const { f, visible = 3 } = Astro.props;
+const rows = workNewsOf(f);
+const now = new Date(Date.now() + 9 * 3600 * 1000);
+const year = String(now.getUTCFullYear());
+const weekAgo = new Date(now.getTime() - 7 * 86400000).toISOString().slice(0, 10);
+const label = (d: string) => (d.startsWith(year) ? mdLabel(d) : ymdLabel(d));
+const parts = [rows.slice(0, visible), rows.slice(visible)];
+---
+{rows.length > 0 && (
+  <section class="section" id="news">
+    <h2 class="section-title">『{f.title}』のニュース</h2>
+    {parts.map((list, i) => {
+      if (!list.length) return null;
+      const body = (
+        <div class="news-list work-news">
+          {list.map((r) => (
+            <div class:list={['news-item', r.pv && 'with-pvt']}>
+              {r.pv && <PvThumb pv={r.pv} work={f.title} href={r.href} />}
+              <div class="pvt-body">
+                <p class="news-date">{r.date >= weekAgo && <span class="badge-new">NEW</span>}{label(r.date)}<span class="work-news-kind">{r.kind}</span></p>
+                {r.href ? <a class="news-title" href={r.href}>{r.text}</a> : <p class="news-title">{r.text}</p>}
+                {r.detail && <p class="work-news-detail">{r.detail}</p>}
+              </div>
+            </div>
+          ))}
+        </div>
+      );
+      return i === 0 ? body : (
+        <details class="acc work-news-more">
+          <summary>これまでのニュースを見る（あと{list.length}件）</summary>
+          <div class="acc-body">{body}</div>
+        </details>
+      );
+    })}
+    {rows.some((r) => r.kind === '公式情報') && <p class="note">「公式情報」の日付は、当サイトが公式サイトなどで確認した日です。</p>}
+    <a class="answer-more" href="/news/">アニメのニュースをすべて見る</a>
+  </section>
+)}

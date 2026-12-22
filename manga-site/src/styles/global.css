@@ -1101,6 +1101,10 @@ html.pvm-open { overflow: hidden; }
 .news-studio-more .new-list li { display: flex; justify-content: space-between; gap: 8px; }
 .news-studio-more .yr { flex: none; font-size: 12px; color: var(--sub); }
 .studio-news { margin-top: 0; }
+.work-news { margin-top: 0; }
+.work-news-kind { margin-left: 8px; font-weight: 700; color: var(--accent-text); }
+.work-news-detail { font-size: 14px; line-height: 1.6; margin-top: 4px; }
+.work-news-more { margin-top: 12px; }
 .news-facts dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
 /* カレンダー登録・Googleお気に入り（2026-12-22） */
