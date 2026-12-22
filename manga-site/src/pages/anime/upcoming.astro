@@ -3,7 +3,7 @@
 // 公式サイトで確認した放送日・放送局・配信先（official.json・availability.json）を優先し、
 // まだ確認していない作品は Wikidata の時期で並べる。毎日2回の定期実行で更新する。
 import Base from '../../layouts/Base.astro';
-import { franchiseOfAnime } from '../../lib/franchise';
+import { franchiseOfAnime, workHref } from '../../lib/franchise';
 import { schedule, news, seasonKey, dateText, type ScheduleRow } from '../../lib/official';
 import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
@@ -11,7 +11,7 @@ import { seasonPages, seasonLabel } from '../../lib/season';
 import { lastListedYear } from '../../lib/catalog';
 import { newsItems, newsHref } from '../../lib/news';
 const seasonLinks = seasonPages();
-const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? `/${f.slug}/` : '/anime/'; };
+const href = (w: { id: string }) => { const f = franchiseOfAnime.get(w.id); return f ? workHref(f) : '/anime/'; };
 const { upcoming, onAir } = schedule();
 const groups: { key: string; label: string; rows: ScheduleRow[] }[] = [];
 for (const r of upcoming) {

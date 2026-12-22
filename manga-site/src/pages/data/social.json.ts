@@ -1,7 +1,7 @@
 // 自動投稿（Threads・Bluesky）用のデータ。Cloudflare Worker（cloudflare/social-post-worker.js）が毎朝読む。
 // /data/* は _headers で noindex。中身は x-post.astro と同じ「日付まで分かっている放送・配信」の一覧
 import type { APIRoute } from 'astro';
-import { franchiseOfAnime } from '../../lib/franchise';
+import { franchiseOfAnime, workHref } from '../../lib/franchise';
 import { schedule, officialOf } from '../../lib/official';
 import { slotFromBroadcast, wdNames } from '../../lib/season';
 import { vodInfo, vodOrder } from '../../lib/anime';
@@ -10,7 +10,7 @@ export const GET: APIRoute = () => {
   const site = 'https://anime-net.com';
   const href = (w: { id: string }) => {
     const f = franchiseOfAnime.get(w.id);
-    return f ? `${site}/${f.slug}/` : `${site}/anime/upcoming/`;
+    return f ? `${site}${workHref(f)}` : `${site}/anime/upcoming/`;
   };
   const { upcoming, onAir } = schedule();
   const rows = [...onAir, ...upcoming]

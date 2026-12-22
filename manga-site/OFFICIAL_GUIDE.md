@@ -21,7 +21,7 @@ anime-net.com（アニメネット）の作品ページと「放送・公開予�
 - 見つかった作品の key を調べる:
   1. `manga-site/src/data/official.json` にあれば、その key。
   2. WebFetch で `https://anime-net.com/data/official-queue.txt` を読み、題名が合えばその key（1列目）。
-  3. WebFetch で `https://anime-net.com/search-index.json` から題名で探し、URL（/<slug>/）がわかったら `https://anime-net.com/<slug>/anime/` を開いて、その作品のリンクの `#Q数字` を key にする（「物理1行目」「hrefそのまま」と頼むと正確）。
+  3. WebFetch で `https://anime-net.com/search-index.json` から題名で探し、URL（/<slug>/anime/）がわかったら `https://anime-net.com/<slug>/anime/` を開いて、その作品のリンクの `#Q数字` を key にする（「物理1行目」「hrefそのまま」と頼むと正確）。
   4. どこにも無い新作は **`new-英語名`**（小文字・ハイフン、例 `new-kaiju-no-8-season-3`）を key にして、`title`（日本語の正式な題名）・`en`（英語名、URLになる）・`type`（TVアニメ / アニメ映画 / OVA / Webアニメ）を書く。原作がサイトにある作品なら `basedOn: [{ "id": "原作のQ数字", "title": "原作名" }]` を書くと、その作品のページにまとまる（Q数字がわからなければ書かない）。
   - 続編（第2期など）は、サイトにある元の作品の key の `seasons` に期を足すのが基本。Wikidataに続編が別作品として載っている（作業リストにある）ときだけ、その key を使う。
 

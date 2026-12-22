@@ -8,8 +8,8 @@ import { studios, indexableStudio } from '../lib/studios';
 import { seiyuList, seiyuHref, indexableSeiyu } from '../lib/cast';
 import { newsItems, newsHref } from '../lib/news';
 import { newsEnItems, newsEnHref } from '../lib/news-en';
-import { parentLastmod, animeLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
-import { franchises, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
+import { parentLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
+import { franchises, workHref, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
 export const GET: APIRoute = ({ site }) => {
   // lastmod: データに書いた確認日・更新日があるページだけに付ける（無いページは付けない）
@@ -33,8 +33,8 @@ export const GET: APIRoute = ({ site }) => {
   for (const p of seasonPages()) add(`/anime/${p.slug}/`, siteLastmod);
   // /manga/list/<行>/ はnoindexの漫画の名前が並ぶだけなので入れない
   for (const f of franchises) {
-    if (indexableParent(f)) add(`/${f.slug}/`, parentLastmod(f));
-    if (!f.mangaOnly && indexableAnime(f)) add(`/${f.slug}/anime/`, animeLastmod(f));
+    // アニメがある作品は /<slug>/anime/ だけ（/<slug>/ はそこへ移動するだけのページ）
+    if (f.mangaOnly ? indexableParent(f) : indexableAnime(f)) add(workHref(f), parentLastmod(f));
     if (hasMangaPage(f) && indexableManga(f)) add(`/${f.slug}/manga/`);
     if (hasLatestPage(f)) add(`/${f.slug}/saishinkan/`, latestLastmod(f));
     const sq = sequelOf(f);

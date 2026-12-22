@@ -3,7 +3,7 @@
 // 1画面目で「次の期は発表されている？いつ？」に答え、原作の続き・前の期を見返す配信サービスにつなぐ。
 // データは sequels.json（公式で確認して入れる。毎日7時・19時の定期実行が更新）。
 import Base from '../../layouts/Base.astro';
-import { franchises, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
+import { franchises, workHref, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
 import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
 import { latestOf, latestHref, jpDate } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
@@ -56,7 +56,7 @@ import { ogPathOf } from '../../lib/og-cards';
 import PvBlock from '../../components/PvBlock.astro';
 import { pvListOfFranchise } from '../../lib/pv';
 ---
-<Base title={title} description={description} ogImage={ogPathOf(f, 'next')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: `${L}はいつ？` }]} rawTitle={T}>
+<Base title={title} description={description} ogImage={ogPathOf(f, 'next')} breadcrumbs={[{ name: T, href: workHref(f) }, { name: `${L}はいつ？` }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">
       <h1>{T} {L}はいつ？{s.status === 'dated' ? '放送日' : '発表状況'}と原作の続き</h1>

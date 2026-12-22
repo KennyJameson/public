@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
-import { franchises, hasMangaPage, ym, type Franchise } from '../../lib/franchise';
+import { franchises, workHref, hasMangaPage, ym, type Franchise } from '../../lib/franchise';
 import { hasLatestPage, latestOf, jpDate, jpDateW, type Series } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
 import AmazonLinks from '../../components/AmazonLinks.astro';
@@ -62,7 +62,7 @@ const faqLd = JSON.stringify({
 });
 import { ogPathOf } from '../../lib/og-cards';
 ---
-<Base title={title} description={description} ogImage={ogPathOf(f, 'saishinkan')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: '最新刊' }]} rawTitle={T}>
+<Base title={title} description={description} ogImage={ogPathOf(f, 'saishinkan')} breadcrumbs={[{ name: T, href: workHref(f) }, { name: '最新刊' }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">
       <h1>{T}の最新刊は何巻？発売日と次巻の予定</h1>
@@ -122,7 +122,7 @@ import { ogPathOf } from '../../lib/og-cards';
         <p><strong>アニメもチェック</strong></p>
         <a class="btn" href={`/${f.slug}/anime/`}>{T}のアニメはどこで見れる？</a>
         {hasMangaPage(f) && <a class="btn btn-outline" href={`/${f.slug}/manga/`}>漫画をお得に読む方法</a>}
-        <a class="answer-more" href={`/${f.slug}/`}>{T}の作品情報まとめへ</a>
+        <a class="answer-more" href={workHref(f)}>{T}の作品情報まとめへ</a>
       </div>
     </section>
 

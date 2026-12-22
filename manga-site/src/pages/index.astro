@@ -16,6 +16,7 @@ import { recentViewsOf } from '../lib/extras';
 import {
   animeOf, richData, verifiedAnime, mangaFranchises, kanaRows, rowOf,
   isUpcoming, startLabel, franchiseOfAnime, introOf, franchises, type Franchise,
+  workHref,
 } from '../lib/franchise';
 
 // 無料体験の行：U-NEXT → DMM TV → dアニメストア（どれも無料体験ありで公式確認済み）
@@ -55,7 +56,7 @@ const soon = [...upcomingAll.filter(hasMonth), ...upcomingAll.filter((w) => !has
   .slice(0, 6)
   .map((w) => {
     const f = franchiseOfAnime.get(w.id);
-    return { w, href: f ? `/${f.slug}/` : '/anime/upcoming/', when: startLabel(w).replace('（予定）', '') + (hasMonth(w) ? '〜' : ''), mono: [...w.title.replace(/^(映画|劇場版)\s*/, '')][0] };
+    return { w, href: f ? workHref(f) : '/anime/upcoming/', when: startLabel(w).replace('（予定）', '') + (hasMonth(w) ? '〜' : ''), mono: [...w.title.replace(/^(映画|劇場版)\s*/, '')][0] };
   });
 // ヒーローのPV：今期アニメランキングの順に、公式PVがある作品の最新PVを最大10本。足りなければ注目のアニメの順
 const newestPv = (ws: Parameters<typeof pvOf>[0][]) => ws.flatMap((w) => pvOf(w) ?? []).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
@@ -124,7 +125,7 @@ const homeNews = newsItems.slice(0, 4);
             <ul class="search-results" hidden></ul>
           </form>
           {heroTags.length > 0 && (
-            <p class="hero-tags"><span>よく見られている：</span>{heroTags.map((f) => <a href={`/${f.slug}/`}>{f.title}</a>)}</p>
+            <p class="hero-tags"><span>よく見られている：</span>{heroTags.map((f) => <a href={workHref(f)}>{f.title}</a>)}</p>
           )}
           {heroSvcKeys.length > 0 && (
             <div class="hero-svc">
@@ -243,7 +244,7 @@ const homeNews = newsItems.slice(0, 4);
       <div class="container">
         <h2 class="ttl">新しく紹介した作品</h2>
         <ul class="new-list">
-          {newIntros.map((f) => <li><a href={`/${f.slug}/`}>{f.title}</a></li>)}
+          {newIntros.map((f) => <li><a href={workHref(f)}>{f.title}</a></li>)}
         </ul>
       </div>
     </section>
