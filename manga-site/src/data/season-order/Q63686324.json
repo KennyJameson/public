@@ -1,0 +1,79 @@
+{
+ "title": "僕のヒーローアカデミア",
+ "seasons": [
+  {
+   "label": "第1期",
+   "start": "2016-04-03",
+   "episodes": 13
+  },
+  {
+   "label": "第2期",
+   "start": "2017-04-01",
+   "episodes": 25
+  },
+  {
+   "label": "第3期",
+   "start": "2018-04-07",
+   "episodes": 25
+  },
+  {
+   "label": "第4期",
+   "start": "2019-10-12",
+   "episodes": 25
+  },
+  {
+   "label": "第5期",
+   "start": "2021-03-27",
+   "episodes": 25
+  },
+  {
+   "label": "第6期",
+   "start": "2022-10-01",
+   "episodes": 25
+  },
+  {
+   "label": "第7期",
+   "start": "2024-05-04",
+   "episodes": 21
+  },
+  {
+   "label": "第8期",
+   "name": "FINAL SEASON",
+   "start": "2025-10-04",
+   "episodes": 11
+  }
+ ],
+ "works": {
+  "Q55391732": {
+   "start": "2018-08-03"
+  },
+  "Q142591093": {
+   "skip": "OVA"
+  },
+  "Q142591096": {
+   "skip": "OVA"
+  },
+  "Q142591097": {
+   "skip": "OVA"
+  }
+ },
+ "sources": [
+  {
+   "name": "シネマトゥデイ（見る順番の記事）",
+   "url": "https://www.cinematoday.jp/ent/hiroaka-miruzyunban/"
+  },
+  {
+   "name": "アニメハック（FINAL SEASON）",
+   "url": "https://anime.eiga.com/program/112474/"
+  },
+  {
+   "name": "映画.com（2人の英雄）",
+   "url": "https://eiga.com/movie/88297/"
+  },
+  {
+   "name": "Wikipedia英語版（放送日・話数）",
+   "url": "https://en.wikipedia.org/wiki/List_of_My_Hero_Academia_episodes"
+  }
+ ],
+ "checkedAt": "2026-12-22"
+}

@@ -1,0 +1,52 @@
+---
+// 作品ページの「見る順番」。1期・2期・劇場版を放送・公開順に並べ、総集編などは「見なくても話がつながる作品」に分ける。
+// アニメ名の一覧なので、必ずPVのサムネイル（PvThumb）を付ける。
+import PvThumb from './PvThumb.astro';
+import { watchOrderRows, type OrderRow } from '../lib/watch-order';
+import { watchTimeOf, hm } from '../lib/extras';
+import type { Franchise } from '../lib/franchise';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+const { main, skip } = watchOrderRows(f);
+const wt = watchTimeOf(f);
+const KIND: Record<string, string> = { TVアニメ: 'TV', アニメ映画: '映画', OVA: 'OVA', Webアニメ: '配信' };
+const meta = (r: OrderRow) => [`${r.when}${r.state === 'future' ? '（予定）' : ''}`, r.episodes && r.episodes > 1 ? `全${r.episodes}話` : null, r.state === 'onair' ? '放送中' : null].filter(Boolean).join('・');
+---
+<section class="section" id="order">
+  <h2 class="section-title">『{f.title}』のアニメを見る順番</h2>
+  <div class="card">
+    {main.length > 1 && <p class="wo-lead">放送・公開された順に並べています。</p>}
+    <ol class="wo">
+      {main.map((r, i) => (
+        <li id={r.id} class:list={{ 'is-future': r.state === 'future' }}>
+          <span class="wo-no" aria-hidden="true">{i + 1}</span>
+          <PvThumb pv={r.pv} work={r.full} fallback="PV準備中" />
+          <div class="wo-body">
+            <p class="wo-title">{r.label && <b>{r.label}</b>}{r.name && <span class={r.label ? 'wo-arc' : 'wo-name'}>{r.name}</span>}</p>
+            <p class="wo-meta"><span class="wo-kind">{KIND[r.kind] ?? r.kind}</span>{meta(r)}</p>
+            {r.note && <p class="wo-note">{r.note}</p>}
+            {r.next && <a class="wo-next" href={r.next}>{r.label}の最新情報 ›</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+    {wt.total > 0 && <p class="watch-total"><span>全部見ると{wt.complete ? '' : '（わかる分だけ）'}</span><b>約{hm(Math.round(wt.total / 60) * 60)}</b></p>}
+    {skip.length > 0 && (
+      <div class="wo-skip">
+        <h3>見なくても話がつながる作品</h3>
+        <ul class="wo">
+          {skip.map((r) => (
+            <li id={r.id}>
+              <PvThumb pv={r.pv} work={r.full} fallback="PV準備中" />
+              <div class="wo-body">
+                <p class="wo-title"><span class="wo-name">{r.name}</span></p>
+                <p class="wo-meta"><span class="wo-kind">{r.skip}</span>{r.start === '9999' ? '' : meta(r)}</p>
+                {r.note && <p class="wo-note">{r.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+  </div>
+</section>

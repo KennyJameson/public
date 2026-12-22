@@ -1,0 +1,78 @@
+{
+ "title": "鬼滅の刃",
+ "seasons": [
+  {
+   "label": "第1期",
+   "name": "竈門炭治郎 立志編",
+   "start": "2019-04-06",
+   "episodes": 26
+  },
+  {
+   "label": "第2期",
+   "name": "無限列車編",
+   "start": "2021-10-10",
+   "episodes": 7,
+   "note": "映画と同じ話。第1話だけ映画の前の新しい話"
+  },
+  {
+   "label": "第2期",
+   "name": "遊郭編",
+   "start": "2021-12-05",
+   "episodes": 11
+  },
+  {
+   "label": "第3期",
+   "name": "刀鍛冶の里編",
+   "start": "2023-04-09",
+   "episodes": 11
+  },
+  {
+   "label": "第4期",
+   "name": "柱稽古編",
+   "start": "2024-05-12",
+   "episodes": 8
+  }
+ ],
+ "works": {
+  "Q142591090": {
+   "skip": "先行上映",
+   "note": "第1期の第1〜5話"
+  },
+  "Q96376192": {
+   "note": "第1期の続き"
+  },
+  "Q142591091": {
+   "skip": "番外編"
+  },
+  "Q111915590": {
+   "skip": "先行上映",
+   "note": "遊郭編の最後の2話と、刀鍛冶の里編の第1話"
+  },
+  "Q124338554": {
+   "skip": "先行上映",
+   "note": "刀鍛冶の里編の最終話と、柱稽古編の第1話"
+  },
+  "Q126948105": {
+   "note": "柱稽古編の続き。全3章の第1章"
+  }
+ },
+ "sources": [
+  {
+   "name": "ABEMA TIMES（各編の話数）",
+   "url": "https://times.abema.tv/articles/-/10018149"
+  },
+  {
+   "name": "シネマトゥデイ（見る順番の記事）",
+   "url": "https://www.cinematoday.jp/ent/?p=88559"
+  },
+  {
+   "name": "映画.com",
+   "url": "https://eiga.com/movie/90796"
+  },
+  {
+   "name": "Wikipedia英語版（放送日）",
+   "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_(TV_series)"
+  }
+ ],
+ "checkedAt": "2026-12-22"
+}
