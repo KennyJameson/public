@@ -677,7 +677,7 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
   .hero-pv-rank b { font-size: 320px; line-height: .9; -webkit-text-stroke: 3px rgba(234, 85, 27, .85); }
   .hero-pv-rank span { display: none; }
   .hero-pv-info { grid-column: 1; grid-row: 2; padding: 16px 32px 32px 0; }
-  .hero-pv-t { font-size: 40px; line-height: 1.2; word-break: auto-phrase; }
+  .hero-pv-t { font-size: 40px; line-height: 1.2; word-break: auto-phrase; text-wrap: balance; }
   .hero-pv-no { display: none; }
   .hero-pv-sub { font-size: 14px; }
   .hero-pv-act { margin-top: 24px; }
