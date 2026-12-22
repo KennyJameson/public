@@ -1,0 +1,31 @@
+{
+ "title": "ぐらんぶる",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "danime": "見放題",
+  "hulu": "見放題",
+  "dmmtv": "見放題",
+  "prime": "都度課金"
+ },
+ "others": [
+  "バンダイチャンネル",
+  "アニメタイムズ",
+  "ビデオマーケット",
+  "music.jp",
+  "ニコニコ",
+  "Rakuten TV",
+  "HAPPY!動画",
+  "カンテレドーガ"
+ ],
+ "sources": [
+  {
+   "name": "TVアニメ「ぐらんぶる」公式サイト 放送・配信情報",
+   "url": "https://grandblue-anime.com/01/onair/"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0038892"
+  }
+ ]
+}

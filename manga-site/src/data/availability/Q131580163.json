@@ -1,0 +1,35 @@
+{
+ "title": "魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "danime": "配信中",
+  "abema": "配信中",
+  "prime": "配信中",
+  "dmmtv": "配信中",
+  "hulu": "配信中",
+  "lemino": "配信中"
+ },
+ "others": [
+  "アニメ放題",
+  "FOD",
+  "バンダイチャンネル",
+  "ニコニコ",
+  "TELASA",
+  "J:COM STREAM",
+  "milplus",
+  "AnimeFesta",
+  "アニメタイムズ",
+  "ふらっと動画"
+ ],
+ "sources": [
+  {
+   "name": "TVアニメ「魔法少女リリカルなのは EXCEEDS Gun Blaze Vengeance」公式サイト 放送・配信情報",
+   "url": "https://www.nanoha.com/EXGV/onair/"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0305835"
+  }
+ ]
+}
