@@ -30,8 +30,8 @@
   },
   {
    "type": "history",
-   "heading": "1999年から続くTVアニメ",
-   "text": "テレビアニメは1999年10月20日にフジテレビ系で始まり、東映アニメーションが制作を続ける長寿シリーズです。2025年4月から日曜夜の枠へ移り、2026年4月に始まった「エルバフ編」からは、1年に2クール・最大26話のペースで放送する形になりました。劇場版も数多く公開されています。"
+   "heading": "続くアニメと新しい再出発",
+   "text": "テレビアニメは1999年10月にフジテレビ系で始まり、東映アニメーションが制作を続ける長寿シリーズです。2026年4月からの「エルバフ編」では、1年に最大26話のペースになりました。さらに2027年2月には、WIT STUDIOが第1話から作り直す『THE ONE PIECE』がNetflixで世界配信。シーズン1は全7話で、サンジと出会うまでを描きます。"
   },
   {
    "type": "cast",
@@ -63,8 +63,12 @@
   {
    "name": "Wikipedia「One Piece (anime)」",
    "url": "https://en.wikipedia.org/wiki/One_Piece_(anime)"
+  },
+  {
+   "name": "Netflix",
+   "url": "https://about.netflix.com/ja/news/the-one-piece-coming-february-2027"
   }
  ],
  "xPosts": [],
- "updatedAt": "2026-12-20"
+ "updatedAt": "2026-12-22"
 }

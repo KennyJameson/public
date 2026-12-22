@@ -60,6 +60,8 @@ import PvModal from '../components/PvModal.astro';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {/* Bing Webmaster Tools の所有者確認。外すと確認が取り消されるので残す */}
+    {Astro.url.pathname === '/' && <meta name="msvalidate.01" content="0B7F5256BCC5AC60F666D55709C4DEAD" />}
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
