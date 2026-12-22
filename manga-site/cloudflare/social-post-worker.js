@@ -247,16 +247,16 @@ async function postThreads(token, fullText, link) {
 }
 
 const NOON = '19 3 * * *';
-// 日本時間21時台はすべてニュース（投稿済みは飛ばすので、もう1本足せばやり直しに使える）
-const isNews = (cron) => cron.split(' ')[1] === '12';
+// ニュースを出す本数：日本時間21時台は3本まで。22時台は臨時で1本だけ出したいとき用（投稿済みは飛ばす）
+const newsCount = (cron) => ({ 12: 3, 13: 1 })[cron.split(' ')[1]];
 const loadData = () => fetch('https://anime-net.com/data/social.json').then((r) => r.json());
 const log = (e) => console.log(String(e));
 
 async function runBluesky(cron, env, data, introduced) {
-  if (isNews(cron)) {
+  if (newsCount(cron)) {
     const s = await loginBluesky(env);
     // 古い順に投稿して、いちばん新しいニュースが上に来るようにする
-    for (const n of buildNews(data, await postedUrls(s), 300).reverse()) await postBluesky(s, n.text, n.link);
+    for (const n of buildNews(data, await postedUrls(s), 300).slice(0, newsCount(cron)).reverse()) await postBluesky(s, n.text, n.link);
     return;
   }
   const p = cron === NOON ? buildIntro(data, introduced, 300) ?? buildCountdown(data, 300) : { text: buildText(data, 300) };
@@ -265,8 +265,8 @@ async function runBluesky(cron, env, data, introduced) {
 
 async function runThreads(cron, env, data, introduced) {
   const token = await threadsToken(env);
-  if (isNews(cron)) {
-    for (const n of buildNews(data, (await threadsPostedTexts(token)).flatMap((t) => t.match(/https:\/\/\S+/g) ?? []), 480).reverse()) await postThreads(token, n.text, n.link.uri);
+  if (newsCount(cron)) {
+    for (const n of buildNews(data, (await threadsPostedTexts(token)).flatMap((t) => t.match(/https:\/\/\S+/g) ?? []), 480).slice(0, newsCount(cron)).reverse()) await postThreads(token, n.text, n.link.uri);
     return;
   }
   const p = cron === NOON ? buildIntro(data, introduced, 500, undefined, threadsChars) ?? buildCountdown(data, 500, undefined, threadsChars) : { text: buildText(data, 500, threadsChars) };
