@@ -532,7 +532,7 @@ const data = JSON.stringify({ intro: seasonIntro(), binge: bingeWorks().slice(0,
     var introduced = await (async function () {
       var urls = [], today = false, cursor = '';
       try {
-        for (var n = 0; n < 3; n++) {
+        for (var n = 0; n < 10; n++) {
           var j = await (await fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=animenetcom.bsky.social&limit=100' + (cursor && '&cursor=' + encodeURIComponent(cursor)))).json();
           j.feed.forEach(function (x) {
             var t = x.post.record.text || '';

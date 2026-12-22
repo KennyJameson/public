@@ -136,8 +136,8 @@ export function buildBinge(data, posted, max, today = jstToday().ymd, len = char
 async function introducedUrls(handle) {
   const urls = [];
   let cursor = '';
-  // 1日5本ほど投稿するので、300本でおよそ2か月分
-  for (let i = 0; i < 3; i++) {
+  // 1日5本ほど投稿するので、1,000本でおよそ半年分（冬アニメ紹介＋一気見で80日ほど続くので、2か月分では足りず同じ作品がまた出る）
+  for (let i = 0; i < 10; i++) {
     const r = await fetch(`https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=${encodeURIComponent(handle)}&limit=100${cursor && `&cursor=${encodeURIComponent(cursor)}`}`);
     if (!r.ok) throw new Error(`bluesky feed: HTTP ${r.status}`);
     const j = await r.json();
