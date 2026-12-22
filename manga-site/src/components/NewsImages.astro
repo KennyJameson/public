@@ -1,6 +1,7 @@
 ---
 // ニュース記事に出す公式画像（プレスリリースで報道向けに配られたもの）。
 // 切り抜かずに全体を出し、すぐ下に権利表記と配信元（リリースへのリンク）を必ず付ける。画像は広告や別ページへのリンクにしない。
+// ランキング画像（credits つき・複数作品）だけは、長くなるので権利表記を折りたたむ（タップで全作品ぶん開く）。
 import type { NewsItem } from '../lib/news';
 interface Props { images: NonNullable<NewsItem['images']>; alts?: string[]; en?: boolean }
 const { images, alts, en = false } = Astro.props;
@@ -9,7 +10,16 @@ const { images, alts, en = false } = Astro.props;
   {images.map((m, i) => (
     <figure class="news-img">
       <img src={m.src} width={m.width} height={m.height} alt={alts?.[i] ?? m.alt} loading="lazy" decoding="async" />
-      <figcaption>{alts?.[i] ?? m.alt}<br />{m.credit}{m.release && <><br />{en ? 'Press material via ' : '画像提供：'}<a href={m.release} target="_blank" rel="noopener">{en ? 'PR TIMES (Japanese)' : `${m.from}（PR TIMES）`}</a></>}{m.credits?.map((c) => <><br />{c.work}：{c.credit}（<a href={c.release} target="_blank" rel="noopener">PR TIMES</a>）</>)}</figcaption>
+      {m.credits ? (
+        <figcaption>
+          <details>
+            <summary>{en ? `Image credits (${m.credits.length} titles)` : `画像の権利表記（${m.credits.length}作品）`}</summary>
+            {m.credit}{m.credits.map((c) => <><br />{c.work}：{c.credit}（<a href={c.release} target="_blank" rel="noopener">PR TIMES</a>）</>)}
+          </details>
+        </figcaption>
+      ) : (
+        <figcaption>{alts?.[i] ?? m.alt}<br />{m.credit}{m.release && <><br />{en ? 'Press material via ' : '画像提供：'}<a href={m.release} target="_blank" rel="noopener">{en ? 'PR TIMES (Japanese)' : `${m.from}（PR TIMES）`}</a></>}</figcaption>
+      )}
     </figure>
   ))}
 </div>
