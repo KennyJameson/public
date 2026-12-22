@@ -455,8 +455,21 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .timeline li { display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .timeline li:last-child { border-bottom: 0; }
 .tl-date { color: var(--sub); font-size: .9em; }
+/* 好みの診断（/recommend/）の結果の一覧 */
 .similar-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .similar-list li { display: flex; flex-direction: column; gap: 6px; }
+/* 作品ページのいちばん下「次に見るなら」：スマホ2列・PC3列。同じ行のカードは高さがそろう */
+.next-lead { margin: 0 0 16px; }
+.next-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (min-width: 720px) { .next-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; } }
+.next-card { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius-row); background: var(--card); overflow: hidden; }
+.next-card > .pvt { border-radius: 0; }
+.next-body { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px; text-decoration: none; color: var(--ink); }
+.next-body b { font-size: 16px; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.next-hook { font-size: 14px; line-height: 1.5; }
+.next-why { display: flex; flex-wrap: wrap; gap: 4px; }
+.next-why span { font-size: 12px; line-height: 1.5; padding: 2px 8px; border-radius: 4px; background: var(--warm); color: var(--ink); }
+.next-body .studio-tag { margin-top: auto; }
 .tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .tag { font-size: .8em; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
 .tag.on { background: var(--accent); color: #fff; }
