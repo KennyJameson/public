@@ -265,7 +265,7 @@ const homeNews = newsItems.slice(0, 4);
       {topStudios.length > 0 && (
         <div class="panel">
           <h3>制作会社から</h3>
-          <ul class="panel-grid">
+          <ul class="panel-grid studios">
             {topStudios.map((s) => <li><a href={`/studio/${s.slug}/`}>{s.name}</a></li>)}
           </ul>
           <p class="more-wrap"><a class="more" href="/studio/">制作会社一覧を見る ›</a></p>

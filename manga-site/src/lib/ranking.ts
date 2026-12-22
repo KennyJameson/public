@@ -74,7 +74,9 @@ const entryFor = (m: Map<string, SeasonEntry[]>, row: SeasonRow) => {
   const list = m.get(row.work.id) ?? (row.work.officialKey ? m.get(row.work.officialKey) : undefined) ?? [];
   const q = quarterOf(row.start);
   const idx = q ? q.y * 4 + q.q : Infinity;
-  return list.filter((e) => seasonIdx(e.season) <= idx).sort((a, b) => seasonIdx(b.season) - seasonIdx(a.season))[0];
+  const sorted = [...list].sort((a, b) => seasonIdx(b.season) - seasonIdx(a.season));
+  // 12月末に始まる冬アニメのように、放送開始日より1つ後の季節に入っている作品は、その記録を使う
+  return sorted.find((e) => seasonIdx(e.season) <= idx) ?? sorted.find((e) => seasonIdx(e.season) === idx + 1);
 };
 
 export const rankRows = (rows: SeasonRow[]): Ranked[] => {
