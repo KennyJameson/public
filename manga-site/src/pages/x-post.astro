@@ -1,12 +1,13 @@
 ---
 // 運営用：X公式アカウントの予約投稿の文面を作るページ（検索には出さない・サイトマップにも入れない）。X APIは使わない（無料）。
-// 3日に1回開いて、明日から3日分 × 1日2本（朝7:19＝新作・開幕カウントダウン／夜19:19＝今夜のアニメ）をまとめて予約する。
+// 3日に1回開いて、明日から3日分 × 1日2本（朝7:19＝今日スタートの新作、無い日は季節アニメの作品紹介／夜19:19＝今夜のアニメ）をまとめて予約する。
 // 新着ニュース（公式で確認した更新）の投稿文も別に出す。日付の判定は開いた時点の日本時間でブラウザが行う。
 import Base from '../layouts/Base.astro';
 import { catalog } from '../lib/catalog';
 import { officialOf, news } from '../lib/official';
 import { makeRow, weekRows, jstToday, wdNames } from '../lib/season';
 import { ikkimiItems, endText } from '../lib/ikkimi';
+import { seasonIntro } from '../lib/season-intro';
 
 const site = 'https://anime-net.com';
 const today = jstToday();
@@ -59,7 +60,7 @@ const ikPosts = [
   ikEnding.length && { label: '終了間近（夜19:19のおすすめ）', img: ikImg('YouTube無料公開 もうすぐ終了', ikEnding, 'countdown'), text: `⏰【無料公開もうすぐ終了】\n${ikEnding.slice(0, 4).map(ikLine).join('\n')}\n\n公式YouTubeで全話無料のアニメまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
   ik.length && { label: '週末まとめ（金曜のおすすめ）', img: ikImg('週末はYouTubeで無料イッキ見', ik, 'night'), text: `【週末は無料でイッキ見】公式YouTubeで無料公開中のアニメ${ik.length}作品\n${ik.slice(0, 5).map(ikLine).join('\n')}${ik.length > 5 ? '\n…ほか全部はこちら' : ''}\n👉 ${ikUrl}\n#アニメ #無料公開` },
 ].filter(Boolean);
-const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
+const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
 ---
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -135,7 +136,7 @@ const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url
 </style>
 
 <script is:inline>
-  (function () {
+  (async function () {
     var D = JSON.parse(document.getElementById('xp-data').textContent);
     var wd = D.wd;
     var SEASON = ['冬', '春', '夏', '秋'];
@@ -190,8 +191,28 @@ const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url
     var rowT = function (d) { return function (r) { return { left: r.time || '', isNew: r.start === d, title: r.title, right: r.via }; }; };
     var rowD = function (r) { return { left: smd(r.start), isNew: false, title: r.title, right: r.via }; };
 
-    // 朝7:19：その日スタートの新作 → 開幕カウントダウン → もうすぐ始まる新作
-    var morning = function (d, used) {
+    // 作品紹介：その日の12:19に Bluesky・Threads へ出るのと同じ作品を選ぶ（決まりは cloudflare/social-post-worker.js の pickIntro と同じ。変えるときは両方直す）
+    var pickIntro = function (d, posted) {
+      var group = function (w) { return w.start < d ? 2 : days(d, w.start) <= 10 ? 0 : 1; };
+      return D.intro.works.filter(function (w) { return posted.indexOf(w.url) < 0; }).sort(function (a, b) { return group(a) - group(b) || b.views - a.views; })[0];
+    };
+    var ICON = { 冬: '❄️', 春: '🌸', 夏: '🌻', 秋: '🍁' };
+    var introPost = function (w, d) {
+      var label = D.intro.label;
+      var sentences = w.story.replace(/\s+/g, '').match(/.+?。(?![」』）])|.+$/g) || [];
+      var svc = w.services.slice(0, 2).join('・') + (w.services.length > 2 ? 'ほか' : '');
+      var text = function (story, s) {
+        return [(ICON[label[0]] || '📺') + label + '紹介', '『' + w.title + '』', '＼' + w.heading + '／']
+          .concat(story ? ['', (w.sequel ? '▼シリーズのあらすじ\n' : '') + story] : [])
+          .concat(['', '📅' + md(w.start) + 'スタート' + (s && svc ? '｜' + svc : ''), w.url, '#' + label]).join('\n');
+      };
+      // あらすじは2文 → 1文 → なし の順で、280に入るものを使う
+      var t = [text(sentences.slice(0, 2).join(''), true), text(sentences[0], true), text(sentences[0], false), text('', true)].filter(function (x) { return weight(x) <= 280; })[0] || text('', false);
+      return { img: { kind: 'intro', label: label, date: d, title: w.title, heading: w.heading, start: w.start, services: svc, rows: [w] }, label: label + '紹介（同じ日の12:19に Bluesky・Threads にも出る作品）', text: t };
+    };
+
+    // 朝7:19：その日スタートの新作 → 季節アニメの作品紹介 → （紹介する作品が無ければ）開幕カウントダウン・もうすぐ始まる新作
+    var morning = function (d, used, work) {
       var starts = D.upcoming.filter(function (r) { return r.start === d; }).sort(sortTime);
       if (starts.length) {
         var head = '🆕 ' + md(d) + ' 今日スタートの新作アニメ';
@@ -201,6 +222,7 @@ const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url
         }
         return { img: { kind: 'list', title: '今日スタートの新作', date: d, rows: starts.map(rowT(d)) }, label: '今日スタートの新作 ' + starts.length + '本', text: fit(head, starts, [function (r) { return '・' + r.title + tm(r) + via(r); }, function (r) { return '・' + r.title + tm(r); }, titleOnly], footer(d, 'どの配信で見れる？👇')) };
       }
+      if (work) return introPost(work, d);
       var next = D.upcoming.filter(function (r) { return r.start > d; });
       if (!next.length) return { label: 'これから始まる新作がありません（手で書いてください）', text: '' };
       // 前の日と同じ作品ばかりにならないよう、まだ載せていない作品を優先
@@ -349,12 +371,46 @@ const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url
       });
       foot(ctx, logo, spec.season + 'アニメの配信先まとめはサイトで');
     };
+    // 長い題名は折り返して2行まで
+    var wrap2 = function (ctx, t, maxW, size, min) {
+      for (var s = size; s >= min; s -= 2) {
+        ctx.font = '900 ' + s + 'px ' + FONT;
+        if (ctx.measureText(t).width <= maxW) return { s: s, lines: [t] };
+        if (s > 48) continue;
+        var cs = Array.from(t), a = '';
+        while (cs.length && ctx.measureText(a + cs[0]).width <= maxW) a += cs.shift();
+        // 空白・区切りがあればそこで改行する
+        var m = a.match(/^(.*[ 　〜～、。])[^ 　〜～、。]*$/);
+        if (m && m[1].length > a.length / 2) a = m[1];
+        var b = t.slice(a.length);
+        if (ctx.measureText(b).width <= maxW || s - 2 < min) return { s: s, lines: [a.trim(), b.trim()] };
+      }
+    };
+    var drawIntro = function (ctx, spec, bg, logo) {
+      ctx.drawImage(bg, 0, 0, 1200, 675);
+      ctx.fillStyle = 'rgba(36,42,50,.78)'; rr(ctx, 40, 40, 1120, 460, 8); ctx.fill();
+      ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      ctx.font = '900 30px ' + FONT; var bw = ctx.measureText(spec.label + '紹介').width + 40;
+      ctx.fillStyle = C.accent; rr(ctx, 80, 80, bw, 52, 4); ctx.fill();
+      ctx.fillStyle = '#fff'; ctx.fillText(spec.label + '紹介', 100, 107);
+      var w = wrap2(ctx, spec.title, 1040, 72, 32);
+      var lh = Math.round(w.s * 1.3), y0 = 222 - (w.lines.length - 1) * lh / 2;
+      ctx.fillStyle = '#fff';
+      w.lines.forEach(function (l, i) { fitText(ctx, l, 80, y0 + i * lh, 1040, w.s, w.s, '900'); });
+      ctx.fillStyle = C.time; fitText(ctx, spec.heading, 80, 332, 1040, 44, 28, '900');
+      ctx.fillStyle = 'rgba(239,232,221,.35)'; ctx.fillRect(80, 388, 1040, 2);
+      ctx.fillStyle = '#fff'; ctx.font = '900 36px ' + FONT; var d = md(spec.start) + 'スタート'; ctx.fillText(d, 80, 444);
+      if (spec.services) { var dw = ctx.measureText(d).width; ctx.fillStyle = C.cream; fitText(ctx, spec.services, 80 + dw + 32, 445, 1040 - dw - 32, 28, 20, '700'); }
+      foot(ctx, logo, 'あらすじ・配信先はサイトで');
+    };
     var drawImg = function (cv, spec) {
-      var bg = spec.kind === 'countdown' || spec.bg === 'countdown' ? '/images/x/countdown-bg-1.webp' : bgNight();
-      return Promise.all([load(bg), load('/logo-white.svg'), document.fonts ? document.fonts.load('900 60px "Noto Sans JP"') : null]).then(function (a) {
+      var bg = spec.kind === 'countdown' || spec.kind === 'intro' || spec.bg === 'countdown' ? '/images/x/countdown-bg-1.webp' : bgNight();
+      // Webフォントは文字ごとに分かれているので、画像に使う文字を渡して読み込む（渡さないと一部の漢字だけ別の字形になる）
+      var txt = JSON.stringify(spec) + 'スタート紹介あらすじ配信先はサイトで';
+      return Promise.all([load(bg), load('/logo-white.svg'), document.fonts ? Promise.all(['900', '700'].map(function (w) { return document.fonts.load(w + ' 60px "Noto Sans JP"', txt); })) : null]).then(function (a) {
         var ctx = cv.getContext('2d');
         ctx.clearRect(0, 0, 1200, 675);
-        (spec.kind === 'countdown' ? drawCountdown : drawList)(ctx, spec, a[0], a[1]);
+        (spec.kind === 'countdown' ? drawCountdown : spec.kind === 'intro' ? drawIntro : drawList)(ctx, spec, a[0], a[1]);
       });
     };
     var redraw = function () { renders.forEach(function (f) { f(); }); };
@@ -384,7 +440,7 @@ const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url
         renders.push(function () { return drawImg(cv, p.img); });
         el.querySelector('.xp-save').addEventListener('click', function () {
           var a = document.createElement('a');
-          a.download = 'anime-net-' + p.img.date + '-' + (p.img.kind === 'ikkimi' ? 'ikkimi-' + p.img.bg : p.img.kind === 'countdown' ? 'countdown' : p.img.title === '今夜のアニメ' ? 'night' : 'new') + '.png';
+          a.download = 'anime-net-' + p.img.date + '-' + (p.img.kind === 'ikkimi' ? 'ikkimi-' + p.img.bg : p.img.kind === 'countdown' ? 'countdown' : p.img.kind === 'intro' ? 'intro' : p.img.title === '今夜のアニメ' ? 'night' : 'new') + '.png';
           a.href = cv.toDataURL('image/png');
           a.click();
         });
@@ -401,9 +457,30 @@ const data = JSON.stringify({ ik: ikPosts, weekly, upcoming, news: newsRows, url
     var box = document.getElementById('xp-posts');
     var newsLeft = D.news.slice();
     var used = [];
+    // 12:19の作品紹介で出した作品（Bluesky の投稿一覧から）。続きから、同じ順番で選ぶ
+    var introduced = await (async function () {
+      var urls = [], today = false, cursor = '';
+      try {
+        for (var n = 0; n < 3; n++) {
+          var j = await (await fetch('https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed?actor=animenetcom.bsky.social&limit=100' + (cursor && '&cursor=' + encodeURIComponent(cursor)))).json();
+          j.feed.forEach(function (x) {
+            var t = x.post.record.text || '';
+            if (!/アニメ紹介$/.test(t.split('\n')[0])) return;
+            urls = urls.concat(t.match(/https:\/\/\S+/g) || []);
+            if (new Date(Date.parse(x.post.record.createdAt) + 9 * 3600e3).toISOString().slice(0, 10) === jst(0)) today = true;
+          });
+          if (!(cursor = j.cursor || '')) break;
+        }
+      } catch (e) { /* 読めないときは最初の作品から */ }
+      // 今日の12:19がまだなら、今日出る作品の次から始める（紹介は 2026-12-23 開始）
+      var w = !today && jst(0) >= '2026-12-23' && pickIntro(jst(0), urls);
+      return w ? urls.concat(w.url) : urls;
+    })();
     for (var i = 1; i <= 3; i++) {
       var d = jst(i);
-      var m = morning(d, used);
+      var work = pickIntro(d, introduced);
+      if (work) introduced.push(work.url);
+      var m = morning(d, used, work);
       (m.used || []).forEach(function (r) { used.push(r.title); });
       card(box, md(d) + ' 朝 7:19', m);
       card(box, md(d) + ' 夜 19:19', night(d, newsLeft));
