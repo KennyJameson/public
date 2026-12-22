@@ -8,6 +8,7 @@ import { officialOf, news } from '../lib/official';
 import { makeRow, weekRows, jstToday, wdNames } from '../lib/season';
 import { ikkimiItems, endText } from '../lib/ikkimi';
 import { seasonIntro } from '../lib/season-intro';
+import { bingeWorks } from '../lib/binge';
 import xImages from '../data/x-images.json';
 
 const site = 'https://anime-net.com';
@@ -68,7 +69,7 @@ const ikPosts = [
   ikEnding.length && { label: '終了間近（夜19:19のおすすめ）', img: ikImg('YouTube無料公開 もうすぐ終了', ikEnding, 'countdown'), text: `⏰【無料公開もうすぐ終了】\n${ikEnding.slice(0, 4).map(ikLine).join('\n')}\n\n公式YouTubeで全話無料のアニメまとめ👉 ${ikUrl}\n#アニメ #無料公開` },
   ik.length && { label: '週末まとめ（金曜のおすすめ）', img: ikImg('週末はYouTubeで無料イッキ見', ik, 'night'), text: `【週末は無料でイッキ見】公式YouTubeで無料公開中のアニメ${ik.length}作品\n${ik.slice(0, 5).map(ikLine).join('\n')}${ik.length > 5 ? '\n…ほか全部はこちら' : ''}\n👉 ${ikUrl}\n#アニメ #無料公開` },
 ].filter(Boolean);
-const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
+const data = JSON.stringify({ intro: seasonIntro(), binge: bingeWorks().slice(0, 90), ik: ikPosts, weekly, upcoming, news: newsRows, url: `${site}/anime/schedule/`, wd: wdNames }).replace(/</g, '\\u003c');
 ---
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -217,8 +218,33 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
       return { img: { kind: 'intro', label: label, date: d, title: w.title, heading: w.heading, start: w.start, left: days(d, w.start), services: svc, rows: [{ title: w.title, img: imgOf(w.title) }] }, label: label + '紹介（同じ日の17:19に Bluesky・Threads にも出る作品）', text: t };
     };
 
-    // 朝7:19：その日スタートの新作 → 季節アニメの作品紹介 → （紹介する作品が無ければ）開幕カウントダウン・もうすぐ始まる新作
-    var morning = function (d, used, work) {
+    // 一気見アニメ紹介：季節アニメの紹介が終わったあと、開幕の15日前まで（決まりは cloudflare/social-post-worker.js の pickBinge と同じ。変えるときは両方直す）
+    var pickBinge = function (d, posted) {
+      var bare = function (u) { return u.replace(/#.*$/, ''); }, done = posted.map(bare);
+      if (D.intro.open && days(d, D.intro.open) >= 1 && days(d, D.intro.open) <= 14) return;
+      var group = function (w) { return w.next && w.next.start > d ? 0 : w.single ? 1 : 2; };
+      return D.binge.filter(function (w) { return done.indexOf(bare(w.url)) < 0; }).sort(function (a, b) {
+        return group(a) - group(b) || (group(a) === 0 ? a.next.start.localeCompare(b.next.start) : 0) || b.views - a.views;
+      })[0];
+    };
+    var bingePost = function (w, d) {
+      var sentences = w.story.replace(/\s+/g, '').match(/.+?。(?![」』）])|.+$/g) || [];
+      var svc = w.services.slice(0, 2).join('・') + (w.services.length > 2 ? 'ほか' : ''), c = parts(w.checkedAt), m = Math.round(w.minutes / 10) * 10;
+      var len = w.label + '全' + w.episodes + '話・約' + Math.floor(m / 60) + '時間' + (m % 60 ? m % 60 + '分' : '');
+      var next = w.next && w.next.start > d ? w.next.label + 'は' + (w.next.start.length < 10 ? Number(w.next.start.slice(5, 7)) + '月' : md(w.next.start)) + 'スタート' : '';
+      var text = function (story, full) {
+        return ['🍿一気見アニメ紹介', '『' + w.title + '』', '＼' + w.heading + '／'].concat(story ? ['', story] : [])
+          .concat(['', '⏱' + w.year + '年・' + len]).concat(next ? ['🆕' + next] : []).concat(full ? ['📺見放題 ' + svc + '（' + c[1] + '/' + c[2] + '確認）'] : []).concat([w.url, '#アニメ']).join('\n');
+      };
+      // 2文が入らず1文目が短いときは、2文目を入るところまで載せる（「13世紀のイラン。」だけになるのを防ぐ）
+      var two = sentences.slice(0, 2).join(''), cut = two;
+      while (cut.length > 30 && weight(text(cut + '…', true)) > 280) cut = cut.slice(0, -1);
+      var t = [text(two, true), (sentences[0] || '').length < 40 ? text(cut + '…', true) : text(sentences[0], true), text(sentences[0], true), text(sentences[0], false), text('', true)].filter(function (x) { return weight(x) <= 280; })[0] || text('', false);
+      return { img: { kind: 'binge', date: d, title: w.title, heading: w.heading, big: ['約', String(Math.floor(m / 60)), '時間'].concat(m % 60 ? [String(m % 60), '分'] : []).concat('で一気見'), bar: w.label + '全' + w.episodes + '話　見放題 ' + svc, note: '配信は' + c[1] + '/' + c[2] + '確認　anime-net.com 調べ', rows: [{ title: w.title, img: imgOf(w.title) }] }, label: '一気見アニメ紹介（同じ日の17:19に Bluesky・Threads にも出る作品）', text: t };
+    };
+
+    // 朝7:19の欄（Xでは17:19に予約）：その日スタートの新作 → 季節アニメの作品紹介 → 一気見アニメ紹介 → 開幕カウントダウン・もうすぐ始まる新作
+    var morning = function (d, used, work, binge) {
       var starts = D.upcoming.filter(function (r) { return r.start === d; }).map(onDay(d)).sort(sortTime);
       if (starts.length) {
         var head = '🆕 ' + md(d) + ' 今日スタートの新作アニメ';
@@ -229,6 +255,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
         return { img: { kind: 'list', title: '今日スタートの新作', date: d, rows: starts.map(rowT(d)) }, label: '今日スタートの新作 ' + starts.length + '本', text: fit(head, starts, [function (r) { return '・' + r.title + tm(r) + via(r); }, function (r) { return '・' + r.title + tm(r); }, titleOnly], footer(d, 'どの配信で見れる？👇')) };
       }
       if (work) return introPost(work, d);
+      if (binge) return bingePost(binge, d);
       var next = D.upcoming.filter(function (r) { return r.start > d; });
       if (!next.length) return { label: 'これから始まる新作がありません（手で書いてください）', text: '' };
       // 前の日と同じ作品ばかりにならないよう、まだ載せていない作品を優先
@@ -429,7 +456,12 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
         ctx.fillStyle = C.num; ctx.font = '400 170px ' + NUM; ctx.fillText(String(spec.left), bx, 300); bx += ctx.measureText(String(spec.left)).width + 16;
         ctx.fillStyle = '#fff'; ctx.font = '900 52px ' + FONT; ctx.fillText('日', bx, 296);
       }
-      var ty = spec.left > 0 ? 326 : 170;
+      // 一気見の時間：「約4時間50分で一気見」を「あと◯日」と同じ大きさで
+      (o.big || []).forEach(function (t) {
+        var n = /^\d+$/.test(t); ctx.fillStyle = n ? C.num : '#fff'; ctx.font = n ? '400 170px ' + NUM : '900 52px ' + FONT;
+        ctx.fillText(t, bx, n ? 300 : 296); bx += ctx.measureText(t).width + 14;
+      });
+      var ty = spec.left > 0 || o.big ? 326 : 170;
       var t = wrap(ctx, r.title, w - 72, r.im ? 42 : 56, 24, r.im ? 3 : 2); ty = put(ctx, t, x + 36, ty, '#fff');
       if (o.sub) { var u = wrap(ctx, o.sub, w - 72, 26, 18, 2); if (ty + 12 + u.lines.length * u.s * 1.3 <= 522) put(ctx, u, x + 36, ty + 12, C.num); }
       fill(ctx, x, 528, w, 86, C.key); line(ctx, o.bar, x + 36, 572, w - 60, 34, 18, '900', '#fff');
@@ -437,7 +469,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
     };
     var drawImg = function (cv, spec) {
       // Webフォントは文字ごとに分かれているので、画像に使う文字を渡して読み込む（渡さないと一部の漢字だけ別の字形になる）
-      var txt = JSON.stringify(spec) + 'スタート紹介見られる所配信先はサイトで放送開始カウントダウン開幕あと日調べ画像、…';
+      var txt = JSON.stringify(spec) + 'スタート紹介見られる所配信先はサイトで放送開始カウントダウン開幕あと日調べ画像約時間分で一気見、…';
       var fonts = document.fonts ? Promise.all(['900', '500'].map(function (w) { return document.fonts.load(w + ' 60px "Noto Sans JP"', txt); }).concat(document.fonts.load('60px Anton', '0123456789:/ANIME-NET'))) : null;
       var rows = spec.rows.map(function (r) { return Object.assign({}, r); });
       return Promise.all([load('/logo-white.svg'), fonts].concat(rows.map(function (r) { return r.img ? load(r.img.src).then(function (im) { r.im = im; }, function () {}) : null; }))).then(function (a) {
@@ -445,6 +477,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
         ctx.setTransform(4 / 3, 0, 0, 4 / 3, 0, 0);
         ctx.imageSmoothingQuality = 'high';
         if (spec.kind === 'intro') hero(ctx, spec, rows, a[0], { title: spec.label + '紹介', sub: spec.heading, bar: md(spec.start) + 'スタート' + (spec.services ? '　' + spec.services : '') });
+        else if (spec.kind === 'binge') hero(ctx, spec, rows, a[0], { title: '一気見アニメ紹介', sub: spec.heading, big: spec.big, bar: spec.bar });
         else if (spec.kind === 'countdown') {
           // 開幕の日に始まる作品のうち、画像があるものを日替わりで1本
           var op = rows.filter(function (r) { return r.left === spec.open; }), c = op.filter(function (r) { return r.im; }), r = (c.length ? c : op)[spec.left % (c.length || op.length)] || rows[0];
@@ -478,7 +511,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
         renders.push(function () { return drawImg(cv, p.img); });
         el.querySelector('.xp-save').addEventListener('click', function () {
           var a = document.createElement('a');
-          a.download = 'anime-net-' + p.img.date + '-' + (p.img.kind === 'ikkimi' ? 'ikkimi-' + p.img.bg : p.img.kind === 'countdown' ? 'countdown' : p.img.kind === 'intro' ? 'intro' : p.img.title === '今夜のアニメ' ? 'night' : 'new') + '.png';
+          a.download = 'anime-net-' + p.img.date + '-' + (p.img.kind === 'ikkimi' ? 'ikkimi-' + p.img.bg : p.img.kind === 'countdown' ? 'countdown' : p.img.kind === 'intro' ? 'intro' : p.img.kind === 'binge' ? 'binge' : p.img.title === '今夜のアニメ' ? 'night' : 'new') + '.png';
           a.href = cv.toDataURL('image/png');
           a.click();
         });
@@ -511,14 +544,15 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
         }
       } catch (e) { /* 読めないときは最初の作品から */ }
       // 今日の17:19がまだなら、今日出る作品の次から始める（紹介は 2026-12-23 開始）
-      var w = !today && jst(0) >= '2026-12-23' && pickIntro(jst(0), urls);
+      var w = !today && jst(0) >= '2026-12-23' && (pickIntro(jst(0), urls) || pickBinge(jst(0), urls));
       return w ? urls.concat(w.url) : urls;
     })();
     for (var i = 1; i <= 3; i++) {
       var d = jst(i);
       var work = pickIntro(d, introduced);
-      if (work) introduced.push(work.url);
-      var m = morning(d, used, work);
+      var binge = work ? null : pickBinge(d, introduced);
+      if (work || binge) introduced.push((work || binge).url);
+      var m = morning(d, used, work, binge);
       (m.used || []).forEach(function (r) { used.push(r.title); });
       card(box, md(d) + ' 朝 7:19', m);
       card(box, md(d) + ' 夜 19:19', night(d, newsLeft));
