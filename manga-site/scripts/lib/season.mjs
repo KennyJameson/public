@@ -21,17 +21,17 @@ export const focusSeason = (now = Date.now()) => {
 export async function seasonAnimeIds({ y, q, slug }, works) {
   const official = (await read('src/data/official.json', { works: {} })).works;
   const annict = Object.values((await read('src/data/catalog/ranking.json', { annict: {} })).annict ?? {});
-  // 「1月1日」は年だけの意味のことが多いので使わない
   const inSeason = (s) => {
-    if (!s || s.length < 7 || s.endsWith('-01-01')) return false;
+    if (!s || s.length < 7) return false;
     const [sy, sm] = s.split('-').map(Number);
     return sy === y && Math.floor((sm - 1) / 3) === q;
   };
+  // Wikidataの「1月1日」は年だけの意味のことが多いので使わない（公式で確認した1月1日は使う）
   const byId = new Map(works.map((w) => [w.id, w]));
   const ids = new Set();
   for (const w of works) {
     const seasons = (official[w.id] ?? official[w.officialKey])?.seasons ?? [];
-    if (seasons.length ? seasons.some((s) => inSeason(s.start)) : w.type !== 'アニメ映画' && inSeason(w.start)) ids.add(w.id);
+    if (seasons.length ? seasons.some((s) => inSeason(s.start)) : w.type !== 'アニメ映画' && !w.start?.endsWith('-01-01') && inSeason(w.start)) ids.add(w.id);
   }
   for (const a of annict) {
     const w = a.season === slug ? byId.get(a.workId) : null;
