@@ -1,6 +1,6 @@
 // 制作会社ページ（/studio/<名前>/）：Wikidata のアニメ制作会社（P272）から自動で作る
 import { catalog, availability, type CatalogWork } from './catalog';
-import { franchiseOfAnime, indexableParent, isUpcoming, animeOf, type Franchise } from './franchise';
+import { franchiseOfAnime, workHref, indexableParent, isUpcoming, animeOf, type Franchise } from './franchise';
 
 export type StudioWork = { w: CatalogWork; f: Franchise | undefined };
 export type Studio = { name: string; slug: string; works: StudioWork[]; indexableCount: number };
@@ -70,7 +70,7 @@ export const studioPicks = (s: Studio): StudioPick[] => {
     const y = x.w.start ? `${x.w.start.slice(0, 4)}年` : null;
     const old = seen.get(x.f.key);
     if (old) { if (y && (!old.year || y < old.year)) old.year = y; if (!isUpcoming(x.w)) old.upcoming = false; continue; }
-    seen.set(x.f.key, { f: x.f, href: `/${x.f.slug}/`, year: y, vod: vodsOf(x.f), upcoming: isUpcoming(x.w) });
+    seen.set(x.f.key, { f: x.f, href: workHref(x.f), year: y, vod: vodsOf(x.f), upcoming: isUpcoming(x.w) });
   }
   // 並び順：情報のそろったページ → 日本で今よく見られている → 知名度
   const score = (f: Franchise) => recentViewsOf(f) + popularityOf(f) / 10;

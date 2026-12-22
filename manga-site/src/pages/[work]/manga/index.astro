@@ -15,7 +15,7 @@ import { authorWorksOf } from '../../../lib/extras';
 import { activeFree, dateLabel } from '../../../lib/offers';
 import MangaBuyBox from '../../../components/MangaBuyBox.astro';
 import {
-  franchises, animeFranchises, richData, mangaOf, hasMangaPage, latestVolumeNo, indexableManga, type Franchise,
+  franchises, animeFranchises, richData, mangaOf, hasMangaPage, latestVolumeNo, indexableManga, workHref, type Franchise,
 } from '../../../lib/franchise';
 
 export function getStaticPaths() {
@@ -43,7 +43,7 @@ const withTabs = animeFranchises.includes(f);
   description={description}
   noindex={!indexableManga(f)}
   rawTitle={T}
-  breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: '漫画' }]}
+  breadcrumbs={[{ name: T, href: workHref(f) }, { name: '漫画' }]}
 >
   <div class="container">
     <WorkHead f={f} h1={`漫画『${T}』まとめ`} sub={[free ? '無料で読む' : 'お得に読む', '最新刊', '巻の一覧']} />

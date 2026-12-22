@@ -2,7 +2,7 @@
 // 放送日・配信先は公式サイトで確認した official.json・availability.json だけを「確認済み」として数える。
 import { catalog, availability, type CatalogWork } from './catalog';
 import { officialOf, isFuture, isOnAir, type Season, type Stream } from './official';
-import { franchiseOfAnime } from './franchise';
+import { franchiseOfAnime, workHref } from './franchise';
 import { recentViewsOf } from './extras';
 import { vodInfo, vodOrder, vodUrl } from './anime';
 import remakeData from '../data/remakes.json';
@@ -126,7 +126,7 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     // 曜日：最速などの配信 → 放送の「毎週◯曜」 → 放送開始日の曜日（毎週の枠が未発表でも、初回の曜日で絞り込めるように）
     day: first?.day ?? fromBc?.day ?? (s?.start ? startDay(s.start) : startDay(w.start ?? undefined, true)),
     time: first?.time ?? fromBc?.time,
-    href: f ? `/${f.slug}/` : null,
+    href: f ? workHref(f) : null,
     views: f ? recentViewsOf(f) : 0,
     isNew: !!o?.updates?.some((u) => u.date >= recent),
   };

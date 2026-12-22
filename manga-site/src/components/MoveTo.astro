@@ -1,0 +1,23 @@
+---
+// 正式なページへすぐ移動するだけのページ（_redirects は2,000件までなので、作品数ぶんは HTML で作る）。
+// Google は待ち時間0秒の meta refresh を恒久的な移動として扱う。?utm や #見出し は引き継ぐ
+interface Props { href: string; title: string }
+const { href, title } = Astro.props;
+const to = new URL(href, Astro.site).href;
+---
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}｜アニメネット</title>
+    <link rel="canonical" href={to} />
+    <meta property="og:title" content={`${title}｜アニメネット`} />
+    <meta property="og:url" content={to} />
+    <meta property="og:image" content={new URL('/og-image.png?v=20261219', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline define:vars={{ href }}>location.replace(href + location.search + location.hash);</script>
+    <meta http-equiv="refresh" content={`0;url=${href}`} />
+  </head>
+  <body><p><a href={href}>『{title}』のページへ移動します</a></p></body>
+</html>
