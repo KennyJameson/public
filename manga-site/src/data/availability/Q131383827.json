@@ -1,0 +1,36 @@
+{
+ "title": "機動戦士Gundam GQuuuuuuX",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "配信中",
+  "lemino": "見放題",
+  "netflix": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル",
+  "ガンダムファンクラブ",
+  "Disney+",
+  "FOD",
+  "ニコニコチャンネル",
+  "アニメ放題",
+  "WOWOWオンデマンド",
+  "TELASA",
+  "J:COM STREAM",
+  "milplus"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト ON AIR",
+   "url": "https://gundam-official.com/gquuuuuux/onair/"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://www.video.unext.jp/title/SID0181256"
+  }
+ ]
+}
