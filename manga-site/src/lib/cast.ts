@@ -58,6 +58,12 @@ export const seiyuList: Seiyu[] = [...byPerson.entries()]
 const seiyuById = new Map(seiyuList.map((s) => [s.id, s]));
 export const seiyuHref = (s: Seiyu) => `/seiyu/${s.slug}/`;
 
+/** 名前から読みがなと声優ページを引く（公式サイトのキャスト表記 → Wikidata の人物） */
+export const seiyuPersonOf = (name: string): { kana: string | null; page: Seiyu | null } => {
+  const id = nameToId.get(name.replace(/\s/g, ''));
+  return { kana: (id && people[id]?.kana) || null, page: (id && seiyuById.get(id)) || null };
+};
+
 export type CastRow = { role: string | null; name: string; seiyu: Seiyu | null };
 
 /** 作品（シリーズ）のキャスト。公式サイトで確認したキャストがあれば先に、続けてWikidataの主要キャスト順 */
