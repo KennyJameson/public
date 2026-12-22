@@ -1,0 +1,86 @@
+{
+ "title": "PERSONA5 the Animation",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "歪んだ心を盗む怪盗団",
+   "text": "ある事件がきっかけで、東京の高校に転校してきた雨宮蓮。スマホに現れた謎のアプリに導かれ、人の歪んだ欲望が形になった異世界に迷い込み、もう一人の自分「ペルソナ」の力に目覚めます。蓮は仲間と「心の怪盗団」を結成し、身勝手な大人たちの心を盗んで改心させていきます。"
+  },
+  {
+   "type": "creators",
+   "heading": "怪盗団が駆ける渋谷の街",
+   "text": "原作はアトラスの人気RPG『ペルソナ5』。監督は石浜真史さん、制作はCloverWorksです。ゲームのキャラクターを生んだ副島成記さんのデザインを、石川智美さんがアニメ用に描き起こしました。音楽はゲームと同じ目黒将司さんなので、あの世界の空気がそのまま続いています。",
+   "visuals": [
+    {
+     "kind": "staff",
+     "rows": [
+      {
+       "role": "原作",
+       "name": "アトラス"
+      },
+      {
+       "role": "監督",
+       "name": "石浜真史"
+      },
+      {
+       "role": "キャラデザ",
+       "name": "石川智美"
+      },
+      {
+       "role": "音楽",
+       "name": "目黒将司"
+      },
+      {
+       "role": "制作",
+       "name": "CloverWorks"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cast",
+   "heading": "ゲームと同じ声で動き出す",
+   "text": "主人公は福山潤さん。普段は物静かなのに、怪盗ジョーカーになると不敵に変わります。モルガナは大谷育江さん、坂本竜司は宮野真守さん、高巻杏は水樹奈々さん、喜多川祐介は杉田智和さん、佐倉双葉は悠木碧さん。主役級の声優が並ぶ、とても豪華な怪盗団です。"
+  },
+  {
+   "type": "music",
+   "heading": "Lynの歌声が大人っぽい",
+   "text": "主題歌を歌うのは、ゲーム版でもおなじみのLynさん。前半のオープニング「BREAK IN TO BREAK OUT」と後半の「Dark Sun...」は、ジャズやソウルの香りがする大人びた一曲です。エンディングもLynさんが担当し、都会の夜に忍び込む怪盗の気分を最後まで味わえます。"
+  },
+  {
+   "type": "history",
+   "heading": "特番まで見て物語が終わる",
+   "text": "2016年9月に前日談の特番「THE DAY BREAKERS」が放送され、テレビシリーズは2018年4月から9月まで全26話で放送されました。物語はそこで終わらず、同年末の「Dark Sun...」と2019年3月の「Stars and Ours」という2本の特番へ続きます。見るときは特番まで忘れずに。",
+   "visuals": [
+    {
+     "kind": "numbers",
+     "items": [
+      {
+       "value": "26",
+       "unit": "話",
+       "label": "テレビシリーズ"
+      },
+      {
+       "value": "2",
+       "unit": "本",
+       "label": "本編の続きの特番"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia英語版「Persona 5: The Animation」",
+   "url": "https://en.wikipedia.org/wiki/Persona_5:_The_Animation"
+  },
+  {
+   "name": "Wikipedia「PERSONA5 the Animation」",
+   "url": "https://ja.wikipedia.org/wiki/PERSONA5_the_Animation"
+  }
+ ],
+ "xPosts": [],
+ "updatedAt": "2026-12-22"
+}
