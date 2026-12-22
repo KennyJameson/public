@@ -15,9 +15,11 @@ const str = (v) => typeof v === 'string' && v.trim().length > 0;
 const len = (v) => [...String(v ?? '')].length;
 const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'images', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'publishedAt', 'xPosts', 'checkedAt', 'sources', 'credit'];
-const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', '第1話', 'その他'];
+const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', '第1話', 'ランキング', 'その他'];
 /** 第1話の反応まとめ（EP1_GUIDE.md）。英語版は作らない。感想は放送の数日後に足すので、最初は0件でよい */
 const EP1 = '第1話';
+/** 毎週日曜の今週のランキング（WEEKLY_RANKING_GUIDE.md）。自社の集計なので、公式X・英語版・公式の出典は無くてよい。画像は複数作品の権利表記（credits）つき */
+const RANKING = 'ランキング';
 const EP1_MIN = 3; // 題名に「反応・感想」と書いてよい件数
 const EN_KEYS = ['slug', 'work', 'tag', 'title', 'headline', 'description', 'videoTitle', 'videoChannel', 'imageAlts', 'lead', 'factsTitle', 'facts', 'linkNames', 'sections', 'sourceNames', 'checkedAt'];
 
@@ -47,18 +49,23 @@ for (const f of files) {
   if (!DATE.test(n.date ?? '') || n.date > todayJst) err('date は発表日 YYYY-MM-DD（未来の日付は不可）');
   if (DATE.test(n.date ?? '') && !slug.startsWith(n.date)) err('slug の先頭は date と同じ日付');
   if (!TAGS.includes(n.tag)) err(`tag は ${TAGS.join('／')} のどれか（今 ${n.tag}）`);
-  if (!/^[a-z0-9-]+$/.test(n.franchise ?? '')) err('franchise は作品ページのslug（/<slug>/ の部分）');
+  if (n.tag !== RANKING && !/^[a-z0-9-]+$/.test(n.franchise ?? '')) err('franchise は作品ページのslug（/<slug>/ の部分）');
   if (!str(n.title) || len(n.title) < 20 || len(n.title) > 70) err(`title は20〜70字（今 ${len(n.title)}字）`);
   if (!str(n.headline) || len(n.headline) > 45) err(`headline は45字以内（今 ${len(n.headline)}字）`);
   if (!str(n.subject) || len(n.subject) > 30) err('subject（何の作品の話か）は30字以内');
   if (!str(n.short) || len(n.short) > 25) err(`short は25字以内の一言（今 ${len(n.short)}字）`);
   if (!str(n.description) || len(n.description) < 60 || len(n.description) > 200) err(`description は60〜200字（今 ${len(n.description)}字）`);
+  const isRank = n.tag === RANKING;
+  if (isRank !== slug.endsWith('-weekly-anime-ranking')) err(`tag「${RANKING}」の記事だけ、slug の最後を -weekly-anime-ranking にする`);
+  if (JSON.stringify(n).includes('TODO')) err('TODO が残っている');
   // 必須の2点：公式PV・公式ツイート（Xの反応は公開の約3時間後から探して足すので、無くてもよい）
   const v = n.video ?? {};
+  if (!isRank || n.video) {
   if (!/^[A-Za-z0-9_-]{11}$/.test(v.id ?? '')) err('video.id（公式YouTubeの動画ID 11文字）が無い');
   if (!str(v.title) || !str(v.channel)) err('video.title と video.channel（公式チャンネル名）が必要');
+  }
   if (v.date !== undefined && !DATE.test(v.date)) err('video.date は YYYY-MM-DD');
-  if (!TWEET.test(n.officialPost ?? '')) err('officialPost（公式Xの発表ポスト https://x.com/<id>/status/<数字>）が無い');
+  if (!isRank && !TWEET.test(n.officialPost ?? '')) err('officialPost（公式Xの発表ポスト https://x.com/<id>/status/<数字>）が無い');
   const xp = n.xPosts ?? [];
   if (!Array.isArray(xp) || xp.length > 6) err(`xPosts（Xの反応）は6件まで（今 ${Array.isArray(xp) ? xp.length : '?'}件）`);
   if (n.publishedAt !== undefined && (!PUBLISHED.test(n.publishedAt) || !(Date.parse(n.publishedAt) <= Date.now() + 3600 * 1000))) err('publishedAt は書いた日時（日本時間）YYYY-MM-DDTHH:MM+09:00。未来は不可');
@@ -92,6 +99,11 @@ for (const f of files) {
     }
     if (!(m?.width >= 400) || !(m?.height > 0)) err(`images[${i}] の width・height（横400px以上）が必要`);
     if (!str(m?.alt)) err(`images[${i}].alt（何の画像か）が必要`);
+    if (isRank) {
+      if (m?.credits && !m.credits.every((c) => str(c.work) && /[©ⓒ]|\([cC]\)/.test(c.credit ?? '') && /^https:\/\/prtimes\.jp\/main\/html\/rd\/p\/[\d.]+\.html$/.test(c.release ?? ''))) err(`images[${i}].credits に、作品名・権利表記（©…）・PR TIMES のURLが必要`);
+      if ((m?.credits?.length ?? 0) > 10 || !str(m?.credit)) err(`images[${i}].credit が無い`);
+      continue;
+    }
     if (!/[©ⓒ]|\([cC]\)/.test(m?.credit ?? '')) err(`images[${i}].credit に、リリースに書かれた権利表記（©…）が必要`);
     if (!str(m?.from)) err(`images[${i}].from（リリースを出した会社名）が必要`);
     if (!/^https:\/\/prtimes\.(?:jp|com)\/main\/html\/rd\/p\/[\d.]+\.html$/.test(m?.release ?? '')) err(`images[${i}].release は PR TIMES のリリースのURL`);
@@ -111,16 +123,18 @@ for (const f of files) {
   const body = [...(n.lead ?? []), ...(Array.isArray(secs) ? secs : []).flatMap((s) => [...(s?.p ?? []), ...(s?.ol ?? [])])].join('');
   const minBody = isEp1 ? 200 : 400;
   if (len(body) < minBody) err(`本文（lead＋sections）が短い（今 ${len(body)}字、${minBody}字以上）`);
-  if (!(Array.isArray(secs) && secs.some((s) => s?.cta?.href?.startsWith(`/${n.franchise}/`)))) err(`作品ページ（/${n.franchise}/…）へのボタンが本文に無い`);
+  if (isRank && n.facts?.length !== 10) err('ランキングの facts は10作品');
+  if (isRank && !imgs.length) err('ランキング画像が無い（scripts/weekly-ranking.mjs card）');
+  if (!isRank && !(Array.isArray(secs) && secs.some((s) => s?.cta?.href?.startsWith(`/${n.franchise}/`)))) err(`作品ページ（/${n.franchise}/…）へのボタンが本文に無い`);
   const links = n.links ?? [];
-  if (!Array.isArray(links) || links.length < 1 || !links.every((l) => str(l?.name) && https(l?.url))) err('links に公式サイト・公式Xのボタン（name と https の url）が必要');
+  if (!isRank && (!Array.isArray(links) || links.length < 1 || !links.every((l) => str(l?.name) && https(l?.url)))) err('links に公式サイト・公式Xのボタン（name と https の url）が必要');
   if (!DATE.test(n.checkedAt ?? '') || n.checkedAt > todayJst) err('checkedAt は確認した日 YYYY-MM-DD');
   const src = n.sources ?? [];
   if (!Array.isArray(src) || src.length < 2 || src.length > 8 || !src.every((s) => str(s?.name) && https(s?.url))) err('sources は name と https の url を2〜8件');
-  if (Array.isArray(src) && !src.some((s) => /公式/.test(s?.name ?? ''))) err('sources に公式（名前に「公式」が入るもの）が1件以上必要');
+  if (!isRank && Array.isArray(src) && !src.some((s) => /公式/.test(s?.name ?? ''))) err('sources に公式（名前に「公式」が入るもの）が1件以上必要');
 
   // 英語版
-  if (isEp1 && !enFiles.has(f)) continue;
+  if ((isEp1 || isRank) && !enFiles.has(f)) continue;
   if (!enFiles.has(f)) { err(`英語版 news-en/${f} が無い`); continue; }
   const eerr = (m) => errors.push(`news-en/${f}: ${m}`);
   const e = await readJson(`${EN_DIR}/${f}`, eerr);
