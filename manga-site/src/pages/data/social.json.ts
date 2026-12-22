@@ -4,6 +4,7 @@ import type { APIRoute } from 'astro';
 import { franchiseOfAnime, workHref } from '../../lib/franchise';
 import { schedule, officialOf } from '../../lib/official';
 import { slotFromBroadcast, wdNames, currentQuarter, seasonRows, seasonSlug, seasonLabel } from '../../lib/season';
+import { seasonIntro } from '../../lib/season-intro';
 import { newsItems, newsHref } from '../../lib/news';
 import { vodInfo, vodOrder } from '../../lib/anime';
 
@@ -40,7 +41,7 @@ export const GET: APIRoute = () => {
   } : null;
   // 新着ニュース用：新しい順に20本
   const news = newsItems.slice(0, 20).map((x) => ({ date: x.date, checkedAt: x.checkedAt, headline: x.headline, description: x.description, url: `${site}${newsHref(x)}` }));
-  return new Response(JSON.stringify({ builtAt: new Date().toISOString(), scheduleUrl: `${site}/anime/schedule/`, rows, next, news }), {
+  return new Response(JSON.stringify({ builtAt: new Date().toISOString(), scheduleUrl: `${site}/anime/schedule/`, rows, next, intro: seasonIntro(), news }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };
