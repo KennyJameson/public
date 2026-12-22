@@ -1,0 +1,25 @@
+{
+ "title": "うちの弟どもがすみません",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "netflix": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "FOD",
+  "バンダイチャンネル",
+  "アニメタイムズ"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://uchioto-anime.com/onair/"
+  }
+ ]
+}

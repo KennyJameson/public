@@ -1,0 +1,23 @@
+{
+ "title": "いびってこない義母と義姉",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "配信中",
+  "danime": "配信中",
+  "prime": "配信中",
+  "lemino": "配信中",
+  "hulu": "配信中",
+  "abema": "配信中"
+ },
+ "others": [
+  "バンダイチャンネル",
+  "アニメタイムズ"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト 放送情報",
+   "url": "https://ibikona-anime.com/onair/"
+  }
+ ]
+}
