@@ -1002,6 +1002,10 @@ html.pvm-open { overflow: hidden; }
 .news-facts dd.news-na { color: var(--accent-text); }
 .news-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
 .news-links .btn { width: 100%; height: auto; min-height: 48px; padding: 8px; font-size: 14px; line-height: 1.4; white-space: normal; text-align: center; }
+.news-imgs { display: grid; gap: 16px; margin-top: 16px; }
+.news-img { margin: 0; }
+.news-img img { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; border-radius: var(--radius); }
+.news-img figcaption { max-width: 480px; margin: 8px auto 0; font-size: 12px; line-height: 1.6; color: var(--sub); }
 .news-ol { padding-left: 24px; }
 .news-cta { width: 100%; }
 .news-more { margin: 24px 0; text-align: center; font-size: 14px; }

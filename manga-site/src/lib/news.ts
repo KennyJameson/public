@@ -25,6 +25,8 @@ export type NewsItem = {
   publishedAt?: string;
   /** Xの反応（公式埋め込み、最大6件）。まだ無い記事では欄ごと出ない */
   xPosts?: string[];
+  /** プレスリリース（PR TIMES）で配られた公式画像。最大2枚、切り抜かずに出す。credit は権利表記、from は配信元の会社、release はリリースのURL */
+  images?: { src: string; width: number; height: number; alt: string; credit: string; from: string; release: string }[];
   lead: string[];
   factsTitle?: string;
   facts?: [string, string][];
