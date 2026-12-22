@@ -18,10 +18,9 @@ export type NewsItem = {
   short: string;
   description: string;
   video?: Pv;
-  /** 公式Xの発表ポスト（記事の上の方に埋め込み） */
+  /** 公式Xの発表ポスト（本文の下に埋め込み） */
   officialPost?: string;
-  /** true なら公式Xのポストを記事のいちばん上（題名のすぐ下・リード文の前）に出す */
-  officialTop?: boolean;
+  officialTop?: boolean; // 12/22から未使用（公式Xは常に本文の下）。古い記事のデータに残っているので型だけ残す
   /** サイトに出した日時（例 2026-12-22T20:30+09:00）。Xの反応なしで先に出した記事に、約3時間後から反応を探して足すために使う */
   publishedAt?: string;
   /** Xの反応（公式埋め込み、最大6件）。まだ無い記事では欄ごと出ない */
