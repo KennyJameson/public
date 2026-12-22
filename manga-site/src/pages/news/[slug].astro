@@ -7,6 +7,7 @@ import { franchises, vodGroupsOf } from '../../lib/franchise';
 import VodBuyBox from '../../components/VodBuyBox.astro';
 import { vodOrder } from '../../lib/anime';
 import { thumbJpg } from '../../lib/pv';
+import XWidgets from '../../components/XWidgets.astro';
 import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
 import NewsStudio from '../../components/NewsStudio.astro';
 import { ogPath } from '../../lib/og-cards';
@@ -109,7 +110,7 @@ const ld = JSON.stringify({
         </div>
       </section>
     )}
-    {(official || reactions.length > 0) && <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+    {(official || reactions.length > 0) && <XWidgets />}
 
     {f && workName && <VodBuyBox f={f} title={workName} all={svcAll} some={svcSome} multi={groups.length > 1} />}
 

@@ -26,7 +26,7 @@ import { castOf } from '../lib/cast';
 import { studioHref, sameStudioOf } from '../lib/studios';
 import { timelineOf, pageviewsOf, watchTimeOf } from '../lib/extras';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../lib/sequels';
-import { pvOf, thumbWebp, thumbJpg } from '../lib/pv';
+import { pvOf, thumbMqWebp, thumbMqJpg } from '../lib/pv';
 import { availability } from '../lib/catalog';
 import { dateLabel } from '../lib/offers';
 import AmazonLinks from './AmazonLinks.astro';
@@ -169,8 +169,8 @@ import { hm } from '../lib/extras';
                     <button type="button" class="pv-small" data-pv={p.id} data-pv-title={`${w.title} ${p.title}`} aria-label={`${w.title} ${p.title}を再生`}>
                       <span class="pv-box">
                         <picture>
-                          <source srcset={thumbWebp(p.id)} type="image/webp" />
-                          <img src={thumbJpg(p.id)} width="480" height="360" alt="" loading="lazy" />
+                          <source srcset={thumbMqWebp(p.id)} type="image/webp" />
+                          <img src={thumbMqJpg(p.id)} width="320" height="180" alt="" loading="lazy" />
                         </picture>
                         <span class="pv-play sm" aria-hidden="true"></span>
                       </span>
