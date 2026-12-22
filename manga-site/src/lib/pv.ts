@@ -24,6 +24,8 @@ export const pvOf = (w: CatalogWork): Pv[] | null => {
 export const thumbWebp = (id: string) => `https://i.ytimg.com/vi_webp/${id}/hqdefault.webp`;
 export const thumbJpg = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 export const embedUrl = (id: string) => `https://www.youtube-nocookie.com/embed/${id}`;
+/** 構造化データ（VideoObject）の uploadDate。日付だけだとSearch Consoleで「タイムゾーンがありません」になるので日本時間を付ける */
+export const uploadDate = (date: string) => `${date}T00:00:00+09:00`;
 
 // ── サイト全体のサムネイル用（2026-12-19） ──
 import { animeOf, bestVodOf, type Franchise } from './franchise';

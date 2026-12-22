@@ -1,19 +1,20 @@
 ---
 // 作品ページの一番上に出す「公式PV」。公式YouTubeチャンネルの動画だけ（pv.json）。
 // タップするまではサムネイル画像だけ読み込み、タップしたらその場でYouTubeの公式プレーヤーに差し替える。
-import { thumbWebp, thumbJpg, thumbMqWebp, thumbMqJpg, embedUrl, type Pv } from '../lib/pv';
+import { thumbWebp, thumbJpg, thumbMqWebp, thumbMqJpg, embedUrl, uploadDate, type Pv } from '../lib/pv';
 interface Props { videos: (Pv & { work: string })[]; title: string }
 const { videos, title } = Astro.props;
 const main = videos[0];
 const more = videos.slice(1, 6);
 // Googleの動画検索向け（VideoObject）
-const ld = JSON.stringify(videos.filter((v) => v.date).map((v) => ({
+const dated = videos.filter((v) => v.date);
+const ld = JSON.stringify(dated.map((v) => ({
   '@context': 'https://schema.org',
   '@type': 'VideoObject',
   name: `${v.work} ${v.title}`,
   description: `アニメ『${v.work}』の${v.title}（${v.channel}）`,
   thumbnailUrl: [thumbJpg(v.id)],
-  uploadDate: v.date,
+  uploadDate: uploadDate(v.date!),
   embedUrl: embedUrl(v.id),
   contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
 })));
@@ -48,7 +49,7 @@ const ld = JSON.stringify(videos.filter((v) => v.date).map((v) => ({
         ))}
       </div>
     )}
-    <script type="application/ld+json" set:html={ld} />
+    {dated.length > 0 && <script type="application/ld+json" set:html={ld} />}
   </div>
 )}
 <script>
