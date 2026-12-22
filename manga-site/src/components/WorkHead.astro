@@ -9,8 +9,11 @@ import { studioHref } from '../lib/studios';
 import { awardsOf } from '../lib/extras';
 import { animeOf, kanaOf, richOf, introOf, latestVolumeNo, startLabel, type Franchise } from '../lib/franchise';
 import { seasonHeadOf } from '../lib/season-head';
-interface Props { f: Franchise; h1: string; sub?: string[] }
-const { f, h1, sub = [] } = Astro.props;
+import { whereAnswerOf } from '../lib/where';
+import WhereLine from './WhereLine.astro';
+/** whereLine: タイトルの下に「どこで見れる？」の答えを出す（アニメのタブだけ） */
+interface Props { f: Franchise; h1: string; sub?: string[]; whereLine?: boolean }
+const { f, h1, sub = [], whereLine = false } = Astro.props;
 const T = f.title;
 const works = animeOf(f);
 const rich = richOf(f);
@@ -41,6 +44,8 @@ const pvList = works
 const latestNews = latestNewsOf(f.slug);
 // 放送開始の前後だけ：いつから・どこで（公式サイトで確認した情報だけ）
 const sh = seasonHeadOf(f);
+// 「どこで見れる？」の答え（配信を公式で確認できた作品だけ）
+const where = whereLine ? whereAnswerOf(f) : null;
 ---
 <section class="section card page-head work-head-common" id="intro">
   {kanaOf(f) && <p class="muted">{kanaOf(f)}</p>}
@@ -49,9 +54,10 @@ const sh = seasonHeadOf(f);
   {sh && (
     <div class="season-head">
       <p class="season-head-when">{sh.name !== T && <span>{sh.name}</span>}<b>{sh.when}</b></p>
-      {sh.services.length > 0 && <p class="season-head-where">配信：{sh.services.join('・')}{sh.more > 0 && ` ほか${sh.more}サービス`}　<a href="#where">配信先を見る ›</a></p>}
+      {sh.services.length > 0 && !where?.fromSeason && <p class="season-head-where">配信：{sh.services.join('・')}{sh.more > 0 && ` ほか${sh.more}サービス`}{!where && <>　<a href="#where">配信先を見る ›</a></>}</p>}
     </div>
   )}
+  {whereLine && <WhereLine f={f} answer={where} />}
   {pvList.length > 0 && <PvBlock videos={pvList} title={T} />}
   {latestNews && (
     <div class="news-box with-pvt">
