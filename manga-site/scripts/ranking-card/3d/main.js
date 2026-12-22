@@ -117,7 +117,7 @@ function pose(t) {
     // 発表前のカードは、裏返って見えても中身を出さない
     c.f.material = t < INTRO - .2 || d > .75 ? c.m2 : c.m1;
     const act = cl(1 - Math.abs(d));
-    c.q.position.set(Math.sin(th) * R, d * DY - .15, Math.cos(th) * R - R - 5.5 * io(Math.abs(d)) * (t < INTRO ? .4 : 1));
+    c.q.position.set(Math.sin(th) * R, d * DY - .7, Math.cos(th) * R - R - 5.5 * io(Math.abs(d)) * (t < INTRO ? .4 : 1));
     c.q.rotation.set(act * .035 * Math.sin(t * 1.7), th + Math.PI * (1 - e) * (top ? 3 : 1) * (t < INTRO - .2 ? 0 : 1) + (t < INTRO - .2 ? Math.PI : 0) + act * .09 * Math.sin(t * 1.9 + i), 0);
     let dim = (t < INTRO ? .5 : .2 + .8 * act * act) * (fin ? 1 - .75 * io((t - T + OUT) / .4) : 1); if (t < INTRO && t > INTRO - .3) dim = .5 - .3 * (t - INTRO + .3) / .3;
     for (const m of [c.m1, c.m2, c.m3]) m.uniforms.dim.value = dim;
@@ -146,7 +146,7 @@ function hud(t) {
     g.font = '900 88px Sa'; g.fillText('位', 80 + digits[s.r].geometry.userData.w * 100 + 22, 488);
     g.textAlign = 'right'; g.font = '900 52px Sa'; g.fillText('点', 1000, 488); g.font = '400 150px An'; g.fillText(Math.round(x.score * eo(u / .5)), 938, 488);
     if (x.move) { g.font = '900 34px Sa'; const w = g.measureText(x.move).width + 36; g.shadowBlur = 0; g.fillStyle = /NEW|▲/.test(x.move) ? '#ea551b' : '#2a303d'; g.fillRect(1000 - w, 268, w, 52); g.fillStyle = '#fff'; g.fillText(x.move, 982, 306); }
-    g.textAlign = 'left'; g.fillStyle = '#c3cad6'; g.shadowBlur = 8; const c1 = x.credit ? `画像：PR TIMES（一部を拡大）　${x.credit}` : ''; fitFont(g, c1, '500 $px Sa', 21, 900); g.fillText(c1, 80, 1462); g.font = '500 21px Sa'; g.fillText(`${D.asOf}・アニメネット調べ（100点満点）・過去シーズンの画像を含みます`, 80, 1492); g.globalAlpha = 1;
+    g.textAlign = 'left'; g.fillStyle = '#c3cad6'; g.shadowBlur = 8; const c1 = x.credit ? `画像：PR TIMES（一部を拡大）　${x.credit}` : ''; fitFont(g, c1, '500 $px Sa', 21, 900); g.fillText(c1, 80, 1517); g.font = '500 21px Sa'; g.fillText(`${D.asOf}・アニメネット調べ（100点満点）・過去シーズンの画像を含みます`, 80, 1547); g.globalAlpha = 1;
   } else {
     const o = eo((t - T + OUT - .7) / .4); g.globalAlpha = o; g.font = '900 44px Sa'; g.fillStyle = '#fff'; const y = 1520 + (1 - o) * 40; g.fillText('みんなの1位はどれ？', 60, y); const a = g.measureText('みんなの1位はどれ？').width; g.fillStyle = '#ff6a2b'; g.fillText('コメントで教えて！', 60 + a, y); g.fillStyle = '#fff'; g.fillText('最新の順位は ', 60, y + 64); const b = g.measureText('最新の順位は ').width; g.fillStyle = '#ff6a2b'; g.fillText('anime-net.com', 60 + b, y + 64); g.globalAlpha = 1;
   }
