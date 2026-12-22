@@ -136,37 +136,61 @@ async function threadsToken(env) {
 async function threadsApi(path, params, method = 'GET') {
   const r = await fetch(`${THREADS}/v1.0/${path}?${new URLSearchParams(params)}`, { method });
   const j = await r.json().catch(() => ({}));
-  if (!r.ok || j.error) throw new Error(`threads ${path.split('/').pop()}: HTTP ${r.status} ${j.error?.message ?? ''}`);
+  if (!r.ok || j.error) throw new Error(`threads ${path.split('/').pop()}: HTTP ${r.status} ${[j.error?.message, j.error?.code, j.error?.error_subcode, j.error?.error_user_msg].filter((x) => x != null).join(' / ')}`);
   return j;
 }
 
 /** これまでの投稿に入っているURL。読めなければ止める（同じニュースを二重に投稿しないため） */
-async function threadsPostedUrls(token) {
+async function threadsPostedTexts(token) {
   const j = await threadsApi('me/threads', { fields: 'text', limit: '100', access_token: token });
-  return (j.data ?? []).flatMap((x) => (x.text ?? '').match(/https:\/\/\S+/g) ?? []);
+  return (j.data ?? []).map((x) => x.text ?? '');
 }
 
-async function postThreads(token, text, link) {
-  // Threads のタグは1投稿に1つだけ。本文の最後の #タグ行は外して「アニメ」のトピックを付ける
-  const c = await threadsApi('me/threads', { media_type: 'TEXT', text: text.replace(/\n#[^\n]*$/, ''), topic_tag: 'アニメ', link_attachment: link, access_token: token }, 'POST');
-  // 投稿の準備ができるまで待つ（公式の目安は30秒ほど）
-  for (let i = 0; i < 12; i++) {
-    await new Promise((r) => setTimeout(r, 5000));
+const sleep = (sec) => new Promise((r) => setTimeout(r, sec * 1000));
+
+async function postThreadsOnce(token, params) {
+  const c = await threadsApi('me/threads', { media_type: 'TEXT', ...params, access_token: token }, 'POST');
+  // 準備完了と返っても、すぐ公開すると「Fatal」で失敗することがある。公式の目安どおり30秒待つ
+  await sleep(30);
+  for (let i = 0; i < 6; i++) {
     const { status, error_message: e } = await threadsApi(c.id, { fields: 'status,error_message', access_token: token });
     if (status === 'FINISHED') break;
     if (status === 'ERROR' || status === 'EXPIRED') throw new Error(`threads container: ${status} ${e ?? ''}`);
+    await sleep(10);
   }
   await threadsApi('me/threads_publish', { creation_id: c.id, access_token: token }, 'POST');
-  console.log('threads: posted');
+}
+
+/** 失敗したら2回までやり直す。最後の1回はトピックとリンクカードを外す（本文にURLは残る） */
+async function postThreads(token, fullText, link) {
+  // Threads のタグは1投稿に1つだけ。本文の最後の #タグ行は外して「アニメ」のトピックを付ける
+  const text = fullText.replace(/\n#[^\n]*$/, '');
+  const rich = { text, topic_tag: 'アニメ', link_attachment: link };
+  const tries = [rich, rich, { text }];
+  for (const [i, params] of tries.entries()) {
+    try {
+      await postThreadsOnce(token, params);
+      console.log(`threads: posted (${i + 1})`);
+      return;
+    } catch (e) {
+      log(e);
+      if (i === tries.length - 1) throw new Error('threads: gave up');
+      await sleep(15);
+      // エラーでも実は公開されていることがあるので、二重投稿になる前に確かめる（1行目は投稿ごとに違う）
+      const head = text.split('\n')[0];
+      if ((await threadsPostedTexts(token)).some((t) => t.startsWith(head))) return;
+    }
+  }
 }
 
 const COUNTDOWN = '19 3 * * *';
-const NEWS = '19 12 * * *';
+// 日本時間21時台はすべてニュース（投稿済みは飛ばすので、もう1本足せばやり直しに使える）
+const isNews = (cron) => cron.split(' ')[1] === '12';
 const loadData = () => fetch('https://anime-net.com/data/social.json').then((r) => r.json());
 const log = (e) => console.log(String(e));
 
 async function runBluesky(cron, env, data) {
-  if (cron === NEWS) {
+  if (isNews(cron)) {
     const s = await loginBluesky(env);
     // 古い順に投稿して、いちばん新しいニュースが上に来るようにする
     for (const n of buildNews(data, await postedUrls(s), 300).reverse()) await postBluesky(s, n.text, n.link);
@@ -178,8 +202,8 @@ async function runBluesky(cron, env, data) {
 
 async function runThreads(cron, env, data) {
   const token = await threadsToken(env);
-  if (cron === NEWS) {
-    for (const n of buildNews(data, await threadsPostedUrls(token), 480).reverse()) await postThreads(token, n.text, n.link.uri);
+  if (isNews(cron)) {
+    for (const n of buildNews(data, (await threadsPostedTexts(token)).flatMap((t) => t.match(/https:\/\/\S+/g) ?? []), 480).reverse()) await postThreads(token, n.text, n.link.uri);
     return;
   }
   const p = cron === COUNTDOWN ? buildCountdown(data, 500, undefined, threadsChars) : { text: buildText(data, 500, threadsChars) };
