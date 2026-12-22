@@ -48,8 +48,11 @@ const title = isNow
   : `${label}アニメ一覧【全${rows.length}作品】配信サービス・放送日まとめ`;
 const description = `${label}アニメ（${y}年${seasonMonths(q)}）の新作・続編${rows.length}作品を、放送日・配信サービスつきで一覧に。各作品の公式サイトで確認した情報を毎日更新しています。`;
 const usedSvc = counts.slice(0, 4);
+const atx = atxOfRows(rows);
 const cal = seasonCalendar({ y, q, slug: Astro.props.slug, rows });
 import PvThumb from '../../components/PvThumb.astro';
+import AtxBox from '../../components/AtxBox.astro';
+import { atxOfRows } from '../../lib/atx';
 import { pvOfWork } from '../../lib/pv';
 const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[] }) => { const s = r.services.find((x) => x.trial); return s ? { name: s.name, url: s.url } : null; };
 ---
@@ -90,6 +93,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
         {featured.length > 0 && <li><a href="#featured">注目作品（人気順）</a></li>}
         <li><a href="#all">全作品一覧（曜日・サービスで絞り込み）</a></li>
         {exclusive.length > 0 && <li><a href="#exclusive">独占配信の作品</a></li>}
+        {atx.length > 0 && <li><a href="#atx">AT-Xで放送する作品</a></li>}
         {latest.length > 0 && <li><a href="#news">新着ニュース</a></li>}
         {cal && <li><a href="#calendar">放送時間をカレンダーに入れる</a></li>}
         <li><a href="/anime/schedule/">今日のアニメ・曜日別配信スケジュール</a></li>
@@ -167,6 +171,8 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
         </div>
       </section>
     )}
+
+    <AtxBox label={label} rows={atx} />
 
     {latest.length > 0 && (
       <section class="section" id="news">
