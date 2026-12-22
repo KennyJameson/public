@@ -138,7 +138,8 @@ export const seasonRows = (y: number, q: number): SeasonRow[] => {
   for (const w of catalog) {
     const o = officialOf(w);
     const ss = (o?.seasons ?? []).filter((s) => {
-      const x = quarterOf(s.start);
+      // 公式で確認した「1月1日」は年だけの意味ではなく、本当に1月1日開始
+      const x = s.start?.endsWith('-01-01') ? { y: Number(s.start.slice(0, 4)), q: 0 } : quarterOf(s.start);
       return x && x.y === y && x.q === q;
     });
     if (ss.length) for (const s of ss) rows.push(makeRow(w, s, true));

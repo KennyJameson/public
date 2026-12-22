@@ -3,7 +3,8 @@
 import type { APIRoute } from 'astro';
 import { franchiseOfAnime, workHref } from '../../lib/franchise';
 import { schedule, officialOf } from '../../lib/official';
-import { slotFromBroadcast, wdNames } from '../../lib/season';
+import { slotFromBroadcast, wdNames, currentQuarter, seasonRows, seasonSlug, seasonLabel } from '../../lib/season';
+import { newsItems, newsHref } from '../../lib/news';
 import { vodInfo, vodOrder } from '../../lib/anime';
 
 export const GET: APIRoute = () => {
@@ -22,7 +23,24 @@ export const GET: APIRoute = () => {
       const services = vodOrder.filter((k) => r.services.includes(k)).map((k) => vodInfo[k].name);
       return { title: r.title, start: r.start!, wd, services, url: href(r.work) };
     });
-  return new Response(JSON.stringify({ builtAt: new Date().toISOString(), scheduleUrl: `${site}/anime/schedule/`, rows }), {
+  // 次の季節の開幕カウントダウン用：公式で確認した放送日だけ。注目作品は人気順
+  const c = currentQuarter();
+  const n = c.y * 4 + c.q + 1;
+  const [y, q] = [Math.floor(n / 4), n % 4];
+  const dated = seasonRows(y, q).filter((r) => r.confirmed && r.start && r.start.length >= 10);
+  const open = dated.map((r) => r.start!).sort()[0];
+  // 注目作品は、開幕から1か月以内に始まるものだけ
+  const soon = dated.filter((r) => Date.parse(r.start!) - Date.parse(open) <= 31 * 86400e3);
+  const next = dated.length >= 3 ? {
+    label: `${seasonLabel(y, q)}アニメ`,
+    url: `${site}/anime/${seasonSlug(y, q)}/`,
+    open,
+    count: dated.length,
+    picks: [...soon].sort((a, b) => b.views - a.views).slice(0, 30).map((r) => ({ title: r.title, start: r.start!, services: r.services.map((s) => s.name) })),
+  } : null;
+  // 新着ニュース用：新しい順に20本
+  const news = newsItems.slice(0, 20).map((x) => ({ date: x.date, checkedAt: x.checkedAt, headline: x.headline, description: x.description, url: `${site}${newsHref(x)}` }));
+  return new Response(JSON.stringify({ builtAt: new Date().toISOString(), scheduleUrl: `${site}/anime/schedule/`, rows, next, news }), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 };
