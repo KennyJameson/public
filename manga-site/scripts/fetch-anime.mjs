@@ -1,6 +1,6 @@
 // Wikidata（構造化データはCC0）からアニメ作品の一覧を取得して
 // src/data/catalog/anime.json に保存する。Cloudflare Pagesのビルド時に毎回実行する。
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { loadState, saveState } from './persist.mjs';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
@@ -51,6 +51,9 @@ const day = (v) => (v ? v.slice(0, 10) : null);
 const titleOverrides = JSON.parse(await readFile('src/data/title-overrides.json', 'utf8')).titles;
 const fixTitle = (w) => (titleOverrides[w.id] ? { ...w, title: titleOverrides[w.id] } : w);
 
+const prev = await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] });
+const prevById = new Map(prev.works.map((w) => [w.id, w]));
+
 const works = {};
 for (const [qid, typeLabel] of Object.entries(TYPES)) {
   let rows;
@@ -59,7 +62,6 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
   } catch (e) {
     // 取得に失敗しても、前回公開したデータのままビルドを続ける
     console.warn(`${e.message}。前回のデータを使います`);
-    const prev = await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] });
     await saveState('anime.json', { ...prev, works: prev.works.map(fixTitle) });
     process.exit(0);
   }
@@ -92,6 +94,30 @@ for (const [qid, typeLabel] of Object.entries(TYPES)) {
   }
   console.log(`${typeLabel}: ${rows.length}行`);
   await sleep(2000);
+}
+
+// Wikidataは返す順番が毎回変わる。原作の先頭で作品のまとまりとURLが、制作会社の先頭で主な制作会社が決まるので、前回と同じ順番にそろえる（新しいものは後ろ）
+const keepOrder = (list, before, key) => {
+  const at = new Map(before.map((x, i) => [key(x), i]));
+  return [...list].sort((a, b) => (at.get(key(a)) ?? 1e9) - (at.get(key(b)) ?? 1e9) || (key(a) < key(b) ? -1 : 1));
+};
+for (const w of Object.values(works)) {
+  const p = prevById.get(w.id);
+  w.basedOn = keepOrder(w.basedOn, p?.basedOn ?? [], (b) => b.id);
+  w.studios = keepOrder(w.studios, p?.studios ?? [], (x) => x);
+}
+
+// Wikidataの分類が変わるなどで一覧から外れても、サイトで情報（公式情報・配信・PV・紹介文など）を書いた作品は前回のデータで残す
+const ownText = [];
+for (const e of await readdir('src/data', { recursive: true, withFileTypes: true })) {
+  if (!e.isFile() || !e.name.endsWith('.json') || e.parentPath.includes('catalog')) continue;
+  ownText.push(e.name, await readFile(`${e.parentPath}/${e.name}`, 'utf8'));
+}
+const ownIds = new Set(ownText.join('\n').match(/\bQ\d+\b/g));
+for (const w of prev.works) {
+  if (works[w.id] || w.manual || !ownIds.has(w.id)) continue;
+  works[w.id] = w;
+  console.warn(`一覧から外れたが残した作品: ${w.id} ${w.title}`);
 }
 
 // ラベルがQIDのまま（日本語名なし）のものは除外

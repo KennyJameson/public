@@ -6,7 +6,10 @@ import { readFile } from 'node:fs/promises';
 import { loadState, saveState } from './persist.mjs';
 
 const official = JSON.parse(await readFile('src/data/official.json', 'utf8')).works;
-const state = await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] });
+// 直前に fetch-anime.mjs が書いたファイルを使う。loadState は公開中のデータを先に読むので、使うと取ってきたばかりの一覧が古い一覧に戻ってしまう
+// （手元で単独で動かして、ファイルが空のときだけ公開中のデータを使う）
+const fresh = JSON.parse(await readFile('src/data/catalog/anime.json', 'utf8'));
+const state = fresh.works.length ? fresh : await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] });
 // 前回のビルドで加えた手入力の作品はいったん外す（毎回作り直す）
 const works = state.works.filter((w) => !w.manual);
 const tn = (t) => (t ?? '').normalize('NFKC').replace(/[\s　・!！?？「」『』〈〉<>()（）:：\-―～〜]/g, '').toLowerCase();
