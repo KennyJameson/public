@@ -3,7 +3,7 @@ import cfg from '../data/ikkimi.json';
 import autoData from '../data/catalog/ikkimi.json';
 import extraData from '../data/catalog/extra.json';
 import { catalog, availability, type CatalogWork } from './catalog';
-import { franchiseOfAnime } from './franchise';
+import { franchiseOfAnime, workHref } from './franchise';
 import { vodInfo } from './anime';
 import { pvOfWork, type Pv } from './pv';
 
@@ -37,7 +37,7 @@ const workOf = (title: string) => {
 };
 const hrefOf = (title: string) => {
   const w = workOf(title);
-  return w ? `/${franchiseOfAnime.get(w.id)!.slug}/` : null;
+  return w ? workHref(franchiseOfAnime.get(w.id)!) : null;
 };
 const fullEpisodes = (s: string) => {
   const m = s.match(/全(\d+)話/);
@@ -107,7 +107,7 @@ export const relayWorks = () =>
         id: w.id,
         title: w.title,
         note: a.note ?? '',
-        href: f ? `/${f.slug}/` : null,
+        href: f ? workHref(f) : null,
         episodes: w.episodes,
         minutes: minutesOf(w),
         services: Object.entries(a.services).filter(([k, v]) => trialServices.includes(k) && watchable(v)).map(([k]) => k),

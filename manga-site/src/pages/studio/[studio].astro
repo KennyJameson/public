@@ -3,7 +3,7 @@
 // Wikidata の制作会社（P272）から自動で作る。作品が増えれば毎日のビルドで自動更新。
 import Base from '../../layouts/Base.astro';
 import { studios, indexableStudio, recentCutoff, isUpcoming, isVodChecked, studioPicks, studioVodRank, relatedStudios, studioIntroOf, vodLabel, type Studio } from '../../lib/studios';
-import { startLabel, ym } from '../../lib/franchise';
+import { startLabel, ym, workHref } from '../../lib/franchise';
 import { availability } from '../../lib/catalog';
 import { vodInfo, vodOrder, ctaLabel } from '../../lib/anime';
 
@@ -12,7 +12,7 @@ export function getStaticPaths() {
 }
 const { s } = Astro.props as { s: Studio };
 const N = s.name;
-const href = (x: Studio['works'][number]) => (x.f ? `/${x.f.slug}/` : '/anime/');
+const href = (x: Studio['works'][number]) => (x.f ? workHref(x.f) : '/anime/');
 const upcoming = s.works.filter((x) => isUpcoming(x.w)).reverse();
 const cutoff = recentCutoff();
 const onAir = s.works.filter((x) => !isUpcoming(x.w) && (x.w.start ?? '') >= cutoff);

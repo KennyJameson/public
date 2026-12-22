@@ -1,0 +1,150 @@
+{
+ "about": "配信サービスが公式に発表した、季節ごとの米国配信ラインナップ（発表ベース。放送開始後は src/data/en/<key>.json の us に作品ページで確認して書く）。キーは作品まとめのキー。start=そのサービスでの配信開始日、title=公式の英語名（サイトの英語名と違うときだけ）。手順は EN_GUIDE.md",
+ "lineups": [
+  {
+   "season": "2027-winter",
+   "service": "Crunchyroll",
+   "region": "US and Canada",
+   "url": "https://www.crunchyroll.com/news/seasonal-lineup/2026/12/15/winter-2027-anime-crunchyroll",
+   "sources": [
+    {
+     "name": "Anime Corner (Crunchyroll press release)",
+     "url": "https://animecorner.me/crunchyroll-announces-winter-2027-anime-lineup-featuring-over-50-new-and-returning-titles/"
+    },
+    {
+     "name": "Anitrendz (Crunchyroll press release)",
+     "url": "https://anitrendz.net/news/2026/12/15/crunchyroll-unveils-winter-2027-anime-simulcast-lineup/"
+    }
+   ],
+   "checkedAt": "2026-12-22",
+   "works": {
+    "Q19819487": {
+     "start": "2026-12-27"
+    },
+    "Q136834181": {
+     "start": "2026-12-30",
+     "title": "The Reincarnated Elf Left on a Journey to Master His Magic and With His Extra Lifespan Became a Living Legend"
+    },
+    "Q137848533": {
+     "start": "2027-01-01"
+    },
+    "Q132245396": {
+     "start": "2027-01-02"
+    },
+    "Q112377659": {
+     "start": "2027-01-03"
+    },
+    "Q137797718": {
+     "start": "2027-01-03"
+    },
+    "Q138012701": {
+     "start": "2027-01-03",
+     "title": "The Eternal Fool's Words of Wisdom: A Pawsitively Fantastic Adventure"
+    },
+    "Q43238003": {
+     "start": "2027-01-04"
+    },
+    "Q713966": {
+     "start": "2027-01-04"
+    },
+    "Q125457949": {
+     "start": "2027-01-04"
+    },
+    "Q60990687": {
+     "start": "2027-01-04"
+    },
+    "Q122172965": {
+     "start": "2027-01-04"
+    },
+    "Q112114773": {
+     "start": "2027-01-05"
+    },
+    "Q109368327": {
+     "start": "2027-01-05"
+    },
+    "Q106190686": {
+     "start": "2027-01-05",
+     "title": "Tales of Matsurika: The Girl Who Never Forgets"
+    },
+    "Q141395075": {
+     "start": "2027-01-06"
+    },
+    "Q22124032": {
+     "start": "2027-01-06"
+    },
+    "Q137399785": {
+     "start": "2027-01-07",
+     "title": "Are You a Jirai Girl, Chihara-san?"
+    },
+    "Q134606013": {
+     "start": "2027-01-07"
+    },
+    "Q136688537": {
+     "start": "2027-01-07",
+     "title": "Isshiki-san Wants to Know Love"
+    },
+    "Q136722324": {
+     "start": "2027-01-07"
+    },
+    "Q130958448": {
+     "start": "2027-01-07",
+     "title": "Otherworldly Munchkin: Let's Speedrun the Dungeon with Only 1 HP!"
+    },
+    "Q123515772": {
+     "start": "2027-01-08"
+    },
+    "Q125768503": {
+     "start": "2027-01-08"
+    },
+    "Q126923434": {
+     "start": "2027-01-08"
+    },
+    "Q96106641": {
+     "start": "2027-01-09"
+    },
+    "Q2526419": {
+     "start": "2027-01-09"
+    },
+    "Q131516780": {
+     "start": "2027-01-09"
+    },
+    "Q140529295": {
+     "start": "2027-01-09"
+    },
+    "Q138643960": {
+     "start": "2027-01-09",
+     "title": "Dan-Katsu"
+    },
+    "Q104707659": {
+     "start": "2027-01-10"
+    },
+    "Q113557501": {
+     "start": "2027-01-10"
+    },
+    "Q136243033": {
+     "start": "2027-01-10"
+    },
+    "Q135658545": {
+     "start": "2027-01-10"
+    },
+    "Q139965737": {
+     "start": "2027-01-10"
+    },
+    "Q127867989": {
+     "start": "2027-01-10"
+    },
+    "Q140673849": {
+     "start": "2027-01-11"
+    },
+    "Q385228": {
+     "start": "2027-01-13"
+    },
+    "Q105519361": {
+     "start": "2027-01-13"
+    },
+    "Q54906424": {},
+    "Q696236": {}
+   }
+  }
+ ]
+}

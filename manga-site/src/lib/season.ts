@@ -2,7 +2,7 @@
 // 放送日・配信先は公式サイトで確認した official.json・availability.json だけを「確認済み」として数える。
 import { catalog, availability, type CatalogWork } from './catalog';
 import { officialOf, isFuture, isOnAir, type Season, type Stream } from './official';
-import { franchiseOfAnime } from './franchise';
+import { franchiseOfAnime, workHref } from './franchise';
 import { recentViewsOf } from './extras';
 import { vodInfo, vodOrder, vodUrl } from './anime';
 import remakeData from '../data/remakes.json';
@@ -39,6 +39,8 @@ export type SeasonRow = {
   work: CatalogWork;
   title: string;
   start?: string;
+  /** start が放送日ではなく、放送より先に始まった配信の開始日 */
+  streamFirst?: boolean;
   end?: string;
   broadcast?: string;
   confirmed: boolean;
@@ -126,7 +128,7 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     // 曜日：最速などの配信 → 放送の「毎週◯曜」 → 放送開始日の曜日（毎週の枠が未発表でも、初回の曜日で絞り込めるように）
     day: first?.day ?? fromBc?.day ?? (s?.start ? startDay(s.start) : startDay(w.start ?? undefined, true)),
     time: first?.time ?? fromBc?.time,
-    href: f ? `/${f.slug}/` : null,
+    href: f ? workHref(f) : null,
     views: f ? recentViewsOf(f) : 0,
     isNew: !!o?.updates?.some((u) => u.date >= recent),
   };
@@ -138,7 +140,8 @@ export const seasonRows = (y: number, q: number): SeasonRow[] => {
   for (const w of catalog) {
     const o = officialOf(w);
     const ss = (o?.seasons ?? []).filter((s) => {
-      const x = quarterOf(s.start);
+      // 公式で確認した「1月1日」は年だけの意味ではなく、本当に1月1日開始
+      const x = s.start?.endsWith('-01-01') ? { y: Number(s.start.slice(0, 4)), q: 0 } : quarterOf(s.start);
       return x && x.y === y && x.q === q;
     });
     if (ss.length) for (const s of ss) rows.push(makeRow(w, s, true));
@@ -154,6 +157,20 @@ export const seasonRows = (y: number, q: number): SeasonRow[] => {
     if (a.season !== slug || !a.workId || have.has(a.workId)) continue;
     const w = catalogById.get(a.workId);
     if (!w || w.type === 'アニメ映画') continue;
+    // Annictに期の名前が無い（＝公式情報と同じ作品）のに季節だけずれている作品（12月末開始の冬アニメ、配信が先の作品など）は、公式の日付で出す
+    const near = !a.label && (officialOf(w)?.seasons ?? []).find((s) => {
+      const x = quarterOf(s.start);
+      return x && !s.label && Math.abs(x.y * 4 + x.q - (y * 4 + q)) === 1;
+    });
+    if (near) {
+      const m = near.streamStart?.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日/);
+      const sd = m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : '';
+      const sq = quarterOf(sd);
+      const row = makeRow(w, near, true);
+      rows.push(sq && sq.y === y && sq.q === q && sd < near.start! ? { ...row, start: sd, streamFirst: true } : row);
+      have.add(a.workId);
+      continue;
+    }
     const aq = quarterOf(a.start);
     const start = a.start && aq && aq.y === y && aq.q === q ? a.start : `${y}-${String(q * 3 + 1).padStart(2, '0')}`;
     rows.push(makeRow(w, { label: a.label, start }, false));

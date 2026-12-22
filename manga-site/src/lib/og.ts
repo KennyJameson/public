@@ -9,7 +9,7 @@ import { join } from 'node:path';
 
 export type OgCard = { kicker: string; title: string; chips: { text: string; tone?: 'teal' | 'orange' }[]; date?: string };
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = join(process.cwd(), 'node_modules', '.cache', 'anime-net-og');
 const fontCache = new Map<number, ArrayBuffer>();
 async function font(weight: 400 | 700): Promise<ArrayBuffer> {
@@ -32,6 +32,22 @@ async function font(weight: 400 | 700): Promise<ArrayBuffer> {
   return ab;
 }
 
+/** 文字の幅（全角=1・半角=0.6）。題名の大きさを決めるためのおおよその値 */
+const em = (s: string) => [...s].reduce((n, c) => n + (/[\x20-\x7e｡-ﾟ]/.test(c) ? 0.6 : 1), 0);
+const TITLE_W = 1008;
+const TITLE_H = 250;
+const TITLE_H_CHIPS2 = 180; // 下のラベルが2段になるとき
+/** 題名が枠に収まるいちばん大きい文字サイズ。折り返さずに入る大きさ（48px以上）があればそれを優先。いちばん小さくしても入らない題名は「…」で切る */
+export const fitTitle = (title: string, maxH = TITLE_H): { lines: string[]; size: number } => {
+  const lines = title.split('\n');
+  const rows = (l: string, size: number) => Math.ceil((em(l) * size) / (TITLE_W - size * 0.8));
+  const fits = (size: number) => lines.reduce((n, l) => n + rows(l, size), 0) * size * 1.2 <= maxH;
+  const size = [80, 72, 64, 56, 52, 48].find((s) => fits(s) && lines.every((l) => em(l) * s <= TITLE_W)) ?? [64, 56, 48, 40].find(fits);
+  if (size) return { lines, size };
+  const max = Math.floor(100 / lines.length);
+  return { lines: lines.map((l) => ([...l].length > max ? `${[...l].slice(0, max - 1).join('')}…` : l)), size: 40 };
+};
+
 const logo = `data:image/svg+xml;base64,${readFileSync(join(process.cwd(), 'public', 'logo.svg')).toString('base64')}`;
 const h = (type: string, style: Record<string, unknown>, children?: unknown) => ({ type, props: { style, children } });
 
@@ -40,13 +56,12 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
   const file = join(CACHE, `${key}.png`);
   if (existsSync(file)) return readFileSync(file);
 
-  const lines = card.title.split('\n');
-  const long = lines.some((l) => [...l].length > 12);
+  const { lines, size } = fitTitle(card.title, card.chips.length > 2 ? TITLE_H_CHIPS2 : TITLE_H);
   const tree = h('div', { width: 1200, height: 630, display: 'flex', background: '#f2f0eb', padding: 32, fontFamily: 'Noto Sans JP', color: '#303841' }, [
     h('div', { display: 'flex', flexDirection: 'column', width: 1136, height: 566, background: '#fff', borderRadius: 8, overflow: 'hidden' }, [
       h('div', { display: 'flex', flexDirection: 'column', flexGrow: 1, padding: '56px 64px 40px' }, [
         h('div', { fontSize: 30, fontWeight: 700, color: '#c63d0f' }, card.kicker),
-        h('div', { display: 'flex', flexDirection: 'column', marginTop: 12, fontSize: long ? 64 : 80, fontWeight: 700, lineHeight: 1.2 }, lines.map((l) => h('div', {}, l))),
+        h('div', { display: 'flex', flexDirection: 'column', marginTop: 12, fontSize: size, fontWeight: 700, lineHeight: 1.2 }, lines.map((l) => h('div', {}, l))),
         h('div', { display: 'flex', flexWrap: 'wrap', marginTop: 'auto' },
           card.chips.map((c) => h('div', {
             fontSize: 30, fontWeight: 700, padding: '10px 22px', marginRight: 16, marginTop: 12, borderRadius: 4,
@@ -57,7 +72,7 @@ export async function renderOg(card: OgCard): Promise<Buffer> {
           h('div', { fontSize: 24, color: '#646b73' }, card.date ?? ''),
         ]),
       ]),
-      h('div', { display: 'flex', height: 10, background: '#303841' }, [h('div', { width: '38%', height: 10, background: '#ea551b' })]),
+      h('div', { display: 'flex', flexShrink: 0, height: 10, background: '#303841' }, [h('div', { width: '38%', height: 10, background: '#ea551b' })]),
     ]),
   ]);
   const svg = await satori(tree as any, {

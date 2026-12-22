@@ -2,7 +2,7 @@
 // 英語版トップ。動画ヒーローは日本語版トップと同じ並び（今期ランキング）。下の一覧は英語圏の人気順（英語版Wikipediaの閲覧数）
 import BaseEn from '../../layouts/BaseEn.astro';
 import HeroPv from '../../components/HeroPv.astro';
-import { enWorks, enHref, enBySlug, pvOfEn, studiosOfEn, enStudios, indexableEn } from '../../lib/en';
+import { enWorks, enHref, enBySlug, pvOfEn, studiosOfEn, enStudios, indexableEn, enSeason, enSeasonWorks, enPopular } from '../../lib/en';
 import { rankRows, rankingSeason } from '../../lib/ranking';
 import { pvOf } from '../../lib/pv';
 import { franchiseOfAnime } from '../../lib/franchise';
@@ -77,7 +77,7 @@ const anyIndexable = enWorks.some(indexableEn);
     <div class="container">
       <h2 class="ttl">Popular anime</h2>
       <ol class="en-list">
-        {enWorks.map((w) => {
+        {enPopular.map((w) => {
           const st = studiosOfEn(w.f)[0];
           return (
             <li><a href={enHref(w)} data-en-item={w.en}><span class="n">{w.rank}</span><span class="t">{w.en}{st && <small>{st}</small>}</span><span class="go">›</span></a></li>
@@ -86,6 +86,19 @@ const anyIndexable = enWorks.some(indexableEn);
       </ol>
     </div>
   </section>
+
+  {enSeasonWorks.length > 0 && (
+    <section class="band" id="season">
+      <div class="container">
+        <h2 class="ttl">{enSeason.label} anime</h2>
+        <ol class="en-list">
+          {enSeasonWorks.map(({ w, s }) => (
+            <li><a href={enHref(w)} data-en-item={enPopular.includes(w) ? undefined : w.en}><span class="t">{s.name}<small>{s.date} in Japan</small></span><span class="go">›</span></a></li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
 
   <section class="band band-warm" id="studios">
     <div class="container">

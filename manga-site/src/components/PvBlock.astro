@@ -1,7 +1,7 @@
 ---
 // 作品ページの一番上に出す「公式PV」。公式YouTubeチャンネルの動画だけ（pv.json）。
 // タップするまではサムネイル画像だけ読み込み、タップしたらその場でYouTubeの公式プレーヤーに差し替える。
-import { thumbWebp, thumbJpg, embedUrl, type Pv } from '../lib/pv';
+import { thumbWebp, thumbJpg, thumbMqWebp, thumbMqJpg, embedUrl, type Pv } from '../lib/pv';
 interface Props { videos: (Pv & { work: string })[]; title: string }
 const { videos, title } = Astro.props;
 const main = videos[0];
@@ -38,8 +38,8 @@ const ld = JSON.stringify(videos.filter((v) => v.date).map((v) => ({
           <button type="button" class="pv-small" data-pv={v.id} data-pv-title={`${v.work} ${v.title}`} aria-label={`${v.work} ${v.title}を再生`}>
             <span class="pv-box">
               <picture>
-                <source srcset={thumbWebp(v.id)} type="image/webp" />
-                <img src={thumbJpg(v.id)} width="480" height="360" alt="" loading="lazy" />
+                <source srcset={thumbMqWebp(v.id)} type="image/webp" />
+                <img src={thumbMqJpg(v.id)} width="320" height="180" alt="" loading="lazy" />
               </picture>
               <span class="pv-play sm" aria-hidden="true"></span>
             </span>

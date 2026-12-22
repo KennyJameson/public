@@ -1,16 +1,19 @@
 // 配信状況を確認するアニメの作業リストを public/data/availability-queue.txt に書き出す。
 // 毎日1:17の配信チェック定期実行（8本・各25作品、AVAILABILITY_GUIDE.md）がこれを読み、各配信サービスの公式ページで確認する。
-// 並び順: まだ一度も確認していない作品（人気順） → 確認から30日たった作品（確認が古い順）。
+// 並び順: まだ一度も見ていない作品（人気順） → 前に見てから30日たった作品（古い順。確認済みも、確認できず飛ばした作品も）
+//         → 確認できず飛ばして30日たっていない作品（古い順）。
+// 飛ばした作品は src/data/availability/skipped/<key>.json に記録がある。先頭に居座って新しい作品の枠を使わないように後ろへ回す。
 // 人気の目安は build-intro-queue.mjs と同じ（日本語版Wikipediaの直近3か月の閲覧数、最近のアニメほど高く、ジブリは低く）。
 // 放送前の作品は新作の公式情報の定期実行（OFFICIAL_GUIDE.md）が担当するので入れない。
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { loadAvailability } from './lib/availability.mjs';
+import { loadAvailability, loadSkipped } from './lib/availability.mjs';
 
 const read = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
 const fr = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
 const anime = new Map((await read('src/data/catalog/anime.json', { works: [] })).works.map((w) => [w.id, w]));
 const pageviews = (await read('src/data/catalog/pageviews.json', { items: {} })).items ?? {};
 const avail = await loadAvailability();
+const skipped = await loadSkipped();
 const N = Number(process.env.AVAILABILITY_QUEUE_SIZE ?? 400);
 
 const jst = new Date(Date.now() + 9 * 3600 * 1000);
@@ -32,6 +35,7 @@ const score = (g, ws) => {
 
 const fresh = [];
 const stale = [];
+const waiting = [];
 const seen = new Set();
 const groups = fr
   .filter((g) => !g.mangaOnly && g.anime.length)
@@ -45,15 +49,19 @@ for (const { g, ws } of groups) {
     if (!w.start || w.start > today) continue; // 放送前・日付不明は対象外
     const a = avail[w.id] ?? (w.officialKey ? avail[w.officialKey] : undefined);
     const row = { key: w.id, slug: g.slug, title: w.title, type: w.type ?? '', start: w.start, series: g.title, site: w.officialSite ?? '', checkedAt: a?.checkedAt ?? '' };
-    if (!a) fresh.push(row);
-    else if (a.checkedAt <= old) stale.push(row);
+    // 飛ばしたあとに確認できた作品は、飛ばした記録を無視する
+    const skippedAt = skipped[w.id]?.skippedAt ?? '';
+    const lastSeen = skippedAt > row.checkedAt ? skippedAt : row.checkedAt;
+    if (!lastSeen) fresh.push(row);
+    else if (lastSeen <= old) stale.push({ ...row, lastSeen });
+    else if (lastSeen !== row.checkedAt) waiting.push({ ...row, lastSeen });
   }
 }
-stale.sort((a, b) => a.checkedAt.localeCompare(b.checkedAt));
+for (const list of [stale, waiting]) list.sort((a, b) => a.lastSeen.localeCompare(b.lastSeen));
 
 const clean = (s) => String(s ?? '').replace(/[\t\n]/g, ' ');
-const head = '# 配信状況を確認するアニメ（未確認は人気順→30日たった作品）。列: key\tslug\ttitle\ttype\tstart\tseries\tofficialSite\tcheckedAt';
-const lines = [...fresh, ...stale].slice(0, N).map((r) => [r.key, r.slug, clean(r.title), r.type, r.start, clean(r.series), r.site, r.checkedAt].join('\t'));
+const head = '# 配信状況を確認するアニメ（未確認は人気順→30日たった作品→最近飛ばした作品）。列: key\tslug\ttitle\ttype\tstart\tseries\tofficialSite\tcheckedAt';
+const lines = [...fresh, ...stale, ...waiting].slice(0, N).map((r) => [r.key, r.slug, clean(r.title), r.type, r.start, clean(r.series), r.site, r.checkedAt].join('\t'));
 await mkdir('public/data', { recursive: true });
 await writeFile('public/data/availability-queue.txt', [head, ...lines].join('\n') + '\n');
-console.log(`配信チェックの作業リスト ${lines.length}件（未確認 ${fresh.length}件、30日たった作品 ${stale.length}件、確認済み ${Object.keys(avail).length}件）`);
+console.log(`配信チェックの作業リスト ${lines.length}件（未確認 ${fresh.length}件、30日たった作品 ${stale.length}件、最近飛ばした作品 ${waiting.length}件、確認済み ${Object.keys(avail).length}件）`);

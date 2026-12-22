@@ -1,8 +1,8 @@
 ---
 import ShareButtons from '../../components/ShareButtons.astro';
-// 作品の親ページ：/<slug>/ → アニメ /<slug>/anime/ ・漫画 /<slug>/manga/
+// 漫画だけの作品のページ /<slug>/。アニメがある作品は /<slug>/anime/ が正式なページなので、そこへ移動するだけ（12/22 1つに統一）
 import Base from '../../layouts/Base.astro';
-import AnimeBody from '../../components/AnimeBody.astro';
+import MoveTo from '../../components/MoveTo.astro';
 import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
 import MangaBuyBox from '../../components/MangaBuyBox.astro';
@@ -24,7 +24,7 @@ import { latestOf, latestHref, jpDate } from '../../lib/latest';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../../lib/sequels';
 import {
   franchises, animeOf, kanaOf, richOf, mangaOf, hasMangaPage, latestVolumeNo,
-  indexableParent, introOf, vodGroupsOf, mangaWorkOf, ym, startLabel, type Franchise,
+  indexableParent, workHref, introOf, vodGroupsOf, mangaWorkOf, ym, startLabel, type Franchise,
 } from '../../lib/franchise';
 
 export function getStaticPaths() {
@@ -126,7 +126,7 @@ import { currentRankOf } from '../../lib/ranking';
 const pvTop = works.flatMap((w) => (pvOf(w) ?? []).map((x) => ({ ...x, work: w.title }))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null;
 const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).sort((a, b) => a!.rank - b!.rank)[0] ?? null;
 ---
-{!mw ? <AnimeBody f={f} parent /> : (
+{!mw ? <MoveTo href={workHref(f)} title={T} ogImage={ogPathOf(f, 'parent')} /> : (
 <Base title={title} description={description} ogImage={ogPathOf(f, 'parent')} noindex={!indexableParent(f)} breadcrumbs={[{ name: T }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">

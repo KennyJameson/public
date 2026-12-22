@@ -126,7 +126,7 @@ export const indexableParent = (f: Franchise) =>
 // 12/19 作品ページの中身（紹介文・人気の推移・受賞歴・感想など）をアニメページへ集めたので、
 // 紹介文がある作品もアニメページを検索エンジンに出す（親ページと同じく、需要がとても低い作品は除く）
 export const indexableAnime = (f: Franchise) =>
-  !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
+  (!f.mangaOnly && !!latestWorks[f.key]) || !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
   (!!introOf(f) && !isLowDemand(f));
 export const indexableManga = (f: Franchise) => !!richOf(f);
 
@@ -156,7 +156,9 @@ export const startLabel = (w: CatalogWork) => {
 
 /** 漫画の一覧に出す作品（原作が漫画のアニメ作品＋アニメ化されていない漫画） */
 export const mangaFranchises = franchises.filter((f) => f.mangaOnly || hasMangaPage(f));
-export const mangaHref = (f: Franchise) => (hasMangaPage(f) ? `/${f.slug}/manga/` : `/${f.slug}/`);
+/** 作品ページの正式なURL。アニメがある作品は /<slug>/anime/、漫画だけの作品は /<slug>/（12/22 1つに統一。/<slug>/ は /anime/ へ移動するだけ） */
+export const workHref = (f: Franchise) => (f.mangaOnly ? `/${f.slug}/` : `/${f.slug}/anime/`);
+export const mangaHref = (f: Franchise) => (hasMangaPage(f) ? `/${f.slug}/manga/` : workHref(f));
 
 /** 五十音の行（読みがわからない漢字の作品は「その他」） */
 export const kanaRows = [

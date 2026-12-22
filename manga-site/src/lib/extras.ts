@@ -4,7 +4,7 @@ import extraData from '../data/catalog/extra.json';
 import pvData from '../data/catalog/pageviews.json';
 import awardsData from '../data/catalog/awards.json';
 import {
-  franchises, animeOf, mangaWorkOf, mangaOf, latestVolumeNo, richOf, mangaHref, indexableParent, type Franchise,
+  franchises, animeOf, mangaWorkOf, mangaOf, latestVolumeNo, richOf, mangaHref, workHref, indexableParent, type Franchise,
 } from './franchise';
 import type { CatalogWork } from './catalog';
 
@@ -95,7 +95,7 @@ export const similarOf = (f: Franchise, n = 6): Similar[] => {
     .slice(0, n)
     .map((x) => ({ f: x.ft.f, href: hrefOf(x.ft.f), reasons: [...x.reasons].slice(0, 3) }));
 };
-const hrefOf = (f: Franchise) => (f.mangaOnly ? mangaHref(f) : `/${f.slug}/`);
+const hrefOf = (f: Franchise) => (f.mangaOnly ? mangaHref(f) : workHref(f));
 
 // ---- 年表 ----
 export type Event = { date: string; label: string; href?: string };

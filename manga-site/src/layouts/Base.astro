@@ -10,7 +10,7 @@ interface Props {
   ogType?: 'website' | 'article';
   /** body に付けるクラス（トップは home） */
   bodyClass?: string;
-  /** OGP画像のパス（/og/<id>.png）。無ければサイト共通の画像 */
+  /** OGP画像のパス（lib/og-cards.ts の ogPath。?v= つき）。無ければサイト共通の画像 */
   ogImage?: string;
   /** 検索エンジンに「本体はこちら」と伝えるURLのパス（同じ中身を別URLでも出すとき） */
   canonicalPath?: string;
@@ -30,7 +30,7 @@ const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
 const canonical = new URL(canonicalPath ?? Astro.url.pathname, Astro.site).href;
 const fullTitle = `${title}｜${siteName}`;
 // ?v= はロゴ変更時に上げる（X・LINE・Facebook は画像URLごとにキャッシュするため）
-const ogImage = new URL(`${ogPath ?? '/og-image.png'}?v=20261219`, Astro.site).href;
+const ogImage = new URL(ogPath ?? '/og-image.png?v=20261219', Astro.site).href;
 const websiteLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'WebSite',

@@ -13,6 +13,11 @@ const official: Record<string, any> = Object.values(officialMods)[0]?.works ?? {
 const avail: Record<string, any> = availability;
 const latest = (latestData as any).works ?? {};
 
+const rangeMods = import.meta.glob('../data/source-range/*.json', { eager: true, import: 'default' }) as Record<string, any>;
+/** 「何巻まで」を確認した日（ページに出しているものだけ） */
+const rangeLastmod = (f: Franchise) =>
+  newest(...[f.key, ...f.anime].map((k) => rangeMods[`../data/source-range/${k}.json`]).filter((r) => r?.status === 'known' || r?.status === 'unaired').map(newestIn));
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
@@ -36,7 +41,7 @@ export const newest = (...dates: (string | null | undefined)[]): string | null =
 
 /** 作品のアニメ部分（配信確認・公式情報）の更新日 */
 export const animeLastmod = (f: Franchise) =>
-  newest(...f.anime.map((id) => newestIn(avail[id])), ...f.anime.map((id) => newestIn(official[id])), newestIn(official[f.key]));
+  newest(...f.anime.map((id) => newestIn(avail[id])), ...f.anime.map((id) => newestIn(official[id])), newestIn(official[f.key]), rangeLastmod(f));
 
 /** 最新刊ページの更新日 */
 export const latestLastmod = (f: Franchise) => newestIn(latest[f.key]);

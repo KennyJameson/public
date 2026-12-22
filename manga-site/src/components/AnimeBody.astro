@@ -1,5 +1,6 @@
 ---
 // 作品のアニメページ：配信サービス・見る順番・（わかる作品は）原作の何巻まで
+import { enPathOf } from '../lib/en';
 import Base from '../layouts/Base.astro';
 import XPosts from './XPosts.astro';
 import ShareButtons from './ShareButtons.astro';
@@ -8,6 +9,7 @@ import WatchTime from './WatchTime.astro';
 import AnimeWhere from './AnimeWhere.astro';
 import VodRows from './VodRows.astro';
 import AnimeMap from './AnimeMap.astro';
+import SourceRange from './SourceRange.astro';
 import StudioWorks from './StudioWorks.astro';
 import VodBuyBox from './VodBuyBox.astro';
 import Timeline from './Timeline.astro';
@@ -20,11 +22,14 @@ import NextOnAir from './NextOnAir.astro';
 import CastList from './CastList.astro';
 import EpisodeList from './EpisodeList.astro';
 import { officialOf } from '../lib/official';
+import { ogPathOf } from '../lib/og-cards';
+import { seasonHeadOf } from '../lib/season-head';
 import { castOf } from '../lib/cast';
+import { hasRangeAnswer } from '../lib/source-range';
 import { studioHref, sameStudioOf } from '../lib/studios';
 import { timelineOf, pageviewsOf, watchTimeOf } from '../lib/extras';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../lib/sequels';
-import { pvOf, thumbWebp, thumbJpg } from '../lib/pv';
+import { pvOf, thumbMqWebp, thumbMqJpg } from '../lib/pv';
 import { availability } from '../lib/catalog';
 import { dateLabel } from '../lib/offers';
 import AmazonLinks from './AmazonLinks.astro';
@@ -35,8 +40,8 @@ import {
   animeFranchises, animeOf, vodGroupsOf, bestVodOf, kanaOf, richData, richOf, hasMangaPage, hasTrial, indexableAnime, startLabel, introOf, latestVolumeNo, type Franchise,
 } from '../lib/franchise';
 
-interface Props { f: Franchise; parent?: boolean }
-const { f, parent = false } = Astro.props;
+interface Props { f: Franchise }
+const { f } = Astro.props;
 const T = f.title;
 const works = animeOf(f);
 const rich = richData[f.slug];
@@ -51,11 +56,16 @@ const titleParts = [
   introOf(f) || richOf(f)?.intro ? 'あらすじ' : null,
   castOf(f).length > 0 ? '声優' : null,
   '見る順番',
-  richData[f.slug] ? '何巻まで' : null,
+  hasRangeAnswer(f) ? '何巻まで' : null,
 ].filter(Boolean) as string[];
 if (titleParts.length < 3 && vodChecked) titleParts.push('配信先');
 if (titleParts.length < 3) titleParts.push('作品情報');
-const title = `${T} アニメ｜${titleParts.join('・')}`;
+// 放送開始の前後だけ：「SAKAMOTO DAYS 第2期｜いつから？1月18日放送開始・配信先・声優・あらすじ」（12/22）
+const sh = seasonHeadOf(f);
+const seasonParts = sh ? [sh.services.length ? '配信先' : null, castOf(f).length > 0 ? '声優' : null, titleParts.includes('あらすじ') ? 'あらすじ' : '作品情報'].filter(Boolean) : [];
+const title = sh
+  ? `${sh.name}${sh.label ? '' : ' アニメ'}｜いつから？${[`${sh.short}${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}`, ...seasonParts].join('・')}`
+  : `${T} アニメ｜${titleParts.join('・')}`;
 const descParts = [
   titleParts.includes('あらすじ') ? 'あらすじ' : null,
   titleParts.includes('声優') ? '声優' : null,
@@ -64,7 +74,7 @@ const descParts = [
   '見た人の感想',
   vodChecked ? 'どこで見れるか（配信サービスの比較）' : null,
 ].filter(Boolean) as string[];
-const description = `アニメ『${T}』（全${works.length}作品）の${descParts.join('、')}をまとめました。`;
+const description = `${sh ? `${sh.name}は${sh.when}。` : ''}アニメ『${T}』（全${works.length}作品）の${descParts.join('、')}をまとめました。`;
 
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
 const groups = vodGroupsOf(f);
@@ -122,8 +132,10 @@ import { hm } from '../lib/extras';
   description={description}
   noindex={!indexableAnime(f)}
   canonicalPath={`/${f.slug}/anime/`}
+  enPath={enPathOf(f)}
+  ogImage={ogPathOf(f, 'parent')}
   rawTitle={T}
-  breadcrumbs={parent ? [{ name: T }] : [{ name: T, href: `/${f.slug}/` }, { name: 'アニメ' }]}
+  breadcrumbs={[{ name: T }]}
 >
   <div class="container">
     <WorkHead f={f} h1={`『${T}』アニメのこと、ぜんぶ`} />
@@ -161,8 +173,8 @@ import { hm } from '../lib/extras';
                     <button type="button" class="pv-small" data-pv={p.id} data-pv-title={`${w.title} ${p.title}`} aria-label={`${w.title} ${p.title}を再生`}>
                       <span class="pv-box">
                         <picture>
-                          <source srcset={thumbWebp(p.id)} type="image/webp" />
-                          <img src={thumbJpg(p.id)} width="480" height="360" alt="" loading="lazy" />
+                          <source srcset={thumbMqWebp(p.id)} type="image/webp" />
+                          <img src={thumbMqJpg(p.id)} width="320" height="180" alt="" loading="lazy" />
                         </picture>
                         <span class="pv-play sm" aria-hidden="true"></span>
                       </span>
@@ -258,6 +270,7 @@ import { hm } from '../lib/extras';
         <AnimeMap anime={rich.anime} volumes={rich.volumes} title={T} slug={f.slug} />
       </div>
     )}
+    {!rich && <SourceRange f={f} />}
 
     {amazonItems.length > 0 && (
       <section class="section" id="amazon">
@@ -273,7 +286,7 @@ import { hm } from '../lib/extras';
 
     <StudioWorks f={f} />
 
-    <VodBuyBox title={T} all={svcAll} some={svcSome} multi={groups.length > 1} />
+    <VodBuyBox f={f} title={T} all={svcAll} some={svcSome} multi={groups.length > 1} />
 
     <Awards f={f} />
 

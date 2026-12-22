@@ -3,10 +3,11 @@
 // 1画面目で「次の期は発表されている？いつ？」に答え、原作の続き・前の期を見返す配信サービスにつなぐ。
 // データは sequels.json（公式で確認して入れる。毎日7時・19時の定期実行が更新）。
 import Base from '../../layouts/Base.astro';
-import { franchises, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
+import { franchises, workHref, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
 import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
 import { latestOf, latestHref, jpDate } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
+import { lastRangeOf, nextVolumeOf } from '../../lib/source-range';
 import { hasSequelPage, sequelOf, sequelLabel, sequelAnswer, statusText, ymdLabel, sequelFranchises, sequelHref } from '../../lib/sequels';
 
 export function getStaticPaths() {
@@ -32,7 +33,11 @@ const gapLabel = gap && gap > 0 ? (gap >= 12 ? `約${Math.floor(gap / 12)}年${g
 // 原作の続き
 const latest = latestOf(f);
 const mainSeries = latest?.series[0];
-const nextVol = s.coveredTo ? s.coveredTo.volume + 1 : null;
+// 何巻までか：sequels.json に無ければ、作品ページと同じ source-range のデータを使う
+const range = lastRangeOf(f);
+const covered = s.coveredTo ?? (range ? { volume: range.volume, note: range.chapter } : null);
+const nextVol = s.coveredTo ? s.coveredTo.volume + 1 : range ? nextVolumeOf(range) : null;
+const coveredText = covered ? `${covered.volume}巻${!s.coveredTo && range?.partial ? 'の途中' : ''}${covered.note ? `（${covered.note}）` : ''}` : '';
 
 // 前の期を見返す配信サービス（公式で確認済みのときだけ「見放題」と書く）
 const best = bestVodOf(f, vodOrder);
@@ -45,7 +50,7 @@ const title = `${T} ${L}はいつ？${s.status === 'dated' ? '放送日' : '発�
 const description = `『${T}』${sequelAnswer(s)}これまでの放送と間隔、原作の続きは何巻からか、${L}の前に見返せる配信サービスをまとめました（${dateLabel(s.checkedAt)}確認）。`;
 const faq = [
   { q: `${T}の${L}はいつ？`, a: `${sequelAnswer(s)}（${dateLabel(s.checkedAt)}時点）` },
-  ...(nextVol ? [{ q: 'アニメの続きは原作の何巻から？', a: `アニメは原作${s.coveredTo!.volume}巻${s.coveredTo!.note ? `（${s.coveredTo!.note}）` : ''}まで。続きは${nextVol}巻から読めます。` }] : []),
+  ...(nextVol ? [{ q: 'アニメの続きは原作の何巻から？', a: `アニメは原作${coveredText}まで。続きは${nextVol}巻から読めます。` }] : []),
 ];
 const faqLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -56,7 +61,7 @@ import { ogPathOf } from '../../lib/og-cards';
 import PvBlock from '../../components/PvBlock.astro';
 import { pvListOfFranchise } from '../../lib/pv';
 ---
-<Base title={title} description={description} ogImage={ogPathOf(f, 'next')} breadcrumbs={[{ name: T, href: `/${f.slug}/` }, { name: `${L}はいつ？` }]} rawTitle={T}>
+<Base title={title} description={description} ogImage={ogPathOf(f, 'next')} breadcrumbs={[{ name: T, href: workHref(f) }, { name: `${L}はいつ？` }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">
       <h1>{T} {L}はいつ？{s.status === 'dated' ? '放送日' : '発表状況'}と原作の続き</h1>
@@ -91,7 +96,7 @@ import { pvListOfFranchise } from '../../lib/pv';
       <section class="section" id="manga">
         <h2 class="section-title">原作の続きは何巻から？</h2>
         <div class="next-box sequel-manga">
-          {nextVol && <p class="strong">アニメは原作{s.coveredTo!.volume}巻{s.coveredTo!.note ? `（${s.coveredTo!.note}）` : ''}まで。続きは{nextVol}巻から読めます。</p>}
+          {nextVol && <p class="strong">アニメは原作{coveredText}まで。続きは{nextVol}巻から読めます。</p>}
           {mainSeries && <p class="muted">最新刊は{mainSeries.latest.vol}巻（{jpDate(mainSeries.latest.date)}発売）</p>}
           {mainSeries && <a class="btn btn-outline" href={latestHref(f)}>最新刊と次の巻の発売日を見る</a>}
         </div>
