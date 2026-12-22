@@ -38,9 +38,17 @@ const pct = (g: number | null) => (g === null ? '' : `+${Math.round(g * 100)}%`)
 const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
 ---
 <Base title={title} ogImage={ogPath('anime-ranking')} description={description} noindex={list.length < 5} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(s ? [{ name: `${label}アニメ`, href: `/anime/${s.slug}/` }] : []), { name: 'ランキング' }]}>
+  <header class="rk-hero">
+    <div class="container rk-hero-in">
+      <div class="rk-hero-body">
+        <p class="rk-hero-k">{label}アニメ</p>
+        <h1><span>今期アニメ</span><span>ランキング</span><small>{kind}・毎日更新</small></h1>
+      </div>
+      <img src="/images/mio/ranking.webp" width="750" height="800" alt="アニメネットの案内役ミオ" fetchpriority="high" />
+    </div>
+  </header>
   <div class="container">
-    <h1>今期アニメランキング【{label}アニメ {kind}・毎日更新】</h1>
-    <p class="muted">{updText && `${updText}更新｜`}{s?.preview ? `${label}アニメはまだ放送前なので、放送前の注目度で並べた「期待度」の順位です。放送が始まると、放送中の盛り上がりで毎日入れ替わります。` : `${label}アニメを、いま話題になっている順に並べています。毎日自動で入れ替わります。`}</p>
+    <p class="muted rk-lead">{updText && `${updText}更新｜`}{s?.preview ? `${label}アニメはまだ放送前なので、放送前の注目度で並べた「期待度」の順位です。放送が始まると、放送中の盛り上がりで毎日入れ替わります。` : `${label}アニメを、いま話題になっている順に並べています。毎日自動で入れ替わります。`}</p>
 
     {list.length === 0 ? (
       <p class="card">ランキングのデータを集めています。明日以降にもう一度ご覧ください。</p>
@@ -151,6 +159,22 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
 </Base>
 
 <style>
+  /* 細いヒーロー：濃い地に文字、右にミオ。ミオは帯の下端にそろえて、頭だけ少し上に余白をとる */
+  .rk-hero { background: var(--ink); color: #fff; overflow: hidden; }
+  .rk-hero-in { position: relative; display: flex; align-items: center; height: 176px; }
+  .rk-hero-body { position: relative; z-index: 1; }
+  .rk-hero-k { display: inline-block; padding: 0 8px; border-radius: var(--radius); background: var(--accent); font-size: 14px; font-weight: 700; line-height: 24px; }
+  .rk-hero h1 { margin-top: 8px; font-size: min(33px, 8.4vw); font-weight: 900; line-height: 1.25; letter-spacing: .02em; }
+  .rk-hero h1 span { display: block; white-space: nowrap; }
+  .rk-hero h1 small { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 24px; letter-spacing: 0; color: #b9c0c7; }
+  .rk-hero img { position: absolute; right: 0; bottom: 0; width: auto; height: 168px; }
+  .rk-lead { margin-top: 16px; }
+  @media (min-width: 600px) {
+    .rk-hero-in { height: 200px; }
+    .rk-hero h1 { font-size: 40px; }
+    .rk-hero h1 span { display: inline-block; }
+    .rk-hero img { right: 32px; height: 192px; }
+  }
   .rk-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--ink); border-radius: var(--radius); overflow: hidden; margin: 16px 0 8px; }
   .rk-tabs button { height: 48px; border: 0; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .rk-tabs button + button { border-left: 1px solid var(--ink); }
