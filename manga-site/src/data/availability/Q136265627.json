@@ -1,0 +1,28 @@
+{
+ "title": "劇場版「僕の心のヤバイやつ」",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題"
+ },
+ "others": [
+  "FOD",
+  "J:COM STREAM",
+  "milplus",
+  "TELASA",
+  "アニメタイムズ",
+  "アニメ放題",
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "劇場版公式サイト 配信開始のお知らせ（2026年12月13日）",
+   "url": "https://bokuyaba-anime-movie.com/news/detail/?id=1137323"
+  }
+ ],
+ "note": "公式サイトの配信一覧より（各サービスで順次配信開始と案内されています）。"
+}
