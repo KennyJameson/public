@@ -4,7 +4,7 @@ import { catalog, availability, type CatalogWork } from './catalog';
 import { officialOf, isFuture, isOnAir, type Season, type Stream } from './official';
 import { franchiseOfAnime, workHref } from './franchise';
 import { recentViewsOf } from './extras';
-import { vodInfo, vodOrder, vodUrl } from './anime';
+import { vodInfo, vodOrder, vodUrl, isPaid } from './anime';
 import remakeData from '../data/remakes.json';
 import rankingData from '../data/catalog/ranking.json';
 
@@ -50,6 +50,9 @@ export type SeasonRow = {
   exclusive: boolean;
   services: SvcLink[];
   others: string[];
+  /** 配信先を公式で確認した日と、そのときの補足（「第1クールの配信先です」など） */
+  vodCheckedAt?: string;
+  vodNote?: string;
   /** 毎週の配信（最速・独占・先行）。無ければ放送の「毎週◯曜」から */
   slots: Slot[];
   /** 一覧の曜日（最速の配信 → 放送の曜日） */
@@ -83,13 +86,13 @@ export const slotFromBroadcast = (b?: string) => {
 /** Wikidataの「1月1日」は年だけの意味のことが多いので、wikidata=true のときは使わない */
 const startDay = (d?: string, wikidata = false) => (d && d.length >= 10 && !(wikidata && d.endsWith('-01-01')) ? new Date(`${d}T00:00:00Z`).getUTCDay() : -1);
 
-const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[] } => {
+const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[]; vodCheckedAt?: string; vodNote?: string } => {
   const av = availability[w.id] ?? (w.officialKey ? availability[w.officialKey] : undefined);
   const svc = av?.services ?? {};
   const services = vodOrder
     .filter((k) => svc[k])
     .map((k) => ({ k, name: vodInfo[k].name, url: vodUrl(k, w.title), status: String(svc[k]), trial: !!vodInfo[k].trial }));
-  return { services, others: av?.others ?? [] };
+  return { services, others: av?.others ?? [], vodCheckedAt: av?.checkedAt, vodNote: av?.note };
 };
 
 const REMAKE = /リメイク|再アニメ化/;
@@ -99,7 +102,7 @@ const SEQUEL = /第\s*[2-9２-９]\s*期|第\s*[一二三四五六七八九十]+
 
 export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): SeasonRow => {
   const title = s?.label && !w.title.includes(s.label) ? `${w.title} ${s.label}` : w.title;
-  const { services, others } = servicesOf(w);
+  const { services, others, vodCheckedAt, vodNote } = servicesOf(w);
   const streams: Stream[] = s?.stream ?? [];
   const slots: Slot[] = streams
     .map((x) => {
@@ -124,6 +127,8 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     exclusive: streams.some((x) => x.tag === '独占'),
     services,
     others,
+    vodCheckedAt,
+    vodNote,
     slots,
     // 曜日：最速などの配信 → 放送の「毎週◯曜」 → 放送開始日の曜日（毎週の枠が未発表でも、初回の曜日で絞り込めるように）
     day: first?.day ?? fromBc?.day ?? (s?.start ? startDay(s.start) : startDay(w.start ?? undefined, true)),
@@ -216,4 +221,43 @@ export const buttonsOf = (r: SeasonRow) => {
   for (const s of [...r.services].sort((a, b) => Number(b.trial) - Number(a.trial)))
     if (!out.some((o) => o.name === s.name)) out.push({ name: s.name, url: s.url, label: s.status === '配信' ? '' : s.status, free: s.trial });
   return out.slice(0, 4);
+};
+
+/** 一覧に並べるときの短い名前 */
+const shortName: Record<string, string> = { prime: 'Prime Video', abema: 'ABEMA' };
+/** 「配信（最速）」→「最速」、「見放題（先行）」→「見放題・先行」、「独占配信」→「独占」、「配信」→ なし */
+const statusLabel = (status: string, tag?: string) => {
+  const [, head, inner] = status.match(/^([^（]*)(?:（(.+)）)?$/) ?? [null, status, undefined];
+  const parts = [head.replace(/配信中?$/, ''), inner].filter((x): x is string => !!x);
+  if (tag && !parts.some((x) => x.includes(tag))) parts.push(tag);
+  return parts.join('・');
+};
+export type VodLink = { k: string; name: string; url: string; label: string };
+
+/**
+ * 確認できた配信先を全部（VodAll.astro 用）。paid＝報酬がつくサービス（先頭に出す）、free＝それ以外、
+ * others＝リンクを持っていないサービスの名前。どちらも 最速・独占・先行 → ふつう → 有料レンタル の順、同じなら報酬の高い順。
+ */
+export const vodAllOf = (r: SeasonRow) => {
+  const tagOf = (name: string) => r.slots.find((x) => x.tag && x.service === name)?.tag;
+  const rows = r.services.map((s) => {
+    const label = statusLabel(s.status, tagOf(s.name));
+    const ng = vodInfo[s.k].affiliate?.ngWords?.some((w) => label.includes(w));
+    const order = /最速|独占|先行/.test(label) ? 0 : /レンタル|購入|都度課金/.test(label) ? 2 : 1;
+    return { k: s.k, name: shortName[s.k] ?? s.name, url: s.url, label: ng ? '' : label, order, reward: vodInfo[s.k].affiliate?.reward ?? 0 };
+  });
+  rows.sort((a, b) => a.order - b.order || b.reward - a.reward);
+  // 「第1クールの配信先です」のように、別の期の配信先しか確認できていないとき
+  const noteLabel = r.vodNote?.match(/^(.+?)の配信先です/)?.[1];
+  const scope = noteLabel && !r.title.includes(noteLabel) ? noteLabel : null;
+  return {
+    paid: rows.filter((x) => isPaid(x.k)) as VodLink[],
+    free: rows.filter((x) => !isPaid(x.k)) as VodLink[],
+    others: [...new Set(r.others)].map((n) => { const t = tagOf(n); return t && !n.includes(t) ? `${n}（${t}）` : n; }),
+    scope,
+    future: !scope && isFuture(r.start),
+    checkedAt: r.vodCheckedAt,
+    /** 「第2期の配信先です。」だけの補足は出さない */
+    note: r.vodNote && !/^[^（。]*の配信先です。?$/.test(r.vodNote) ? r.vodNote : null,
+  };
 };

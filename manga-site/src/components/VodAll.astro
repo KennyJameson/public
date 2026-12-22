@@ -1,0 +1,37 @@
+---
+// 1作品の「見られる配信サービス」を全部出す（今はランキングだけで使用）。
+// 公式ページで確認できた配信先だけ。全部テキストリンク（12/22 ユーザー指定）。報酬がつくサービスを先頭にオレンジの文字で、ほかはふつうの色、リンクの無いサービスは名前だけ。
+// 確認できた配信先が無い作品では何も出さない（呼び出し側で別の案内を出す）。
+import { vodAllOf, type SeasonRow } from '../lib/season';
+interface Props { row: SeasonRow }
+const { row } = Astro.props;
+const v = vodAllOf(row);
+const links = [...v.paid.map((s) => ({ ...s, paid: true })), ...v.free.map((s) => ({ ...s, paid: false }))];
+// 全部が同じ区分（見放題など）なら、1つずつ書かずに見出しにまとめる
+const same = links.length > 1 && links[0].label && links.every((s) => s.label === links[0].label) ? links[0].label : '';
+const day = v.checkedAt ? `${Number(v.checkedAt.slice(5, 7))}月${Number(v.checkedAt.slice(8, 10))}日確認` : '';
+const show = links.length + v.others.length > 0;
+---
+{show && (
+  <div class="va">
+    <p class="va-h"><b>{v.scope ? `${v.scope}の配信先` : v.future ? '配信予定のサービス' : '見られるサービス'}{same && `（${same}）`}</b>{day && <span>{day}</span>}</p>
+    {links.length > 0 && (
+      <p class="va-links">
+        {links.map((s) => <span><a class={s.paid ? 'paid' : undefined} href={s.url} rel={s.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{s.name}</a>{s.label && !same && <small>（{s.label}）</small>}</span>)}
+      </p>
+    )}
+    {v.others.length > 0 && <p class="va-others">{links.length > 0 && 'ほか：'}{v.others.join('・')}</p>}
+    {v.note && <p class="va-others">※{v.note}</p>}
+  </div>
+)}
+
+<style>
+  .va { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .va-h { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 0; font-size: 12px; line-height: 1.4; }
+  .va-h span { color: var(--sub); }
+  .va-links { display: flex; flex-wrap: wrap; column-gap: 16px; margin: 0; font-size: 14px; line-height: 32px; }
+  .va-links a { display: inline-block; color: var(--ink); }
+  .va-links a.paid { color: var(--accent-text); font-weight: 700; }
+  .va-links small { font-size: 12px; color: var(--sub); }
+  .va-others { margin: 0; font-size: 12px; line-height: 1.6; color: var(--sub); }
+</style>

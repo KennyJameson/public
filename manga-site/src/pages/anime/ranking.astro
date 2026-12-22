@@ -3,8 +3,9 @@
 // 順位は自動計算：Annictの登録者数と伸び・月間検索数・Wikipedia閲覧数・AniList（lib/ranking.ts）。毎日のビルドで更新。
 // 季節の最後の月（12・3・6・9月）は、次の季節の「期待度ランキング」を出す。
 import Base from '../../layouts/Base.astro';
+import VodAll from '../../components/VodAll.astro';
 import MioCard from '../../components/MioCard.astro';
-import { seasonLabel, buttonsOf } from '../../lib/season';
+import { seasonLabel } from '../../lib/season';
 import { ogPath } from '../../lib/og-cards';
 import { dateText } from '../../lib/official';
 import { pvOf, thumbMqWebp, thumbMqJpg } from '../../lib/pv';
@@ -68,7 +69,7 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
             {t.items.map((x, i) => {
               const r = x.row;
               const n = t.rankOf(x, i);
-              const btn = buttonsOf(r)[0];
+              const hasVod = r.services.length + r.others.length > 0;
               const pvs = pvOf(r.work);
               const pvRow = t.id === 'pv' ? pvBy.get(x) : undefined;
               const pv = pvRow?.pv ?? pvs?.[0];
@@ -108,12 +109,9 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
                         </p>
                       </>
                     )}
-                    {btn ? (
-                      <a class="rk-vod" href={btn.url} rel="sponsored nofollow noopener" target="_blank">{btn.name}で見る{btn.label ? `（${btn.label}）` : ''}</a>
-                    ) : r.href ? (
-                      <a class="rk-vod" href={r.href}>どこで見れる？配信先を見る</a>
-                    ) : null}
+                    {!hasVod && r.href && <a class="rk-vod" href={r.href}>どこで見れる？配信先を見る</a>}
                   </div>
+                  {hasVod && <div class="rk-where"><VodAll row={r} /></div>}
                 </li>
               );
             })}
@@ -193,6 +191,8 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
   .rk-score b { font-size: 16px; color: var(--accent-text); }
   .rk-score small { font-size: 12px; }
   .rk-vod { display: inline-block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--accent-text); }
+  .rk-where { grid-column: 1 / -1; }
+  @media (min-width: 720px) { .rk-where { grid-column: 2; } }
   .rk-how { list-style: none; margin: 8px 0; padding: 0; }
   .rk-how li { border-bottom: 1px solid var(--line); padding: 8px 0; }
   .rk-how-h { display: flex; justify-content: space-between; gap: 8px; margin: 0; font-size: 14px; font-weight: 700; }
