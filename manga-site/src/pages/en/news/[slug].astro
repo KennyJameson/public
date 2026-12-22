@@ -4,6 +4,7 @@ import BaseEn from '../../../layouts/BaseEn.astro';
 import { newsEnItems, newsEnBySlug, newsEnHref, enDate, ctaOf } from '../../../lib/news-en';
 import { newsHref, toTweetEmbed } from '../../../lib/news';
 import { thumbWebp, thumbJpg, embedUrl } from '../../../lib/pv';
+import { newsImages } from '../../../lib/news-image';
 import XWidgets from '../../../components/XWidgets.astro';
 
 export function getStaticPaths() {
@@ -22,7 +23,7 @@ const ld = JSON.stringify({
   inLanguage: 'en',
   datePublished: `${n.date}T00:00:00+09:00`,
   dateModified: `${e.checkedAt}T00:00:00+09:00`,
-  image: n.video ? [thumbJpg(n.video.id)] : undefined,
+  image: await newsImages(n, site, 'en'),
   mainEntityOfPage: new URL(newsEnHref(e), site).href,
   author: { '@type': 'Organization', name: 'anime-net', url: new URL('/en/', site).href },
   publisher: { '@type': 'Organization', name: 'BBQ Corp.' },

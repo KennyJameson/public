@@ -1076,6 +1076,14 @@ html.pvm-open { overflow: hidden; }
 .studio-news { margin-top: 0; }
 .news-facts dd a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 
+/* カレンダー登録・Googleお気に入り（2026-12-22） */
+.cal-label { margin: 16px 0 0; font-size: 14px; font-weight: 700; }
+.cal-btns { margin-bottom: 8px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+.cal-btns .btn { width: 100%; height: auto; min-height: 48px; padding: 8px; font-size: 14px; line-height: 1.4; white-space: normal; text-align: center; }
+.gfav { display: grid; gap: 8px; }
+.gfav-t { margin: 0; font-weight: 700; }
+.gfav-s { margin: 0; font-size: 14px; }
+
 /* 作品ページ：制作会社への導線（2026-12-22） */
 .studio-bar { display: grid; gap: 8px; margin-top: 16px; }
 .studio-bar a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--ink); border-radius: var(--radius-row); background: var(--card); color: var(--ink); text-decoration: none; line-height: 1.4; }

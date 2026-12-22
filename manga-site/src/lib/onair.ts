@@ -21,18 +21,21 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
 /** "毎週木曜深夜0時26分" → { day: 5(金), h: 0, m: 26 }。24時以降・深夜は翌日に直す */
 export const parseWeekly = (text: string) => {
-  const m = text.match(/毎週(月|火|水|木|金|土|日)曜(?:日)?\s*(深夜|よる|夜)?\s*(\d{1,2})時(?:(\d{1,2})分|(半))?/);
+  const m = text.match(/毎週(月|火|水|木|金|土|日)曜(?:日)?\s*(深夜|よる|夜|午後|夕方|午前|朝)?\s*(\d{1,2})時(?:(\d{1,2})分|(半))?/);
   if (!m) return null;
   let day = DAYS.indexOf(m[1]);
   let h = Number(m[3]);
   const min = m[4] ? Number(m[4]) : m[5] ? 30 : 0;
+  // 「夜11時」「午後5時」は24時間の表し方に直す（夜0〜4時は深夜＝翌日）
+  if (/夜|よる/.test(m[2] ?? '') && m[2] !== '深夜' && h < 12) h += h < 5 ? 24 : 12;
+  if (/午後|夕方/.test(m[2] ?? '') && h < 12) h += 12;
   const label = `毎週${m[1]}曜 ${m[2] === '深夜' ? '深夜' : ''}${h}:${pad(min)}`;
   if (h >= 24) { h -= 24; day = (day + 1) % 7; }
   else if (m[2] === '深夜' && h < 6) day = (day + 1) % 7;
   return { day, h, m: min, label, index: m.index ?? 0 };
 };
 
-const seasonOnAir = (work: string, s: Season): OnAir | null => {
+export const seasonOnAir = (work: string, s: Season): OnAir | null => {
   if (!s.start || !/^\d{4}-\d{2}-\d{2}$/.test(s.start) || !s.broadcast) return null;
   const w = parseWeekly(s.broadcast);
   if (!w) return null;

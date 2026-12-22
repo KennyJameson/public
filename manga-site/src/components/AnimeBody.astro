@@ -64,7 +64,9 @@ if (titleParts.length < 3) titleParts.push('作品情報');
 // 放送開始の前後だけ：「SAKAMOTO DAYS 第2期｜いつから？1月18日放送開始・配信先・声優・あらすじ」（12/22）
 const sh = seasonHeadOf(f);
 const seasonParts = sh ? [sh.services.length ? '配信先' : null, castOf(f).length > 0 ? '声優' : null, titleParts.includes('あらすじ') ? 'あらすじ' : '作品情報'].filter(Boolean) : [];
-const title = sh
+const title = sh?.derived
+  ? `${T} アニメ｜『${sh.name}』${sh.short}${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}・${titleParts.slice(0, 3).join('・')}`
+  : sh
   ? `${sh.name}${sh.label ? '' : ' アニメ'}｜いつから？${[`${sh.short}${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}`, ...seasonParts].join('・')}`
   : `${T} アニメ｜${titleParts.join('・')}`;
 const descParts = [
