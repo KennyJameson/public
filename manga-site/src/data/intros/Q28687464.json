@@ -36,8 +36,8 @@
   },
   {
    "type": "creators",
-   "heading": "I.Gがアニメ化",
-   "text": "TVアニメ第1期は2022年4月から9月までNHK Eテレで放送されました。制作はProduction I.G、監督はさとう陽さん。2026年10月からは『アオアシ Season2』が同じくEテレで放送されています。",
+   "heading": "新しい制作陣で走る2期",
+   "text": "TVアニメ第1期は2022年4月から9月までNHK Eテレで放送されました。制作はProduction I.G、監督はさとう陽さんです。2026年10月4日に同じEテレで始まった『アオアシ Season2』は、制作がトムス・エンタテインメント、監督が横山和基さんに変わりました。",
    "visuals": [
     {
      "kind": "staff",
@@ -48,11 +48,11 @@
       },
       {
        "role": "制作",
-       "name": "Production I.G"
+       "name": "Production I.G（1期）／トムス・エンタテインメント（2期）"
       },
       {
        "role": "監督",
-       "name": "さとう陽"
+       "name": "さとう陽（1期）／横山和基（2期）"
       }
      ]
     }
@@ -61,7 +61,7 @@
   {
    "type": "music",
    "heading": "アレキとSuperfly",
-   "text": "葦人の声は大鈴功起さん。第1期のオープニングは[Alexandros]の「無心拍数」とSuperflyの「Presence」、エンディングはRin音の「Blue Diary」と神はサイコロを振らないの「カラー・リリィの恋文」でした。"
+   "text": "葦人の声は大鈴功起さん。第1期のオープニングは[Alexandros]の「無心拍数」とSuperflyの「Presence」、エンディングはRin音の「Blue Diary」と神はサイコロを振らないの「カラー・リリィの恋文」でした。Season2は10-FEETの「Fortress Defense」とヒグチアイさんの「トライアングル」です。"
   }
  ],
  "sources": [
@@ -72,8 +72,12 @@
   {
    "name": "あつめでぃあ",
    "url": "https://www.at-s.com/media/anime/aoashi/season2/"
+  },
+  {
+   "name": "アニメハック（Season2）",
+   "url": "https://anime.eiga.com/program/112738/"
   }
  ],
  "xPosts": [],
- "updatedAt": "2026-12-20"
+ "updatedAt": "2026-12-22"
 }

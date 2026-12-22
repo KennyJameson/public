@@ -50,7 +50,7 @@
   {
    "type": "history",
    "heading": "投稿小説から300万部",
-   "text": "始まりは2017年に「カクヨム」へ投稿されたWeb小説です。翌年、第3回カクヨムWeb小説コンテストの現代ファンタジー系の部門で大賞を受賞し、書籍になりました。2023年10月時点の部数は約300万部。2026年3月にはテレビスペシャルが放送され、第2期の制作も発表されています。",
+   "text": "始まりは2017年に「カクヨム」へ投稿されたWeb小説です。翌年、第3回カクヨムWeb小説コンテストの現代ファンタジー系の部門で大賞を受賞し、書籍になりました。2023年10月時点の部数は約300万部。2026年3月にはテレビスペシャルが放送され、第2期は2027年1月12日に始まります。",
    "visuals": [
     {
      "kind": "award",
@@ -84,6 +84,10 @@
   {
    "name": "Wikipedia（英語版）",
    "url": "https://en.wikipedia.org/wiki/I_Got_a_Cheat_Skill_in_Another_World_and_Became_Unrivaled_in_the_Real_World,_Too"
+  },
+  {
+   "name": "アニメ公式サイト",
+   "url": "https://www.iseleve.com/onair/2nd/"
   }
  ],
  "xPosts": [],

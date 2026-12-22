@@ -2,12 +2,12 @@
 // 声優一覧：/seiyu/「アニメ声優一覧｜代表作から探す」
 // 好きなキャラクターの声優から、次に見るアニメを見つけるための入口。毎日のビルドで自動更新。
 import Base from '../../layouts/Base.astro';
-import { seiyuList, seiyuHref, indexableSeiyu } from '../../lib/cast';
+import { seiyuList, seiyuHref, listedSeiyu } from '../../lib/cast';
 import { recentViewsOf } from '../../lib/extras';
 import { ym } from '../../lib/franchise';
 
 const score = (s: (typeof seiyuList)[number]) => s.works.reduce((n, x) => n + recentViewsOf(x.f), 0);
-const list = seiyuList.filter(indexableSeiyu).sort((a, b) => score(b) - score(a));
+const list = seiyuList.filter(listedSeiyu).sort((a, b) => score(b) - score(a));
 const title = `アニメ声優一覧｜代表作から探す【${ym()}】`;
 const description = `アニメ声優${list.length}人を、代表作つきでまとめました。好きなキャラクターの声優から、次に見るアニメを見つけられます。${list.slice(0, 3).map((s) => s.name).join('・')}など。`;
 ---

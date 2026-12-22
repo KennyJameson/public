@@ -7,12 +7,16 @@ import { availability, type CatalogWork } from './catalog';
 import { currentQuarter, jstToday, makeRow } from './season';
 
 const DAYS_AFTER = 28;
+// 作品名にシリーズ名が入っていても、シリーズとは別物として探される作品（リメイクの『THE ONE PIECE』など）
+const SEPARATE = new Set(['one-piece']);
 
 export type SeasonHead = {
   /** 「SAKAMOTO DAYS 第2期」 */
   name: string;
   /** 「第2期」。期の名前がない新作は null */
   label: string | null;
+  /** シリーズ名と別の題名の作品。ページのタイトル・シェア画像はシリーズ名を主役にする（例：モンスターストライクの『メラ×デス』） */
+  derived: boolean;
   start: string;
   future: boolean;
   /** 放送・配信・公開 */
@@ -63,6 +67,7 @@ export const seasonHeadOf = (f: Franchise): SeasonHead | null => {
   return {
     name: row.title,
     label: s.label ?? null,
+    derived: !row.title.includes(f.title) || SEPARATE.has(f.slug),
     start: s.start!,
     future: isFuture(s.start),
     verb,

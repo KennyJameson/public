@@ -60,6 +60,8 @@ import PvModal from '../components/PvModal.astro';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    {/* Bing Webmaster Tools の所有者確認。外すと確認が取り消されるので残す */}
+    {Astro.url.pathname === '/' && <meta name="msvalidate.01" content="0B7F5256BCC5AC60F666D55709C4DEAD" />}
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
@@ -88,6 +90,11 @@ import PvModal from '../components/PvModal.astro';
           gtag('js', new Date());
           gtag('config', gaId);
           // 広告リンク（rel="sponsored"）のクリックを「affiliate_click」として計測する
+          // カレンダー登録・Googleお気に入りのボタン（data-ev）も数える
+          document.addEventListener('click', function (e) {
+            var b = e.target.closest && e.target.closest('[data-ev]');
+            if (b) gtag('event', b.getAttribute('data-ev'), { kind: b.getAttribute('data-ev-kind') || '', transport_type: 'beacon' });
+          });
           document.addEventListener('click', function (e) {
             var a = e.target.closest && e.target.closest('a[rel~="sponsored"]');
             if (!a) return;
@@ -139,7 +146,7 @@ import PvModal from '../components/PvModal.astro';
       </div>
       <nav class="container menu-nav" aria-label="メニュー">
         <p class="menu-grp">いま見られているもの</p>
-        <a class="hot" href="/anime/ikkimi/"><span>無料イッキ見カレンダー<small class="menu-sub">公式YouTubeの期間限定 全話無料</small></span></a>
+        <a class="hot" href="/anime/ikkimi/"><span>無料イッキ見カレンダー<small class="menu-sub">ABEMA・公式YouTubeなどの期間限定</small></span></a>
         <a class="hot" href="/anime/ranking/">今期アニメランキング</a>
         <a class="hot" href={seasonNow.href}>{seasonNow.label}</a>
         <a href="/anime/schedule/">曜日別 放送・配信スケジュール</a>

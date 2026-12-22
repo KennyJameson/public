@@ -1,6 +1,6 @@
 // 作品ページの「見る順番」を、1期・2期・劇場版のように期ごとに並べる。
 // Wikidata では全部の期が1つの作品になっていることが多いので、期の情報は次の順に探す（同じことを2か所に書かない）：
-//   1. season-order/<アニメのQ数字>.json（公式・信頼できる記事で確かめた期。書き方は OFFICIAL_GUIDE.md 10章）
+//   1. season-order/<アニメのQ数字>.json（公式・信頼できる記事で確かめた期。書き方は OFFICIAL_GUIDE.md 11章）
 //   2. sequels.json の seasons（続編ページ /<slug>/next/ と同じデータ）
 //   3. catalog/seasons.json（Wikidata。ビルドのたびに fetch-seasons.mjs が取り直す。番号と放送日がそろった作品だけ）
 //   4. official.json に「第2期」以降があるとき、元の作品を「第1期」とみなす

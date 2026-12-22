@@ -3,11 +3,14 @@
 // ビルドは1日1回なので、表示するか・残り時間は見る人のブラウザで計算する（放送期間外は自動で消える）。
 import { onAirOf } from '../lib/onair';
 import type { Franchise } from '../lib/franchise';
+import { workCalendar } from '../lib/calendar';
+import CalendarButtons from './CalendarButtons.astro';
 interface Props { f: Franchise }
 const { f } = Astro.props;
 const now = Date.now();
 // 次のビルドまでに放送期間に入る可能性があるものだけ
 const list = onAirOf(f).filter((x) => new Date(x.until).getTime() > now);
+const cal = workCalendar(f);
 ---
 {list.length > 0 && (
   <section class="section" id="next-onair" data-onair-wrap hidden>
@@ -18,6 +21,7 @@ const list = onAirOf(f).filter((x) => new Date(x.until).getTime() > now);
         <p class="onair-when"><span data-onair-date></span>{x.station && `（${x.station}）`}<br />{x.weekly}〜</p>
       </div>
     ))}
+    {cal && <CalendarButtons cal={cal} label="放送時間をカレンダーに追加" />}
     <p class="note">公式サイトの放送情報から計算（日本時間）。放送休止・時間変更があることがあります。</p>
   </section>
 )}

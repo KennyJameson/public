@@ -1,0 +1,11 @@
+---
+// 「カレンダーに追加」ボタン（Googleカレンダー／iPhone・Mac）
+import { googleUrl, webcalUrl, type Cal } from '../lib/calendar';
+interface Props { cal: Cal; label?: string }
+const { cal, label } = Astro.props;
+---
+{label && <p class="cal-label">{label}</p>}
+<div class="cal-btns" role="group" aria-label="カレンダーに追加">
+  <a class="btn btn-outline" href={googleUrl(cal)} target="_blank" rel="noopener nofollow" data-ev="calendar_add" data-ev-kind="google">Googleカレンダー</a>
+  <a class="btn btn-outline" href={webcalUrl(cal)} rel="nofollow" data-ev="calendar_add" data-ev-kind="apple">iPhone・Mac</a>
+</div>

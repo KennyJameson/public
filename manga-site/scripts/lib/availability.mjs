@@ -1,6 +1,7 @@
 // 配信状況を読む（ビルド用スクリプト向け）。src/data/availability.json と、1作品1ファイルの src/data/availability/*.json の両方。
-// 同じ作品は確認日（checkedAt）が新しいほうを使う。src/lib/catalog.ts と同じ決まり。
+// 同じ作品が両方にあるときの決まりは merge-availability.mjs（src/lib/catalog.ts と共通）。
 import { readFile, readdir } from 'node:fs/promises';
+import { mergeAvailability } from './merge-availability.mjs';
 
 export async function loadAvailability(root = 'src/data') {
   const base = JSON.parse(await readFile(`${root}/availability.json`, 'utf8').catch(() => '{"works":{}}')).works ?? {};
@@ -9,7 +10,7 @@ export async function loadAvailability(root = 'src/data') {
     if (!f.endsWith('.json')) continue;
     const d = JSON.parse(await readFile(`${root}/availability/${f}`, 'utf8'));
     const key = f.slice(0, -5);
-    if (!out[key] || (d.checkedAt ?? '') >= (out[key].checkedAt ?? '')) out[key] = d;
+    out[key] = mergeAvailability(out[key], d);
   }
   return out;
 }
