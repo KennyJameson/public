@@ -1,4 +1,4 @@
-// 毎朝、その日の「今日スタート・今日放送のアニメ」を Threads と Bluesky に自動投稿する Worker（無料・X APIは使わない）。
+// アニメの作品紹介・新着ニュース・今夜のアニメを Threads と Bluesky に自動投稿する Worker（無料・X APIは使わない）。
 // データは https://anime-net.com/data/social.json（毎日3時のビルドで更新）。AIは使わず定型文で作る。
 //
 // 設定（Cloudflare ダッシュボード > Workers > この Worker）:
@@ -8,10 +8,12 @@
 //     THREADS_TOKEN      Threads の長期アクセストークン（最初の1回だけ。以降は KV に保存して自動更新。切れたら新しいものに入れ替える）
 //                        必要な権限は threads_basic と threads_content_publish
 //   KV バインド: TOKENS（Threads のトークンを保存。無料枠で足りる）
-//   トリガー > Cron（3つとも登録する）:
-//     `19 22 * * *`（日本時間  7:19）今日スタート・今日放送のアニメ
-//     `19 3 * * *` （日本時間 12:19）季節アニメの作品紹介（1日1作品。順番は pickIntro。データが無い日は開幕カウントダウン）
-//     `19 12 * * *`（日本時間 21:19）新着ニュース（最大3本。投稿済みの記事は自分の投稿一覧を見て飛ばす）
+//   トリガー > Cron（1本に5つの時刻をまとめる。Cron は UTC、下は日本時間）: `19 0,5,10,12,22 * * *`
+//      7:19 季節アニメの作品紹介（1日1作品。順番は pickIntro。データが無い日は開幕カウントダウン）
+//      9:19・14:19・21:19 新着ニュースを1本（投稿済みは自分の投稿一覧を見て飛ばす。新しい記事が無ければ投稿なし）
+//        日曜の21:19は「今週のランキング」の記事だけ。みお動画を出した日の21:19は、Threads のニュースを休む
+//     19:19 今夜のアニメ
+//     X は Buffer から、同じ時間表で投稿する（この Worker は使わない）
 //   片方だけ使うときは、使わない方のシークレットを入れなければ投稿しない。
 //   つながっているかは、ブラウザで Worker のURLを開くと一番上に出る（投稿はされない）。
 
@@ -30,7 +32,7 @@ export function buildText(data, max, len = chars) {
   const t = jstToday();
   const starts = data.rows.filter((r) => r.start === t.ymd);
   const weekly = data.rows.filter((r) => r.wd === t.wd && r.start < t.ymd);
-  const head = `📺 ${t.md} ${starts.length ? '今日スタート＆放送のアニメ' : '今日放送のアニメ'}`;
+  const head = `🌙 ${t.md} 今夜のアニメ`;
   const tail = `\nどの配信で見れる？まとめ👇\n${data.scheduleUrl}\n#アニメ`;
   const lines = [
     ...starts.map((r) => `🆕${r.title}${r.services.length ? `（${r.services.slice(0, 2).join('・')}）` : ''}`),
@@ -116,11 +118,11 @@ async function introducedUrls(handle) {
   return urls;
 }
 
-/** 新着ニュース：この3日で確認した・発表から21日以内の記事のうち、まだ投稿していないもの（最大3本） */
-export function buildNews(data, posted, max, today = jstToday().ymd) {
+/** 新着ニュース：この3日で確認した・発表から21日以内の記事のうち、まだ投稿していない新しい1本。ranking なら「今週のランキング」の記事だけ */
+export function buildNews(data, posted, max, ranking, today = jstToday().ymd) {
   return (data.news ?? [])
-    .filter((n) => daysTo(n.checkedAt, today) <= 3 && daysTo(n.date, today) <= 21 && !posted.includes(n.url))
-    .slice(0, 3)
+    .filter((n) => daysTo(n.checkedAt, today) <= 3 && daysTo(n.date, today) <= 21 && !posted.includes(n.url) && (!ranking || n.url.endsWith('-weekly-anime-ranking/')))
+    .slice(0, 1)
     .map((n) => {
       const tail = `\n\nくわしくはこちら👇\n${n.url}\n#アニメ #アニメニュース`;
       const room = max - [...`📰 ${tail}`].length;
@@ -246,43 +248,49 @@ async function postThreads(token, fullText, link) {
   }
 }
 
-const NOON = '19 3 * * *';
-// ニュースを出す本数：日本時間21時台は3本まで。22時台は臨時で1本だけ出したいとき用（投稿済みは飛ばす）
-const newsCount = (cron) => ({ 12: 3, 13: 1 })[cron.split(' ')[1]];
+// 日本時間の「時」ごとの投稿
+const INTRO = 7;
+const TONIGHT = 19;
+const NIGHT_NEWS = 21;
+const isNews = (hour) => [9, 14, NIGHT_NEWS].includes(hour);
+const isRanking = (hour) => hour === NIGHT_NEWS && jstToday().wd === 0;
 const loadData = () => fetch('https://anime-net.com/data/social.json').then((r) => r.json());
 const log = (e) => console.log(String(e));
 
-async function runBluesky(cron, env, data, introduced) {
-  if (newsCount(cron)) {
-    const s = await loginBluesky(env);
-    // 古い順に投稿して、いちばん新しいニュースが上に来るようにする
-    for (const n of buildNews(data, await postedUrls(s), 300).slice(0, newsCount(cron)).reverse()) await postBluesky(s, n.text, n.link);
-    return;
-  }
-  const p = cron === NOON ? buildIntro(data, introduced, 300) ?? buildCountdown(data, 300) : { text: buildText(data, 300) };
-  if (p?.text) await postBluesky(await loginBluesky(env), p.text, p.link, p.image);
+async function runBluesky(hour, env, data, introduced) {
+  const s = await loginBluesky(env);
+  const p = isNews(hour) ? buildNews(data, await postedUrls(s), 300, isRanking(hour))[0]
+    : hour === INTRO ? buildIntro(data, introduced, 300) ?? buildCountdown(data, 300)
+    : { text: buildText(data, 300) };
+  if (p?.text) await postBluesky(s, p.text, p.link, p.image);
 }
 
-async function runThreads(cron, env, data, introduced) {
+/** 今日の20時以降に動画（みお）を出しているか */
+async function videoTonight(token) {
+  const j = await threadsApi('me/threads', { fields: 'media_type,timestamp', limit: '10', access_token: token });
+  return (j.data ?? []).some((x) => x.media_type === 'VIDEO' && Date.now() - Date.parse(x.timestamp) < 3 * 3600 * 1000);
+}
+
+async function runThreads(hour, env, data, introduced) {
   const token = await threadsToken(env);
-  if (newsCount(cron)) {
-    for (const n of buildNews(data, (await threadsPostedTexts(token)).flatMap((t) => t.match(/https:\/\/\S+/g) ?? []), 480).slice(0, newsCount(cron)).reverse()) await postThreads(token, n.text, n.link.uri);
-    return;
-  }
-  const p = cron === NOON ? buildIntro(data, introduced, 500, undefined, threadsChars) ?? buildCountdown(data, 500, undefined, threadsChars) : { text: buildText(data, 500, threadsChars) };
+  if (hour === NIGHT_NEWS && !isRanking(hour) && (await videoTonight(token))) return;
+  const p = isNews(hour) ? buildNews(data, (await threadsPostedTexts(token)).flatMap((t) => t.match(/https:\/\/\S+/g) ?? []), 480, isRanking(hour))[0]
+    : hour === INTRO ? buildIntro(data, introduced, 500, undefined, threadsChars) ?? buildCountdown(data, 500, undefined, threadsChars)
+    : { text: buildText(data, 500, threadsChars) };
   // Bluesky だけ失敗した次の日は同じ作品が選ばれるので、Threads に出ていれば飛ばす
   if (p?.image && (await onThreads(token, p.text))) return;
   if (p?.text) await postThreads(token, p.text, p.link?.uri ?? data.scheduleUrl);
 }
 
-/** 片方が失敗しても、もう片方は投稿する */
-export async function run(cron, env) {
+/** hour は日本時間の「時」。片方が失敗しても、もう片方は投稿する */
+export async function run(hour, env) {
+  if (!isNews(hour) && hour !== INTRO && hour !== TONIGHT) return;
   const data = await loadData();
   // 紹介する作品は1回だけ選び、Bluesky と Threads で同じ作品にする
-  const introduced = cron === NOON && data.intro ? await introducedUrls(env.BSKY_HANDLE ?? '') : [];
+  const introduced = hour === INTRO && data.intro ? await introducedUrls(env.BSKY_HANDLE ?? '') : [];
   await Promise.all([
-    env.BSKY_HANDLE && env.BSKY_APP_PASSWORD ? runBluesky(cron, env, data, introduced).catch(log) : null,
-    env.THREADS_TOKEN ? runThreads(cron, env, data, introduced).catch(log) : null,
+    env.BSKY_HANDLE && env.BSKY_APP_PASSWORD ? runBluesky(hour, env, data, introduced).catch(log) : null,
+    env.THREADS_TOKEN ? runThreads(hour, env, data, introduced).catch(log) : null,
   ]);
 }
 
@@ -301,13 +309,13 @@ export default {
     const introduced = await introducedUrls(env.BSKY_HANDLE ?? '').catch(() => []);
     const parts = [
       ['Threads', await threadsStatus(env)],
-      ['7:19 今日のアニメ', buildText(data, 300)],
-      ['12:19 季節アニメの紹介（まだ紹介していない作品から）', (buildIntro(data, introduced, 300) ?? buildCountdown(data, 300))?.text],
-      ...buildNews(data, [], 300).map((n) => ['21:19 新着ニュース（投稿済みは飛ばす）', n.text]),
+      ['7:19 季節アニメの紹介（まだ紹介していない作品から）', (buildIntro(data, introduced, 300) ?? buildCountdown(data, 300))?.text],
+      ['9:19・14:19・21:19 新着ニュース（いちばん新しい記事。投稿済みは飛ばす）', buildNews(data, [], 300)[0]?.text],
+      ['19:19 今夜のアニメ', buildText(data, 300)],
     ];
     return new Response(parts.map(([k, t]) => `【${k}】\n${t ?? '今日の投稿はありません'}`).join('\n\n----\n\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   },
   async scheduled(event, env) {
-    await run(event.cron, env).catch(log);
+    await run(new Date(event.scheduledTime + 9 * 3600 * 1000).getUTCHours(), env).catch(log);
   },
 };
