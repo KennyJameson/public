@@ -802,12 +802,10 @@ html.pvm-open { overflow: hidden; }
 /* ヘッダー（12/22〜）：左＝ロゴ・右＝検索と3本線メニュー（アイコンだけ・文字なし） */
 .header-inner { height: 56px; }
 .site-header .logo, .menu-head .logo { flex: 1; }
-/* 右端のアイコンの線を本文の右端にそろえる（48pxのボタンの中で22pxのアイコンが中央＝13px内側） */
-.hd-icon:last-child { margin-right: -13px; }
-/* 幅360pxのスマホでPR表記が「…」で切れないように、すき間を少し詰める */
-@media (max-width: 374px) { .logo-tagline { margin-left: 6px; padding-left: 6px; } }
+/* 右端のアイコンの線を本文の右端にそろえる（幅38pxのボタンの中で22pxのアイコンが中央＝8px内側。アイコン同士の間は16px） */
+.hd-icon:last-child { margin-right: -8px; }
 .hd-icon {
-  flex: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
+  flex: none; width: 38px; height: 48px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
   display: flex; flex-direction: column; align-items: center; justify-content: center; font: inherit;
 }
 .burger { width: 22px; height: 16px; display: flex; flex-direction: column; justify-content: space-between; }
