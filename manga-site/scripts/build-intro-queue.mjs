@@ -14,6 +14,16 @@ const mangaWorks = new Map((await read('src/data/catalog/manga-works.json', { wo
 const intros = { ...(await read('src/data/intros.json', { works: {} })).works };
 // 1作品1ファイルの紹介文（src/data/intros/<key>.json）も「紹介文あり」に数える
 for (const f of await readdir('src/data/intros').catch(() => [])) if (f.endsWith('.json')) intros[f.slice(0, -5)] = true;
+// 紹介文を書かない作品（src/data/intro-skip/<key>.json）。新規・書き直しの両方のリストから外す。
+// reason が adult（性的な内容が中心・成人向け）はずっと、info（情報不足）は date から90日間だけ外す。
+const skip = new Set();
+for (const f of await readdir('src/data/intro-skip').catch(() => [])) {
+  if (!f.endsWith('.json')) continue;
+  const d = await read(`src/data/intro-skip/${f}`, {});
+  if (d.reason === 'info' && (Date.now() - new Date(d.date)) / 86400000 >= 90) continue;
+  skip.add(f.slice(0, -5));
+}
+const writable = fr.filter((g) => !skip.has(g.key));
 const avail = await loadAvailability();
 const pageviews = (await read('src/data/catalog/pageviews.json', { items: {} })).items ?? {};
 const N = Number(process.env.INTRO_QUEUE_SIZE ?? 600);
@@ -39,7 +49,7 @@ const score = (g) => {
 };
 
 const clean = (s) => String(s ?? '').replace(/[\t\n]/g, ' ');
-const rows = fr
+const rows = writable
   .filter((g) => !intros[g.key])
   .map((g) => ({ g, s: score(g) }))
   .sort((a, b) => b.s - a.s || a.g.key.localeCompare(b.g.key))
@@ -67,12 +77,13 @@ for (const f of await readdir('src/data/intros').catch(() => [])) {
   if (!f.endsWith('.json')) continue;
   if ((await read(`src/data/intros/${f}`, {})).sections?.length) withSections.add(f.slice(0, -5));
 }
-const rw = fr
+const rw = writable
   .filter((g) => intros[g.key] && !withSections.has(g.key))
   .map((g) => ({ g, s: score(g) }))
   .sort((a, b) => b.s - a.s || a.g.key.localeCompare(b.g.key))
   .map(({ g, s }) => [g.key, g.slug, clean(g.title), s, legacyKeys.has(g.key) ? 'intros.json' : 'file'].join('\t'));
 await writeFile('public/data/intro-rewrite-queue.txt', ['# 5パート形式に書き直す作品（人気順）。列: key\tslug\ttitle\tscore\twhere（今の紹介文の場所）', ...rw].join('\n') + '\n');
+console.log(`紹介文を書かない作品 ${skip.size}件（作業リストから除外）`);
 console.log(`紹介文の書き直しリスト ${rw.length}件（5パート済み ${withSections.size}件）`);
 
 // ---- Xの感想の追い足しリスト（public/data/x-extra-queue.txt）----
