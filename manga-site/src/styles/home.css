@@ -22,6 +22,9 @@
 .home-dark .hero-search input { border-radius: 8px 0 0 8px; }
 .home-dark .hero-search button { background: #242d39; border-radius: 0 8px 8px 0; box-shadow: none; }
 
+/* PC：検索の上に立つみお（高さ288px）の頭が切れないように場所をあける */
+@media (min-width: 900px) { .home-dark .hero-side { margin-top: 304px; } }
+
 .hu { --in: var(--pad); overflow-x: clip; padding: 24px 0 56px; color: #fff; font-feature-settings: "palt"; }
 .hu a { color: #fff; text-decoration: none; }
 .hu a:hover { text-decoration: underline; text-decoration-color: currentColor; }
