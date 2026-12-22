@@ -14,7 +14,7 @@ const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
 const str = (v) => typeof v === 'string' && v.trim().length > 0;
 const len = (v) => [...String(v ?? '')].length;
 const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'images', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'publishedAt', 'xPosts', 'checkedAt', 'sources', 'credit'];
+const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'images', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'publishedAt', 'xPosts', 'sns', 'checkedAt', 'sources', 'credit'];
 const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', '第1話', 'ランキング', 'その他'];
 /** 第1話の反応まとめ（EP1_GUIDE.md）。英語版は作らない。感想は放送の数日後に足すので、最初は0件でよい */
 const EP1 = '第1話';
@@ -87,6 +87,9 @@ for (const f of files) {
     if (prev && prev !== slug) err(`xPosts のポストが別の記事（${prev}）でも使われている: ${u}`);
     if (postId(u)) seenPost.set(postId(u), slug);
   }
+  // SNSに流すかの点数（NEWS_GUIDE.md 5-5）。2026-12-23 からの記事は必須（第1話まとめ・ランキングは無くてよい）
+  if (n.sns !== undefined && !(Array.isArray(n.sns) && n.sns.length === 3 && n.sns.every((x) => [0, 1, 2].includes(x)))) err('sns は [知名度, 話題の大きさ, 意外さ]（各0〜2点）');
+  if (n.sns === undefined && !isEp1 && !isRank && (n.publishedAt ?? '') >= '2026-12-23') err('sns（SNSに流すかの点数）が無い（NEWS_GUIDE.md 5-5）');
   // プレスリリース（PR TIMES）の公式画像。無くてもよい
   const imgs = n.images ?? [];
   if (!Array.isArray(imgs) || imgs.length > 2) err('images は2枚まで');

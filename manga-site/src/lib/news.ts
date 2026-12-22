@@ -27,6 +27,8 @@ export type NewsItem = {
   xPosts?: string[];
   /** プレスリリース（PR TIMES）で配られた公式画像。最大2枚、切り抜かずに出す。credit は権利表記、from は配信元の会社、release はリリースのURL。credits はランキング画像だけ（1枚に複数作品の画像を入れたとき、作品ごとの権利表記とリリース。NEWS_GUIDE.md 5-3） */
   images?: { src: string; width: number; height: number; alt: string; credit: string; from?: string; release?: string; credits?: { work: string; credit: string; release: string }[] }[];
+  /** SNSに流すかの点数 [知名度, 話題の大きさ, 意外さ]（各0〜2点。NEWS_GUIDE.md 5-5）。無い記事は流さない */
+  sns?: [number, number, number];
   lead: string[];
   factsTitle?: string;
   facts?: [string, string][];
@@ -47,6 +49,9 @@ export const newsItems = [
   ...((newsData as { items: NewsItem[] }).items ?? []).filter((n) => !fileSlugs.has(n.slug)),
 ]
   .sort((a, b) => b.date.localeCompare(a.date));
+/** SNSに流す記事か：点数が合計4点以上で知名度1点以上（強いニュース）。毎週日曜の「今週のランキング」は点数なしでも流す */
+export const isSnsNews = (n: NewsItem) =>
+  n.slug.endsWith('-weekly-anime-ranking') || (!!n.sns && n.sns[0] >= 1 && n.sns[0] + n.sns[1] + n.sns[2] >= 4);
 export const newsHref = (n: NewsItem) => `/news/${n.slug}/`;
 
 const todayJst = () => new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);

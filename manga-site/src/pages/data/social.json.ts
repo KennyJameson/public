@@ -6,7 +6,7 @@ import { schedule, officialOf } from '../../lib/official';
 import { slotFromBroadcast, wdNames, currentQuarter, seasonRows, seasonSlug, seasonLabel } from '../../lib/season';
 import { seasonIntro } from '../../lib/season-intro';
 import { bingeWorks } from '../../lib/binge';
-import { newsItems, newsHref } from '../../lib/news';
+import { newsItems, newsHref, isSnsNews } from '../../lib/news';
 import { vodInfo, vodOrder } from '../../lib/anime';
 
 export const GET: APIRoute = () => {
@@ -40,8 +40,8 @@ export const GET: APIRoute = () => {
     count: dated.length,
     picks: [...soon].sort((a, b) => b.views - a.views).slice(0, 30).map((r) => ({ title: r.title, start: r.start!, services: r.services.map((s) => s.name) })),
   } : null;
-  // 新着ニュース用：新しい順に20本
-  const news = newsItems.slice(0, 20).map((x) => ({ date: x.date, checkedAt: x.checkedAt, headline: x.headline, description: x.description, url: `${site}${newsHref(x)}` }));
+  // 新着ニュース用：強いニュースと「今週のランキング」だけ（isSnsNews）、新しい順に20本
+  const news = newsItems.filter(isSnsNews).slice(0, 20).map((x) => ({ date: x.date, checkedAt: x.checkedAt, headline: x.headline, description: x.description, url: `${site}${newsHref(x)}` }));
   // 一気見アニメ紹介用：季節アニメの紹介が終わったあとに使う
   const binge = bingeWorks().slice(0, 90);
   return new Response(JSON.stringify({ builtAt: new Date().toISOString(), scheduleUrl: `${site}/anime/schedule/`, rows, next, intro: seasonIntro(), binge, news }), {
