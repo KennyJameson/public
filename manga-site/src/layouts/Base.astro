@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { mioTiktok, mioInstagram } from '../lib/social';
+import { mioTiktok, mioInstagram, mioYoutube, siteX } from '../lib/social';
 
 interface Props {
   title: string;
@@ -163,6 +163,8 @@ import PvModal from '../components/PvModal.astro';
         <p class="menu-grp">このサイトについて</p>
         <a href={mioTiktok} target="_blank" rel="noopener" data-ev="mio_tiktok">公式TikTok（ミオ）</a>
         <a href={mioInstagram} target="_blank" rel="noopener" data-ev="mio_instagram">公式Instagram（ミオ）</a>
+        <a href={mioYoutube} target="_blank" rel="noopener" data-ev="mio_youtube">公式YouTube（ミオ）</a>
+        <a href={siteX} target="_blank" rel="noopener" data-ev="site_x">公式X</a>
         <a href="/about/">運営者情報</a>
         <a href="/privacy/">プライバシーポリシー・免責事項</a>
       </nav>
@@ -196,6 +198,8 @@ import PvModal from '../components/PvModal.astro';
           <a href="/kaizokuban/">海賊版（raw）の危険性</a>
           <a href={mioTiktok} target="_blank" rel="noopener" data-ev="mio_tiktok">公式TikTok（ミオ）</a>
           <a href={mioInstagram} target="_blank" rel="noopener" data-ev="mio_instagram">公式Instagram（ミオ）</a>
+          <a href={mioYoutube} target="_blank" rel="noopener" data-ev="mio_youtube">公式YouTube（ミオ）</a>
+          <a href={siteX} target="_blank" rel="noopener" data-ev="site_x">公式X</a>
           <a href="/about/">運営者情報</a>
           <a href="/contact/">お問い合わせ</a>
           <a href="/privacy/">プライバシーポリシー・免責事項</a>

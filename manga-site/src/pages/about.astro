@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { mioTiktok, mioInstagram } from '../lib/social';
+import { mioTiktok, mioInstagram, mioYoutube, siteX } from '../lib/social';
 ---
 <Base title="運営者情報" description="当サイトの運営者情報と、広告（アフィリエイト）についての方針です。" breadcrumbs={[{ name: '運営者情報' }]} ogType="website">
   <div class="container">
@@ -13,6 +13,8 @@ import { mioTiktok, mioInstagram } from '../lib/social';
         <dt>お問い合わせ</dt><dd><a href="/contact/">お問い合わせフォーム</a></dd>
         <dt>TikTok</dt><dd><a href={mioTiktok} target="_blank" rel="noopener">@animenetcom</a>（AI案内役・ミオ）</dd>
         <dt>Instagram</dt><dd><a href={mioInstagram} target="_blank" rel="noopener">@animenetcomofficial</a>（AI案内役・ミオ）</dd>
+        <dt>YouTube</dt><dd><a href={mioYoutube} target="_blank" rel="noopener">animenetcom</a>（AI案内役・ミオ）</dd>
+        <dt>X</dt><dd><a href={siteX} target="_blank" rel="noopener">@animenetcom</a>（サイト公式）</dd>
       </dl>
     </section>
     <section class="section card stack">
