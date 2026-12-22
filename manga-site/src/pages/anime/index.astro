@@ -35,7 +35,7 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
     {checked.length > 0 && (
       <section class="section">
         <h2 class="section-title">配信状況を確認済みの作品</h2>
-        <ul class="pvl">{checked.map((w) => <li><PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} fallback="PV準備中" /><div class="kv-cell"><a href={href(w)}>{w.title}</a><KaigaiLine id={w.id} /></div></li>)}</ul>
+        <ul class="pvl">{checked.map((w) => <li><PvThumb pv={pvOfWork(w)} work={w.title} href={href(w)} fallback="PV準備中" /><a href={href(w)}>{w.title}</a><KaigaiLine id={w.id} /></li>)}</ul>
       </section>
     )}
 

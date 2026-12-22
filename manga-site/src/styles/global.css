@@ -1180,5 +1180,10 @@ html.pvm-open { overflow: hidden; }
 .kv-card-q { font-size: 20px; font-weight: 900; line-height: 1.4; }
 .kv-card b { font-size: 14px; line-height: 1.5; }
 .kv-card small { font-size: 12px; color: var(--sub); }
-.kv-line { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; color: var(--ink); }
-.kv-line b { color: var(--accent-text); margin-right: 4px; }
+/* アニメ一覧ではサムネイルの真下に置く。季節の一覧は、作品情報の左の空いた所（サムネイルと同じ幅）に入れる */
+.kv-line { display: block; font-size: 14px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+.kv-line b { display: block; font-size: 12px; color: var(--accent-text); }
+.pvl > li > .kv-line { grid-column: 1 / -1; }
+.ss-card > .kv-line { grid-column: 1; margin-top: 8px; }
+.ss-card:has(> .kv-line) { grid-template-rows: auto 1fr; }
+.ss-card:has(> .kv-line) > .pvt-body { grid-column: 2; grid-row: 1 / 3; }

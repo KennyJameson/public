@@ -139,8 +139,8 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
               {r.broadcast && <><br /><span class="muted">{r.broadcast}</span></>}
               {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
             </p>
-            <KaigaiLine id={r.work.id} />
             </div>
+            <KaigaiLine id={r.work.id} />
             {r.services.length > 0 ? (
               <div class="ss-svc pvt-full">
                 {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
