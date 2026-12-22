@@ -8,6 +8,7 @@ import { sequelOf } from '../lib/sequels';
 import { studios, indexableStudio } from '../lib/studios';
 import { seiyuList, seiyuHref, indexableSeiyu } from '../lib/cast';
 import { seasonCastPages } from '../lib/season-cast';
+import { kaigaiList, kaigaiHref } from '../lib/kaigai';
 import { newsItems, newsHref } from '../lib/news';
 import { newsEnItems, newsEnHref } from '../lib/news-en';
 import { enWorks, enHref, enLastmod, indexableEn } from '../lib/en';
@@ -31,6 +32,8 @@ export const GET: APIRoute = ({ site }) => {
   for (const p of seasonCastPages()) add(`/anime/${p.slug}/seiyu/`, siteLastmod);
   if (newsItems.length) add('/news/', newsItems[0].date);
   for (const n of newsItems) add(newsHref(n), n.checkedAt > n.date ? n.checkedAt : n.date);
+  if (kaigaiList.length) add('/kaigai/', kaigaiList[0].date);
+  for (const k of kaigaiList) add(kaigaiHref(k), k.checkedAt > k.date ? k.checkedAt : k.date);
   // 英語版ニュース（index）
   if (newsEnItems.length) add('/en/news/', newsEnItems[0].ja.date);
   for (const e of newsEnItems) add(newsEnHref(e), e.checkedAt > e.ja.date ? e.checkedAt : e.ja.date);

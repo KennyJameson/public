@@ -1,0 +1,6 @@
+---
+// アニメ一覧の作品名の下に出す1行：いいねがいちばん多い海外の声
+import { kaigaiOfAnime, kaigaiHref, topVoice } from '../lib/kaigai';
+const k = kaigaiOfAnime((Astro.props as { id: string }).id);
+---
+{k && <a class="kv-line" href={kaigaiHref(k)}><b>海外の声</b>「{topVoice(k).ja}」</a>}

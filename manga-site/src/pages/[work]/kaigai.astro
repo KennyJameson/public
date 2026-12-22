@@ -1,0 +1,55 @@
+---
+// 作品ごとの海外の反応（/<slug>/kaigai/）。データは src/data/kaigai/<slug>.json
+import Base from '../../layouts/Base.astro';
+import { kaigaiList, topVoice, voiceDay, type Kaigai } from '../../lib/kaigai';
+import { dateLabel } from '../../lib/offers';
+
+export function getStaticPaths() {
+  return kaigaiList.map((k) => ({ params: { work: k.slug }, props: { k } }));
+}
+const { k } = Astro.props as { k: Kaigai };
+const top = topVoice(k);
+const groups = k.groups.map((g) => ({ ...g, list: k.voices.filter((v) => v.group === g.id && v !== top) })).filter((g) => g.list.length);
+const days = [...k.voices].sort((a, b) => a.at.localeCompare(b.at));
+const work = `/${k.slug}/anime/`;
+---
+<Base title={`『${k.title}』海外の反応${k.voices.length}件まとめ【${k.scope}】`} description={`『${k.title}』を見た海外ファンの感想${k.voices.length}件を日本語に訳しました。「${top.ja}」など、${k.scope}に投稿された英語の声をまとめています。`} breadcrumbs={[{ name: '海外の反応', href: '/kaigai/' }, { name: k.short }]}>
+  <div class="container">
+    <section class="section page-head kv-head">
+      <h1>『{k.title}』海外の反応{k.voices.length}件</h1>
+      <div class="kv-hero">
+        {k.image && <img src={k.image.src} width={k.image.width} height={k.image.height} alt={k.image.alt} />}
+        <blockquote class="kv-hero-q" cite={top.url}>
+          <p class="kv-ja">{top.ja}</p>
+          <p class="kv-en" lang="en">“{top.en}”</p>
+          <p class="kv-by"><a href={top.url} target="_blank" rel="nofollow noopener">@{top.by}</a><br />紹介した中でいいね最多（{top.likes}）</p>
+        </blockquote>
+      </div>
+      {k.image && <p class="note">{k.image.credit}</p>}
+      <p>{k.lead}</p>
+    </section>
+
+    {groups.map((g) => (
+      <section class="section" id={g.id}>
+        <h2 class="section-title">{g.title}</h2>
+        <ul class="kv-list">
+          {g.list.map((v) => (
+            <li>
+              <p class="kv-ja">{v.ja}</p>
+              <p class="kv-en" lang="en">“{v.en}”</p>
+              <p class="kv-by"><a href={v.url} target="_blank" rel="nofollow noopener">@{v.by}</a>・{voiceDay(v)}{v.likes > 0 && `・いいね${v.likes}`}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section class="section kv-next">
+      <a class="btn" href={work}>『{k.short}』のあらすじ・配信先を見る</a>
+      <a class="btn btn-outline" href="/kaigai/">ほかのアニメの海外の反応</a>
+    </section>
+  </div>
+  <Fragment slot="sources">
+    <p class="note">Bluesky に{voiceDay(days[0])}〜{voiceDay(days[days.length - 1])}（日本時間）に公開された英語の投稿から、一部を短く引用しています。日本語訳は当サイトによるものです。いいね数は{dateLabel(k.checkedAt)}に確認した時点の数です。投稿したご本人からのご連絡があれば、すぐに取り下げます。</p>
+  </Fragment>
+</Base>

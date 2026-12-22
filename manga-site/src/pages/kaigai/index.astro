@@ -1,0 +1,25 @@
+---
+// 海外の反応の一覧（/kaigai/）
+import Base from '../../layouts/Base.astro';
+import { kaigaiList, kaigaiHref, topVoice } from '../../lib/kaigai';
+import { dateLabel } from '../../lib/offers';
+---
+<Base title="アニメの海外の反応まとめ｜英語の感想を日本語訳で" description="日本のアニメを見た海外ファンの感想を、日本語に訳してまとめています。放送のあとにSNSへ投稿された英語の声を、作品ごとに読めます。" breadcrumbs={[{ name: '海外の反応' }]} ogType="website">
+  <div class="container">
+    <h1>アニメの海外の反応</h1>
+    <p>放送を見た海外のファンは、何と言っている？英語の感想を日本語に訳して、作品ごとにまとめました。</p>
+    <div class="kv-index section">
+      {kaigaiList.map((k) => (
+        <a class="kv-card" href={kaigaiHref(k)}>
+          {k.image && <img src={k.image.src} width={k.image.width} height={k.image.height} alt={k.image.alt} loading="lazy" decoding="async" />}
+          <span class="kv-card-t">
+            <span class="kv-card-q">「{topVoice(k).ja}」</span>
+            <b>{k.title}</b>
+            <small>{k.scope}・{k.voices.length}件・{dateLabel(k.date)}</small>
+          </span>
+        </a>
+      ))}
+    </div>
+    {kaigaiList.some((k) => k.image) && <p class="note">{[...new Set(kaigaiList.map((k) => k.image?.credit).filter(Boolean))].join('／')}</p>}
+  </div>
+</Base>
