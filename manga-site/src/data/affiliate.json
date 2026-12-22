@@ -3,7 +3,17 @@
   "updatedAt": "2026-12-21",
   "services": {
     "dmmtv": {
+      "confirmedOnly": true,
+      "_note": "配信を確認できた作品にだけ出す（見られると誤解させないため。12/22）",
       "candidates": [
+        {
+          "asp": "dmm",
+          "program": "bbqcorp-001",
+          "reward": 2300,
+          "status": "承認済",
+          "url": "https://al.dmm.com/?lurl=https%3A%2F%2Ftv.dmm.com%2Fvod%2F&af_id=bbqcorp-001&ch=link_tool&ch_id=link",
+          "note": "DMMアフィリエイト公式。12/22承認。reward は優先順位を決めるための数字で実額ではない（規約で管理画面の情報は公開できないため）。リンクは管理画面の商品リンク作成で作った形のまま使う"
+        },
         {
           "asp": "nains",
           "program": "2168414",
@@ -136,9 +146,9 @@
           "asp": "accesstrade",
           "program": "437639",
           "reward": 2464,
-          "status": "未提携",
+          "status": "審査中",
           "url": null,
-          "note": "管理画面は税抜2,240円（税込2,464円）。12/22時点で未申請。条件はafbと同じ"
+          "note": "管理画面は税抜2,240円（税込2,464円）。12/22申請。条件はafbと同じ"
         }
       ]
     },
