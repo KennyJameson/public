@@ -3,7 +3,7 @@
 import BaseEn from '../../../layouts/BaseEn.astro';
 import { newsEnItems, newsEnBySlug, newsEnHref, enDate, ctaOf } from '../../../lib/news-en';
 import { newsHref, toTweetEmbed } from '../../../lib/news';
-import { thumbWebp, thumbJpg, embedUrl } from '../../../lib/pv';
+import { thumbWebp, thumbJpg, embedUrl, uploadDate } from '../../../lib/pv';
 import { newsImages } from '../../../lib/news-image';
 import XWidgets from '../../../components/XWidgets.astro';
 
@@ -28,10 +28,10 @@ const ld = JSON.stringify({
   author: { '@type': 'Organization', name: 'anime-net', url: new URL('/en/', site).href },
   publisher: { '@type': 'Organization', name: 'BBQ Corp.' },
 });
-const videoLd = n.video ? JSON.stringify({
+const videoLd = n.video?.date ? JSON.stringify({
   '@context': 'https://schema.org', '@type': 'VideoObject', name: `${e.work} ${e.videoTitle ?? 'official video'}`,
   description: `${e.work} ${e.videoTitle ?? 'official video'} (YouTube: ${e.videoChannel ?? n.video.channel})`, thumbnailUrl: [thumbJpg(n.video.id)],
-  uploadDate: n.video.date, embedUrl: embedUrl(n.video.id), contentUrl: `https://www.youtube.com/watch?v=${n.video.id}`,
+  uploadDate: uploadDate(n.video.date), embedUrl: embedUrl(n.video.id), contentUrl: `https://www.youtube.com/watch?v=${n.video.id}`,
 }) : null;
 const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" data-lang="en"><a href="${u}">Loading the post on X…</a></blockquote>`;
 ---
