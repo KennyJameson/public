@@ -8,6 +8,7 @@ import { officialOf, news } from '../lib/official';
 import { makeRow, weekRows, jstToday, wdNames } from '../lib/season';
 import { ikkimiItems, endText } from '../lib/ikkimi';
 import { seasonIntro } from '../lib/season-intro';
+import xImages from '../data/x-images.json';
 
 const site = 'https://anime-net.com';
 const today = jstToday();
@@ -15,11 +16,16 @@ const until = jstToday(90);
 
 // 投稿に使う形にまとめる：時刻・最速などの配信・声優・無料配信
 type Row = ReturnType<typeof makeRow>;
+// 画像に使う公式画像（PR TIMES）。無い作品は文字だけの枠になる。足し方は NEWS_GUIDE.md の 5-4
+const images = (xImages as { works: Record<string, { src: string; credit: string; from: string; release: string }> }).works;
 const pack = (r: Row) => {
   const season = officialOf(r.work)?.seasons?.find((s) => s.start === r.start);
   const tagged = r.slots.filter((s) => s.tag);
   const tag = tagged[0]?.tag;
   const fast = tag ? `${tagged.filter((s) => s.tag === tag).slice(0, 2).map((s) => s.service).join('・')}${tag}` : '';
+  // 時刻は「最速などの配信 → 最初の配信 → 放送」の順で決まるので、書く配信先も同じ枠にそろえる
+  const first = r.slots[0];
+  const same = first ? r.slots.filter((s) => s.day === first.day && s.time === first.time).slice(0, 2).map((s) => s.service).join('・') : '';
   const station = (r.broadcast ?? '').split(/毎週|「|、|（|\d+月/)[0].trim().replace(/系.*$/, '系').slice(0, 14);
   return {
     title: r.title,
@@ -27,7 +33,9 @@ const pack = (r: Row) => {
     end: r.end ?? '',
     day: r.day,
     time: r.time ?? '',
-    via: fast || station,
+    via: fast || same || station,
+    weeklyFrom: season?.weeklyFrom ?? '',
+    img: images[r.work.id] ?? null,
     cast: (officialOf(r.work)?.cast ?? []).slice(0, 2).map((c) => c.name),
     free: (season?.free ?? []).slice(0, 2),
     views: r.views,
@@ -65,7 +73,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
 <Base title="X予約投稿の文面（運営用）" description="運営用ページです。" noindex={true}>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;900&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@500;700;900&display=swap" />
   <div class="container">
     <h1>X予約投稿の文面</h1>
     <p class="muted">明日から3日分 × 朝・夜の2本です。データは公式情報（1日2回更新）から自動で作っています。気になる所は直接書き換えてからコピーしてください。</p>
@@ -83,10 +91,6 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
       </div>
     </section>
 
-    <p class="xp-bgsel">今夜の背景：
-      <label><input type="radio" name="xp-bg" value="1" checked /> 1（夜の街とテレビ）</label>
-      <label><input type="radio" name="xp-bg" value="2" /> 2（星空と瓦屋根）</label>
-    </p>
     <div id="xp-posts"></div>
 
     <section class="section">
@@ -108,7 +112,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
         <textarea rows="8" class="xp-text" aria-label="投稿文"></textarea>
         <p class="muted xp-count"></p>
         <div class="xp-img" hidden>
-          <canvas width="1200" height="675" class="xp-canvas"></canvas>
+          <canvas width="1600" height="900" class="xp-canvas"></canvas>
           <button type="button" class="xp-btn xp-save">③ 画像を保存（投稿に添付）</button>
         </div>
         <div class="xp-row">
@@ -132,7 +136,6 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
   .xp-img { display: grid; gap: 8px; }
   .xp-canvas { width: 100%; height: auto; border-radius: 4px; display: block; }
   .xp-save { background: var(--ink); color: #fff; }
-  .xp-bgsel { display: flex; gap: 8px; align-items: center; }
 </style>
 
 <script is:inline>
@@ -188,8 +191,11 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
     var DATED = [dated, datedS, titleOnly];
     // 画像の行：時刻（または日付）・NEW・作品名・配信
     var smd = function (s) { var p = parts(s); return p[1] + '/' + p[2]; };
-    var rowT = function (d) { return function (r) { return { left: r.time || '', isNew: r.start === d, title: r.title, right: r.via }; }; };
-    var rowD = function (r) { return { left: smd(r.start), isNew: false, title: r.title, right: r.via }; };
+    var rowT = function (d) { return function (r) { return { left: r.time || '', isNew: r.start === d, title: r.title, right: r.via, img: r.img }; }; };
+    var rowD = function (r) { return { left: smd(r.start), isNew: false, title: r.title, right: r.via, img: r.img }; };
+    var imgOf = function (title) { var r = D.upcoming.concat(D.weekly).filter(function (x) { return x.title === title && x.img; })[0]; return r ? r.img : null; };
+    // 初回だけ曜日が違う作品（一挙放送など）は、毎週の時刻を初回の日に出さない
+    var onDay = function (d) { return function (r) { return r.start === d && r.day !== dow(d) ? Object.assign({}, r, { time: '' }) : r; }; };
 
     // 作品紹介：その日の12:19に Bluesky・Threads へ出るのと同じ作品を選ぶ（決まりは cloudflare/social-post-worker.js の pickIntro と同じ。変えるときは両方直す）
     var pickIntro = function (d, posted) {
@@ -208,12 +214,12 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
       };
       // あらすじは2文 → 1文 → なし の順で、280に入るものを使う
       var t = [text(sentences.slice(0, 2).join(''), true), text(sentences[0], true), text(sentences[0], false), text('', true)].filter(function (x) { return weight(x) <= 280; })[0] || text('', false);
-      return { img: { kind: 'intro', label: label, date: d, title: w.title, heading: w.heading, start: w.start, services: svc, rows: [w] }, label: label + '紹介（同じ日の12:19に Bluesky・Threads にも出る作品）', text: t };
+      return { img: { kind: 'intro', label: label, date: d, title: w.title, heading: w.heading, start: w.start, left: days(d, w.start), services: svc, rows: [{ title: w.title, img: imgOf(w.title) }] }, label: label + '紹介（同じ日の12:19に Bluesky・Threads にも出る作品）', text: t };
     };
 
     // 朝7:19：その日スタートの新作 → 季節アニメの作品紹介 → （紹介する作品が無ければ）開幕カウントダウン・もうすぐ始まる新作
     var morning = function (d, used, work) {
-      var starts = D.upcoming.filter(function (r) { return r.start === d; }).sort(sortTime);
+      var starts = D.upcoming.filter(function (r) { return r.start === d; }).map(onDay(d)).sort(sortTime);
       if (starts.length) {
         var head = '🆕 ' + md(d) + ' 今日スタートの新作アニメ';
         if (starts.length === 1) {
@@ -236,7 +242,7 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
       if ((nq.y !== cur.y || nq.q !== cur.q) && left > 0) {
         var t = fit('⏳ ' + SEASON[nq.q] + 'アニメ開幕まであと' + left + '日（' + md(d) + '）', pick, DATED,
           function () { return ['', SEASON[nq.q] + 'アニメの配信先まとめ👇', D.url, tag(open)]; });
-        return { img: { kind: 'countdown', season: SEASON[nq.q], left: left, date: d, rows: pick.map(rowD) }, label: '開幕カウントダウン（' + SEASON[nq.q] + 'アニメは ' + md(open) + ' 開幕）', text: t, used: pick };
+        return { img: { kind: 'countdown', season: SEASON[nq.q], open: smd(open), left: left, date: d, rows: next.filter(function (r) { return r.start === open; }).concat(pick).map(rowD) }, label: '開幕カウントダウン（' + SEASON[nq.q] + 'アニメは ' + md(open) + ' 開幕）', text: t, used: pick };
       }
       return { img: { kind: 'list', title: 'もうすぐ始まる新作', date: d, rows: pick.map(rowD) }, label: 'もうすぐ始まる新作', text: fit('📅 ' + md(d) + ' もうすぐ始まる新作アニメ', pick, DATED, footer(d, 'どの配信で見れる？👇')), used: pick };
     };
@@ -244,177 +250,209 @@ const data = JSON.stringify({ intro: seasonIntro(), ik: ikPosts, weekly, upcomin
     // 夜19:19：今夜のアニメ（時刻順）→ 無ければ新着ニュース → 注目の新作
     var night = function (d, newsLeft) {
       var w = dow(d);
+      // 終わりの日が分からないまま13週目に入った作品は、最終回が済んでいるかもしれないので出さない（公式で確かめたら official.json の end に書く）
+      var over = [];
       var tonight = D.weekly.filter(function (r) {
-        return r.start === d || (r.day === w && r.start && r.start < d && (!r.end || r.end >= d));
-      }).sort(sortTime);
+        if (r.start === d) return true;
+        if (r.day !== w || !r.start || r.start > d || (r.end && r.end < d) || (r.weeklyFrom && d < r.weeklyFrom)) return false;
+        if (!r.end && days(r.start, d) >= 84) { over.push(r.title); return false; }
+        return true;
+      }).map(onDay(d)).sort(sortTime);
+      var note = over.length ? '｜13週目以降で最終回の確認ができていないため外した作品：' + over.join('、') : '';
       var head = '🌙 ' + md(d) + ' 今夜のアニメ';
       if (tonight.length === 1) {
         var r = tonight[0];
-        return { img: { kind: 'list', title: '今夜のアニメ', date: d, rows: tonight.map(rowT(d)) }, label: '今夜のアニメ 1本', text: [head, (r.start === d ? '🆕' : '') + r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
+        return { img: { kind: 'list', title: '今夜のアニメ', date: d, rows: tonight.map(rowT(d)) }, label: '今夜のアニメ 1本' + note, text: [head, (r.start === d ? '🆕' : '') + r.title + tm(r) + via(r)].concat(detail(r)).concat(footer(d, 'どの配信で見れる？👇')(0)).join('\n') };
       }
       if (tonight.length) {
-        return { img: { kind: 'list', title: '今夜のアニメ', date: d, rows: tonight.map(rowT(d)) }, label: '今夜のアニメ ' + tonight.length + '本', text: fit(head, tonight, [function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r) + via(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title; }], footer(d, 'どの配信で見れる？👇')) };
+        return { img: { kind: 'list', title: '今夜のアニメ', date: d, rows: tonight.map(rowT(d)) }, label: '今夜のアニメ ' + tonight.length + '本' + note, text: fit(head, tonight, [function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r) + via(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title + tm(r); }, function (r) { return (r.start === d ? '🆕' : '・') + r.title; }], footer(d, 'どの配信で見れる？👇')) };
       }
       var ns = newsLeft.splice(0, 3);
       if (ns.length) {
         var foot = ['', '放送日・配信先はこちら👇', D.url, '#新作アニメ'];
         var lines = ['📰 アニメ新着ニュース（' + md(d) + '）'].concat(ns.map(function (n) { return '・' + n.title + '：' + n.text; }));
         while (weight(lines.concat(foot).join('\n')) > 280 && lines.length > 2) lines.pop();
-        return { label: '今夜の放送が無いので新着ニュース', text: lines.concat(foot).join('\n') };
+        return { label: '今夜の放送が無いので新着ニュース' + note, text: lines.concat(foot).join('\n') };
       }
       var pop = D.upcoming.slice().sort(function (a, b) { return b.views - a.views; }).slice(0, 3);
-      return { img: { kind: 'list', title: '注目の新作アニメ', date: d, rows: pop.map(rowD) }, label: '今夜の放送・ニュースが無いので注目の新作', text: fit('🔥 ' + md(d) + ' 注目の新作アニメ', pop, DATED, footer(d, '配信先まとめ👇')) };
+      return { img: { kind: 'list', title: '注目の新作アニメ', date: d, rows: pop.map(rowD) }, label: '今夜の放送・ニュースが無いので注目の新作' + note, text: fit('🔥 ' + md(d) + ' 注目の新作アニメ', pop, DATED, footer(d, '配信先まとめ👇')) };
     };
 
-    // ---- 画像（1200×675）。背景はCodexの画像生成、文字はここで載せる ----
+    // ---- 画像（1200×675 の座標で描き、1600×900 で保存）。黒×オレンジ、公式画像は切り抜かず丸ごと入れて ©を必ず書く（NEWS_GUIDE.md 5-4） ----
     var renders = [];
     var FONT = '"Noto Sans JP", "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif';
-    // 色はサイトのCSS変数から取る（ロゴ・キーカラーを変えたら画像も自動で変わる）
-    var css = getComputedStyle(document.documentElement);
-    var cv_ = function (k, d) { return (css.getPropertyValue(k) || '').trim() || d; };
-    var C = { ink: cv_('--ink', '#303841'), accent: cv_('--accent', '#ff5722'), cream: cv_('--cream', '#efe8dd'), teal: cv_('--teal', '#76abae'), time: '#ff8a65' };
+    var NUM = 'Anton, ' + FONT;
+    var C = { bg: '#0c0e13', panel: '#1b1f29', key: '#ea551b', num: '#ff6a2b', sub: '#c3cad6', mute: '#9aa2b0' };
+    var TOP = 112, BOTTOM = 614, LEFT = 28, WIDE = 1144, GAP = 16;
     var imgs = {};
     var load = function (src) {
-      if (!imgs[src]) imgs[src] = new Promise(function (ok, ng) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = ng; im.src = src; });
+      if (!imgs[src]) imgs[src] = new Promise(function (ok, ng) { var im = new Image(); if (/^https:/.test(src)) im.crossOrigin = 'anonymous'; im.onload = function () { ok(im); }; im.onerror = ng; im.src = src; });
       return imgs[src];
     };
-    var bgNight = function () { var v = (document.querySelector('input[name="xp-bg"]:checked') || {}).value || '1'; return '/images/x/tonight-bg-' + v + '.webp'; };
-    var rr = function (ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); };
-    // 幅に入らない文字は小さくし、それでも入らなければ「…」
-    var fitText = function (ctx, t, x, y, maxW, size, min, weight) {
-      for (var s = size; s >= min; s -= 2) { ctx.font = weight + ' ' + s + 'px ' + FONT; if (ctx.measureText(t).width <= maxW) { ctx.fillText(t, x, y); return; } }
-      while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
-      ctx.fillText(t + '…', x, y);
+    var fill = function (ctx, x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); };
+    // 斜めの細い線の地模様
+    var stripes = function (ctx, x, y, w, h, color, step) {
+      ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
+      for (var i = x - h; i < x + w + h; i += step) { ctx.moveTo(i, y + h); ctx.lineTo(i + h * 0.47, y); }
+      ctx.stroke(); ctx.restore();
     };
-    var shadow = function (ctx, on) { ctx.shadowColor = on ? 'rgba(0,0,0,.55)' : 'transparent'; ctx.shadowBlur = on ? 12 : 0; };
-    var foot = function (ctx, logo, text) {
-      ctx.fillStyle = C.cream; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; shadow(ctx, true);
-      ctx.font = '700 24px ' + FONT; ctx.fillText(text, 56, 632);
-      shadow(ctx, false);
-      var h = 40, w = logo.width / logo.height * h; ctx.drawImage(logo, 1144 - w, 612, w, h);
-    };
-    var head = function (ctx, title, date) {
-      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left'; shadow(ctx, true);
-      ctx.fillStyle = '#fff'; var fs = 60; ctx.font = '900 60px ' + FONT;
-      while (fs > 40 && ctx.measureText(title).width > 1088 - 190) { fs -= 2; ctx.font = '900 ' + fs + 'px ' + FONT; }
-      ctx.fillText(title, 56, 108);
-      var w = ctx.measureText(title).width;
-      ctx.fillStyle = C.accent; ctx.font = '900 36px ' + FONT; ctx.fillText(md(date), 56 + w + 24, 106);
-      shadow(ctx, false);
-      // 見出しの下に再生バー
-      ctx.fillStyle = 'rgba(239,232,221,.35)'; rr(ctx, 56, 128, 420, 6, 3); ctx.fill();
-      ctx.fillStyle = C.accent; rr(ctx, 56, 128, 260, 6, 3); ctx.fill();
-      ctx.beginPath(); ctx.arc(316, 131, 10, 0, Math.PI * 2); ctx.fill();
-    };
-    var drawList = function (ctx, spec, bg, logo) {
-      ctx.drawImage(bg, 0, 0, 1200, 675);
-      head(ctx, spec.title, spec.date);
-      var rows = spec.rows.slice(0, 8);
-      var top = 160, avail = 420, gap = 8;
-      var rh = Math.min(72, Math.floor((avail - gap * (rows.length - 1)) / rows.length));
-      var fs = Math.max(22, Math.min(32, Math.round(rh * 0.46)));
-      ctx.font = '900 ' + fs + 'px ' + FONT;
-      var leftW = Math.max(Math.round(fs * 3.4), rows.reduce(function (m, r) { return Math.max(m, r.left ? ctx.measureText(r.left).width + 24 : 0); }, 0));
-      rows.forEach(function (r, i) {
-        var y = top + i * (rh + gap);
-        ctx.fillStyle = 'rgba(36,42,50,.82)'; rr(ctx, 40, y, 1120, rh, 8); ctx.fill();
-        ctx.fillStyle = C.accent; ctx.fillRect(40, y + 10, 4, rh - 20);
-        var cy = y + rh / 2;
-        ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-        var x = 64;
-        if (r.left) { ctx.fillStyle = C.time; ctx.font = '900 ' + fs + 'px ' + FONT; ctx.fillText(r.left, x, cy); x += leftW; }
-        if (r.isNew) {
-          var bs = Math.round(fs * 0.6);
-          ctx.font = '900 ' + bs + 'px ' + FONT; var bw = ctx.measureText('NEW').width + 16;
-          ctx.fillStyle = C.accent; rr(ctx, x, cy - bs * 0.8, bw, bs * 1.6, 4); ctx.fill();
-          ctx.fillStyle = '#fff'; ctx.fillText('NEW', x + 8, cy + 1); x += bw + 12;
-        }
-        var rightW = 0;
-        if (r.right) {
-          ctx.textAlign = 'right'; ctx.fillStyle = C.cream; ctx.font = '700 ' + Math.round(fs * 0.68) + 'px ' + FONT;
-          var rt = r.right; while (rt.length > 1 && ctx.measureText(rt).width > 330) rt = rt.slice(0, -1);
-          ctx.fillText(rt, 1136, cy); rightW = ctx.measureText(rt).width + 24; ctx.textAlign = 'left';
-        }
-        ctx.fillStyle = '#fff';
-        fitText(ctx, r.title, x, cy, 1136 - rightW - x, fs, 20, '700');
-      });
-      foot(ctx, logo, spec.foot || 'どの配信で見れる？ 配信先はサイトで');
-    };
-    var drawCountdown = function (ctx, spec, bg, logo) {
-      ctx.drawImage(bg, 0, 0, 1200, 675);
-      // 左：あと◯日（下の電車と街が見えるよう、パネルは上だけ）
-      ctx.fillStyle = 'rgba(36,42,50,.74)'; rr(ctx, 40, 40, 540, 460, 8); ctx.fill();
-      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
-      ctx.fillStyle = '#fff'; ctx.font = '900 44px ' + FONT; ctx.fillText(spec.season + 'アニメ開幕まで', 80, 112);
-      ctx.fillStyle = C.cream; ctx.font = '700 26px ' + FONT; ctx.fillText(md(spec.date), 80, 154);
-      ctx.fillStyle = '#fff'; ctx.font = '900 56px ' + FONT; ctx.fillText('あと', 80, 340);
-      var aw = ctx.measureText('あと').width;
-      ctx.fillStyle = C.accent; ctx.font = '900 200px ' + FONT; var n = String(spec.left); ctx.fillText(n, 80 + aw + 8, 350);
-      var nw = ctx.measureText(n).width;
-      ctx.fillStyle = '#fff'; ctx.font = '900 64px ' + FONT; ctx.fillText('日', 80 + aw + 8 + nw + 8, 340);
-      // 再生バー：開幕までの進み具合（30日を1本として）
-      var prog = Math.max(0.05, Math.min(1, 1 - spec.left / 30));
-      ctx.fillStyle = 'rgba(239,232,221,.35)'; rr(ctx, 80, 404, 460, 8, 4); ctx.fill();
-      ctx.fillStyle = C.accent; rr(ctx, 80, 404, 460 * prog, 8, 4); ctx.fill();
-      ctx.beginPath(); ctx.arc(80 + 460 * prog, 408, 13, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = C.cream; ctx.font = '700 22px ' + FONT; ctx.textAlign = 'right'; ctx.fillText('▶ 開幕', 540, 458); ctx.textAlign = 'left';
-      // 右：もうすぐ始まる作品
-      ctx.fillStyle = 'rgba(36,42,50,.74)'; rr(ctx, 620, 40, 540, 460, 8); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = '900 30px ' + FONT; ctx.fillText('もうすぐスタート', 652, 92);
-      var rows = spec.rows.slice(0, 4), rh = Math.min(120, Math.floor(372 / rows.length));
-      rows.forEach(function (r, i) {
-        var y = 112 + i * rh;
-        if (i) { ctx.fillStyle = 'rgba(239,232,221,.2)'; ctx.fillRect(652, y, 476, 1); }
-        ctx.fillStyle = C.time; ctx.font = '900 24px ' + FONT; ctx.fillText(r.left, 652, y + 34);
-        ctx.fillStyle = '#fff'; fitText(ctx, r.title, 652, y + 66, 476, 26, 20, '700');
-        if (r.right) { ctx.fillStyle = C.cream; ctx.font = '500 18px ' + FONT; ctx.fillText(r.right, 652, y + 89); }
-      });
-      foot(ctx, logo, spec.season + 'アニメの配信先まとめはサイトで');
-    };
-    // 長い題名は折り返して2行まで
-    var wrap2 = function (ctx, t, maxW, size, min) {
+    // 折り返し：max行に入るいちばん大きい字にする。空白・記号・助詞の後ろを優先して改行し、入らなければ「…」
+    var wrap = function (ctx, t, w, size, min, max) {
+      var lines;
       for (var s = size; s >= min; s -= 2) {
-        ctx.font = '900 ' + s + 'px ' + FONT;
-        if (ctx.measureText(t).width <= maxW) return { s: s, lines: [t] };
-        if (s > 48) continue;
-        var cs = Array.from(t), a = '';
-        while (cs.length && ctx.measureText(a + cs[0]).width <= maxW) a += cs.shift();
-        // 空白・区切りがあればそこで改行する
-        var m = a.match(/^(.*[ 　〜～、。])[^ 　〜～、。]*$/);
-        if (m && m[1].length > a.length / 2) a = m[1];
-        var b = t.slice(a.length);
-        if (ctx.measureText(b).width <= maxW || s - 2 < min) return { s: s, lines: [a.trim(), b.trim()] };
+        ctx.font = '900 ' + s + 'px ' + FONT; lines = [];
+        var rest = Array.from(t);
+        while (rest.length) {
+          var a = '';
+          while (rest.length && ctx.measureText(a + rest[0]).width <= w) a += rest.shift();
+          if (!a) a = rest.shift();
+          if (rest.length) {
+            var m = a.match(/^(.*[ 　〜～・、。！!？?」』）のでにをはがとも])[^ 　〜～・、。！!？?」』）のでにをはがとも]*$/);
+            if (m && m[1].length > a.length * 0.55) { rest = Array.from(a.slice(m[1].length)).concat(rest); a = m[1]; }
+            while (rest.length && /[、。）」』ー！!？?…]/.test(rest[0])) a += rest.shift();
+          }
+          lines.push(a.trim());
+        }
+        if (lines.length <= max) return { s: s, lines: lines };
       }
+      lines = lines.slice(0, max); var l = lines[max - 1];
+      while (l.length > 1 && ctx.measureText(l + '…').width > w) l = l.slice(0, -1);
+      lines[max - 1] = l + '…';
+      return { s: min, lines: lines };
     };
-    var drawIntro = function (ctx, spec, bg, logo) {
-      ctx.drawImage(bg, 0, 0, 1200, 675);
-      ctx.fillStyle = 'rgba(36,42,50,.78)'; rr(ctx, 40, 40, 1120, 460, 8); ctx.fill();
-      ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
-      ctx.font = '900 30px ' + FONT; var bw = ctx.measureText(spec.label + '紹介').width + 40;
-      ctx.fillStyle = C.accent; rr(ctx, 80, 80, bw, 52, 4); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.fillText(spec.label + '紹介', 100, 107);
-      var w = wrap2(ctx, spec.title, 1040, 72, 32);
-      var lh = Math.round(w.s * 1.3), y0 = 222 - (w.lines.length - 1) * lh / 2;
-      ctx.fillStyle = '#fff';
-      w.lines.forEach(function (l, i) { fitText(ctx, l, 80, y0 + i * lh, 1040, w.s, w.s, '900'); });
-      ctx.fillStyle = C.time; fitText(ctx, spec.heading, 80, 332, 1040, 44, 28, '900');
-      ctx.fillStyle = 'rgba(239,232,221,.35)'; ctx.fillRect(80, 388, 1040, 2);
-      ctx.fillStyle = '#fff'; ctx.font = '900 36px ' + FONT; var d = md(spec.start) + 'スタート'; ctx.fillText(d, 80, 444);
-      if (spec.services) { var dw = ctx.measureText(d).width; ctx.fillStyle = C.cream; fitText(ctx, spec.services, 80 + dw + 32, 445, 1040 - dw - 32, 28, 20, '700'); }
-      foot(ctx, logo, 'あらすじ・配信先はサイトで');
+    var put = function (ctx, r, x, y, color) { ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.font = '900 ' + r.s + 'px ' + FONT; r.lines.forEach(function (l, i) { ctx.fillText(l, x, y + r.s * 0.65 + i * r.s * 1.3); }); return y + r.lines.length * r.s * 1.3; };
+    var line = function (ctx, t, x, y, w, size, min, weight, color, font) {
+      var f = font || FONT; ctx.fillStyle = color; ctx.textBaseline = 'middle';
+      for (var s = size; s >= min; s -= 2) { ctx.font = weight + ' ' + s + 'px ' + f; if (ctx.measureText(t).width <= w) break; }
+      if (s < min) { while (t.length > 1 && ctx.measureText(t + '…').width > w) t = t.slice(0, -1); t += '…'; }
+      ctx.fillText(t, x, y);
+    };
+    // 公式画像：切り抜かず、枠の中に丸ごと。画像が無い（読めない）ときは模様だけ
+    var pic = function (ctx, row, x, y, w, h) {
+      fill(ctx, x, y, w, h, '#11141b');
+      if (!row.im) { stripes(ctx, x, y, w, h, 'rgba(234,85,27,.35)', 18); return; }
+      var k = Math.min(w / row.im.width, h / row.im.height), iw = row.im.width * k, ih = row.im.height * k;
+      ctx.drawImage(row.im, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+    };
+    var timeBox = function (ctx, t, x, y, w, h, size) { fill(ctx, x, y, w, h, C.key); ctx.textAlign = 'center'; if (/^[\d:\/]+$/.test(t)) line(ctx, t, x + w / 2, y + h / 2, w - 20, size, 20, '400', '#fff', NUM); else line(ctx, t || '放送', x + w / 2, y + h / 2, w - 16, Math.round(size * 0.6), 14, '900', '#fff'); ctx.textAlign = 'left'; };
+    var badge = function (ctx, x, y) { fill(ctx, x, y, 62, 28, C.key); ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.font = '900 18px ' + FONT; ctx.fillText('NEW', x + 10, y + 15); };
+    var frame = function (ctx, title, date, logo) {
+      fill(ctx, 0, 0, 1200, 675, C.bg); stripes(ctx, 0, 0, 1200, 675, 'rgba(255,255,255,.03)', 15);
+      ctx.fillStyle = C.key; ctx.beginPath(); ctx.moveTo(924, 0); ctx.lineTo(1200, 0); ctx.lineTo(1200, 104); ctx.lineTo(876, 104); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(899, 0); ctx.lineTo(911, 0); ctx.lineTo(863, 104); ctx.lineTo(851, 104); ctx.fill();
+      var lw = 206, lh = logo.height / logo.width * lw; ctx.drawImage(logo, 1172 - lw, 52 - lh / 2, lw, lh);
+      var x = LEFT; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      if (date) {
+        ctx.fillStyle = C.num; ctx.font = '400 60px ' + NUM; ctx.fillText(smd(date), x, 78); x += ctx.measureText(smd(date)).width + 8;
+        ctx.fillStyle = '#fff'; ctx.font = '900 26px ' + FONT; var y = '(' + wd[dow(date)] + ')'; ctx.fillText(y, x, 78); x += ctx.measureText(y).width + 24;
+      }
+      for (var s = 50; s > 26; s -= 2) { ctx.font = '900 ' + s + 'px ' + FONT; if (ctx.measureText(title).width <= 838 - x) break; }
+      ctx.save(); ctx.transform(1, 0, -0.14, 1, x + 10, 72); ctx.fillStyle = '#fff'; ctx.fillText(title, 0, 0); ctx.restore();
+    };
+    var foot = function (ctx, rows, note) {
+      var used = rows.filter(function (r) { return r.im; }), out = [];
+      if (used.length) {
+        var from = used.map(function (r) { return r.img.from; }).filter(function (x, i, a) { return a.indexOf(x) === i; });
+        out = ['画像：PR TIMES（' + from.join('、') + '）'].concat(used.map(function (r) { return r.img.credit; }));
+      }
+      out.push(note || 'anime-net.com 調べ');
+      ctx.fillStyle = C.mute; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+      // ©は省略しない。入る大きさまで字を小さくする
+      for (var s = 12; s >= 7; s--) {
+        ctx.font = '500 ' + s + 'px ' + FONT; var ls = [''];
+        out.forEach(function (t) { var c = ls[ls.length - 1], n = c ? c + '　' + t : t; if (!c || ctx.measureText(n).width <= WIDE) ls[ls.length - 1] = n; else ls.push(t); });
+        if (ls.length * s * 1.4 <= 54) break;
+      }
+      ls.forEach(function (t, i) { ctx.fillText(t, LEFT, 626 + i * s * 1.4, WIDE); });
+    };
+    var one = function (ctx, r) {
+      // 縦長の画像は幅を画像に合わせ、残りを題名に使う
+      var t, pw = r.im && r.im.height > r.im.width ? Math.round(432 * r.im.width / r.im.height) : 768, x = LEFT + pw, w = WIDE - pw;
+      timeBox(ctx, r.left, x, TOP, w, r.im ? 176 : 432, 112);
+      if (r.im) {
+        pic(ctx, r, LEFT, TOP, pw, 432); fill(ctx, x, TOP + 176, w, 256, C.panel);
+        if (r.isNew) badge(ctx, x, TOP + 176);
+        t = wrap(ctx, r.title, w - 52, pw < 768 ? 64 : 44, 24, 4); put(ctx, t, x + 28, TOP + 304 - t.lines.length * t.s * 0.65, '#fff');
+      } else {
+        // 画像が無い作品は題名を大きく
+        fill(ctx, LEFT, TOP, 768, 432, C.panel); stripes(ctx, LEFT, TOP, 768, 432, 'rgba(234,85,27,.16)', 18);
+        if (r.isNew) badge(ctx, LEFT, TOP);
+        t = wrap(ctx, r.title, 672, 76, 36, 4); put(ctx, t, LEFT + 48, TOP + 216 - t.lines.length * t.s * 0.65, '#fff');
+      }
+      fill(ctx, LEFT, 544, WIDE, 70, '#fff');
+      ctx.textBaseline = 'middle'; ctx.fillStyle = C.key; ctx.font = '900 28px ' + FONT; ctx.fillText('見られる所', 56, 580);
+      line(ctx, r.right || '配信先はサイトで', 226, 580, 918, 30, 18, '900', '#14171e');
+    };
+    var two = function (ctx, rows) {
+      rows.forEach(function (r, i) {
+        var x = LEFT + i * 580;
+        pic(ctx, r, x, TOP, 564, 317); fill(ctx, x, 429, 564, 185, C.panel); timeBox(ctx, r.left, x, 429, 170, 185, 62);
+        var t = wrap(ctx, r.title, 350, 34, 22, 3), h = t.lines.length * t.s * 1.3 + (r.right ? 36 : 0), y = 521 - h / 2;
+        y = put(ctx, t, x + 192, y, '#fff');
+        if (r.right) line(ctx, r.right, x + 192, y + 22, 350, 20, 14, '500', C.sub);
+        if (r.isNew) badge(ctx, x, TOP);
+      });
+    };
+    // 3本以上：2列に並べる（最大10本）
+    var many = function (ctx, rows) {
+      var n = Math.ceil(rows.length / 2), g = n > 3 ? 10 : GAP, h = (BOTTOM - TOP - g * (n - 1)) / n, iw = Math.min(300, Math.round(h * 16 / 9));
+      rows.forEach(function (r, i) {
+        var x = LEFT + (i % 2) * 580, y = TOP + Math.floor(i / 2) * (h + g), pw = r.im ? iw : 0;
+        fill(ctx, x, y, 564, h, C.panel); fill(ctx, x, y, 6, h, C.key);
+        if (pw) pic(ctx, r, x + 6, y, pw, h);
+        var tx = x + pw + 24, tw = 564 - pw - 40, big = Math.min(44, Math.round(h * 0.28));
+        var t = wrap(ctx, r.title, tw, Math.min(28, Math.round(h * 0.22)), 15, h > 200 ? 3 : 2);
+        var total = big * 1.15 + t.lines.length * t.s * 1.3 + (r.right ? 22 : 0), ty = y + (h - total) / 2;
+        if (r.left) line(ctx, r.left, tx, ty + big * 0.55, tw, big, 14, /^[\d:\/]+$/.test(r.left) ? '400' : '900', C.num, /^[\d:\/]+$/.test(r.left) ? NUM : FONT);
+        if (r.isNew) badge(ctx, x + 564 - 62, y);
+        ty = put(ctx, t, tx, ty + big * 1.15, '#fff');
+        if (r.right) line(ctx, r.right, tx, ty + 12, tw, 16, 12, '500', C.sub);
+      });
+    };
+    var drawList = function (ctx, spec, rows, logo) {
+      frame(ctx, spec.title, spec.date, logo);
+      rows = rows.slice(0, 10);
+      if (rows.length === 1) one(ctx, rows[0]); else if (rows.length === 2) two(ctx, rows); else many(ctx, rows);
+      foot(ctx, rows, spec.foot);
+    };
+    // 「あと◯日」：縦長の画像は左に丸ごと、横長は左上に大きく
+    var hero = function (ctx, spec, rows, logo, o) {
+      frame(ctx, o.title, spec.date, logo);
+      var r = rows[0], tall = r.im && r.im.height > r.im.width, pw = tall ? Math.round(502 * r.im.width / r.im.height) : r.im ? 564 : 0, x = LEFT + pw, w = WIDE - pw;
+      if (tall) pic(ctx, r, LEFT, TOP, pw, 502);
+      else if (r.im) { fill(ctx, LEFT, TOP, pw, 502, '#11141b'); pic(ctx, r, LEFT, TOP + 92, pw, 317); }
+      fill(ctx, x, TOP, w, 416, C.panel); if (!r.im) stripes(ctx, x, TOP, w, 416, 'rgba(234,85,27,.16)', 18);
+      ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+      var bx = x + 36;
+      if (spec.left > 0) {
+        ctx.fillStyle = '#fff'; ctx.font = '900 52px ' + FONT; ctx.fillText('あと', bx, 296); bx += ctx.measureText('あと').width + 16;
+        ctx.fillStyle = C.num; ctx.font = '400 170px ' + NUM; ctx.fillText(String(spec.left), bx, 300); bx += ctx.measureText(String(spec.left)).width + 16;
+        ctx.fillStyle = '#fff'; ctx.font = '900 52px ' + FONT; ctx.fillText('日', bx, 296);
+      }
+      var ty = spec.left > 0 ? 326 : 170;
+      var t = wrap(ctx, r.title, w - 72, r.im ? 42 : 56, 24, r.im ? 3 : 2); ty = put(ctx, t, x + 36, ty, '#fff');
+      if (o.sub) { var u = wrap(ctx, o.sub, w - 72, 26, 18, 2); if (ty + 12 + u.lines.length * u.s * 1.3 <= 522) put(ctx, u, x + 36, ty + 12, C.num); }
+      fill(ctx, x, 528, w, 86, C.key); line(ctx, o.bar, x + 36, 572, w - 60, 34, 18, '900', '#fff');
+      foot(ctx, rows, spec.note);
     };
     var drawImg = function (cv, spec) {
-      var bg = spec.kind === 'countdown' || spec.kind === 'intro' || spec.bg === 'countdown' ? '/images/x/countdown-bg-1.webp' : bgNight();
       // Webフォントは文字ごとに分かれているので、画像に使う文字を渡して読み込む（渡さないと一部の漢字だけ別の字形になる）
-      var txt = JSON.stringify(spec) + 'スタート紹介あらすじ配信先はサイトで';
-      return Promise.all([load(bg), load('/logo-white.svg'), document.fonts ? Promise.all(['900', '700'].map(function (w) { return document.fonts.load(w + ' 60px "Noto Sans JP"', txt); })) : null]).then(function (a) {
+      var txt = JSON.stringify(spec) + 'スタート紹介見られる所配信先はサイトで放送開始カウントダウン開幕あと日調べ画像、…';
+      var fonts = document.fonts ? Promise.all(['900', '500'].map(function (w) { return document.fonts.load(w + ' 60px "Noto Sans JP"', txt); }).concat(document.fonts.load('60px Anton', '0123456789:/ANIME-NET'))) : null;
+      var rows = spec.rows.map(function (r) { return Object.assign({}, r); });
+      return Promise.all([load('/logo-white.svg'), fonts].concat(rows.map(function (r) { return r.img ? load(r.img.src).then(function (im) { r.im = im; }, function () {}) : null; }))).then(function (a) {
         var ctx = cv.getContext('2d');
-        ctx.clearRect(0, 0, 1200, 675);
-        (spec.kind === 'countdown' ? drawCountdown : spec.kind === 'intro' ? drawIntro : drawList)(ctx, spec, a[0], a[1]);
+        ctx.setTransform(4 / 3, 0, 0, 4 / 3, 0, 0);
+        ctx.imageSmoothingQuality = 'high';
+        if (spec.kind === 'intro') hero(ctx, spec, rows, a[0], { title: spec.label + '紹介', sub: spec.heading, bar: md(spec.start) + 'スタート' + (spec.services ? '　' + spec.services : '') });
+        else if (spec.kind === 'countdown') {
+          // 開幕の日に始まる作品のうち、画像があるものを日替わりで1本
+          var op = rows.filter(function (r) { return r.left === spec.open; }), c = op.filter(function (r) { return r.im; }), r = (c.length ? c : op)[spec.left % (c.length || op.length)] || rows[0];
+          hero(ctx, spec, [r], a[0], { title: spec.season + 'アニメ開幕カウントダウン', bar: r.left + 'スタート' + (r.right ? '　' + r.right : '') });
+        } else drawList(ctx, spec, rows, a[0]);
       });
     };
     var redraw = function () { renders.forEach(function (f) { f(); }); };
-    document.querySelectorAll('input[name="xp-bg"]').forEach(function (el) { el.addEventListener('change', redraw); });
 
     var tpl = document.getElementById('xp-card');
     var card = function (box, when, p) {

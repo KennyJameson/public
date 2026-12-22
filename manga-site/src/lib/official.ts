@@ -10,6 +10,8 @@ export type Season = {
   start?: string;
   /** "2027-03-27" など。放送終了が分かっていれば */
   end?: string;
+  /** 初回だけ一挙放送などで曜日が違うとき、毎週の放送が始まる日 */
+  weeklyFrom?: string;
   broadcast?: string;
   streamStart?: string;
   /** 最新話の期間限定無料配信（ABEMA・TVerなど） */
