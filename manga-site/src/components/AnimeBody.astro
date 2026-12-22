@@ -54,12 +54,12 @@ const free = hasTrial(f) || !!rich;
 // 配信先を公式で確認できたか。確認できていない作品は「どこで見れる？」と約束しない（本文と食い違うため）
 const vodChecked = !!rich || vodGroupsOf(f).length > 0 || works.some((w) => (officialOf(w)?.seasons ?? []).some((x) => (x.stream?.length ?? 0) > 0));
 // タイトル（12/19 見直し）：テーマは「そのアニメのことを知りたかったら、ここ」。
-// 12/22 検索の数字に合わせて見直し：1作品だけなら「見る順番」の代わりに「制作会社」、配信先を確認済みなら最後に「配信先」、英字の作品名にはカタカナの読み
+// 12/22 検索の数字に合わせて見直し：期・作品が1つだけなら「見る順番」の代わりに「制作会社」、配信先を確認済みなら最後に「配信先」、英字の作品名にはカタカナの読み
 // ページに実際にある中身だけをタイトルに並べる（無い情報を約束しない）
 const titleParts = [
   introOf(f) || richOf(f)?.intro ? 'あらすじ' : null,
   castOf(f).length > 0 ? '声優' : null,
-  works.length > 1 ? '見る順番' : mainStudioNamesOf(f).some((n) => findStudio(n)) ? '制作会社' : null,
+  watchOrderRows(f).main.length > 1 ? '見る順番' : mainStudioNamesOf(f).some((n) => findStudio(n)) ? '制作会社' : null,
   hasRangeAnswer(f) ? '何巻まで' : null,
   vodChecked ? '配信先' : null,
 ].filter(Boolean) as string[];
