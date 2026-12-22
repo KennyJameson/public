@@ -10,6 +10,9 @@ anime-net.com（アニメネット）の作品ページに、オリジナルの�
    - 1行1作品、タブ区切り: `key  slug  title  score  info`。上から人気順。
 2. 最新の main で、`manga-site/src/data/intros/<key>.json` があるか、古い `manga-site/src/data/intros.json` の `works` にある key は飛ばす。
 3. 上から25作品を選ぶ。
+4. 書かないリスト: `manga-site/src/data/intro-skip/<key>.json` がある作品は書かない（作業リストからも自動で外れる）。
+   - 性的な内容が中心・成人向け原作の作品は書かない。見つけたら `src/data/intro-skip/<key>.json` を作って同じPRに入れる（次の日から作業リストに出なくなる）: `{"title": "作品名", "reason": "adult", "date": "YYYY-MM-DD"}`。お色気シーンがあるだけの作品は入れない。
+   - 情報が少なすぎて書けない作品は `"reason": "info"` で同じように作る（90日たつと自動でリストに戻る）。
 
 ## 2. 1作品ずつ調べる（WebSearch）
 - 調べる先: 公式サイト、出版社・アニメ公式の作品紹介、Wikipedia、ニュースサイト。
@@ -96,7 +99,7 @@ anime-net.com（アニメネット）の作品ページに、オリジナルの�
 - where が `intros.json` の作品: 新しく `src/data/intros/<key>.json` を sections 形式で作る（intros.json は編集しない。新しいファイルが優先して表示される）。`"xPosts": []` にする（感想は古い x-posts.json に残っていて、そのまま表示される）。
 - where が `file` の作品: 今の `src/data/intros/<key>.json` を開き、`text` を消して `sections` に書き直す。**`xPosts` はそのまま残す**。
 - 書き直す前に、今の紹介文に書いてある事実も、もう一度調べて確かめる（古い紹介文の数字や年をそのまま写さない）。
-- 最新の main で、すでに `sections` がある作品は飛ばす。
+- 最新の main で、すでに `sections` がある作品と、書かないリスト（1節の `intro-skip`）にある作品は飛ばす。性的な内容が中心で書き直せない作品は、1節と同じように書かないリストに入れる。
 
 ### 公式サイトの事実もわかったとき（できれば）
 アニメ公式サイトを開いて、放送日・配信サービス・キャスト・スタッフが確認できた作品は、`official.json` と `availability.json` にも書く（書き方は `OFFICIAL_GUIDE.md` の3節）。
