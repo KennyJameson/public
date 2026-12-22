@@ -48,10 +48,17 @@
 .hu .t { display: -webkit-box; overflow: hidden; font-size: 14px; font-weight: 700; line-height: 1.5; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
 .hu .s { margin-top: 4px; font-size: 12px; line-height: 1.5; color: var(--tx2); }
 .hu .when { margin-bottom: 2px; font-size: 12px; font-weight: 700; line-height: 1.5; color: #ff8a5c; }
-.hu-wide .hu-rail > li { flex-basis: 264px; }
-.hu-wide .t { -webkit-line-clamp: 3; }
 .hu-rank .b { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; }
 .hu-rank .no { min-width: 22px; font-size: 33px; font-weight: 900; line-height: 1; font-variant-numeric: tabular-nums; }
+
+/* ニュース：1本目を大きく、残りは見出しと小さい画像（コミックナタリーの並べ方） */
+.hu-news { padding: 0 var(--in); word-break: auto-phrase; }
+.hu-news .pvt { border-radius: 8px; }
+.hu-lead h3 { margin-top: 12px; font-size: 20px; font-weight: 900; line-height: 1.5; }
+.hu-lead-text { word-break: normal; display: -webkit-box; overflow: hidden; margin-top: 8px; font-size: 14px; line-height: 1.8; color: #d7dadd; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.hu .hu-newslist { display: grid; gap: 20px; margin-top: 28px; }
+.hu-newslist li { display: grid; grid-template-columns: minmax(0, 1fr) 128px; gap: 16px; align-items: start; }
+.hu-newslist a { display: block; font-size: 14px; font-weight: 700; line-height: 1.6; }
 
 /* 配信サービス */
 .hu .hu-svc { display: grid; gap: 8px; padding: 0 var(--in); }
@@ -104,7 +111,9 @@
   .hu-nav .prev::before { transform: translateX(2px) rotate(-135deg); }
   .hu-nav button:disabled { opacity: .35; cursor: default; }
   .hu-rail > li { flex-basis: 256px; }
-  .hu-wide .hu-rail > li { flex-basis: 312px; }
+  .hu-lead h3 { margin-top: 16px; font-size: 26px; line-height: 1.45; }
+  .hu-lead-text { font-size: 16px; -webkit-line-clamp: 4; }
+  .hu .hu-newslist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .hu .hu-svc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .hu-svc li { padding: 24px; grid-template-columns: 1fr; }
   .hu-svc .name { font-size: 16px; }
@@ -117,6 +126,10 @@
   .mio-wide .mio-btns { padding: 0; }
   .hu .hu-kana { grid-template-columns: repeat(10, 1fr); }
   .hu-safe > div:not(.hu-head) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+}
+@media (min-width: 1024px) {
+  .hu-news { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 416px); gap: 40px; }
+  .hu .hu-newslist { grid-template-columns: 1fr; align-content: space-between; gap: 16px; margin-top: 0; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
   .mio.mio-wide { grid-template-columns: 240px minmax(0, 1fr); gap: 16px 24px; }
