@@ -59,7 +59,7 @@ Claude API（従量課金）・X API は使わない。インフラは無料枠�
 - tag：アニメ化決定／放送決定／放送日決定／続編決定／新作映画／新PV／キャスト発表／主題歌／配信決定／イベント／新作漫画／ゲーム／その他。
 - franchise：作品ページのslug。
 - title（20〜70字）・headline（45字以内）・subject（何の作品の話か）・short（25字以内の一言。放送予定ページの新着欄に出る）・description（60〜200字）。
-- officialPost（公式Xの発表）と `officialTop: true`（記事のいちばん上に出す）、video（id・title・channel・date）。
+- officialPost（公式Xの発表。ページ側が本文の下に自動で出す。`officialTop` はもう使わない）、video（id・title・channel・date）。
 - publishedAt：この記事を書いた日時（日本時間、`2026-12-22T20:30+09:00` の形）。**必ず入れる**（後追いの回が、いつから感想を探すかの目印）。
 - xPosts が無いあいだは、title・description・本文・英語版で「Xの反応をまとめました」などと書かない（検査で NG になる）。反応の欄は、xPosts が入ると自動で出る。
 - lead（1〜3段落）：いつ・どこで・何が発表されたか。
