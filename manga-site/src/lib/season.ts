@@ -39,6 +39,8 @@ export type SeasonRow = {
   work: CatalogWork;
   title: string;
   start?: string;
+  /** start が放送日ではなく、放送より先に始まった配信の開始日 */
+  streamFirst?: boolean;
   end?: string;
   broadcast?: string;
   confirmed: boolean;
@@ -155,6 +157,20 @@ export const seasonRows = (y: number, q: number): SeasonRow[] => {
     if (a.season !== slug || !a.workId || have.has(a.workId)) continue;
     const w = catalogById.get(a.workId);
     if (!w || w.type === 'アニメ映画') continue;
+    // Annictに期の名前が無い（＝公式情報と同じ作品）のに季節だけずれている作品（12月末開始の冬アニメ、配信が先の作品など）は、公式の日付で出す
+    const near = !a.label && (officialOf(w)?.seasons ?? []).find((s) => {
+      const x = quarterOf(s.start);
+      return x && !s.label && Math.abs(x.y * 4 + x.q - (y * 4 + q)) === 1;
+    });
+    if (near) {
+      const m = near.streamStart?.match(/^(\d{4})年(\d{1,2})月(\d{1,2})日/);
+      const sd = m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : '';
+      const sq = quarterOf(sd);
+      const row = makeRow(w, near, true);
+      rows.push(sq && sq.y === y && sq.q === q && sd < near.start! ? { ...row, start: sd, streamFirst: true } : row);
+      have.add(a.workId);
+      continue;
+    }
     const aq = quarterOf(a.start);
     const start = a.start && aq && aq.y === y && aq.q === q ? a.start : `${y}-${String(q * 3 + 1).padStart(2, '0')}`;
     rows.push(makeRow(w, { label: a.label, start }, false));
