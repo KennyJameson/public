@@ -181,8 +181,8 @@ async function card() {
 }
 
 /** Chrome を1つ立ち上げて、開いたタブごとに命令を送れるようにする（DevTools Protocol。追加のパッケージは使わない） */
-async function openChrome() {
-  const proc = spawn(await chrome(), ['--headless', '--no-sandbox', '--allow-file-access-from-files', '--hide-scrollbars', '--remote-debugging-port=0', `--user-data-dir=${TMP}/chrome`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+async function openChrome(dir = 'chrome', flags = []) {
+  const proc = spawn(await chrome(), [...flags, '--headless', '--no-sandbox', '--allow-file-access-from-files', '--hide-scrollbars', '--remote-debugging-port=0', `--user-data-dir=${TMP}/${dir}`, 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const url = await new Promise((ok, ng) => {
     let s = '';
     const timer = setTimeout(() => ng(new Error('Chrome が起動しない')), 30000);
@@ -210,7 +210,9 @@ async function openChrome() {
 async function video(at) {
   const w = await readWeek();
   const list = await prepare(w);
-  await copyFile('scripts/ranking-card/video.html', `${TMP}/video.html`);
+  // いつもは3D版。RANKING_VIDEO=2d で前の平らな動画（3Dが描けないときの予備）
+  const flat = process.env.RANKING_VIDEO === '2d', html = flat ? 'video.html' : 'video3d.html';
+  for (const f of flat ? [html] : [html, 'video3d.bundle.js']) await copyFile(`scripts/ranking-card/${f}`, `${TMP}/${f}`);
   const since = sinceOf(w);
   const data = {
     season: w.label, kind: w.preview ? '期待度' : '今週の', asOf: `${Number(w.date.slice(5, 7))}/${Number(w.date.slice(8, 10))}時点`,
@@ -220,28 +222,31 @@ async function video(at) {
     })),
   };
   await writeFile(`${TMP}/video-data.js`, `window.DATA=${JSON.stringify(data)}`);
-  const FPS = 30, page = `file://${TMP}/video.html`;
-  const c = await openChrome();
+  const FPS = 30, page = `file://${TMP}/${html}`;
+  // 3Dは重いので、Chrome を3つ立ち上げて手分けする
+  const flags = flat ? [] : ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  const chromes = [];
+  const open = async (i) => { const c = await openChrome(`chrome${i}`, flags); chromes.push(c); const tab = await c.tab(page, 1080, 1920); return { run: tab.run, shot: async (t) => { if (!flat) return Buffer.from(await tab.run(`frame(${t})`), 'base64'); await tab.run(`at(${t})`); return tab.jpg(); } }; };
   try {
-    const first = await c.tab(page, 1080, 1920);
+    const first = await open(0);
     const T = await first.run('T');
     if (at) {
-      for (const t of at.split(',').map(Number)) { await first.run(`at(${t})`); await writeFile(`${TMP}/video-${t}.jpg`, await first.jpg()); console.log(`${TMP}/video-${t}.jpg`); }
+      for (const t of at.split(',').map(Number)) { await writeFile(`${TMP}/video-${t}.jpg`, await first.shot(t)); console.log(`${TMP}/video-${t}.jpg`); }
       return;
     }
     const dir = `${TMP}/frames`;
     await rm(dir, { recursive: true, force: true });
     await mkdir(dir, { recursive: true });
     const N = Math.round(T * FPS);
-    const tabs = [first, await c.tab(page, 1080, 1920), await c.tab(page, 1080, 1920)];
+    const tabs = [first, await open(1), await open(2)];
     let next = 0;
-    await Promise.all(tabs.map(async (tab) => { for (let i; (i = next++) < N; ) { await tab.run(`at(${i / FPS})`); await writeFile(`${dir}/${String(i).padStart(4, '0')}.jpg`, await tab.jpg()); } }));
+    await Promise.all(tabs.map(async (tab) => { for (let i; (i = next++) < N; ) await writeFile(`${dir}/${String(i).padStart(4, '0')}.jpg`, await tab.shot(i / FPS)); }));
     const out = `${TMP}/${today}_ランキング動画.mp4`;
-    // 音（scripts/ranking-card/bgm.m4a）は自作で、順位の出る時間に合わせてある。video.html の時間を変えたら音も作り直す
-    await promisify(execFile)('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`, '-i', 'scripts/ranking-card/bgm.m4a', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', String(T), '-movflags', '+faststart', out], { timeout: 300000 });
+    // 音（scripts/ranking-card/bgm.m4a）は自作で、順位の出る時間に合わせてある。video3d.html・video.html の時間を変えたら音も作り直す
+    await promisify(execFile)('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`, '-i', 'scripts/ranking-card/bgm.m4a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', String(T), '-movflags', '+faststart', out], { timeout: 300000 });
     await rm(dir, { recursive: true, force: true });
     console.log(`OK ${out}（${T}秒・${((await stat(out)).size / 1024 / 1024).toFixed(1)}MB）`);
-  } finally { c.close(); }
+  } finally { for (const c of chromes) c.close(); }
 }
 
 const [cmd, arg] = process.argv.slice(2);
