@@ -138,20 +138,22 @@ import { hm } from '../lib/extras';
   breadcrumbs={[{ name: T }]}
 >
   <div class="container">
-    <WorkHead f={f} h1={`『${T}』アニメのこと、ぜんぶ`} />
+    <WorkHead f={f} h1={`『${T}』アニメのこと、ぜんぶ`} studioBar />
     {withTabs && <WorkTabs f={f} on="anime" />}
     <ShortToc items={[
       { ids: ['voices'], label: '感想' },
+      { ids: ['studio'], label: '制作会社' },
       { ids: ['order'], label: '見る順番' },
       { ids: ['where'], label: '配信先' },
       { ids: ['songs'], label: '主題歌' },
       { ids: ['episodes'], label: '各話' },
       { ids: ['map', 'amazon'], label: '原作' },
-      { ids: ['studio'], label: '制作会社' },
       { ids: ['awards'], label: '受賞歴' },
     ]} />
 
     <XPosts ids={[f.key, ...f.anime]} title={T} max={8} visible={3} media="anime" />
+
+    <StudioWorks f={f} />
 
     <section class="section" id="order">
       <h2 class="section-title">『{T}』のアニメを見る順番</h2>
@@ -283,8 +285,6 @@ import { hm } from '../lib/extras';
     )}
 
     <RelatedGoods slug={f.slug} title={T} />
-
-    <StudioWorks f={f} />
 
     <VodBuyBox f={f} title={T} all={svcAll} some={svcSome} multi={groups.length > 1} />
 
