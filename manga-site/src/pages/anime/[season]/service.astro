@@ -6,6 +6,7 @@ import { ctaLabel } from '../../../lib/anime';
 import { seasonLabel, seasonMonths, currentQuarter, type SeasonRow } from '../../../lib/season';
 import { seasonVodPages, type vodStats } from '../../../lib/season-vod';
 import { dateText } from '../../../lib/official';
+import { ogPath } from '../../../lib/og-cards';
 
 export function getStaticPaths() {
   return seasonVodPages().map((p) => ({ params: { season: p.slug }, props: p }));
@@ -32,7 +33,7 @@ const title = `${label}アニメはどのサブスクで見る？配信サービ
 const description = `${label}アニメ${total}作品の配信先を公式サイトで確認し、配信サービス別に数えました。いちばん多いのは${topNames}の${max}作品。最速・先行配信の数、2つ入るならどの組み合わせかも、毎日更新の数字でわかります。`;
 const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
 ---
-<Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ`, href: `/anime/${slug}/` }, { name: '配信サービス別の作品数' }]}>
+<Base title={title} ogImage={ogPath(`season-${slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ`, href: `/anime/${slug}/` }, { name: '配信サービス別の作品数' }]}>
   <div class="container">
     <h1>{label}アニメはどのサブスクで見る？配信サービス別の作品数</h1>
     <p class="muted">{y}年{seasonMonths(q)}に始まるアニメのうち、公式サイトで配信先を確認できた{total}作品を数えました。毎日更新{checkedAt ? `・最終確認 ${md(checkedAt)}` : ''}。</p>

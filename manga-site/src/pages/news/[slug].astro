@@ -7,8 +7,10 @@ import { franchises, vodGroupsOf } from '../../lib/franchise';
 import VodBuyBox from '../../components/VodBuyBox.astro';
 import { vodOrder } from '../../lib/anime';
 import { thumbJpg } from '../../lib/pv';
+import XWidgets from '../../components/XWidgets.astro';
 import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
 import NewsStudio from '../../components/NewsStudio.astro';
+import { ogPath } from '../../lib/og-cards';
 import { findStudio } from '../../lib/news-studio';
 
 export function getStaticPaths() {
@@ -24,6 +26,8 @@ const svcAll = vodOrder.filter((k) => groups.length > 0 && groups.every((g) => g
 const svcSome = vodOrder.filter((k) => !svcAll.includes(k) && groups.some((g) => g[k]?.includes('見放題')));
 const official = n.officialPost ? toTweetEmbed(n.officialPost) : null;
 const reactions = [...new Set((n.xPosts ?? []).map(toTweetEmbed).filter(Boolean) as string[])].slice(0, 6);
+// 第1話の反応まとめ（EP1_GUIDE.md）は、感想がいちばん読みたいものなのでリード文のすぐ下に出す
+const voicesFirst = n.tag === '第1話';
 const en = newsEnBySlug.get(n.slug);
 // facts の「アニメーション制作」の会社名を制作会社ページへのリンクにする
 const studioLink = (k: string, v: string) => {
@@ -46,7 +50,7 @@ const ld = JSON.stringify({
   publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
 });
 ---
-<Base title={n.title} description={n.description} breadcrumbs={crumbs} rawTitle={workName ?? undefined} enPath={en ? newsEnHref(en) : undefined}>
+<Base title={n.title} ogImage={ogPath(`news-${n.slug}`)} description={n.description} breadcrumbs={crumbs} rawTitle={workName ?? undefined} enPath={en ? newsEnHref(en) : undefined}>
   <script type="application/ld+json" set:html={ld} />
   <div class="container article news-article">
     <section class="section card stack page-head">
@@ -58,6 +62,15 @@ const ld = JSON.stringify({
       {n.video && <PvBlock videos={[{ ...n.video, work: workName ?? '' }]} title={workName ?? ''} />}
       {n.lead.map((p) => <p>{p}</p>)}
     </section>
+
+    {reactions.length > 0 && voicesFirst && (
+      <section class="section" id="voices">
+        <h2 class="section-title">Xの反応</h2>
+        <div class="x-posts">
+          {reactions.map((u) => <blockquote class="twitter-tweet" data-dnt="true" data-lang="ja"><a href={u}>Xのポストを読み込み中…</a></blockquote>)}
+        </div>
+      </section>
+    )}
 
     {official && !n.officialTop && (
       <section class="section">
@@ -89,7 +102,7 @@ const ld = JSON.stringify({
       </section>
     ))}
 
-    {reactions.length > 0 && (
+    {reactions.length > 0 && !voicesFirst && (
       <section class="section" id="voices">
         <h2 class="section-title">Xの反応</h2>
         <div class="x-posts">
@@ -97,9 +110,9 @@ const ld = JSON.stringify({
         </div>
       </section>
     )}
-    {(official || reactions.length > 0) && <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+    {(official || reactions.length > 0) && <XWidgets />}
 
-    {f && workName && <VodBuyBox title={workName} all={svcAll} some={svcSome} multi={groups.length > 1} />}
+    {f && workName && <VodBuyBox f={f} title={workName} all={svcAll} some={svcSome} multi={groups.length > 1} />}
 
     <NewsStudio n={n} work={workName} />
 

@@ -4,6 +4,7 @@ import BaseEn from '../../../layouts/BaseEn.astro';
 import { newsEnItems, newsEnBySlug, newsEnHref, enDate, ctaOf } from '../../../lib/news-en';
 import { newsHref, toTweetEmbed } from '../../../lib/news';
 import { thumbWebp, thumbJpg, embedUrl } from '../../../lib/pv';
+import XWidgets from '../../../components/XWidgets.astro';
 
 export function getStaticPaths() {
   return newsEnItems.map((e) => ({ params: { slug: e.slug } }));
@@ -90,7 +91,7 @@ const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" 
         <div class="x-posts" set:html={reactions.map(tweet).join('')} />
       </section>
     )}
-    {(official || reactions.length > 0) && <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>}
+    {(official || reactions.length > 0) && <XWidgets />}
 
     <a class="btn btn-outline en-ja" href={newsHref(n)} hreflang="ja" lang="ja">日本語で読む</a>
     <p class="news-more"><a href="/en/news/">More anime news from Japan ›</a></p>

@@ -383,6 +383,9 @@ td.cta { width: 1%; }
 .panel-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: var(--pad); margin: 0; list-style: none; }
 .panel-grid.kana { grid-template-columns: repeat(5, 1fr); }
 .panel-grid a { height: 44px; display: grid; place-items: center; border: 1px solid var(--line); font-size: 14px; text-decoration: none; }
+/* 制作会社：社名が長いので2列（PCは4列）。折り返しても枠からはみ出さない */
+.panel-grid.studios { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 1fr; }
+.panel-grid.studios a { height: 100%; min-height: 44px; padding: 4px 8px; line-height: 1.4; text-align: center; }
 .panel .more-wrap { margin: 0; padding: 0 var(--pad) 12px; }
 
 /* 安全：四角いタイル＋キャプション（無印良品型） */
@@ -404,6 +407,7 @@ td.cta { width: 1%; }
   .tiles { grid-template-columns: repeat(2, 1fr); }
   .panel-grid { grid-template-columns: repeat(8, 1fr); }
   .panel-grid.kana { grid-template-columns: repeat(10, 1fr); }
+  .panel-grid.studios { grid-template-columns: repeat(4, 1fr); }
   .vod-row { grid-template-columns: 1fr 1fr 160px; }
 }
 
@@ -513,6 +517,9 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .sequel-grid > div { padding: 8px; border-bottom: 1px solid var(--line); }
 .sequel-grid .gh { background: var(--panel-head); font-size: 12px; font-weight: 700; }
 .sequel-grid .nx { background: var(--free-soft); }
+.range-grid { grid-template-columns: 96px 1fr; }
+.range-note { margin-top: 12px; font-size: 12px; line-height: 1.7; }
+.range-buy { margin-top: 16px; }
 .sequel-manga { display: block; }
 .sequel-manga .strong { font-weight: 700; }
 .sequel-manga .btn { width: 100%; margin-top: 12px; }
@@ -597,7 +604,7 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 /* トップのヒーロー：画面いっぱいの公式PV（2026-12-19 見本 design/hero-video/mock-v1 承認）
    参考: Apple TV（幅いっぱいの映像）・Prime Video（左に大きな文字／右に映像）・呪術廻戦公式（背景に巨大な文字）
    【規約】YouTubeプレーヤーの上には何も重ねない。巨大な順位は z-index を動画より下にして「後ろ」にもぐらせる */
-.hero-pv { position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; min-height: calc(100svh - 80px); margin: -32px 0 32px; background: #14181c; }
+.hero-pv { --hero-line: #4a545f; --hero-sub: #b9c0c7; position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; min-height: calc(100svh - 80px); margin: -32px 0 32px; background: #14181c; }
 .hero-pv-bg { position: absolute; left: -8px; top: 8px; font-size: 96px; font-weight: 900; line-height: 1; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .07); white-space: nowrap; pointer-events: none; }
 .hero-pv-in { position: relative; }
 .hero-pv-head { position: relative; z-index: 1; padding: 16px var(--pad) 0; }

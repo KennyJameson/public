@@ -1,17 +1,29 @@
 ---
 // アニメページ「制作会社」欄のすぐ下に置く「『〇〇』を見るなら」箱。
 // 公式ページで見放題を確認できたサービスだけを並べる（アフィリエイト承認済み→無料体験ありの順、最大3つ）。
-// 見放題の確認が1つも無い作品では出さない。ボタンは vodInfo の url（承認済みアフィリエイトがあればそのリンク）
-import { vodInfo, ctaLabel, vodUrl } from '../lib/anime';
-interface Props { title: string; all: string[]; some: string[]; multi: boolean }
-const { title, all, some, multi } = Astro.props;
-const rows = [...all.map((k) => ({ k, full: true })), ...some.map((k) => ({ k, full: false }))]
+// 見放題が無くても、公式で配信（最速・先行・レンタルなど）を確認できたサービスがあればそれを並べる。どちらも無い作品は「公式で探す」形。ボタンは vodInfo の url（承認済みアフィリエイトがあればそのリンク）
+import { vodInfo, vodOrder, ctaLabel, vodUrl } from '../lib/anime';
+import { vodGroupsOf, noVodCheckedAt, type Franchise } from '../lib/franchise';
+interface Props { f: Franchise; title: string; all: string[]; some: string[]; multi: boolean }
+const { f, title, all, some, multi } = Astro.props;
+const groups = vodGroupsOf(f);
+// 見放題以外で確認できた配信（「配信」「配信（最速）」「レンタル」など）。手作り作品の「－」などは数えない
+const statusOf = (k: string) => groups.map((g) => g[k]).find((v) => v && /配信|レンタル|課金/.test(v));
+const listed = vodOrder.filter((k) => !all.includes(k) && !some.includes(k) && statusOf(k));
+const hasUnlimited = all.length + some.length > 0;
+const rows = [...all.map((k) => ({ k, full: true })), ...some.map((k) => ({ k, full: false })), ...(hasUnlimited ? [] : listed.map((k) => ({ k, full: false })))]
   .sort((a, b) => Number(!!vodInfo[b.k].affiliate) - Number(!!vodInfo[a.k].affiliate)
     || Number(b.full) - Number(a.full)
     || Number(!!vodInfo[b.k].trial) - Number(!!vodInfo[a.k].trial))
   .slice(0, 3);
 // 見放題の確認が無い作品：アフィリエイト承認済みのサービスを「公式で探す」形で出す（配信していると言い切らない）
 const unknown = rows.length === 0;
+const noneAt = noVodCheckedAt(f);
+const lead = hasUnlimited ? '公式ページで見放題を確認できたサービスです。'
+  : !unknown ? '公式の情報で配信先を確認できたサービスです。'
+  : noneAt ? `${Number(noneAt.slice(5, 7))}月${Number(noneAt.slice(8, 10))}日時点で、主な配信サービスでは配信を確認できませんでした。最新の状況は各サービスの公式ページで作品名を検索してください。`
+  : groups.length ? '下のサービスでの配信は確認できていません。最新の状況は公式ページで作品名を検索してください。'
+  : 'この作品の配信状況は確認中です。各サービスの公式ページで作品名を検索してください。';
 const list = unknown
   ? Object.keys(vodInfo).filter((k) => vodInfo[k].affiliate).slice(0, 3).map((k) => ({ k, full: false }))
   : rows;
@@ -20,12 +32,12 @@ const list = unknown
   <section class="section" id="buy-anime">
     <div class="buy-box">
       <h2>『{title}』を見るなら</h2>
-      <p class="buy-lead">{unknown ? 'この作品の配信状況は確認中です。各サービスの公式ページで作品名を検索してください。' : '公式ページで見放題を確認できたサービスです。'}</p>
+      <p class="buy-lead">{lead}</p>
       {list.map(({ k, full }, i) => {
         const v = vodInfo[k];
         return (
           <div class="buy-row">
-            <span class="buy-kind">{unknown ? '配信は公式で確認' : full ? (multi ? '全シリーズ見放題' : '見放題') : '一部のシリーズが見放題'}</span>
+            <span class="buy-kind">{unknown ? '配信は公式で確認' : !hasUnlimited ? statusOf(k) : full ? (multi ? '全シリーズ見放題' : '見放題') : '一部のシリーズが見放題'}</span>
             <h3>{v.name}</h3>
             <p>{[v.trial, v.price].filter(Boolean).join('／') || '料金は公式でご確認ください'}</p>
             <a class:list={['btn', i > 0 && 'btn-outline']} href={vodUrl(k, title)} target="_blank" rel="sponsored nofollow noopener">{ctaLabel(k, unknown ? `${v.name}で探す` : `${v.name}で見る`)}</a>
