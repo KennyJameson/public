@@ -799,15 +799,17 @@ html.pvm-open { overflow: hidden; }
 .aff-banner { display: block; margin-top: 16px; line-height: 0; }
 .aff-banner img { width: 100%; max-width: 100%; height: auto; }
 
-/* ヘッダー（12/19〜）：左＝3本線メニュー・中央＝ロゴ・右＝検索（アニメイトタイムズのスマホ表示が参考） */
+/* ヘッダー（12/22〜）：左＝ロゴ・右＝検索と3本線メニュー（アイコンだけ・文字なし） */
 .header-inner { height: 56px; }
-.site-header .header-inner, .menu-head .header-inner { padding: 0 4px; }
-.site-header .logo, .menu-head .logo { flex: 1; justify-content: center; }
+.site-header .logo, .menu-head .logo { flex: 1; }
+/* 右端のアイコンの線を本文の右端にそろえる（48pxのボタンの中で22pxのアイコンが中央＝13px内側） */
+.hd-icon:last-child { margin-right: -13px; }
+/* 幅360pxのスマホでPR表記が「…」で切れないように、すき間を少し詰める */
+@media (max-width: 374px) { .logo-tagline { margin-left: 6px; padding-left: 6px; } }
 .hd-icon {
   flex: none; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: #fff; cursor: pointer;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font: inherit;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; font: inherit;
 }
-.hd-label { font-size: 10px; line-height: 1; }
 .burger { width: 22px; height: 16px; display: flex; flex-direction: column; justify-content: space-between; }
 .burger i { display: block; height: 2px; background: #fff; border-radius: 1px; }
 .site-menu { position: fixed; inset: 0; z-index: 50; overflow-y: auto; background: var(--bg); }
