@@ -26,27 +26,6 @@
  },
  "works": [
   {
-   "slug": "giant-ojo-sama",
-   "name": "ジャイアントお嬢様",
-   "group": "big",
-   "catch": "お嬢様が巨大化して、自分の「街」を守るコメディ。",
-   "free": [
-    {
-     "app": "me",
-     "scope": "1〜65話",
-     "url": "https://mechacomic.jp/books/206535",
-     "until": "2026-12-25T00:00:00+09:00"
-    },
-    {
-     "app": "me",
-     "scope": "1〜5巻",
-     "url": "https://mechacomic.jp/books/206535",
-     "until": "2026-12-25T00:00:00+09:00"
-    }
-   ],
-   "chapters": 65
-  },
-  {
    "slug": "shangri-la-frontier",
    "name": "シャングリラ・フロンティア",
    "group": "big",
@@ -216,27 +195,6 @@
     }
    ],
    "chapters": 29
-  },
-  {
-   "slug": "the-reincarnated-elf-left-on-a-journey-to-master-his-magic",
-   "name": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
-   "group": "big",
-   "catch": "魔術を極めた転生エルフが、長すぎる寿命を連れて旅に出る。",
-   "free": [
-    {
-     "app": "me",
-     "scope": "1〜20話",
-     "url": "https://mechacomic.jp/books/187318",
-     "until": "2026-12-25T00:00:00+09:00"
-    },
-    {
-     "app": "me",
-     "scope": "1〜3巻",
-     "url": "https://mechacomic.jp/books/187318",
-     "until": "2027-01-25T00:00:00+09:00"
-    }
-   ],
-   "chapters": 20
   },
   {
    "slug": "bride-of-the-barrier-master",
@@ -421,25 +379,19 @@
    "chapters": 4
   },
   {
-   "slug": "a-pen-handcuffs-and-a-common-law-marriage",
-   "name": "ペンと手錠と事実婚",
+   "slug": "the-reincarnated-elf-left-on-a-journey-to-master-his-magic",
+   "name": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
    "group": "mid",
-   "catch": "40歳の刑事が、事件で出会った筆談の女子高生にプロポーズされる。",
+   "catch": "魔術を極めた転生エルフが、長すぎる寿命を連れて旅に出る。",
    "free": [
     {
      "app": "me",
-     "scope": "1巻",
-     "url": "https://mechacomic.jp/books/177670",
-     "until": "2026-12-25T00:00:00+09:00"
-    },
-    {
-     "app": "me",
-     "scope": "5話",
-     "url": "https://mechacomic.jp/books/177670",
-     "until": "2027-02-11T11:59:00+09:00"
+     "scope": "1〜3巻",
+     "url": "https://mechacomic.jp/books/187318",
+     "until": "2027-01-25T00:00:00+09:00"
     }
    ],
-   "chapters": 5
+   "chapters": 20
   },
   {
    "slug": "hirayasumi",
@@ -530,6 +482,21 @@
     }
    ],
    "chapters": 4
+  },
+  {
+   "slug": "a-pen-handcuffs-and-a-common-law-marriage",
+   "name": "ペンと手錠と事実婚",
+   "group": "small",
+   "catch": "40歳の刑事が、事件で出会った筆談の女子高生にプロポーズされる。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "5話",
+     "url": "https://mechacomic.jp/books/177670",
+     "until": "2027-02-11T11:59:00+09:00"
+    }
+   ],
+   "chapters": 5
   }
  ]
 }
