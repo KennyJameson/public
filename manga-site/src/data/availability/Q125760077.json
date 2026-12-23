@@ -1,0 +1,31 @@
+{
+ "title": "違国日記",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "AnimeFesta",
+  "バンダイチャンネル",
+  "FOD",
+  "J:COM STREAM",
+  "milplus",
+  "Pontaパス",
+  "TELASA"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0251558"
+  },
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://ikoku-anime.com/onair/"
+  }
+ ]
+}
