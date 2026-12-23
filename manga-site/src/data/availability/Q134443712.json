@@ -1,0 +1,31 @@
+{
+ "title": "自称悪役令嬢な婚約者の観察記録。",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題",
+  "prime": "配信中"
+ },
+ "others": [
+  "FOD",
+  "アニメ放題",
+  "バンダイチャンネル",
+  "J:COM STREAM",
+  "milplus",
+  "TELASA",
+  "アニメタイムズ"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0289410"
+  },
+  {
+   "name": "アニメ公式サイト 配信情報",
+   "url": "https://jisho-akuyaku-anime.jp/onair/"
+  }
+ ]
+}
