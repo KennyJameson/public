@@ -141,6 +141,66 @@
      "url": "https://www.youtube.com/watch?v=fEKlmsz9aPM"
     }
    ]
+  },
+  {
+   "key": "shangri-la-frontier-2026-12",
+   "title": "シャングリラ・フロンティア〜クソゲーハンター、神ゲーに挑まんとす〜",
+   "episodes": "全50話（1期25話＋2期25話）",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "knSnZzt98ys",
+     "label": "1期（全25話）"
+    },
+    {
+     "id": "M7UyAKUrcRg",
+     "label": "2期（全25話）"
+    }
+   ],
+   "start": "2026-12-23T17:00:00+09:00",
+   "end": "2027-01-06T16:59:00+09:00",
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "とれまがニュース",
+     "url": "https://news.toremaga.com/entertainment/anime/4427074.html"
+    },
+    {
+     "name": "YouTube フル☆アニメTV（動画タイトルに終了日時）",
+     "url": "https://www.youtube.com/watch?v=knSnZzt98ys"
+    },
+    {
+     "name": "YouTube フル☆アニメTV（動画タイトルに終了日時）",
+     "url": "https://www.youtube.com/watch?v=M7UyAKUrcRg"
+    }
+   ]
+  },
+  {
+   "key": "the-fable-1-2026-12",
+   "title": "ザ・ファブル",
+   "episodes": "第1期 全25話",
+   "channel": "フル☆アニメTV",
+   "channelUrl": "https://www.youtube.com/@FullAnimeTV",
+   "videos": [
+    {
+     "id": "QH342ioINmk",
+     "label": "第1期（全25話）"
+    }
+   ],
+   "start": "2026-12-23T17:00:00+09:00",
+   "end": "2027-01-06T16:59:00+09:00",
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "とれまがニュース",
+     "url": "https://news.toremaga.com/entertainment/anime/4427069.html"
+    },
+    {
+     "name": "YouTube フル☆アニメTV（動画タイトルに終了日時）",
+     "url": "https://www.youtube.com/watch?v=QH342ioINmk"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
@@ -666,6 +726,81 @@
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
      "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-aobuta-2026-12",
+   "title": "青春ブタ野郎はバニーガール先輩の夢を見ない",
+   "parts": "青春ブタ野郎シリーズ全5作（TVシリーズ2作・劇場アニメ3作）",
+   "service": "ABEMA",
+   "channel": "ラブコメアニメチャンネル",
+   "slots": [
+    {
+     "start": "2026-12-24T16:30:00+09:00",
+     "label": "バニーガール先輩（全13話）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8frzNV1LQVRppX"
+    },
+    {
+     "start": "2026-12-24T23:00:00+09:00",
+     "label": "ゆめみる少女",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3BD4un6HuZ"
+    },
+    {
+     "start": "2026-12-25T00:50:00+09:00",
+     "label": "おでかけシスター",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryhyu8944iyd"
+    },
+    {
+     "start": "2026-12-25T02:25:00+09:00",
+     "label": "ランドセルガール",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3Unuschd8j"
+    },
+    {
+     "start": "2026-12-25T04:00:00+09:00",
+     "label": "サンタクロース（全13話）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
+    },
+    {
+     "start": "2026-12-25T10:30:00+09:00",
+     "label": "バニーガール先輩（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8frzNV1LQVRppX"
+    },
+    {
+     "start": "2026-12-25T17:00:00+09:00",
+     "label": "ゆめみる少女（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3BD4un6HuZ"
+    },
+    {
+     "start": "2026-12-25T18:50:00+09:00",
+     "label": "おでかけシスター（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryhyu8944iyd"
+    },
+    {
+     "start": "2026-12-25T20:25:00+09:00",
+     "label": "ランドセルガール（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3Unuschd8j"
+    },
+    {
+     "start": "2026-12-25T22:00:00+09:00",
+     "label": "サンタクロース（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
+    },
+    {
+     "start": "2026-12-26T04:00:00+09:00",
+     "label": "サンタクロース（3回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
+    }
+   ],
+   "airEnd": "2026-12-26T10:30:00+09:00",
+   "end": "2027-01-02T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/tag/11c9960e-ce9a-4598-932c-9123d53ebc27",
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "電ファミニコゲーマー（2026年12月23日）",
+     "url": "https://news.denfaminicogamer.jp/news/2612232g"
     }
    ]
   }
