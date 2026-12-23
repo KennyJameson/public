@@ -1,0 +1,28 @@
+{
+ "title": "魔入りました!入間くん",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第4シリーズ",
+   "volume": 24,
+   "chapter": "第213話まで"
+  }
+ ],
+ "basis": "titles",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "WEBザテレビジョン（第4シリーズ最終話）",
+   "url": "https://thetv.jp/news/detail/1443031/"
+  },
+  {
+   "name": "automaticbooks（24巻の収録話の題名）",
+   "url": "https://www.automaticbooks.org/2021/11/08/iruma24/"
+  },
+  {
+   "name": "アニサキ！（アニメの続きの記事）",
+   "url": "https://anisaki.hatenadiary.com/entry/irumakun-season5"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "title": "ザ・ファブル",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 13,
+   "partial": true
+  }
+ ],
+ "basis": "titles",
+ "upcomingScope": "山岡編",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "WEBザテレビジョン（第1期の最終話）",
+   "url": "https://thetv.jp/program/0001034323/25/"
+  },
+  {
+   "name": "Kodansha「The Fable, Volume 13」（13巻の内容紹介）",
+   "url": "https://kodansha.us/product/the-fable-13/"
+  },
+  {
+   "name": "アニミルナビ（アニメの続きの記事）",
+   "url": "https://www.animiru-navi.com/gensaku/fable-tsuzuki/"
+  },
+  {
+   "name": "ファミ通.com（第2期の発表）",
+   "url": "https://www.famitsu.com/article/202612/96731"
+  }
+ ]
+}

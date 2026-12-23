@@ -1,0 +1,27 @@
+{
+ "title": "ラーメン赤猫",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 3
+  }
+ ],
+ "basis": "titles",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "Wikipedia「Red Cat Ramen」（各話の題名）",
+   "url": "https://en.wikipedia.org/wiki/Red_Cat_Ramen"
+  },
+  {
+   "name": "めちゃコミック（収録話の題名と巻）",
+   "url": "https://mechacomic.jp/books/162744?page=4"
+  },
+  {
+   "name": "アニメの続き.jp",
+   "url": "https://animenotuduki.jp/ramen-akaneko-tuduki/"
+  }
+ ]
+}

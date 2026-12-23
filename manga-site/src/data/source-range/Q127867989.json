@@ -1,0 +1,32 @@
+{
+ "title": "ふつつかな悪女ではございますが ～雛宮蝶鼠とりかえ伝～",
+ "status": "known",
+ "book": "小説",
+ "aired": [
+  {
+   "label": "第1クール",
+   "volume": 2
+  }
+ ],
+ "basis": "titles",
+ "upcomingScope": "はじめての外遊編",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "電撃オンライン（第1クールの最終回）",
+   "url": "https://dengekionline.com/article/202609/88580"
+  },
+  {
+   "name": "電撃オンライン（第2クールの発表）",
+   "url": "https://dengekionline.com/article/202612/96876"
+  },
+  {
+   "name": "ebookjapan 小説3巻（内容紹介）",
+   "url": "https://ebookjapan.yahoo.co.jp/books/619273/A002746872/"
+  },
+  {
+   "name": "アニミルナビ（アニメの続きの記事）",
+   "url": "https://www.animiru-navi.com/gensaku/futsutsuka-tsuzuki/"
+  }
+ ]
+}

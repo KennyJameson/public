@@ -1,0 +1,43 @@
+{
+ "title": "ゴールデンカムイ",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第4期",
+   "volume": 25,
+   "partial": true,
+   "chapter": "第243話まで"
+  },
+  {
+   "label": "最終章（第50〜62話）",
+   "volume": 30,
+   "chapter": "第302話まで"
+  }
+ ],
+ "basis": "titles",
+ "upcomingScope": "暴走列車編",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "WEBザテレビジョン（最終章の各話の題名）",
+   "url": "https://thetv.jp/program/0001033287/plot/"
+  },
+  {
+   "name": "Wikipedia「List of Golden Kamuy chapters」",
+   "url": "https://en.wikipedia.org/wiki/List_of_Golden_Kamuy_chapters"
+  },
+  {
+   "name": "ani-vista（アニメと原作の対応）",
+   "url": "https://ani-vista.com/golden-kamuy_original/"
+  },
+  {
+   "name": "ABEMA TIMES「ゴールデンカムイ」最終章の記事",
+   "url": "https://times.abema.tv/articles/-/10210237"
+  },
+  {
+   "name": "ファミ通.com（暴走列車編の発表）",
+   "url": "https://www.famitsu.com/article/202603/70357"
+  }
+ ]
+}

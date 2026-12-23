@@ -1,0 +1,43 @@
+{
+ "title": "ワンパンマン",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 7,
+   "chapter": "37撃目まで"
+  },
+  {
+   "label": "第2期",
+   "volume": 17,
+   "partial": true,
+   "chapter": "85撃目まで"
+  },
+  {
+   "label": "第3期 第1クール",
+   "volume": 24,
+   "partial": true
+  }
+ ],
+ "basis": "titles",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "ABEMA TIMES「ワンパンマン」3期の記事",
+   "url": "https://times.abema.tv/articles/-/10195475"
+  },
+  {
+   "name": "Wikipedia「List of One-Punch Man chapters」",
+   "url": "https://en.wikipedia.org/wiki/List_of_One-Punch_Man_chapters"
+  },
+  {
+   "name": "Anime Filler Guide（各話と原作の対応）",
+   "url": "https://www.animefillerguide.com/2020/05/one-punch-man-filler-list.html"
+  },
+  {
+   "name": "アニミルナビ（アニメの続きの記事）",
+   "url": "https://www.animiru-navi.com/gensaku/onepunchman-tsuzuki/"
+  }
+ ]
+}
