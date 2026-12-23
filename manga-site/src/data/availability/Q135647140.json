@@ -1,0 +1,33 @@
+{
+ "title": "黒猫と魔女の教室",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "danime": "配信中",
+  "prime": "配信中",
+  "abema": "配信中",
+  "dmmtv": "配信中",
+  "hulu": "配信中",
+  "lemino": "配信中"
+ },
+ "others": [
+  "アニメ放題",
+  "バンダイチャンネル",
+  "milplus",
+  "TELASA",
+  "J:COM STREAM",
+  "アニメタイムズ",
+  "FOD",
+  "ニコニコ動画"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0290092"
+  },
+  {
+   "name": "アニメ公式サイト On Air",
+   "url": "https://witch-classroom.com/"
+  }
+ ]
+}
