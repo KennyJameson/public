@@ -91,7 +91,9 @@ const heroFind = [
   { href: recentYears[0] ? `/anime/year/${recentYears[0]}/` : '/anime/', label: '年代から', sub: '放送年で探す', icon: '<path d="M4 19h16M6 15V9M10 15V5M14 15v-4M18 15V7"/>' },
   { href: '/recommend/', label: '作品診断', sub: '次の1本を探す', icon: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>' },
 ];
-const homeNews = newsItems.slice(0, 7);
+// サイトに出した日の新しい順（同じ日に出したものは発表日の新しい順）。発表日だけで並べると、あとから書いた記事がトップに出ない
+const shownOn = (n: (typeof newsItems)[number]) => (n.publishedAt ?? n.date).slice(0, 10);
+const homeNews = [...newsItems].sort((a, b) => shownOn(b).localeCompare(shownOn(a)) || b.date.localeCompare(a.date)).slice(0, 7);
 // ニュース：いちばん新しい1本を大きく（本文の出だしつき）、残りは見出しと小さい画像
 const [leadNews, ...restNews] = homeNews;
 const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : leadNews.description).replace(/\*\*/g, '') : '';
