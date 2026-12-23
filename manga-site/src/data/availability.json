@@ -187,19 +187,35 @@
    "note": "Season2の配信先です。"
   },
   "Q115754239": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-23",
    "services": {
-    "abema": "配信",
-    "danime": "配信",
-    "hulu": "配信"
+    "abema": "配信（最速）",
+    "danime": "配信（最速）",
+    "hulu": "配信（最速）",
+    "unext": "配信",
+    "prime": "配信",
+    "dmmtv": "配信",
+    "lemino": "配信",
+    "netflix": "配信"
    },
+   "others": [
+    "アニメ放題",
+    "バンダイチャンネル",
+    "FOD",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "ニコニコ",
+    "アニメタイムズ",
+    "Disney+"
+   ],
    "sources": [
     {
      "name": "TVアニメ「マッシュル-MASHLE-」公式サイト ON AIR",
      "url": "https://mashle.pw/onair/"
     }
    ],
-   "note": "第3期の配信先です（公式に「ほか各配信プラットフォーム」とあり、ほかのサービスでも配信予定）。"
+   "note": "第3期の配信先です。"
   },
   "Q137651830": {
    "checkedAt": "2026-12-18",
@@ -454,19 +470,32 @@
    ]
   },
   "Q138745501": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-23",
    "services": {
     "netflix": "配信（先行）",
     "unext": "配信",
     "danime": "配信",
     "prime": "配信",
-    "abema": "配信"
+    "abema": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "dmmtv": "配信"
    },
    "sources": [
     {
      "name": "TVアニメ「雑用付与術師が自分の最強に気付くまで」公式サイト ON AIR",
      "url": "https://zatsuyofuyo-pr.com/"
     }
+   ],
+   "others": [
+    "アニメ放題",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "アニメタイムズ",
+    "TELASA",
+    "FOD",
+    "J:COM STREAM",
+    "milplus"
    ]
   },
   "Q138284603": {
@@ -2221,6 +2250,110 @@
     {
      "name": "アニメ公式X（追加放送・配信情報）",
      "url": "https://x.com/asley_anime/status/2131313047293554733"
+    }
+   ]
+  },
+  "Q138846605": {
+   "checkedAt": "2026-12-23",
+   "services": {
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "danime": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "J:COM STREAM",
+    "TELASA",
+    "バンダイチャンネル",
+    "ふらっと動画",
+    "milplus"
+   ],
+   "sources": [
+    {
+     "name": "リスアニ！（放送・配信情報の発表）",
+     "url": "https://www.lisani.jp/0000324913/"
+    }
+   ]
+  },
+  "new-crowned-in-a-hundred-days": {
+   "checkedAt": "2026-12-23",
+   "services": {
+    "abema": "見放題",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "danime": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「俺が100日で王になる」公式サイト",
+     "url": "https://100nichi-o.com/"
+    }
+   ]
+  },
+  "Q141395078": {
+   "checkedAt": "2026-12-23",
+   "services": {
+    "abema": "見放題（先行）",
+    "danime": "見放題（先行）",
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "J:COM STREAM",
+    "TELASA",
+    "バンダイチャンネル",
+    "milplus"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「死して生きるSSS級ハンター」公式サイト ONAIR",
+     "url": "https://sss-revival.com/onair/index.html"
+    }
+   ]
+  },
+  "Q141341336": {
+   "checkedAt": "2026-12-23",
+   "services": {
+    "prime": "配信",
+    "dmmtv": "配信",
+    "danime": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "unext": "配信"
+   },
+   "others": [
+    "AnimeFesta",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "music.jp",
+    "カンテレドーガ",
+    "ビデオマーケット",
+    "ビデックス"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「アオハル・ワンスモア」公式サイト",
+     "url": "https://animationid.com/aoharuoncemore/"
     }
    ]
   }

@@ -518,7 +518,7 @@
      "text": "第2期の放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「狼と香辛料」公式サイト",
@@ -728,8 +728,28 @@
     {
      "label": "第3期 三魔対争神覚者最終試験編",
      "start": "2027-01-09",
-     "broadcast": "TOKYO MX・BS11 毎週土曜24時ほか、毎日放送・中京テレビなど",
-     "streamStart": "ABEMA・dアニメストア・Huluほかで順次配信"
+     "broadcast": "TOKYO MX・BS11・群馬テレビ・とちぎテレビ 毎週土曜24時、毎日放送 毎週土曜26時8分、中京テレビ 毎週土曜26時30分ほか",
+     "streamStart": "ABEMA・dアニメストア・Huluで1月9日（土）24時から地上波同時・最速配信、ほかのサービスは1月12日（火）12時以降順次",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "土",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "土",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "hulu",
+       "day": "土",
+       "time": "24:00",
+       "tag": "最速"
+      }
+     ]
     }
    ],
    "cast": [
@@ -796,9 +816,13 @@
     {
      "date": "2026-12-18",
      "text": "第3期の放送日・放送局が決定"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "第3期の配信先と配信時刻を追加"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「マッシュル-MASHLE-」公式サイト ON AIR",
@@ -1860,13 +1884,21 @@
     {
      "date": "2026-12-19",
      "text": "放送日・Netflix先行配信が決定"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "追加キャストに速水奨・井上ほの花・田丸篤志ら"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「結界師の一輪華」公式サイト ON AIR",
      "url": "https://kekkaishi-ichirinka-anime.com/onair/"
+    },
+    {
+     "name": "イーオメディア（2026年12月23日・追加キャスト）",
+     "url": "https://eeo.today/media/2026/12/23/424560/"
     }
    ]
   },
@@ -1984,7 +2016,29 @@
     {
      "start": "2027-01-04",
      "broadcast": "TOKYO MX 毎週月曜22時、BS11 毎週月曜24時、MBS 1月9日から毎週土曜26時38分ほか",
-     "streamStart": "Netflixで1月4日（月）22時から第1話・第2話を配信し、以降は地上波先行配信。ほかの配信サービスは地上波最速放送と同時に配信"
+     "streamStart": "Netflixで1月4日（月）22時から第1話・第2話を配信し、以降は地上波先行配信。ほかの配信サービスは地上波最速放送と同時に配信",
+     "stream": [
+      {
+       "service": "unext",
+       "day": "月",
+       "time": "22:00"
+      },
+      {
+       "service": "danime",
+       "day": "月",
+       "time": "22:00"
+      },
+      {
+       "service": "prime",
+       "day": "月",
+       "time": "22:00"
+      },
+      {
+       "service": "abema",
+       "day": "月",
+       "time": "22:00"
+      }
+     ]
     }
    ],
    "cast": [
@@ -2051,9 +2105,13 @@
     {
      "date": "2026-12-19",
      "text": "放送日・配信サービスが決定"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "追加キャストに間宮康弘・高梨謙吾・日高里菜"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「雑用付与術師が自分の最強に気付くまで」公式サイト ON AIR",
@@ -2092,7 +2150,7 @@
      "text": "放送日・放送局が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する」公式サイト ON AIR",
@@ -4015,7 +4073,7 @@
      "text": "TBS系28局での放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「カリスマ」公式サイト ON AIR & STREAMING",
@@ -4085,7 +4143,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「異世界道楽に飽きたら」公式サイト",
@@ -4276,7 +4334,35 @@
    "seasons": [
     {
      "start": "2027-01-06",
-     "broadcast": "フジテレビ「+Ultra」毎週水曜24時45分、関西テレビ 毎週木曜26時15分、東海テレビ 毎週土曜25時45分、北海道文化放送 毎週木曜25時15分、福島テレビ 1月20日から毎週水曜24時45分"
+     "broadcast": "フジテレビ「+Ultra」毎週水曜24時45分、関西テレビ 毎週木曜26時15分、東海テレビ 毎週土曜25時45分、北海道文化放送 毎週木曜25時15分、福島テレビ 1月20日から毎週水曜24時45分",
+     "streamStart": "ABEMA・dアニメストアで1月6日（水）25時15分から先行配信、ほかのサービスは1月9日（土）26時15分から順次",
+     "free": [
+      "ABEMA"
+     ],
+     "stream": [
+      {
+       "service": "abema",
+       "day": "水",
+       "time": "25:15",
+       "tag": "先行"
+      },
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "25:15",
+       "tag": "先行"
+      },
+      {
+       "service": "unext",
+       "day": "土",
+       "time": "26:15"
+      },
+      {
+       "service": "prime",
+       "day": "土",
+       "time": "26:15"
+      }
+     ]
     }
    ],
    "cast": [
@@ -4335,9 +4421,13 @@
     {
      "date": "2026-12-20",
      "text": "放送日・放送枠が決定"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "ABEMA・dアニメストア先行など配信先が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「死して生きるSSS級ハンター」公式サイト ONAIR",
@@ -4597,7 +4687,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-23",
    "sources": [
     {
      "name": "TVアニメ「モブ顔令嬢」公式サイト",
@@ -6974,7 +7064,24 @@
    "seasons": [
     {
      "start": "2027-01-07",
-     "broadcast": "テレ東 毎週木曜26時00分"
+     "broadcast": "テレ東 毎週木曜26時00分",
+     "streamStart": "2027年1月7日（木）26時6分から順次配信",
+     "free": [
+      "TVer",
+      "ネットもテレ東"
+     ],
+     "stream": [
+      {
+       "service": "unext",
+       "day": "木",
+       "time": "26:06"
+      },
+      {
+       "service": "prime",
+       "day": "木",
+       "time": "26:06"
+      }
+     ]
     }
    ],
    "cast": [
@@ -7009,6 +7116,10 @@
     {
      "date": "2026-12-21",
      "text": "1月7日からテレ東で放送"
+    },
+    {
+     "date": "2026-12-23",
+     "text": "配信サービスとエンディング曲が決定"
     }
    ],
    "checkedAt": "2026-12-23",
@@ -10367,6 +10478,619 @@
      "url": "https://yurionice.com/tv/"
     }
    ]
+  },
+  "Q142873556": {
+   "officialSite": "https://yokuaru-reijo.com/",
+   "staff": [
+    {
+     "role": "原作",
+     "name": "Lemon Frog"
+    },
+    {
+     "role": "監督",
+     "name": "熊野千尋"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "関根アユミ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "柳元絵梨子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "100studio×NAMU Animation"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "テレビ朝日系列・BS朝日でのTVアニメ化が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「よくある令嬢転生だと思ったのに」公式サイト",
+     "url": "https://yokuaru-reijo.com/"
+    },
+    {
+     "name": "プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000000583.000030888.html"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "Q142878925": {
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "MBS、TOKYO MX（放送日時は後日発表）"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "和泉杏咲（STUDIO ZOON）"
+    },
+    {
+     "role": "監督",
+     "name": "うもとゆーじ"
+    },
+    {
+     "role": "音楽",
+     "name": "川本新"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Imagica Infos／Imageworks Studio"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "TVアニメ化と2027年4月の放送開始が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "プレスリリース（PR TIMES 2026年12月23日）",
+     "url": "https://prtimes.com/main/html/rd/p/000001881.000007785.html"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "Q138846605": {
+   "officialSite": "https://www.lovelive-anime.jp/hasunosora/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "TOKYO MX 毎週日曜22時30分、サンテレビ 毎週日曜23時30分、KBS京都 毎週日曜24時、BS11 毎週日曜24時30分ほか",
+     "streamStart": "1月10日（日）22時30分から地上波と同時に無料配信、見放題は毎週日曜23時から順次",
+     "free": [
+      "ABEMA",
+      "ニコニコ生放送",
+      "YouTube"
+     ],
+     "stream": [
+      {
+       "service": "danime",
+       "day": "日",
+       "time": "23:00"
+      },
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "23:00"
+      },
+      {
+       "service": "prime",
+       "day": "日",
+       "time": "23:00"
+      },
+      {
+       "service": "dmmtv",
+       "day": "日",
+       "time": "23:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "錦上マイカ",
+     "name": "星宮じゅりあ"
+    },
+    {
+     "role": "令沢葵",
+     "name": "朝陽花菜"
+    },
+    {
+     "role": "紫輪みおん",
+     "name": "湯浅かなえ"
+    },
+    {
+     "role": "セラス 柳田 リリエンフェルト",
+     "name": "三宅美羽"
+    },
+    {
+     "role": "百生吟子",
+     "name": "櫻井陽菜"
+    },
+    {
+     "role": "徒町小鈴",
+     "name": "葉山風花"
+    },
+    {
+     "role": "安養寺姫芽",
+     "name": "来栖りん"
+    },
+    {
+     "role": "桂城泉",
+     "name": "進藤あまね"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "矢立肇"
+    },
+    {
+     "role": "原案",
+     "name": "公野櫻子"
+    },
+    {
+     "role": "監督",
+     "name": "黒崎豪"
+    },
+    {
+     "role": "脚本",
+     "name": "丸戸史明"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "飯塚晴子"
+    },
+    {
+     "role": "音楽",
+     "name": "藤澤慶昌"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "サプリメイション"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "1月10日からの放送局と配信先を掲載"
+    }
+   ],
+   "sources": [
+    {
+     "name": "リスアニ！（放送・配信情報）",
+     "url": "https://www.lisani.jp/0000324913/"
+    },
+    {
+     "name": "電撃オンライン（キャスト・スタッフ）",
+     "url": "https://dengekionline.com/article/202610/91407"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "new-crowned-in-a-hundred-days": {
+   "title": "俺が100日で王になる",
+   "en": "Crowned in a Hundred Days",
+   "type": "TVアニメ",
+   "officialSite": "https://100nichi-o.com/",
+   "seasons": [
+    {
+     "start": "2027-01-06",
+     "broadcast": "フジテレビ「B8station」毎週水曜25時15分、BSフジ 1月12日から毎週火曜24時30分",
+     "streamStart": "2027年1月7日（木）正午から順次配信",
+     "free": [
+      "ABEMA",
+      "FOD",
+      "TVer"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "ミン",
+     "name": "天﨑滉平"
+    },
+    {
+     "role": "レツ",
+     "name": "下野紘"
+    },
+    {
+     "role": "シャオホン",
+     "name": "佐倉綾音"
+    },
+    {
+     "role": "レイ・ワン",
+     "name": "野島健児"
+    },
+    {
+     "role": "ラン",
+     "name": "市ノ瀬加那"
+    },
+    {
+     "role": "ファン",
+     "name": "M・A・O"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作・監督・脚本",
+     "name": "李豪凌（リ・ハオリン）"
+    },
+    {
+     "role": "キャラクター原案",
+     "name": "BING"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "LAN studio"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "1月6日からの放送局と配信先を掲載"
+    }
+   ],
+   "sources": [
+    {
+     "name": "アニメ「俺が100日で王になる」公式サイト",
+     "url": "https://100nichi-o.com/"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "new-ikki-tousen-archetype-advent": {
+   "title": "一騎当千 Archetype Advent",
+   "en": "Ikki Tousen: Archetype Advent",
+   "type": "TVアニメ",
+   "officialSite": "https://ikkitousen.com/",
+   "basedOn": [
+    {
+     "id": "Q1191681",
+     "title": "一騎当千"
+    }
+   ],
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "孫策伯符",
+     "name": "浅野真澄"
+    },
+    {
+     "role": "周瑜公瑾",
+     "name": "日野聡"
+    },
+    {
+     "role": "呂蒙子明",
+     "name": "甲斐田裕子"
+    },
+    {
+     "role": "左慈元放",
+     "name": "遊佐浩二"
+    },
+    {
+     "role": "呂布奉先",
+     "name": "渡辺明乃"
+    },
+    {
+     "role": "董卓仲穎",
+     "name": "浪川大輔"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "塩崎雄二"
+    },
+    {
+     "role": "監督",
+     "name": "久城りおん"
+    },
+    {
+     "role": "シリーズ構成・脚本",
+     "name": "本田雅也"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "りんしん"
+    },
+    {
+     "role": "音楽",
+     "name": "高梨康治"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "アームス"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "「董卓編」を再構築した全4話の新作が2027年に放送決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "「一騎当千 Archetype Advent」公式サイト",
+     "url": "https://ikkitousen.com/"
+    },
+    {
+     "name": "電ファミニコゲーマー（2026年12月23日）",
+     "url": "https://news.denfaminicogamer.jp/news/261223h"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "Q28684947": {
+   "officialSite": "https://molcar-anime.com/",
+   "seasons": [
+    {
+     "label": "特別エピソード「スペシャルケーキはどこ？」",
+     "start": "2027-01-10",
+     "end": "2027-01-10",
+     "broadcast": "テレ東系6局ネット「アニもり！」内 1月10日（日）朝7時"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原案・監督・脚本",
+     "name": "見里朝希"
+    },
+    {
+     "role": "音楽",
+     "name": "小鷲翔太"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "TORUKU"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-21",
+     "text": "特別エピソードが1月10日に放送決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "「PUI PUI モルカー」公式サイト",
+     "url": "https://molcar-anime.com/"
+    },
+    {
+     "name": "ファミ通.com（放送時刻・スタッフ）",
+     "url": "https://www.famitsu.com/article/202612/98083"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "Q140799529": {
+   "officialSite": "https://www.toei-anim.co.jp/tv/digimon_aonoakashi/",
+   "seasons": [
+    {
+     "start": "2027-04-04",
+     "broadcast": "フジテレビほか 毎週日曜朝9時"
+    }
+   ],
+   "cast": [
+    {
+     "role": "空木アオチカ",
+     "name": "川島零士"
+    },
+    {
+     "role": "ドペルモン",
+     "name": "井上麻里奈"
+    },
+    {
+     "role": "枝垂カスミ",
+     "name": "若山詩音"
+    },
+    {
+     "role": "トビネモン",
+     "name": "早見沙織"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原案",
+     "name": "本郷あきよし"
+    },
+    {
+     "role": "シリーズディレクター",
+     "name": "渡部穏寛"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "佐藤寿昭"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "南野あき"
+    },
+    {
+     "role": "音楽",
+     "name": "梅林太郎"
+    },
+    {
+     "role": "制作",
+     "name": "フジテレビ・読売広告社・東映アニメーション"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-15",
+     "text": "放送開始日が4月4日に決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "コラボカフェ（2026年12月16日）",
+     "url": "https://collabo-cafe.com/events/collabo/digimon-aonoakashi-anime-2027"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "Q135267307": {
+   "officialSite": "https://makimodosi.com/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "テレビ朝日系全国24局ネット「IMAnimation」枠 毎週土曜23時30分"
+    }
+   ],
+   "cast": [
+    {
+     "role": "クロノ",
+     "name": "小村将"
+    },
+    {
+     "role": "シライ",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "アカバ",
+     "name": "天﨑滉平"
+    },
+    {
+     "role": "レモン",
+     "name": "上田麗奈"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "木村風太"
+    },
+    {
+     "role": "監督",
+     "name": "松本理恵"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "川元利浩"
+    },
+    {
+     "role": "脚本",
+     "name": "うえのきみこ"
+    },
+    {
+     "role": "音楽",
+     "name": "村井智"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ボンズフィルム"
+    }
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「運命の巻戻士」公式サイト",
+     "url": "https://makimodosi.com/"
+    },
+    {
+     "name": "アニメイトタイムズ（放送枠）",
+     "url": "https://www.animatetimes.com/news/details.php?id=1783084450"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "Q140163167": {
+   "officialSite": "https://saikyo-mahoushi.com",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "CBC/TBS系全国28局ネット「アガルアニメ」枠"
+    }
+   ],
+   "cast": [
+    {
+     "role": "アルス・レーギン",
+     "name": "上村祐翔"
+    },
+    {
+     "role": "ロキ・レーベヘル",
+     "name": "小倉唯"
+    },
+    {
+     "role": "テスフィア・フェーヴェル",
+     "name": "幸村恵理"
+    },
+    {
+     "role": "アリス・ティレイク",
+     "name": "桑原由気"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "イズシロ"
+    },
+    {
+     "role": "監督",
+     "name": "鈴木裕輔"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "市川十億衛門"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "北島勇樹"
+    },
+    {
+     "role": "音楽",
+     "name": "渡邉峻冶"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "HOTLINE"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-16",
+     "text": "2027年4月に全国28局ネットで放送決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "プレスリリース（PR TIMES 2026年12月16日）",
+     "url": "https://prtimes.com/main/html/rd/p/000000015.000149197.html"
+    }
+   ],
+   "checkedAt": "2026-12-23"
+  },
+  "Q120411944": {
+   "updates": [
+    {
+     "date": "2026-12-20",
+     "text": "新プロジェクトが始動し、新アニメの製作が決定"
+    }
+   ],
+   "sources": [
+    {
+     "name": "アニメ！アニメ！（2026年12月21日）",
+     "url": "https://animeanime.jp/article/2026/12/21/105824.html"
+    },
+    {
+     "name": "アニメハック（2026年12月21日）",
+     "url": "https://anime.eiga.com/news/128150/"
+    }
+   ],
+   "checkedAt": "2026-12-23"
   }
  }
 }
