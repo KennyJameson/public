@@ -1,0 +1,33 @@
+{
+ "title": "神の雫",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "アニメタイムズ",
+  "アニメ放題",
+  "バンダイチャンネル",
+  "FOD",
+  "J:COM STREAM",
+  "milplus",
+  "TELASA",
+  "WOWOWオンデマンド"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0284838"
+  },
+  {
+   "name": "TVアニメ「神の雫」公式サイト",
+   "url": "https://dropsofgod-anime.com/"
+  }
+ ]
+}

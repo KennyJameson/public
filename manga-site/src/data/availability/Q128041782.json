@@ -1,0 +1,28 @@
+{
+ "title": "劇場版プロジェクトセカイ 壊れたセカイと歌えないミク",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "FOD",
+  "アニメ放題",
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0309761"
+  },
+  {
+   "name": "劇場版プロジェクトセカイ 公式サイト",
+   "url": "https://sh-anime.shochiku.co.jp/pjsekai-movie/news/3997/"
+  }
+ ]
+}
