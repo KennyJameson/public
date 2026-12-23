@@ -1,0 +1,111 @@
+{
+ "slug": "super-psychic-policeman-chojo",
+ "anime": [
+  "Q136484403"
+ ],
+ "title": "超巡！超条先輩",
+ "short": "超巡！超条先輩",
+ "date": "2026-12-24",
+ "scope": "最終回のあと",
+ "checkedAt": "2026-12-23",
+ "lead": "最終回のあとに海外で投稿された英語の感想を集めました。目立つのは「楽しかった」という声と、ぶっ飛んだギャグをほめる声です。",
+ "image": {
+  "src": "/images/kaigai/super-psychic-policeman-chojo.webp",
+  "width": 480,
+  "height": 533,
+  "alt": "『超巡！超条先輩』の公式グッズ（イラストカード）の画像",
+  "credit": "画像：PR TIMES（公式グッズの画像）©沼駿／集英社・超巡！超条先輩製作委員会"
+ },
+ "groups": [
+  {
+   "id": "best",
+   "title": "大好き！楽しかった！"
+  },
+  {
+   "id": "gag",
+   "title": "ギャグがぶっ飛んでる！"
+  },
+  {
+   "id": "last",
+   "title": "最終回にほろり"
+  },
+  {
+   "id": "but",
+   "title": "ここは惜しい、という声"
+  }
+ ],
+ "voices": [
+  {
+   "group": "top",
+   "ja": "3話からは毎回ぶっ飛んでて最高だった",
+   "en": "every episode after 2 was delightfully unhinged",
+   "by": "deri.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:uvaujtdo3n24wqjk27k6pdec/post/3n5cnolibd22a",
+   "at": "2026-12-23T03:44Z",
+   "likes": 1
+  },
+  {
+   "group": "best",
+   "ja": "私の今年いちばんのアニメ",
+   "en": "It's my anime of the year.",
+   "by": "froghatvampirate.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:24fercc6qq2gi5cce5cnp2wx/post/3n5bdslrpws23",
+   "at": "2026-12-22T15:15Z",
+   "likes": 0
+  },
+  {
+   "group": "best",
+   "ja": "アニメの超巡、大好きだった",
+   "en": "I adored the Super Psychic Policeman Chojo anime",
+   "by": "froghatvampirate.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:24fercc6qq2gi5cce5cnp2wx/post/3n5brzidd6224",
+   "at": "2026-12-22T19:29Z",
+   "likes": 0
+  },
+  {
+   "group": "best",
+   "ja": "すごく楽しいアニメ",
+   "en": "Really fun anime",
+   "by": "narumembrane.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:qvgqwh53vban3bpqlrsnv6nn/post/3n5bevdkjx22l",
+   "at": "2026-12-22T15:34Z",
+   "likes": 0
+  },
+  {
+   "group": "gag",
+   "ja": "おまけに「第四の壁」を破るギャグが爆笑もの",
+   "en": "has some hilarious 4th wall breaks to boot",
+   "by": "thegrimaether.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:cyh4axiourrihmvsi3kuyhsa/post/3n5bpn7fnfk2b",
+   "at": "2026-12-22T18:47Z",
+   "likes": 0
+  },
+  {
+   "group": "gag",
+   "ja": "だいたいは気楽に楽しめるコメディ",
+   "en": "has largely been fun fluff",
+   "by": "danielkurlansky.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:sovuvdm3klk6p5kloprcp6kd/post/3n5bfjho76s2u",
+   "at": "2026-12-22T15:45Z",
+   "likes": 0
+  },
+  {
+   "group": "last",
+   "ja": "超巡の犬養オメガへの向き合い方に、心があたたまった",
+   "en": "The way Chojo dealt with Inukai Omega was heartwarming.",
+   "by": "phantom-izuku.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:me7wd62idklmkhr5gnqrnmft/post/3n5bg7m4ghc2e",
+   "at": "2026-12-22T15:58Z",
+   "likes": 0
+  },
+  {
+   "group": "but",
+   "ja": "（ほかの作品と並べて）そこまで笑えない",
+   "en": "They're not that funny.",
+   "by": "mak2hybridmedia.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:nnfqkbehh37jcvdlpdciuecd/post/3n5c3wdljsc25",
+   "at": "2026-12-22T22:26Z",
+   "likes": 0
+  }
+ ]
+}
