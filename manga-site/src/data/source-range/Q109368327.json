@@ -1,0 +1,29 @@
+{
+ "title": "黒岩メダカに私の可愛いが通じない",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 5,
+   "partial": true,
+   "chapter": "第45話まで"
+  }
+ ],
+ "basis": "titles",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "WEBザテレビジョン（各話の題名とあらすじ）",
+   "url": "https://thetv.jp/program/0001047365/plot/"
+  },
+  {
+   "name": "Wikipedia「Medaka Kuroiwa Is Impervious to My Charms」（収録話の題名）",
+   "url": "https://en.wikipedia.org/wiki/Medaka_Kuroiwa_Is_Impervious_to_My_Charms"
+  },
+  {
+   "name": "subcalist（アニメと原作の対応）",
+   "url": "https://subcalist-manga-anime.com/kuroiwa-medaka-anime/"
+  }
+ ]
+}

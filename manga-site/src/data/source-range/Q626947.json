@@ -1,0 +1,33 @@
+{
+ "title": "YAIBA",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 13,
+   "partial": true
+  }
+ ],
+ "basis": "titles",
+ "upcomingScope": "かぐや編",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "WEBザテレビジョン（第1期の各話の題名）",
+   "url": "https://thetv.jp/program/0001047204/plot/"
+  },
+  {
+   "name": "小学館コミック『YAIBA』13巻（内容紹介）",
+   "url": "https://shogakukan-comic.jp/book?isbn=9784091225634"
+  },
+  {
+   "name": "アニミルナビ（アニメの続きの記事）",
+   "url": "https://www.animiru-navi.com/gensaku/yaiba-tsuzuki/"
+  },
+  {
+   "name": "電撃オンライン（第2期の発表）",
+   "url": "https://dengekionline.com/article/202609/88531"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "title": "シャングリラ・フロンティア〜クソゲーハンター、神ゲーに挑まんとす〜",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 7,
+   "partial": true,
+   "chapter": "第58話まで"
+  },
+  {
+   "label": "第2期",
+   "volume": 14,
+   "partial": true,
+   "chapter": "第126話まで"
+  }
+ ],
+ "basis": "titles",
+ "checkedAt": "2026-12-23",
+ "sources": [
+  {
+   "name": "WEBザテレビジョン（第2期の各話の題名）",
+   "url": "https://thetv.jp/program/0001046028/plot/"
+  },
+  {
+   "name": "Wikipedia「List of Shangri-La Frontier chapters」",
+   "url": "https://en.wikipedia.org/wiki/List_of_Shangri-La_Frontier_chapters"
+  },
+  {
+   "name": "ABEMA TIMES「シャングリラ・フロンティア」2期の記事",
+   "url": "https://times.abema.tv/articles/-/10091401"
+  },
+  {
+   "name": "アニメVODの森（アニメの続きの記事）",
+   "url": "https://anime-vod-mori.com/syanfuro-original-work/"
+  }
+ ]
+}
