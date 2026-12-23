@@ -50,7 +50,7 @@
    "note": "第2期の配信先です。"
   },
   "Q126127689": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {
     "netflix": "配信（第1話先行）",
     "abema": "配信",
@@ -84,7 +84,7 @@
    "note": "第2期の配信先です。"
   },
   "Q113110865": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {
     "abema": "配信",
     "prime": "配信",
@@ -120,7 +120,7 @@
    "note": "3rd seasonの配信先です。"
   },
   "Q135641513": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {
     "abema": "配信（先行）",
     "netflix": "配信（先行）",
@@ -152,7 +152,7 @@
    "note": "第2期の配信先です。"
   },
   "Q125914887": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {
     "danime": "配信（先行）",
     "unext": "配信（先行）",
@@ -218,7 +218,7 @@
    "note": "第3期の配信先です。"
   },
   "Q137651830": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {
     "prime": "配信（最速）"
    },
@@ -231,7 +231,7 @@
    "note": "ほかの配信サービスでも1月13日から順次配信。"
   },
   "Q123555905": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {
     "prime": "配信（先行）",
     "unext": "配信",
@@ -263,7 +263,7 @@
    "note": "其の二の配信先です。"
   },
   "Q135437619": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {
     "netflix": "配信",
     "unext": "配信"
@@ -277,7 +277,7 @@
    "note": "2027年1月から配信予定。"
   },
   "Q137582771": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {
     "danime": "配信（最速）",
     "abema": "配信",
@@ -2354,6 +2354,109 @@
     {
      "name": "TVアニメ「アオハル・ワンスモア」公式サイト",
      "url": "https://animationid.com/aoharuoncemore/"
+    }
+   ]
+  },
+  "new-wanpaku-touken-ranbu": {
+   "checkedAt": "2026-12-24",
+   "services": {
+    "prime": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「わんぱく！刀剣乱舞」公式サイト",
+     "url": "https://touken-ranbu.athree3pr.com/"
+    }
+   ]
+  },
+  "new-cardfight-vanguard-veillift": {
+   "checkedAt": "2026-12-24",
+   "services": {
+    "danime": "配信",
+    "prime": "配信",
+    "unext": "配信",
+    "dmmtv": "配信"
+   },
+   "others": [
+    "YouTube「ヴァンガードチャンネル」",
+    "FOD"
+   ],
+   "sources": [
+    {
+     "name": "ブシロード プレスリリース（2026年12月7日）",
+     "url": "https://bushiroad.com/media/e3184d5b4cf88b4d"
+    }
+   ]
+  },
+  "new-komadori-mofmof-parade": {
+   "checkedAt": "2026-12-24",
+   "services": {},
+   "others": [
+    "YouTube（公式チャンネル）"
+   ],
+   "sources": [
+    {
+     "name": "「こまどり モフモフパレード」公式サイト 放送・配信",
+     "url": "https://mofmofparade.bn-ent.net/komamof/"
+    }
+   ]
+  },
+  "new-karada-ni-ii-otoko": {
+   "checkedAt": "2026-12-24",
+   "services": {
+    "dmmtv": "配信（地上波同時）",
+    "danime": "見放題",
+    "unext": "見放題",
+    "prime": "見放題",
+    "abema": "見放題"
+   },
+   "others": [
+    "AnimeFesta",
+    "アニメ放題",
+    "ふらっと動画",
+    "FOD",
+    "ニコニコチャンネル",
+    "J:COM STREAM",
+    "TELASA",
+    "milplus",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「カラダにイイ男」公式サイト On Air",
+     "url": "https://karadaniiiotoko.af-original.com/onair/"
+    }
+   ]
+  },
+  "new-disney-twisted-wonderland-the-animation": {
+   "checkedAt": "2026-12-24",
+   "services": {},
+   "others": [
+    "Disney+（独占配信）"
+   ],
+   "sources": [
+    {
+     "name": "YouTube ディズニープラス公式（作品の無料公開動画）",
+     "url": "https://www.youtube.com/watch?v=fbHVkqpHtL4"
+    },
+    {
+     "name": "電撃オンライン（公式発表の転載）",
+     "url": "https://dengekionline.com/article/202612/97727"
     }
    ]
   }

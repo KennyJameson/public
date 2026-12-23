@@ -98,8 +98,18 @@
     {
      "label": "第2期",
      "start": "2027-01-18",
-     "broadcast": "テレ東系列ほか 毎週月曜24時",
-     "streamStart": "第1話はNetflixでTV放送と同時に先行配信。ほかのサービスはTV放送後に順次配信"
+     "broadcast": "テレ東系列ほか 毎週月曜24時、BSテレ東 1月24日から毎週日曜24時40分、AT-X 1月20日から毎週水曜20時30分",
+     "streamStart": "第1話はNetflixでTV放送と同時に先行配信。ほかのサービスはTV放送後に順次配信",
+     "free": [
+      "ABEMA"
+     ],
+     "stream": [
+      {
+       "service": "abema",
+       "day": "月",
+       "time": "24:30"
+      }
+     ]
     }
    ],
    "cast": [
@@ -170,9 +180,13 @@
     {
      "date": "2026-12-18",
      "text": "第2期の放送日・放送局が決定"
+    },
+    {
+     "date": "2026-12-24",
+     "text": "第2期がABEMAで最新話まで無料配信に"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "アニメ「SAKAMOTO DAYS」公式サイト ON AIR",
@@ -181,6 +195,10 @@
     {
      "name": "アニメ映画.com SAKAMOTO DAYS（第2期）",
      "url": "https://anime.eiga.com/program/113016/"
+    },
+    {
+     "name": "ABEMA プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004434.000064643.html"
     }
    ]
   },
@@ -271,7 +289,7 @@
      "text": "3rd seasonの放送・配信日が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "アニメ「シャングリラ・フロンティア」公式サイト ON AIR",
@@ -451,7 +469,7 @@
      "text": "放送日が決定、初回は2話連続"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「ヒストリエ」公式サイト On Air",
@@ -518,7 +536,7 @@
      "text": "第2期の放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「狼と香辛料」公式サイト",
@@ -611,7 +629,7 @@
      "text": "第2期の放送・配信日が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「あかね噺」公式サイト ON AIR",
@@ -710,7 +728,7 @@
      "text": "Season2の放送・配信日が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「黒岩メダカに私の可愛いが通じない」公式サイト ON AIR",
@@ -906,7 +924,7 @@
      "text": "其の二の放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「ラーメン赤猫」公式サイト",
@@ -993,7 +1011,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「ひらやすみ」公式サイト",
@@ -1087,7 +1105,7 @@
      "text": "放送日・配信日が決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「地雷なんですか？地原さん」公式サイト ON AIR",
@@ -1169,7 +1187,7 @@
      "text": "放送日・放送枠が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「気になってる人が男じゃなかった」公式サイト ON AIR",
@@ -7366,7 +7384,9 @@
    "officialSite": "https://sekiro-anime.jp/tv/",
    "seasons": [
     {
-     "start": "2027-01"
+     "start": "2027-01-06",
+     "broadcast": "TOKYO MX 毎週水曜22時30分、サンテレビ 毎週水曜24時、KBS京都 毎週水曜24時30分、BS11 毎週水曜25時、中京テレビ 毎週水曜26時32分、RKB毎日放送 1月7日から毎週木曜27時ほか",
+     "streamStart": "2027年1月6日（水）22時30分から各配信サイトで地上波と同時に配信"
     }
    ],
    "cast": [
@@ -7429,11 +7449,21 @@
      "name": "Qzil.la"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-24",
    "sources": [
+    {
+     "name": "アニメ「SEKIRO: NO DEFEAT」公式サイト ON AIR",
+     "url": "https://sekiro-anime.jp/onair.html"
+    },
     {
      "name": "アニメ「SEKIRO: NO DEFEAT」公式サイト STAFF/CAST",
      "url": "https://sekiro-anime.jp/tv/staffcast.html"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "1月6日からの放送局と時刻が決定"
     }
    ]
   },
@@ -7491,7 +7521,7 @@
      "text": "第2クールの放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
@@ -11091,6 +11121,548 @@
     }
    ],
    "checkedAt": "2026-12-23"
+  },
+  "new-wanpaku-touken-ranbu": {
+   "title": "わんぱく！刀剣乱舞",
+   "en": "Wanpaku! Touken Ranbu",
+   "type": "TVアニメ",
+   "basedOn": [
+    {
+     "id": "Q20155508",
+     "title": "刀剣乱舞"
+    }
+   ],
+   "officialSite": "https://touken-ranbu.athree3pr.com/",
+   "seasons": [
+    {
+     "start": "2027-01-06",
+     "broadcast": "TOKYO MX 毎週水曜21時54分",
+     "streamStart": "2027年1月6日（水）22時から各サービスで順次配信",
+     "free": [
+      "TVer"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "みかづきむねちか",
+     "name": "鳥海浩輔"
+    },
+    {
+     "role": "こぎつねまる",
+     "name": "近藤隆"
+    },
+    {
+     "role": "かしゅうきよみつ",
+     "name": "増田俊樹"
+    },
+    {
+     "role": "かせんかねさだ",
+     "name": "石川界人"
+    },
+    {
+     "role": "むつのかみよしゆき",
+     "name": "濱健人"
+    },
+    {
+     "role": "やまんばぎりくにひろ",
+     "name": "前野智昭"
+    },
+    {
+     "role": "はちすかこてつ",
+     "name": "興津和幸"
+    },
+    {
+     "role": "つるまるくになが",
+     "name": "斉藤壮馬"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "きのしたがく"
+    },
+    {
+     "role": "脚本",
+     "name": "戎リエコ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ファンワークス"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "1月6日からの放送と配信先を掲載"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「わんぱく！刀剣乱舞」公式サイト",
+     "url": "https://touken-ranbu.athree3pr.com/"
+    },
+    {
+     "name": "電撃オンライン（スタッフ・キャスト）",
+     "url": "https://dengekionline.com/article/202612/96336"
+    }
+   ]
+  },
+  "new-cardfight-vanguard-veillift": {
+   "title": "カードファイト!! ヴァンガード ベールリフト",
+   "en": "Cardfight!! Vanguard Veillift",
+   "type": "TVアニメ",
+   "basedOn": [
+    {
+     "id": "Q1188003",
+     "title": "カードファイト!! ヴァンガード"
+    }
+   ],
+   "officialSite": "https://anime.cf-vanguard.com/veillift/",
+   "seasons": [
+    {
+     "start": "2027-01-09",
+     "broadcast": "テレビ愛知・テレ東系列6局ネット 毎週土曜8時、BS日テレ 1月9日から23時30分"
+    }
+   ],
+   "cast": [
+    {
+     "role": "導夢アルカ",
+     "name": "前田誠二"
+    },
+    {
+     "role": "玉野サク",
+     "name": "周央サンゴ"
+    },
+    {
+     "role": "大石セリオ",
+     "name": "森嶋秀太"
+    },
+    {
+     "role": "緒葉エイジ",
+     "name": "柳田淳一"
+    },
+    {
+     "role": "星乃アステラ",
+     "name": "高尾奏音"
+    },
+    {
+     "role": "夜空ネオン",
+     "name": "宮田俊哉"
+    },
+    {
+     "role": "柚木ヤノフ",
+     "name": "杉田智和"
+    },
+    {
+     "role": "柚木マドカ",
+     "name": "各務華梨"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原案",
+     "name": "ブシロード、伊藤彰"
+    },
+    {
+     "role": "監督",
+     "name": "三宅将平"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大西雄仁"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "永作友克"
+    },
+    {
+     "role": "音楽",
+     "name": "桑野聖"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Kinema citrus、ぎふとアニメーション、STUDIO JEMI"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "1月9日からの放送と配信先を掲載"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "ブシロード プレスリリース（2026年12月7日）",
+     "url": "https://bushiroad.com/media/e3184d5b4cf88b4d"
+    },
+    {
+     "name": "アニメ映画.com（スタッフ・キャスト）",
+     "url": "https://anime.eiga.com/program/113460/"
+    }
+   ]
+  },
+  "new-komadori-mofmof-parade": {
+   "title": "こまどり モフモフパレード",
+   "en": "Komadori Mofmof Parade",
+   "type": "TVアニメ",
+   "basedOn": [
+    {
+     "id": "Q28055772",
+     "title": "アイドリッシュセブン"
+    }
+   ],
+   "officialSite": "https://mofmofparade.bn-ent.net/komamof/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "テレ東系列6局ネット「アニもり！」内 毎週日曜7時（連続2クール）",
+     "streamStart": "各話の放送終了後から、公式YouTubeと各配信サービスで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "モフリク",
+     "name": "小野賢章"
+    },
+    {
+     "role": "モフイオ",
+     "name": "増田俊樹"
+    },
+    {
+     "role": "モフヤマ",
+     "name": "白井悠介"
+    },
+    {
+     "role": "モフミツ",
+     "name": "代永翼"
+    },
+    {
+     "role": "モフタマ",
+     "name": "KENN"
+    },
+    {
+     "role": "モフソウ",
+     "name": "阿部敦"
+    },
+    {
+     "role": "モフナギ",
+     "name": "江口拓也"
+    },
+    {
+     "role": "モフガク",
+     "name": "羽多野渉"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "バンダイナムコエンターテインメント"
+    },
+    {
+     "role": "監督",
+     "name": "青松拓馬"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "青松拓馬、田島凪、菊田愛"
+    },
+    {
+     "role": "音楽",
+     "name": "関向弥生"
+    },
+    {
+     "role": "コマ撮りアニメーション制作",
+     "name": "ドワーフスタジオ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "1月10日からの放送情報を掲載"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "「こまどり モフモフパレード」公式サイト 放送・配信",
+     "url": "https://mofmofparade.bn-ent.net/komamof/"
+    },
+    {
+     "name": "テレビ東京 番組ページ キャスト・スタッフ",
+     "url": "https://www.tv-tokyo.co.jp/anime/mofmofparade/staff/"
+    }
+   ]
+  },
+  "new-karada-ni-ii-otoko": {
+   "title": "カラダにイイ男",
+   "en": "Karada ni Ii Otoko",
+   "type": "TVアニメ",
+   "officialSite": "https://karadaniiiotoko.af-original.com/",
+   "seasons": [
+    {
+     "start": "2027-01-03",
+     "broadcast": "TOKYO MX・BS11 毎週日曜（1月3日から）",
+     "streamStart": "AnimeFestaとDMM TVで毎週日曜25時から地上波と同時配信。ほかのサービスは1月6日（水）25時から順次配信",
+     "stream": [
+      {
+       "service": "dmmtv",
+       "day": "日",
+       "time": "25:00"
+      },
+      {
+       "service": "AnimeFesta",
+       "day": "日",
+       "time": "25:00"
+      }
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "永井弘希",
+     "name": "日差敦"
+    },
+    {
+     "role": "相原由美",
+     "name": "桃山いおん"
+    },
+    {
+     "role": "小川理沙",
+     "name": "都とわ"
+    },
+    {
+     "role": "山口綾乃",
+     "name": "あまいみるく"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "WS"
+    },
+    {
+     "role": "監督",
+     "name": "にしやん"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "黒崎エーヨ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "那須玲奈"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "studio HōKIBOSHI"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "1月3日からの放送と配信先を掲載"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「カラダにイイ男」公式サイト On Air",
+     "url": "https://karadaniiiotoko.af-original.com/onair/"
+    },
+    {
+     "name": "TVアニメ「カラダにイイ男」公式サイト",
+     "url": "https://karadaniiiotoko.af-original.com/"
+    }
+   ]
+  },
+  "new-josemaru": {
+   "title": "じょせまる",
+   "en": "Josemaru",
+   "type": "TVアニメ",
+   "officialSite": "https://www.tv-asahi.co.jp/josemaru/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "テレビ朝日「PicoAniTime」枠 毎週日曜10時"
+    }
+   ],
+   "cast": [
+    {
+     "role": "じょせまる",
+     "name": "津田里穂"
+    },
+    {
+     "role": "らて",
+     "name": "伊瀬茉莉也"
+    },
+    {
+     "role": "いちごみるく",
+     "name": "遠野ひかる"
+    },
+    {
+     "role": "ごまみるく",
+     "name": "榎本奈々"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作・監督",
+     "name": "いのち屋"
+    },
+    {
+     "role": "音楽",
+     "name": "フローエンタテイメント"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "フローエンタテイメント"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "1月10日からの放送情報を掲載"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "アニメ！アニメ！ 2027冬アニメ一覧（2026年12月17日）",
+     "url": "https://animeanime.jp/article/2026/12/17/105699.html"
+    },
+    {
+     "name": "クランクイン！（放送時刻）",
+     "url": "https://www.crank-in.net/news/189133"
+    }
+   ]
+  },
+  "new-momomo-ninimo": {
+   "title": "モモモ！ニニモ",
+   "en": "Momomo! Ninimo",
+   "type": "TVアニメ",
+   "officialSite": "https://www.tv-asahi.co.jp/momomo_ninimo/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "テレビ朝日「PicoAniTime」枠 毎週日曜10時"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "1月10日からの放送情報を掲載"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "プレスリリース（PR TIMES・アニメ！アニメ！掲載）",
+     "url": "https://animeanime.jp/release/prtimes/20261122/328859.html"
+    }
+   ]
+  },
+  "new-disney-twisted-wonderland-the-animation": {
+   "title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
+   "en": "Disney Twisted-Wonderland the Animation",
+   "type": "Webアニメ",
+   "officialSite": "https://www.disneyplus.com/ja-jp/explore/twisted-wonderland-the-animation",
+   "seasons": [
+    {
+     "label": "エピソード オブ ハーツラビュル",
+     "start": "2025-10-29",
+     "streamStart": "2025年10月29日からディズニープラスで独占配信（毎週1話・全8話）",
+     "end": "2025-12-17"
+    },
+    {
+     "label": "エピソード オブ サバナクロー",
+     "start": "2026-12-23",
+     "streamStart": "2026年12月23日（水）からディズニープラスで独占配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "比良坂悠河（ユウ）",
+     "name": "ファイルーズあい"
+    },
+    {
+     "role": "グリム",
+     "name": "杉山紀彰"
+    },
+    {
+     "role": "レオナ・キングスカラー",
+     "name": "梅原裕一郎"
+    },
+    {
+     "role": "ジャック・ハウル",
+     "name": "坂泰斗"
+    },
+    {
+     "role": "ラギー・ブッチ",
+     "name": "市川蒼"
+    },
+    {
+     "role": "リドル・ローズハート",
+     "name": "花江夏樹"
+    },
+    {
+     "role": "エース・トラッポラ",
+     "name": "山下誠一郎"
+    },
+    {
+     "role": "デュース・スペード",
+     "name": "小林千晃"
+    }
+   ],
+   "staff": [
+    {
+     "role": "総監督・シリーズ構成",
+     "name": "名取孝浩"
+    },
+    {
+     "role": "監督",
+     "name": "片貝慎"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "佐藤茜、中野花香"
+    },
+    {
+     "role": "音楽",
+     "name": "尾澤拓実"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ゆめ太カンパニー×グラフィニカ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "サバナクロー編が配信スタート"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "電撃オンライン（公式発表の転載）",
+     "url": "https://dengekionline.com/article/202612/97727"
+    },
+    {
+     "name": "アニメ！アニメ！（2026年11月24日）",
+     "url": "https://animeanime.jp/article/2026/11/24/105053.html"
+    },
+    {
+     "name": "コミックナタリー（ハーツラビュル編の配信日）",
+     "url": "https://natalie.mu/comic/news/635013"
+    },
+    {
+     "name": "クランクイン！（スタッフ・キャスト）",
+     "url": "https://www.crank-in.net/animation/winter2027/2357"
+    }
+   ]
   }
  }
 }
