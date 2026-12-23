@@ -1,0 +1,153 @@
+---
+// その季節のアニメの原作漫画を、無料で読める先（例 /anime/2027-winter/free-manga/）。
+// データは src/data/free-manga/<季節>.json（公式の漫画アプリ・電子書籍ストアの作品ページで「無料」を確認したものだけ）。
+// 期限が過ぎた行は、Base.astro の data-valid-until で閲覧時に消える。全部消えた作品はカードごと隠す。
+import Base from '../../../layouts/Base.astro';
+import { seasonLabel, seasonPages } from '../../../lib/season';
+import { franchises, workHref } from '../../../lib/franchise';
+import { amazonKindle } from '../../../lib/amazon';
+import { dateText } from '../../../lib/official';
+import { dateLabel } from '../../../lib/offers';
+import { ogPath } from '../../../lib/og-cards';
+import dmmLinks from '../../../data/dmmbooks-links.json';
+import data from '../../../data/free-manga/2027-winter.json';
+
+export function getStaticPaths() {
+  return seasonPages().filter((p) => p.slug === data.season).map((p) => ({ params: { season: p.slug }, props: p }));
+}
+type Free = { app: keyof typeof data.apps; scope: string; url: string; until: string | null };
+const { y, q, slug, rows } = Astro.props as ReturnType<typeof seasonPages>[number];
+const label = seasonLabel(y, q);
+const now = Date.now();
+const live = (x: Free) => !x.until || now < Date.parse(x.until);
+/** 「12/25 0:00まで」は前の日いっぱいなので、読む人には「12月24日いっぱい」と出す */
+const untilText = (iso: string) => {
+  const t = new Date(Date.parse(iso) + 9 * 3600e3 - 60e3);
+  const full = t.getUTCHours() === 23;
+  const e = full ? t : new Date(Date.parse(iso) + 9 * 3600e3);
+  return `${e.getUTCMonth() + 1}月${e.getUTCDate()}日${full ? 'いっぱい' : `${e.getUTCHours()}時${e.getUTCMinutes() ? `${e.getUTCMinutes()}分` : ''}`}まで`;
+};
+const works = data.works.map((w) => {
+  const f = franchises.find((x) => x.slug === w.slug);
+  const row = f ? rows.find((r) => f.anime.includes(r.work.id)) : undefined;
+  const free = (w.free as Free[]).filter(live);
+  const start = row?.start && row.start.length === 10 ? row.start : null;
+  return {
+    ...w, free,
+    href: f ? workHref(f) : null,
+    start: start ? `${dateText(start).replace(/^\d+年/, '')}アニメ開始` : null,
+    more: (dmmLinks as any).links[w.slug]?.url as string | undefined,
+  };
+}).filter((w) => w.free.length > 0);
+const soon = works
+  .map((w) => ({ w, x: w.free.filter((x) => x.until && Date.parse(x.until) - now < 7 * 86400e3).sort((a, b) => Date.parse(a.until!) - Date.parse(b.until!))[0] }))
+  .filter((s) => s.x)
+  .sort((a, b) => Date.parse(a.x.until!) - Date.parse(b.x.until!))
+  .slice(0, 6);
+const groups = [
+  { id: 'big', title: '20話以上まとめて読める', lead: '放送が始まる前に、たっぷり予習できる作品です。' },
+  { id: 'mid', title: '1巻分・10話くらい読める', lead: '合うかどうか、しっかり試せます。' },
+  { id: 'small', title: 'まず数話だけ読める', lead: '気になったら、最初の数話から。' },
+].map((g) => ({ ...g, list: works.filter((w) => w.group === g.id) })).filter((g) => g.list.length);
+const checked = dateLabel(data.checkedAt);
+const best = [...works].filter((w) => w.group === 'big').slice(0, 3).map((w) => `『${w.name}』`).join('');
+const title = `${label}アニメの原作漫画、無料で読める${works.length}作品まとめ【公式アプリ・期限つき】`;
+const description = `${best}など、${label}アニメの原作漫画を無料で読める先を${works.length}作品まとめました。何話まで無料か・いつまでかを、公式の漫画アプリと電子書籍ストアで${checked}に確認しています。`;
+---
+<Base title={title} ogImage={ogPath(`free-manga-${slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ`, href: `/anime/${slug}/` }, { name: '原作漫画を無料で読む' }]}>
+  <div class="container">
+    <h1>{label}アニメの原作漫画<span class="fm-sub">いま無料で読める{works.length}作品</span></h1>
+    <p class="muted">何話まで無料か・いつまでかは、{checked}に公式の漫画アプリと電子書籍ストアで確認しました。</p>
+
+    {soon.length > 0 && (
+      <section class="section" id="soon" data-free-box>
+        <h2 class="section-title">もうすぐ終わる無料</h2>
+        <ul class="card fm-soon">
+          {soon.map(({ w, x }) => (
+            <li data-valid-until={x.until!} data-free-row>
+              <a href={`#${w.slug}`}><b>{w.name}</b><span>{x.scope}</span></a>
+              <em data-until={x.until!}>{untilText(x.until!)}</em>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {groups.map((g) => (
+      <section class="section" id={g.id} data-free-box>
+        <h2 class="section-title">{g.title}</h2>
+        <p>{g.lead}</p>
+        <div class="fm-list">
+          {g.list.map((w) => (
+            <article class="card fm-card" id={w.slug} data-free-box>
+              <div>
+                <h3>{w.href ? <a href={w.href}>{w.name}</a> : w.name}</h3>
+                {w.start && <p class="muted fm-start">{w.start}</p>}
+              </div>
+              <p>{w.catch}</p>
+              <ul class="fm-free">
+                {w.free.map((x) => (
+                  <li data-valid-until={x.until ?? undefined} data-free-row>
+                    <p><strong>{x.scope}無料</strong><span>{data.apps[x.app].name}<br />{x.until ? untilText(x.until) : '期限の表示なし'}</span></p>
+                    <a class="btn btn-free" href={x.url} rel="nofollow noopener" target="_blank" aria-label={`${data.apps[x.app].name}で『${w.name}』を${x.scope}無料で読む`}>読む</a>
+                  </li>
+                ))}
+              </ul>
+              <p class="fm-more"><a href={w.more ?? amazonKindle(w.name)} rel="sponsored nofollow noopener" target="_blank">続きを{w.more ? 'DMMブックス' : 'Kindle'}で探す（広告）</a></p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="section" id="note">
+      <h2 class="section-title">読む前に知っておきたいこと</h2>
+      <ul class="note fm-notes">
+        <li>無料の範囲と期限は、予告なく変わることがあります。読む前に、リンク先の「無料」の表示を確かめてください。</li>
+        <li>「◯話分」は、アプリの作品ページに出ている無料の話数です。最新話の近くなど、続いていない話が入ることがあります。</li>
+        <li>めちゃコミックは、1話を前後に分けて数えることがあります。単行本の話数とは合わない場合があります。</li>
+        <li>載せているのは、出版社の公式アプリと正規の電子書籍ストアだけです。<a href="/kaizokuban/">海賊版サイトの見分け方はこちら</a>。</li>
+      </ul>
+    </section>
+    <p class="section"><a class="btn fm-wide" href={`/anime/${slug}/`}>{label}アニメの全作品一覧を見る</a></p>
+  </div>
+  <Fragment slot="sources">
+    <p class="note">無料の範囲と期限：各作品の「読む」のリンク先（{Object.values(data.apps).map((a) => a.name).join('・')}の作品ページ）。{checked}に確認。アニメの放送日：各作品の公式サイト（出典は作品ページに記載）。</p>
+  </Fragment>
+</Base>
+
+<style>
+  .fm-sub { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; }
+  .fm-soon { list-style: none; margin: 0; padding-block: 4px; }
+  .fm-soon li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .fm-soon li:last-child { border-bottom: 0; }
+  .fm-soon a { display: block; line-height: 1.5; }
+  .fm-soon b { display: block; }
+  .fm-soon span { font-size: 14px; color: var(--sub); }
+  .fm-soon em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--accent-text); text-align: right; }
+  .fm-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .fm-card { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; }
+  .fm-card p { margin: 0; }
+  .fm-card h3 { margin: 0; font-size: 18px; line-height: 1.5; }
+  .fm-start { font-size: 14px; }
+  .fm-free { list-style: none; margin: auto 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .fm-free li { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .fm-free strong { display: block; font-size: 18px; line-height: 1.4; }
+  .fm-free span { display: block; font-size: 14px; line-height: 1.6; color: var(--sub); }
+  .fm-free .btn { width: 88px; padding-inline: 0; }
+  .fm-more { font-size: 14px; }
+  .fm-notes { margin: 0; padding-left: calc(16px + 1.2em); }
+  .fm-wide { width: 100%; height: auto; min-height: 48px; }
+  @media (min-width: 768px) { .fm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<script is:inline>
+  // 期限が近い行は「今日まで」「あと◯日」と出す（読む人の端末の日付ではなく日本時間で数える）
+  (function () {
+    var day = function (t) { return Math.floor((t + 9 * 3600e3) / 86400e3); };
+    document.querySelectorAll('[data-until]').forEach(function (el) {
+      var d = day(Date.parse(el.getAttribute('data-until')) - 60e3) - day(Date.now());
+      if (d >= 0 && d <= 7) el.textContent = d === 0 ? '今日まで' : d === 1 ? '明日まで' : 'あと' + d + '日';
+    });
+  })();
+</script>

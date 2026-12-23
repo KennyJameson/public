@@ -1,0 +1,535 @@
+{
+ "_note": "冬アニメの原作漫画を無料で読める先（/anime/2027-winter/free-manga/）。公式の漫画アプリ・電子書籍ストアの作品ページで checkedAt の日に「無料」の表示を見たものだけ。until は「この時刻になったら終わり」（「12/25 0:00まで」は 2026-12-25T00:00、「1/3まで」は 2027-01-04T00:00）。過ぎた行はページを開いた時に自動で消える。until が null は期限の表示なし",
+ "season": "2027-winter",
+ "checkedAt": "2026-12-24",
+ "apps": {
+  "jp": {
+   "name": "少年ジャンプ＋",
+   "by": "集英社"
+  },
+  "mp": {
+   "name": "マガポケ",
+   "by": "講談社"
+  },
+  "me": {
+   "name": "めちゃコミック",
+   "by": "電子書籍ストア"
+  },
+  "bc": {
+   "name": "ビッコミ",
+   "by": "小学館"
+  },
+  "kc": {
+   "name": "カドコミ",
+   "by": "KADOKAWA"
+  }
+ },
+ "works": [
+  {
+   "slug": "giant-ojo-sama",
+   "name": "ジャイアントお嬢様",
+   "group": "big",
+   "catch": "お嬢様が巨大化して、自分の「街」を守るコメディ。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1〜65話",
+     "url": "https://mechacomic.jp/books/206535",
+     "until": "2026-12-25T00:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1〜5巻",
+     "url": "https://mechacomic.jp/books/206535",
+     "until": "2026-12-25T00:00:00+09:00"
+    }
+   ],
+   "chapters": 65
+  },
+  {
+   "slug": "shangri-la-frontier",
+   "name": "シャングリラ・フロンティア",
+   "group": "big",
+   "catch": "クソゲーばかり遊んできた男が、総プレイヤー3000万人の神ゲーに挑む。",
+   "free": [
+    {
+     "app": "mp",
+     "scope": "55話分",
+     "url": "https://pocket.shonenmagazine.com/title/01191/episode/309458",
+     "until": null
+    }
+   ],
+   "chapters": 55
+  },
+  {
+   "slug": "sakamoto-days",
+   "name": "SAKAMOTO DAYS",
+   "group": "big",
+   "catch": "ふくよかな商店の店長は、元・伝説の殺し屋。",
+   "free": [
+    {
+     "app": "jp",
+     "scope": "1〜50話",
+     "url": "https://shonenjumpplus.com/episode/3269754496468136056",
+     "until": "2027-01-04T00:00:00+09:00"
+    }
+   ],
+   "chapters": 50
+  },
+  {
+   "slug": "marriagetoxin",
+   "name": "マリッジトキシン",
+   "group": "big",
+   "catch": "女性が苦手な毒使いの殺し屋が、結婚詐欺師と組んで婚活する。",
+   "free": [
+    {
+     "app": "jp",
+     "scope": "5巻分（1〜42話）",
+     "url": "https://shonenjumpplus.com/episode/3269754496881854355",
+     "until": "2027-01-12T00:00:00+09:00"
+    }
+   ],
+   "chapters": 42
+  },
+  {
+   "slug": "multi-mind-mayhem",
+   "name": "異世界転生騒動記",
+   "group": "big",
+   "catch": "貴族の青年の体に、戦国武将とオタク高校生の魂まで入ってしまう。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "38話",
+     "url": "https://mechacomic.jp/books/161693",
+     "until": "2027-02-14T11:59:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1〜3巻",
+     "url": "https://mechacomic.jp/books/161693",
+     "until": "2026-12-28T00:00:00+09:00"
+    }
+   ],
+   "chapters": 38
+  },
+  {
+   "slug": "matsurika-kanriden",
+   "name": "茉莉花官吏伝",
+   "group": "big",
+   "catch": "一度見たものを忘れない女官が、皇帝に見出されて官吏をめざす。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1〜33話",
+     "url": "https://mechacomic.jp/books/123406",
+     "until": "2026-12-29T10:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1〜3巻",
+     "url": "https://mechacomic.jp/books/123406",
+     "until": "2027-02-16T00:00:00+09:00"
+    }
+   ],
+   "chapters": 33
+  },
+  {
+   "slug": "the-fable",
+   "name": "ザ・ファブル",
+   "group": "big",
+   "catch": "天才の殺し屋が、ボスの命令で「殺しなし」の普通の暮らしを始める。",
+   "free": [
+    {
+     "app": "mp",
+     "scope": "31話分",
+     "url": "https://pocket.shonenmagazine.com/title/00713/episode/271245",
+     "until": null
+    }
+   ],
+   "chapters": 31
+  },
+  {
+   "slug": "historie",
+   "name": "ヒストリエ",
+   "group": "big",
+   "catch": "のちにアレキサンダー大王の書記官になる、エウメネスの波乱の生涯。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1〜31話",
+     "url": "https://mechacomic.jp/books/57400",
+     "until": "2026-12-27T10:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1〜3巻",
+     "url": "https://mechacomic.jp/books/57400",
+     "until": "2027-01-22T00:00:00+09:00"
+    },
+    {
+     "app": "mp",
+     "scope": "12話分",
+     "url": "https://pocket.shonenmagazine.com/title/02378/episode/387970",
+     "until": null
+    }
+   ],
+   "chapters": 31
+  },
+  {
+   "slug": "medaka-kuroiwa-is-impervious-to-my-charms",
+   "name": "黒岩メダカに私の可愛いが通じない",
+   "group": "big",
+   "catch": "モテて当たり前の川井モナが、見向きもしない転校生を落とそうと奮闘。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1〜30話",
+     "url": "https://mechacomic.jp/books/147515",
+     "until": "2026-12-29T10:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1〜3巻",
+     "url": "https://mechacomic.jp/books/147515",
+     "until": "2026-12-30T00:00:00+09:00"
+    },
+    {
+     "app": "mp",
+     "scope": "5話分",
+     "url": "https://pocket.shonenmagazine.com/title/01414/episode/409339",
+     "until": null
+    }
+   ],
+   "chapters": 30
+  },
+  {
+   "slug": "red-cat-ramen",
+   "name": "ラーメン赤猫",
+   "group": "big",
+   "catch": "猫だけで営むラーメン屋に、人間の珠子が「猫のお世話係」で採用される。",
+   "free": [
+    {
+     "app": "jp",
+     "scope": "1〜29話",
+     "url": "https://shonenjumpplus.com/episode/316112896905504410",
+     "until": null
+    }
+   ],
+   "chapters": 29
+  },
+  {
+   "slug": "the-reincarnated-elf-left-on-a-journey-to-master-his-magic",
+   "name": "魔術を極めて旅に出た転生エルフ、持て余した寿命で生ける伝説となる",
+   "group": "big",
+   "catch": "魔術を極めた転生エルフが、長すぎる寿命を連れて旅に出る。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1〜20話",
+     "url": "https://mechacomic.jp/books/187318",
+     "until": "2026-12-25T00:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1〜3巻",
+     "url": "https://mechacomic.jp/books/187318",
+     "until": "2027-01-25T00:00:00+09:00"
+    }
+   ],
+   "chapters": 20
+  },
+  {
+   "slug": "bride-of-the-barrier-master",
+   "name": "結界師の一輪華",
+   "group": "mid",
+   "catch": "力を隠して暮らす術者の少女が、本家の若き当主に結婚を迫られる。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "12話",
+     "url": "https://mechacomic.jp/books/160790",
+     "until": "2027-02-04T11:59:00+09:00"
+    }
+   ],
+   "chapters": 12
+  },
+  {
+   "slug": "mercedes-and-the-waning-moon",
+   "name": "欠けた月のメルセデス",
+   "group": "mid",
+   "catch": "吸血鬼の少女に転生した主人公が、自分の力で生きるためダンジョンへ。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "11話",
+     "url": "https://mechacomic.jp/books/157112",
+     "until": "2027-02-01T00:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1巻",
+     "url": "https://mechacomic.jp/books/157112",
+     "until": "2027-01-04T00:00:00+09:00"
+    }
+   ],
+   "chapters": 11
+  },
+  {
+   "slug": "mashle",
+   "name": "マッシュル -MASHLE-",
+   "group": "mid",
+   "catch": "魔法が使えない少年が、筋肉だけで魔法学校の頂点をめざす。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1〜10話",
+     "url": "https://mechacomic.jp/books/134468",
+     "until": "2026-12-27T10:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1巻",
+     "url": "https://mechacomic.jp/books/134468",
+     "until": "2026-12-28T00:00:00+09:00"
+    },
+    {
+     "app": "jp",
+     "scope": "1〜3話",
+     "url": "https://shonenjumpplus.com/episode/13933686331716172948",
+     "until": null
+    }
+   ],
+   "chapters": 10
+  },
+  {
+   "slug": "one-punch-man",
+   "name": "ワンパンマン",
+   "group": "mid",
+   "catch": "どんな敵も一撃で倒してしまうヒーロー、サイタマの日常。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1〜3巻",
+     "url": "https://mechacomic.jp/books/97702",
+     "until": "2027-01-01T00:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "1〜10話",
+     "url": "https://mechacomic.jp/books/97702",
+     "until": "2027-01-05T10:00:00+09:00"
+    }
+   ],
+   "chapters": 10
+  },
+  {
+   "slug": "are-you-a-landmine-chihara-san",
+   "name": "地雷なんですか？ 地原さん",
+   "group": "mid",
+   "catch": "隣の席は、うわさの地雷系女子。でも、本当に地雷なのか？",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1〜3巻",
+     "url": "https://mechacomic.jp/books/191721",
+     "until": "2027-01-10T10:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "10話",
+     "url": "https://mechacomic.jp/books/191721",
+     "until": "2027-01-10T09:59:00+09:00"
+    }
+   ],
+   "chapters": 10
+  },
+  {
+   "slug": "akane-banashi",
+   "name": "あかね噺",
+   "group": "mid",
+   "catch": "父の落語にあこがれた少女が、最高位の「真打」をめざす。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1巻",
+     "url": "https://mechacomic.jp/books/156675",
+     "until": "2027-01-01T00:00:00+09:00"
+    },
+    {
+     "app": "jp",
+     "scope": "1〜3話",
+     "url": "https://shonenjumpplus.com/episode/316190246999430065",
+     "until": null
+    }
+   ],
+   "chapters": 3
+  },
+  {
+   "slug": "wound-and-bandage",
+   "name": "傷口と包帯",
+   "group": "mid",
+   "catch": "弱っている人にときめく組長の娘と、世話係の若頭のラブコメ。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1巻",
+     "url": "https://mechacomic.jp/books/201477",
+     "until": "2026-12-29T00:00:00+09:00"
+    }
+   ]
+  },
+  {
+   "slug": "ms-isshiki-wants-to-know-about-love",
+   "name": "一式さんは恋を知りたい。",
+   "group": "mid",
+   "catch": "恋を知らない17歳の天才警部が、へっぽこ探偵と秘密の擬似カップルに。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1巻",
+     "url": "https://mechacomic.jp/books/142392",
+     "until": "2027-01-07T00:00:00+09:00"
+    },
+    {
+     "app": "kc",
+     "scope": "第1話",
+     "url": "https://comic-walker.com/detail/KC_002741_S",
+     "until": null
+    }
+   ],
+   "chapters": 1
+  },
+  {
+   "slug": "the-final-boss-prince-is-somehow-obsessed-with-the-chubby-vi",
+   "name": "おデブ悪女に転生したら、なぜかラスボス王子様に執着されています",
+   "group": "mid",
+   "catch": "小説の悪女に転生したら、なぜかラスボスの王子に気に入られた。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1巻",
+     "url": "https://mechacomic.jp/books/198675",
+     "until": "2027-04-01T00:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "4話",
+     "url": "https://mechacomic.jp/books/198675",
+     "until": "2026-12-26T00:00:00+09:00"
+    }
+   ],
+   "chapters": 4
+  },
+  {
+   "slug": "a-pen-handcuffs-and-a-common-law-marriage",
+   "name": "ペンと手錠と事実婚",
+   "group": "mid",
+   "catch": "40歳の刑事が、事件で出会った筆談の女子高生にプロポーズされる。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "1巻",
+     "url": "https://mechacomic.jp/books/177670",
+     "until": "2026-12-25T00:00:00+09:00"
+    },
+    {
+     "app": "me",
+     "scope": "5話",
+     "url": "https://mechacomic.jp/books/177670",
+     "until": "2027-02-11T11:59:00+09:00"
+    }
+   ],
+   "chapters": 5
+  },
+  {
+   "slug": "hirayasumi",
+   "name": "ひらやすみ",
+   "group": "small",
+   "catch": "29歳フリーターが、譲り受けた平屋でいとこと暮らす。",
+   "free": [
+    {
+     "app": "bc",
+     "scope": "5話分",
+     "url": "https://bigcomics.jp/series/8082b80580bd3",
+     "until": null
+    }
+   ],
+   "chapters": 5
+  },
+  {
+   "slug": "red-riding-hood-a-detective-story",
+   "name": "赤ずきん、旅の途中で死体と出会う。",
+   "group": "small",
+   "catch": "赤ずきんが、おとぎ話の世界で起きる事件を解いていく。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "5話",
+     "url": "https://mechacomic.jp/books/179374",
+     "until": null
+    }
+   ],
+   "chapters": 5
+  },
+  {
+   "slug": "though-i-am-an-inept-villainess",
+   "name": "ふつつかな悪女ではございますが",
+   "group": "small",
+   "catch": "嫌われ者の雛女と体が入れかわった、病弱な姫の後宮もの。",
+   "free": [
+    {
+     "app": "me",
+     "scope": "5話",
+     "url": "https://mechacomic.jp/books/149995",
+     "until": "2027-02-08T11:59:00+09:00"
+    }
+   ],
+   "chapters": 5
+  },
+  {
+   "slug": "the-fledgling-demon-lords-starter-shop",
+   "name": "すだちの魔王城",
+   "group": "small",
+   "catch": "平和になりすぎて、道具屋にお客さんが来ない。そこに現れた少女は？",
+   "free": [
+    {
+     "app": "mp",
+     "scope": "5話分",
+     "url": "https://pocket.shonenmagazine.com/title/01531/episode/328764",
+     "until": null
+    }
+   ],
+   "chapters": 5
+  },
+  {
+   "slug": "bless",
+   "name": "ブレス",
+   "group": "small",
+   "catch": "メイクの夢を隠す男子と、モデルの夢を隠す女子の物語。",
+   "free": [
+    {
+     "app": "mp",
+     "scope": "4話分",
+     "url": "https://pocket.shonenmagazine.com/title/02136/episode/375642",
+     "until": null
+    }
+   ],
+   "chapters": 4
+  },
+  {
+   "slug": "otherworldly-munchkin",
+   "name": "異世界マンチキン",
+   "group": "small",
+   "catch": "HP1のまま、ルールの穴を突いて異世界を生き延びる。",
+   "free": [
+    {
+     "app": "mp",
+     "scope": "4話分",
+     "url": "https://pocket.shonenmagazine.com/title/00973/episode/301312",
+     "until": null
+    }
+   ],
+   "chapters": 4
+  }
+ ]
+}
