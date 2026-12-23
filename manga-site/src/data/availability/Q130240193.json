@@ -1,0 +1,22 @@
+{
+ "title": "前橋ウィッチーズ",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "danime": "見放題"
+ },
+ "others": [
+  "アニメ放題",
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0181257"
+  },
+  {
+   "name": "アニメ公式サイト 放送＆配信情報",
+   "url": "https://www.maebashi-witches.com/onair/"
+  }
+ ]
+}

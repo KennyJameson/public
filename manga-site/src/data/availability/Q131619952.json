@@ -1,0 +1,30 @@
+{
+ "title": "ふたりソロキャンプ",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "netflix": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "アニメ放題",
+  "AnimeFesta",
+  "バンダイチャンネル",
+  "FOD",
+  "J:COM STREAM",
+  "milplus",
+  "Pontaパス",
+  "TELASA"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://2solocamp-anime.com/onair/"
+  }
+ ]
+}
