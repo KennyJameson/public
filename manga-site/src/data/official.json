@@ -10297,6 +10297,76 @@
      "url": "https://press.moviewalker.jp/news/article/1463657/"
     }
    ]
+  },
+  "Q25104182": {
+   "officialSite": "https://yurionice.com/",
+   "cast": [
+    {
+     "role": "勝生勇利",
+     "name": "豊永利行"
+    },
+    {
+     "role": "ヴィクトル・ニキフォロフ",
+     "name": "諏訪部順一"
+    },
+    {
+     "role": "ユーリ・プリセツキー",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "オタベック・アルティン",
+     "name": "細谷佳正"
+    },
+    {
+     "role": "クリストフ・ジャコメッティ",
+     "name": "安元洋貴"
+    },
+    {
+     "role": "ピチット・チュラノン",
+     "name": "小野賢章"
+    },
+    {
+     "role": "ジャン・ジャック・ルロワ",
+     "name": "宮野真守"
+    },
+    {
+     "role": "南 健次郎",
+     "name": "村瀬歩"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原案",
+     "name": "久保ミツロウ、山本沙代"
+    },
+    {
+     "role": "監督",
+     "name": "山本沙代"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "山本沙代"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "平松禎史"
+    },
+    {
+     "role": "音楽",
+     "name": "梅林太郎、松司馬拓"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "MAPPA"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "TVアニメ「ユーリ!!! on ICE」公式サイト CAST&STAFF",
+     "url": "https://yurionice.com/tv/"
+    }
+   ]
   }
  }
 }

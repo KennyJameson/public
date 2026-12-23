@@ -1,0 +1,35 @@
+{
+ "title": "ユーリ!!! on ICE",
+ "checkedAt": "2026-12-23",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "TELASA"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0026844"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=h5ffg3akwjgd74uxy51xi5697"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=21186"
+  },
+  {
+   "name": "ABEMA 作品ページ",
+   "url": "https://abema.tv/video/title/12-1"
+  },
+  {
+   "name": "TELASA 作品ページ",
+   "url": "https://www.telasa.jp/series/7077"
+  }
+ ]
+}

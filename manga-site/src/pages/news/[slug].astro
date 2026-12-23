@@ -11,6 +11,7 @@ import GoogleFavorite from '../../components/GoogleFavorite.astro';
 import XWidgets from '../../components/XWidgets.astro';
 import { newsEnBySlug, newsEnHref } from '../../lib/news-en';
 import NewsImages from '../../components/NewsImages.astro';
+import { isAdLink } from '../../lib/amazon';
 import NewsStudio from '../../components/NewsStudio.astro';
 import { ogPath } from '../../lib/og-cards';
 import { findStudio } from '../../lib/studios';
@@ -79,7 +80,7 @@ const ld = JSON.stringify({
           {n.facts.map(([k, v]) => { const link = studioLink(k, v); return (<><dt>{k}</dt><dd class={/まだ|未発表/.test(v) ? 'news-na' : undefined}>{link ? link.map((x) => x.href ? <a href={x.href}>{x.t}</a> : x.t) : v}</dd></>); })}
         </dl>
         {n.links && n.links.length > 0 && (
-          <p class="news-links">{n.links.map((l) => <a class="btn btn-outline" href={l.url} target="_blank" rel="noopener">{l.name} ↗</a>)}</p>
+          <p class="news-links">{n.links.map((l) => <a class="btn btn-outline" href={l.url} target="_blank" rel={isAdLink(l.url) ? 'sponsored nofollow noopener' : 'noopener'}>{l.name} ↗</a>)}</p>
         )}
       </section>
     )}
