@@ -1,0 +1,28 @@
+{
+ "title": "世界最強の後衛 ～迷宮国の新人探索者～",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "danime": "見放題",
+  "abema": "見放題",
+  "prime": "都度課金",
+  "dmmtv": "都度課金",
+  "hulu": "都度課金",
+  "lemino": "都度課金"
+ },
+ "others": [
+  "バンダイチャンネル",
+  "ビデオマーケット",
+  "FOD",
+  "J:COM STREAM",
+  "カンテレドーガ",
+  "milplus",
+  "music.jp",
+  "TELASA"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://strongestrearguard-anime.com/onair/"
+  }
+ ]
+}

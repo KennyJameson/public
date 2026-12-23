@@ -1,0 +1,18 @@
+{
+ "title": "ダンジョン飯",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "netflix": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0096083"
+  },
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/81564899"
+  }
+ ]
+}
