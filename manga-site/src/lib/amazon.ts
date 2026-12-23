@@ -34,3 +34,6 @@ export const amazonKindle = (title: string, vol?: number) =>
   amazonSearch(vol ? `${title} ${vol}` : title, 'digital-text');
 
 export type AmazonButton = { label: string; href: string; primary?: boolean; wide?: boolean };
+
+/** 自分のトラッキングIDつきのAmazonリンクか（広告リンクは rel="sponsored" にする） */
+export const isAdLink = (url: string) => url.includes(`tag=${AMAZON_TAG}`);

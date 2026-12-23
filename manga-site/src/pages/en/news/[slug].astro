@@ -6,6 +6,7 @@ import { newsHref, toTweetEmbed } from '../../../lib/news';
 import { thumbWebp, thumbJpg, embedUrl, uploadDate } from '../../../lib/pv';
 import { newsImages } from '../../../lib/news-image';
 import NewsImages from '../../../components/NewsImages.astro';
+import { isAdLink } from '../../../lib/amazon';
 import XWidgets from '../../../components/XWidgets.astro';
 
 export function getStaticPaths() {
@@ -63,7 +64,7 @@ const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" 
           {e.facts.map(([k, v]) => (<><dt>{k}</dt><dd class={/not (yet )?announced|TBA/i.test(v) ? 'news-na' : undefined}>{v}</dd></>))}
         </dl>
         {n.links && n.links.length > 0 && (
-          <p class="news-links">{n.links.map((l, i) => <a class="btn btn-outline" href={l.url} target="_blank" rel="noopener">{e.linkNames?.[i] ?? l.name} ↗</a>)}</p>
+          <p class="news-links">{n.links.map((l, i) => <a class="btn btn-outline" href={l.url} target="_blank" rel={isAdLink(l.url) ? 'sponsored nofollow noopener' : 'noopener'}>{e.linkNames?.[i] ?? l.name} ↗</a>)}</p>
         )}
       </section>
     )}
