@@ -1,0 +1,22 @@
+{
+ "title": "ひゃくえむ。",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "netflix": "見放題",
+  "unext": "レンタル"
+ },
+ "sources": [
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/81785821"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0283408"
+  },
+  {
+   "name": "映画「ひゃくえむ。」公式サイト",
+   "url": "https://hyakuemu-anime.com/info/920/"
+  }
+ ]
+}
