@@ -92,6 +92,9 @@ const heroFind = [
   { href: '/recommend/', label: '作品診断', sub: '次の1本を探す', icon: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>' },
 ];
 const homeNews = newsItems.slice(0, 7);
+// ニュース：いちばん新しい1本を大きく（本文の出だしつき）、残りは見出しと小さい画像
+const [leadNews, ...restNews] = homeNews;
+const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : leadNews.description).replace(/\*\*/g, '') : '';
 ---
 <Base
   ogType="website"
@@ -183,17 +186,25 @@ const homeNews = newsItems.slice(0, 7);
       </section>
     )}
 
-    {homeNews.length > 0 && (
-      <section class="hu-row hu-wide" id="news">
+    {leadNews && (
+      <section class="hu-row" id="news">
         <div class="hu-head"><h2><a href="/news/">アニメのニュース<i aria-hidden="true"></i></a></h2></div>
-        <ul class="hu-rail">
-          {homeNews.map((n) => (
-            <li>
-              <PvThumb pv={n.video ?? null} work={n.headline} href={newsHref(n)} fallback="PV準備中" large />
-              <div class="b"><a class="t" href={newsHref(n)}>{n.title}</a><p class="s">{mdLabel(n.date)}</p></div>
-            </li>
-          ))}
-        </ul>
+        <div class="hu-news">
+          <article class="hu-lead">
+            <PvThumb pv={leadNews.video ?? null} work={leadNews.headline} href={newsHref(leadNews)} fallback="PV準備中" large />
+            <h3><a href={newsHref(leadNews)}>{leadNews.title}</a></h3>
+            <p class="hu-lead-text">{leadText}</p>
+            <p class="s">{mdLabel(leadNews.date)}</p>
+          </article>
+          <ul class="hu-newslist">
+            {restNews.map((n) => (
+              <li>
+                <div><a href={newsHref(n)}>{n.title}</a><p class="s">{mdLabel(n.date)}</p></div>
+                <PvThumb pv={n.video ?? null} work={n.headline} href={newsHref(n)} fallback="PV準備中" />
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
     )}
 
