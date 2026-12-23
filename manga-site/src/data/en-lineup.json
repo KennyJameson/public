@@ -145,6 +145,48 @@
     "Q54906424": {},
     "Q696236": {}
    }
+  },
+  {
+   "season": "2027-winter",
+   "service": "HIDIVE",
+   "region": "US, Canada, UK, Ireland, Australia and New Zealand",
+   "url": "https://news.hidive.com/2026/11/17/giant-ojosama-equals-giant-sized-laughs-this-january-for-hidive-s-winter-2027-simulcast-season",
+   "sources": [
+    {
+     "name": "Anime Corner (HIDIVE announcement)",
+     "url": "https://animecorner.me/exclusive-giant-ojosama-joins-hidive-winter-2027-lineup-anime-frontier-premiere-set-for-december-4/"
+    },
+    {
+     "name": "Anitrendz (HIDIVE announcement)",
+     "url": "https://anitrendz.net/news/2026/11/17/hidive-licenses-giant-ojosama-for-winter-2027-streaming/"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "works": {
+    "Q112151235": {
+     "title": "Giant Ojosama"
+    }
+   }
+  },
+  {
+   "season": "2027-winter",
+   "service": "HIDIVE",
+   "region": "US, Canada, UK, Ireland, Australia and New Zealand",
+   "url": "https://news.hidive.com/2026/11/23/murcilago-world-premiere-tops-hidive-s-line-up-of-winter-season-and-franchise-titles-at-anime-frontier-2026",
+   "sources": [
+    {
+     "name": "Anime Corner (HIDIVE announcement)",
+     "url": "https://animecorner.me/murcielago-anime-sets-january-2027-release/"
+    },
+    {
+     "name": "SciFi Japan (HIDIVE announcement)",
+     "url": "https://www.scifijapan.com/news/cclaimed-manga-series-murcielago-getting-anime-adaptation-hidive-to-stream-simulcast-exclusively"
+    }
+   ],
+   "checkedAt": "2026-12-23",
+   "works": {
+    "Q22127735": {}
+   }
   }
  ]
 }
