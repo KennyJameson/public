@@ -1,0 +1,93 @@
+{
+ "title": "とある科学の超電磁砲",
+ "sections": [
+  {
+   "type": "story",
+   "heading": "7人しかいない最強の中学生",
+   "text": "人口の約8割が学生で、超能力の開発が行われている「学園都市」。電気を操る14歳の御坂美琴は、最高位のレベル5に認められた7人のひとりで、「超電磁砲（レールガン）」の異名を持ちます。後輩の白井黒子たちと過ごすにぎやかな日常の裏で、街を揺るがす事件が静かに動き始めます。"
+  },
+  {
+   "type": "music",
+   "heading": "イントロで上がる電撃ソング",
+   "text": "第1期のオープニング、fripSideの「only my railgun」は、2010年のアニメーション神戸で主題歌賞を受賞しました。続く「LEVEL5 -judgelight-」「sister's noise」「final phase」もfripSideが担当。曲が変わるたびに、美琴の戦いの局面も変わっていきます。",
+   "visuals": [
+    {
+     "kind": "award",
+     "icon": "category-prize",
+     "title": "主題歌賞",
+     "note": "アニメーション神戸（2010年）only my railgun"
+    }
+   ]
+  },
+  {
+   "type": "history",
+   "heading": "編ごとに深まる学園都市の闇",
+   "text": "『とある魔術の禁書目録』の外伝として、2007年に漫画の連載が始まりました。アニメは2009年の第1期、「妹達（シスターズ）編」を描いた2013年の第2期、「大覇星祭編」と「天賦夢路編」の2020年の第3期と続きます。2025年2月には第4期の制作も発表されました。",
+   "visuals": [
+    {
+     "kind": "numbers",
+     "items": [
+      {
+       "value": "73",
+       "unit": "話",
+       "label": "第1〜3期の合計話数"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "creators",
+   "heading": "長井龍雪監督が撮り続ける",
+   "text": "原作は鎌池和馬さん、漫画は冬川基さん。アニメは第1期からJ.C.STAFFが制作し、『あの花』でも知られる長井龍雪さんが監督を務めてきました。音楽の井内舞子さんも3期を通して参加しています。同じ顔ぶれで積み上げてきたので、続けて見ても空気が途切れません。",
+   "visuals": [
+    {
+     "kind": "staff",
+     "rows": [
+      {
+       "role": "原作",
+       "name": "鎌池和馬"
+      },
+      {
+       "role": "漫画",
+       "name": "冬川基"
+      },
+      {
+       "role": "制作",
+       "name": "J.C.STAFF"
+      },
+      {
+       "role": "監督",
+       "name": "長井龍雪"
+      },
+      {
+       "role": "音楽",
+       "name": "井内舞子"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "type": "cast",
+   "heading": "4人のおしゃべりが帰る場所",
+   "text": "美琴役は佐藤利奈さん、お姉様一筋の黒子役は新井里美さん。初春飾利を豊崎愛生さん、佐天涙子を伊藤かな恵さんが演じています。能力の強さがばらばらな4人が、ファミレスで笑い合う時間。それがあるからこそ、守るために走り出す場面が胸に響きます。"
+  }
+ ],
+ "sources": [
+  {
+   "name": "アニメハック「とある科学の超電磁砲T」",
+   "url": "https://anime.eiga.com/program/107317/"
+  },
+  {
+   "name": "ABEMA TIMES（シリーズ情報）",
+   "url": "https://times.abema.tv/articles/-/10173878"
+  },
+  {
+   "name": "Wikipedia「A Certain Scientific Railgun」",
+   "url": "https://en.wikipedia.org/wiki/A_Certain_Scientific_Railgun"
+  }
+ ],
+ "xPosts": [],
+ "updatedAt": "2026-12-23"
+}
