@@ -13,6 +13,7 @@ import { vodStats } from './season-vod';
 import { rankRows, rankingSeason, rankingUpdatedAt } from './ranking';
 import { createHash } from 'node:crypto';
 import type { OgCard } from './og';
+import christmas from '../data/christmas.json';
 
 const checked = (d: string | null | undefined) => (d ? `${dateLabel(d)}に確認` : undefined);
 const names = (keys: string[]) => keys.map((k) => vodInfo[k]?.name).filter(Boolean).join('・');
@@ -79,6 +80,7 @@ const buildCards = (): { id: string; card: OgCard }[] => {
   for (const p of seasonPages()) out.push({ id: `season-${p.slug}`, card: seasonCard(p) });
   const rk = rankingCard();
   if (rk) out.push({ id: 'anime-ranking', card: rk });
+  out.push({ id: 'anime-christmas', card: { kicker: '今見られる配信先つき', title: `クリスマスに見たい\nアニメ映画${christmas.films.length}選`, chips: [{ text: '東京ゴッドファーザーズ', tone: 'orange' }, { text: '涼宮ハルヒの消失' }], date: checked(christmas.checkedAt) } });
   return out;
 };
 let cards: ReturnType<typeof buildCards> | null = null;

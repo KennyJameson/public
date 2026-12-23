@@ -1,0 +1,167 @@
+---
+// クリスマスに見たいアニメ映画。作品と配信先は src/data/christmas.json（公式の作品ページで確認したものだけ）。
+// 画像は公式YouTubeのサムネイル（PvThumb）だけ。公式画像や場面写真は使わない。
+import Base from '../../layouts/Base.astro';
+import PvThumb from '../../components/PvThumb.astro';
+import data from '../../data/christmas.json';
+import { vodInfo, isPaid, ctaLabel } from '../../lib/anime';
+import { franchises, workHref } from '../../lib/franchise';
+import { dateLabel } from '../../lib/offers';
+import { ogPath } from '../../lib/og-cards';
+
+type Service = { k: string; status: string; url: string };
+const films = data.films;
+const year = data.checkedAt.slice(0, 4);
+const checked = dateLabel(data.checkedAt);
+const hrefOf = (slug: string | null) => {
+  const f = slug ? franchises.find((x) => x.slug === slug) : undefined;
+  return f ? workHref(f) : null;
+};
+const nameOf = (k: string) => vodInfo[k]?.name ?? (k === 'disney' ? 'Disney+' : k);
+/** 広告リンクがあるサービスはそのリンク、無ければ公式の作品ページへ直接 */
+const linkOf = (s: Service) => (vodInfo[s.k]?.affiliate ? { url: vodInfo[s.k].url, paid: true } : { url: s.url, paid: false });
+/** レンタル・購入ではない区分。dアニメストアは作品ページに区分が無いので「配信中」と書く */
+const flat = (s: Service) => s.status === '見放題' || s.status === '配信中';
+const ordered = (list: Service[]) => [...list].sort((a, b) => Number(flat(b)) - Number(flat(a)) || Number(isPaid(b.k)) - Number(isPaid(a.k)));
+/** 25日0時ちょうどに見終わる、24日の再生開始時刻 */
+const startAt = (m: number) => `${Math.floor((1440 - m) / 60)}時${String((1440 - m) % 60).padStart(2, '0')}分`;
+
+const groups = [
+  { id: 'adult', title: '大人がひとりで、ふたりで見たい', lead: '笑えて、少し泣けて、見終わったあとに話したくなる3本。' },
+  { id: 'family', title: '子どもと一緒に見たい', lead: 'サンタ、トナカイ、北極点。クリスマスらしさ全開の4本。' },
+  { id: 'cry', title: '思いきり泣きたい、じんわりしたい', lead: 'ティッシュを横に置いて見たい3本。' },
+];
+/** サービスごとの、レンタル・購入を除いた本数 */
+const counts = [...new Set(films.flatMap((f) => f.services.map((s) => s.k)))]
+  .map((k) => ({ k, name: nameOf(k), films: films.filter((f) => f.services.some((s) => s.k === k && flat(s))) }))
+  .filter((c) => c.films.length > 0)
+  .sort((a, b) => b.films.length - a.films.length);
+const priceOf: Record<string, { price: string; trial: string }> = {
+  disney: { price: '月額1,250円から', trial: '記載なし' },
+  netflix: { price: '月額990円から', trial: 'なし' },
+};
+const infoOf = (k: string) => priceOf[k] ?? { price: vodInfo[k]?.price ?? '', trial: vodInfo[k]?.trial ?? 'なし' };
+const officialTop: Record<string, string> = { disney: 'https://www.disneyplus.com/ja-jp' };
+const pick = [
+  { q: '1本だけ選ぶなら', key: 'tokyo-godfathers' },
+  { q: '小さい子と、短めに', key: 'santa-company' },
+  { q: '家族でわくわくしたい', key: 'polar-express' },
+  { q: 'とにかく泣きたい', key: 'dog-of-flanders' },
+].map((p) => ({ ...p, film: films.find((f) => f.key === p.key)! }));
+
+const title = `クリスマスに見たいアニメ映画${films.length}選【${year}年】今見られる配信先つき`;
+const description = `『東京ゴッドファーザーズ』『涼宮ハルヒの消失』など、クリスマスが描かれるアニメ映画${films.length}本を、誰と見たいかで選べるようにまとめました。${counts.slice(0, 4).map((c) => c.name).join('・')}などの配信先は${checked}に公式ページで確認。イブの夜、何時に再生すれば0時に見終わるかも載せています。`;
+---
+<Base title={title} description={description} ogImage={ogPath('anime-christmas')} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: 'クリスマスに見たいアニメ映画' }]}>
+  <div class="container">
+    <h1>クリスマスに見たいアニメ映画{films.length}選<span class="xm-sub">今見られる配信先つき</span></h1>
+    <p class="muted">配信先は{checked}に、各サービスの公式ページで確認しました。</p>
+
+    <section class="section" id="answer">
+      <h2 class="section-title">迷ったら、この4本</h2>
+      <dl class="card xm-pick">
+        {pick.map((p) => <div><dt>{p.q}</dt><dd><a href={`#${p.key}`}>{p.film.title}</a></dd></div>)}
+      </dl>
+    </section>
+
+    {groups.map((g) => (
+      <section class="section" id={g.id}>
+        <h2 class="section-title">{g.title}</h2>
+        <p>{g.lead}</p>
+        <div class="xm-list">
+          {films.filter((f) => f.group === g.id).map((f) => (
+            <article class="card xm-film" id={f.key}>
+              <PvThumb pv={f.pv} work={f.title} href={hrefOf(f.slug)} label fallback="ここに載せられる公式の予告動画がありません" />
+              <div class="xm-head">
+                <h3>{hrefOf(f.slug) ? <a href={hrefOf(f.slug)!}>{f.title}</a> : f.title}</h3>
+                <p class="muted">{f.year}年{f.minutes && `・${f.minutes}分`}</p>
+              </div>
+              <p class="xm-catch">{f.catch}</p>
+              <p>{f.text}</p>
+              <dl class="xm-facts">
+                <div><dt>クリスマス</dt><dd>{f.xmas}</dd></div>
+                {f.minutes && <div><dt>イブに見るなら</dt><dd>24日の{startAt(f.minutes)}に再生すると、25日0時に見終わる</dd></div>}
+                <div><dt>作った人</dt><dd>{f.staff}</dd></div>
+                <div>
+                  <dt>配信</dt>
+                  <dd class="xm-vod">
+                    {ordered(f.services).map((s) => {
+                      const l = linkOf(s);
+                      return <span><a class={l.paid ? 'paid' : undefined} href={l.url} rel={l.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{nameOf(s.k)}</a><small>（{s.status}）</small></span>;
+                    })}
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))}
+
+    <section class="section" id="service">
+      <h2 class="section-title">1つのサービスで何本見られる？</h2>
+      <p>この{films.length}本のうち、配信を確認できた本数です。レンタルと購入は数えていません。</p>
+      <div class="xm-svcs">
+        {counts.map((c) => {
+          const i = infoOf(c.k);
+          const paid = !!vodInfo[c.k]?.affiliate;
+          return (
+            <div class="card xm-svc">
+              <p class="xm-n"><b>{c.name}</b><span><strong>{c.films.length}</strong>本</span></p>
+              <p class="xm-names">{c.films.map((f) => f.title.replace(/^ティム・バートン /, '').replace(/ ～.*$/, '')).join('、')}</p>
+              <p class="muted">{i.price}／無料体験：{i.trial}</p>
+              <a class="btn btn-free" href={paid ? vodInfo[c.k].url : officialTop[c.k] ?? vodInfo[c.k].officialUrl} rel={paid || isPaid(c.k) ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{vodInfo[c.k] ? ctaLabel(c.k, `${c.name}の公式サイトへ`) : `${c.name}の公式サイトへ`}</a>
+            </div>
+          );
+        })}
+      </div>
+      <ul class="note xm-notes">
+        <li>無料体験は、初めて登録する人が対象です。無料期間が終わると月額料金がかかります。</li>
+        <li>Amazonプライム・ビデオとABEMAは、配信しているかを公式ページで確認できなかったため載せていません。ほかのサービスでも、載せていない作品が配信されていることがあります。</li>
+        <li>dアニメストアは、作品ページに見放題かレンタルかの区分が書かれていないため「配信中」としています。</li>
+        <li>配信は予告なく終わることがあります。登録する前に、見たい作品のページを開いて確かめてください。</li>
+      </ul>
+    </section>
+  </div>
+  <Fragment slot="sources">
+    <ul>
+      {films.map((f) => <li>{f.title}：{f.services.map((s, i) => <>{i > 0 && '、'}<a href={s.url} target="_blank" rel="nofollow noopener">{nameOf(s.k)} 作品ページ</a></>)}</li>)}
+      {data.extraSources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}
+    </ul>
+    <p>{checked}に確認。予告動画は、配給会社・制作会社・配信サービスの公式YouTubeチャンネルのものです。</p>
+  </Fragment>
+</Base>
+
+<style>
+  .xm-sub { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; }
+  .xm-pick { margin: 0; padding-block: 4px; }
+  .xm-pick div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .xm-pick div:last-child { border-bottom: 0; }
+  .xm-pick dt { font-size: 14px; line-height: 1.6; color: var(--sub); }
+  .xm-pick dd { margin: 0; font-weight: 700; line-height: 1.6; }
+  .xm-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
+  .xm-film { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; scroll-margin-top: 16px; }
+  .xm-head h3 { font-size: 20px; }
+  .xm-catch { font-weight: 700; line-height: 1.6; }
+  .xm-facts { margin: 0; border-top: 1px solid var(--line); }
+  .xm-facts > div { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+  .xm-facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .xm-facts dt { color: var(--sub); }
+  .xm-facts dd { margin: 0; }
+  .xm-vod { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .xm-vod a { display: inline-block; line-height: 32px; margin-top: -5px; }
+  .xm-vod a.paid { color: var(--accent-text); font-weight: 700; }
+  .xm-vod small { font-size: 12px; color: var(--sub); }
+  .xm-svcs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .xm-svc { display: flex; flex-direction: column; gap: 8px; }
+  .xm-svc .btn { margin-top: auto; }
+  .xm-n { display: flex; justify-content: space-between; align-items: baseline; line-height: 1.4; }
+  .xm-n strong { font-size: 26px; margin-right: 2px; }
+  .xm-names { font-size: 14px; line-height: 1.7; }
+  .xm-notes { margin: 16px 0 0; padding-left: 1.2em; }
+  @media (min-width: 768px) {
+    .xm-list, .xm-svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xm-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+    .xm-pick div:nth-last-child(2) { border-bottom: 0; }
+  }
+</style>
