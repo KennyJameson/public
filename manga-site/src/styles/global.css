@@ -635,8 +635,11 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .hero-pv-no { display: inline-block; margin-right: 8px; padding: 4px 8px; background: var(--accent); font-size: 14px; line-height: 1.4; vertical-align: 4px; }
 .hero-pv-sub { margin-top: 8px; font-size: 12px; color: var(--hero-sub); }
 .hero-pv-act { display: flex; gap: 8px; margin-top: 16px; }
-.hero-pv-go { flex: 1; border-color: #fff; }
-.hero-pv-sound { flex: 0 0 112px; height: 48px; border: 1px solid var(--hero-line); border-radius: var(--radius); background: none; color: var(--hero-sub); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+/* 文字が長いボタンは縮めず、となりの「音を出す」を縮めて画面に収める（/anime/ikkimi/） */
+.hero-pv-go { flex: 1 0 auto; border-color: #fff; }
+@media (max-width: 389px) { .hero-pv-go { padding: 0 8px; } }
+@media (max-width: 339px) { .hero-pv-go { font-size: 14px; } }
+.hero-pv-sound { flex: 0 1 112px; padding: 0; white-space: nowrap; height: 48px; border: 1px solid var(--hero-line); border-radius: var(--radius); background: none; color: var(--hero-sub); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .hero-pv-next { position: relative; z-index: 1; margin-top: auto; padding: 24px 0; }
 .hero-pv-next-head { display: flex; align-items: baseline; justify-content: space-between; padding: 0 var(--pad); }
 .hero-pv-next-head h2 { font-size: 14px; font-weight: 700; color: var(--hero-sub); }
