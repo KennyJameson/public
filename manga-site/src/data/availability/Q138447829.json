@@ -1,0 +1,31 @@
+{
+ "title": "「きみを愛する気はない」と言った次期公爵様がなぜか溺愛してきます",
+ "checkedAt": "2026-12-24",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題"
+ },
+ "others": [
+  "FOD",
+  "アニメ放題",
+  "バンダイチャンネル",
+  "J:COM STREAM",
+  "milplus",
+  "TELASA",
+  "アニメタイムズ"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0305849"
+  },
+  {
+   "name": "アニメ公式サイト 配信情報",
+   "url": "https://kimiai-anime.com/onair/"
+  }
+ ]
+}
