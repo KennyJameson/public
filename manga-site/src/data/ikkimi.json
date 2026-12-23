@@ -201,10 +201,56 @@
      "url": "https://www.youtube.com/watch?v=QH342ioINmk"
     }
    ]
+  },
+  {
+   "key": "twisted-wonderland-2026-12",
+   "title": "ディズニー ツイステッドワンダーランド ザ アニメーション",
+   "episodes": "エピソード オブ ハーツラビュル 第1話・第2話",
+   "channel": "ディズニープラス",
+   "channelUrl": "https://www.youtube.com/@DisneyPlusJP",
+   "videos": [
+    {
+     "id": "fbHVkqpHtL4",
+     "label": "第1話・第2話"
+    }
+   ],
+   "start": "2026-12-16T18:00:00+09:00",
+   "end": "2027-01-12T11:59:00+09:00",
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "電撃オンライン（公式発表の転載）",
+     "url": "https://dengekionline.com/article/202612/97727"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
  "broadcasts": [
+  {
+   "key": "abema-sakamoto-2026-12",
+   "title": "SAKAMOTO DAYS",
+   "parts": "第1期 全22話",
+   "service": "ABEMA",
+   "channel": "ABEMA",
+   "slots": [
+    {
+     "start": "2026-12-22T00:30:00+09:00",
+     "label": "無料公開スタート（全話いつでも見られます）"
+    }
+   ],
+   "airEnd": "2027-01-19T00:30:00+09:00",
+   "end": "2027-01-19T00:30:00+09:00",
+   "free": "2027年1月18日（月）24時30分まで全話無料",
+   "url": "https://abema.tv/video/title/172-61",
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004434.000064643.html"
+    }
+   ]
+  },
   {
    "key": "abema-souten-2026-12",
    "title": "蒼天の拳",
@@ -298,6 +344,34 @@
    ]
   },
   {
+   "key": "abema-kuroiwa-2026-12",
+   "title": "黒岩メダカに私の可愛いが通じない",
+   "parts": "第1期 全12話",
+   "service": "ABEMA",
+   "channel": "アニメLIVEチャンネル（1月はABEMAアニメチャンネル）",
+   "slots": [
+    {
+     "start": "2026-12-24T14:30:00+09:00",
+     "label": "第1〜12話"
+    },
+    {
+     "start": "2027-01-04T03:00:00+09:00",
+     "label": "第1〜12話（2回目）"
+    }
+   ],
+   "airEnd": "2027-01-04T09:00:00+09:00",
+   "end": "2027-01-11T09:00:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.go.link/8D6rB",
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「黒岩メダカに私の可愛いが通じない」公式サイト（2026年12月16日）",
+     "url": "https://monaxmedaka.com/news/390/"
+    }
+   ]
+  },
+  {
    "key": "abema-basilisk-2026-12",
    "title": "バジリスク 〜甲賀忍法帖〜",
    "parts": "甲賀忍法帖・桜花忍法帖",
@@ -330,6 +404,129 @@
     {
      "name": "DELLOWS NEWS（蒼天の拳ほか6シリーズ）",
      "url": "https://news.dellows.jp/1777151/"
+    }
+   ]
+  },
+  {
+   "key": "abema-aobuta-2026-12",
+   "title": "青春ブタ野郎はバニーガール先輩の夢を見ない",
+   "parts": "青春ブタ野郎シリーズ全5作（TVシリーズ2作・劇場アニメ3作）",
+   "service": "ABEMA",
+   "channel": "ラブコメアニメチャンネル",
+   "slots": [
+    {
+     "start": "2026-12-24T16:30:00+09:00",
+     "label": "バニーガール先輩（全13話）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8frzNV1LQVRppX"
+    },
+    {
+     "start": "2026-12-24T23:00:00+09:00",
+     "label": "ゆめみる少女",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3BD4un6HuZ"
+    },
+    {
+     "start": "2026-12-25T00:50:00+09:00",
+     "label": "おでかけシスター",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryhyu8944iyd"
+    },
+    {
+     "start": "2026-12-25T02:25:00+09:00",
+     "label": "ランドセルガール",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3Unuschd8j"
+    },
+    {
+     "start": "2026-12-25T04:00:00+09:00",
+     "label": "サンタクロース（全13話）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
+    },
+    {
+     "start": "2026-12-25T10:30:00+09:00",
+     "label": "バニーガール先輩（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8frzNV1LQVRppX"
+    },
+    {
+     "start": "2026-12-25T17:00:00+09:00",
+     "label": "ゆめみる少女（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3BD4un6HuZ"
+    },
+    {
+     "start": "2026-12-25T18:50:00+09:00",
+     "label": "おでかけシスター（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryhyu8944iyd"
+    },
+    {
+     "start": "2026-12-25T20:25:00+09:00",
+     "label": "ランドセルガール（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3Unuschd8j"
+    },
+    {
+     "start": "2026-12-25T22:00:00+09:00",
+     "label": "サンタクロース（2回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
+    },
+    {
+     "start": "2026-12-26T04:00:00+09:00",
+     "label": "サンタクロース（3回目）",
+     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
+    }
+   ],
+   "airEnd": "2026-12-26T10:30:00+09:00",
+   "end": "2027-01-02T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/tag/11c9960e-ce9a-4598-932c-9123d53ebc27",
+   "checkedAt": "2026-12-23",
+   "sources": [
+    {
+     "name": "電ファミニコゲーマー（2026年12月23日）",
+     "url": "https://news.denfaminicogamer.jp/news/2612232g"
+    }
+   ]
+  },
+  {
+   "key": "abema-schooldays-2026-12",
+   "title": "School Days",
+   "parts": "全12話",
+   "service": "ABEMA",
+   "channel": "深夜アニメチャンネル",
+   "slots": [
+    {
+     "start": "2026-12-24T18:50:00+09:00",
+     "label": "全12話"
+    }
+   ],
+   "airEnd": "2026-12-25T01:00:00+09:00",
+   "end": "2027-01-01T01:00:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/late-night-anime/slots/8fry45TGfwpxcX",
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004516.000064643.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-mashle-2026-12",
+   "title": "マッシュル -MASHLE-",
+   "parts": "第1期・第2期 全24話",
+   "service": "ABEMA",
+   "channel": "ABEMA",
+   "slots": [
+    {
+     "start": "2026-12-26T00:00:00+09:00",
+     "label": "無料公開スタート（開始時刻は未発表）"
+    }
+   ],
+   "airEnd": "2027-03-20T23:59:00+09:00",
+   "end": "2027-03-20T23:59:00+09:00",
+   "free": "2027年3月20日まで全話無料",
+   "url": "https://abema.tv/video/title/26-199",
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "電ファミニコゲーマー（2026年12月23日・ABEMA発表）",
+     "url": "https://news.denfaminicogamer.jp/news/2612232k"
     }
    ]
   },
@@ -726,81 +923,6 @@
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
      "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
-    }
-   ]
-  },
-  {
-   "key": "abema-aobuta-2026-12",
-   "title": "青春ブタ野郎はバニーガール先輩の夢を見ない",
-   "parts": "青春ブタ野郎シリーズ全5作（TVシリーズ2作・劇場アニメ3作）",
-   "service": "ABEMA",
-   "channel": "ラブコメアニメチャンネル",
-   "slots": [
-    {
-     "start": "2026-12-24T16:30:00+09:00",
-     "label": "バニーガール先輩（全13話）",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8frzNV1LQVRppX"
-    },
-    {
-     "start": "2026-12-24T23:00:00+09:00",
-     "label": "ゆめみる少女",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3BD4un6HuZ"
-    },
-    {
-     "start": "2026-12-25T00:50:00+09:00",
-     "label": "おでかけシスター",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryhyu8944iyd"
-    },
-    {
-     "start": "2026-12-25T02:25:00+09:00",
-     "label": "ランドセルガール",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3Unuschd8j"
-    },
-    {
-     "start": "2026-12-25T04:00:00+09:00",
-     "label": "サンタクロース（全13話）",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
-    },
-    {
-     "start": "2026-12-25T10:30:00+09:00",
-     "label": "バニーガール先輩（2回目）",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8frzNV1LQVRppX"
-    },
-    {
-     "start": "2026-12-25T17:00:00+09:00",
-     "label": "ゆめみる少女（2回目）",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3BD4un6HuZ"
-    },
-    {
-     "start": "2026-12-25T18:50:00+09:00",
-     "label": "おでかけシスター（2回目）",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryhyu8944iyd"
-    },
-    {
-     "start": "2026-12-25T20:25:00+09:00",
-     "label": "ランドセルガール（2回目）",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fry3Unuschd8j"
-    },
-    {
-     "start": "2026-12-25T22:00:00+09:00",
-     "label": "サンタクロース（2回目）",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
-    },
-    {
-     "start": "2026-12-26T04:00:00+09:00",
-     "label": "サンタクロース（3回目）",
-     "url": "https://abema.tv/channels/lovecomedy-anime/slots/8fryiHUy6tg4Co"
-    }
-   ],
-   "airEnd": "2026-12-26T10:30:00+09:00",
-   "end": "2027-01-02T23:59:00+09:00",
-   "free": "放送後1週間は無料で見られます",
-   "url": "https://abema.tv/tag/11c9960e-ce9a-4598-932c-9123d53ebc27",
-   "checkedAt": "2026-12-23",
-   "sources": [
-    {
-     "name": "電ファミニコゲーマー（2026年12月23日）",
-     "url": "https://news.denfaminicogamer.jp/news/2612232g"
     }
    ]
   }
