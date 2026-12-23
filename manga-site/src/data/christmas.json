@@ -1,0 +1,328 @@
+{
+  "_note": "クリスマスに見たいアニメ映画（/anime/christmas/）。配信先は各サービスの公式の作品ページで checkedAt の日に確認したものだけ。翌年使うときは全部確認し直して checkedAt を変える。pv は公式チャンネルの動画だけ（埋め込みができないものは null）",
+  "checkedAt": "2026-12-23",
+  "films": [
+    {
+      "key": "tokyo-godfathers",
+      "title": "東京ゴッドファーザーズ",
+      "year": 2003,
+      "minutes": 91,
+      "group": "adult",
+      "slug": "tokyo-godfathers",
+      "catch": "クリスマスの夜、ゴミ捨て場で赤ちゃんを拾った3人",
+      "text": "新宿で暮らすホームレスのギン、ハナ、ミユキが、置き去りにされた赤ちゃんを見つけ、親を探して雪の東京を歩き回ります。ありえない偶然が次々に重なるのに、見終わると「クリスマスだから、いいか」と思えてしまう。1本だけ選ぶなら、これです。",
+      "xmas": "物語がクリスマスの夜に始まる",
+      "staff": "監督：今敏／制作：マッドハウス",
+      "pv": {
+        "id": "ZL_2E-HfIZY",
+        "title": "予告編（海外版・英語字幕）",
+        "channel": "GKIDS Films"
+      },
+      "services": [
+        {
+          "k": "unext",
+          "status": "見放題",
+          "url": "https://video.unext.jp/title/SID0015854"
+        },
+        {
+          "k": "danime",
+          "status": "配信中",
+          "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=25367"
+        },
+        {
+          "k": "hulu",
+          "status": "レンタル 330円",
+          "url": "https://www.hulu.jp/store/tokyo-godfathers"
+        }
+      ]
+    },
+    {
+      "key": "haruhi",
+      "title": "涼宮ハルヒの消失",
+      "year": 2010,
+      "minutes": 163,
+      "group": "adult",
+      "slug": "haruhi-suzumiya",
+      "catch": "クリスマス直前、ハルヒだけがいなくなった世界",
+      "text": "いつもの教室に、ハルヒがいない。しかも、それをおかしいと思っているのはキョンだけ。クリスマスを前にした数日間を、2時間43分かけてじっくり描きます。テレビアニメ『涼宮ハルヒの憂鬱』の続きにあたるので、先にテレビ版を見ておくのがおすすめです。",
+      "xmas": "クリスマスを目前にした冬の数日間の話",
+      "staff": "総監督：石原立也／監督：武本康弘／制作：京都アニメーション",
+      "pv": {
+        "id": "Lhl6OILtwx0",
+        "title": "予告編（2026年）",
+        "channel": "KADOKAWAanime"
+      },
+      "services": [
+        {
+          "k": "dmmtv",
+          "status": "見放題",
+          "url": "https://tv.dmm.com/vod/detail/?season=sjexm7w4pqfpdsdw5q7wm1b1t"
+        },
+        {
+          "k": "hulu",
+          "status": "見放題",
+          "url": "https://www.hulu.jp/the-disappearance-of-haruhi-suzumiya"
+        },
+        {
+          "k": "unext",
+          "status": "見放題",
+          "url": "https://video.unext.jp/title/SID0034755"
+        },
+        {
+          "k": "danime",
+          "status": "配信中",
+          "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10748"
+        }
+      ]
+    },
+    {
+      "key": "lonely-castle",
+      "title": "かがみの孤城",
+      "year": 2022,
+      "minutes": 116,
+      "group": "adult",
+      "slug": "lonely-castle-in-the-mirror",
+      "catch": "鏡の向こうの城で、7人がひらくクリスマスパーティー",
+      "text": "学校に行けなくなった中学生のこころが、光る鏡を通って不思議な城へ。そこには同じ年ごろの6人がいました。全編がクリスマスの話ではありませんが、7人がパーティーを楽しむ場面があり、公開日も2022年の12月23日。ばらばらだった謎が最後につながります。",
+      "xmas": "城でクリスマスパーティーをする場面がある",
+      "staff": "監督：原恵一／原作：辻村深月／制作：A-1 Pictures",
+      "pv": {
+        "id": "rsKXExsmB3A",
+        "title": "予告編",
+        "channel": "松竹チャンネル/SHOCHIKUch"
+      },
+      "services": [
+        {
+          "k": "dmmtv",
+          "status": "見放題",
+          "url": "https://tv.dmm.com/vod/detail/?season=ikdv34t7w75p67ei8kzsuq5hd"
+        },
+        {
+          "k": "hulu",
+          "status": "見放題",
+          "url": "https://www.hulu.jp/lonely-castle-in-the-mirror"
+        },
+        {
+          "k": "unext",
+          "status": "見放題",
+          "url": "https://video.unext.jp/title/SID0085128"
+        },
+        {
+          "k": "danime",
+          "status": "配信中",
+          "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=27996"
+        },
+        {
+          "k": "lemino",
+          "status": "見放題",
+          "url": "https://lemino.docomo.ne.jp/contents/Y3JpZDovL3BsYWxhLmlwdHZmLmpwL2dyb3VwL2IxMDMwODc="
+        }
+      ]
+    },
+    {
+      "key": "santa-company",
+      "title": "サンタ・カンパニー ～クリスマスの秘密～",
+      "year": 2019,
+      "minutes": 65,
+      "group": "family",
+      "slug": null,
+      "catch": "サンタは、会社だった",
+      "text": "ひとりぼっちのクリスマスが大嫌いな少女ノエルが家に帰ると、そこにはサンタが働く会社が広がっていました。プレゼントはどうやって世界中に届くのか、その仕組みを中からのぞけます。65分と短いので、夜ふかしできない子と見るのにちょうどいい長さです。",
+      "xmas": "サンタの会社が舞台",
+      "staff": "監督：糸曽賢志／声：花澤香菜、梶裕貴、釘宮理恵ほか",
+      "pv": {
+        "id": "7yDzpVjgJTU",
+        "title": "トレーラー",
+        "channel": "KENJI STUDIO"
+      },
+      "services": [
+        {
+          "k": "unext",
+          "status": "見放題",
+          "url": "https://video.unext.jp/title/SID0056467"
+        },
+        {
+          "k": "danime",
+          "status": "配信中",
+          "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=25086"
+        },
+        {
+          "k": "dmmtv",
+          "status": "購入",
+          "url": "https://tv.dmm.com/vod/detail/?season=oew20r2jhf7g5pnceqz6r18rc"
+        }
+      ]
+    },
+    {
+      "key": "arthur-christmas",
+      "title": "アーサー・クリスマスの大冒険",
+      "year": 2011,
+      "minutes": 97,
+      "group": "family",
+      "slug": null,
+      "catch": "配り忘れたプレゼントは、あと1個",
+      "text": "ハイテク化されたサンタ一家の仕事で、たった1人の女の子にだけプレゼントが届いていないことが発覚。サンタの息子アーサーが、おじいサンタと昔ながらのトナカイのそりで飛び出します。イブの夜が明けるまでの、時間との勝負です。",
+      "xmas": "クリスマスイブの一夜の話",
+      "staff": "監督：サラ・スミス",
+      "pv": {
+        "id": "0tIC8I9CuPY",
+        "title": "予告編（英語）",
+        "channel": "Sony Pictures Releasing UK"
+      },
+      "services": [
+        {
+          "k": "unext",
+          "status": "見放題",
+          "url": "https://video.unext.jp/title/SID0062958"
+        }
+      ]
+    },
+    {
+      "key": "polar-express",
+      "title": "ポーラー・エクスプレス",
+      "year": 2004,
+      "minutes": 99,
+      "group": "family",
+      "slug": null,
+      "catch": "イブの真夜中、家の前に機関車が止まる",
+      "text": "サンタを信じられなくなってきた男の子の前に、北極点行きの急行列車が現れます。氷の上を突っ走る場面は、家のいちばん大きい画面で見たいところ。トム・ハンクスが何役も演じています。「サンタって本当にいるの？」と聞かれ始めた家におすすめです。",
+      "xmas": "イブの夜に北極点へ向かう列車の話",
+      "staff": "監督：ロバート・ゼメキス／原作：クリス・ヴァン・オールズバーグ",
+      "pv": {
+        "id": "f0oyHtZiJJs",
+        "title": "予告編（英語）",
+        "channel": "Warner Bros. Entertainment"
+      },
+      "services": [
+        {
+          "k": "hulu",
+          "status": "見放題",
+          "url": "https://www.hulu.jp/the-polar-express"
+        },
+        {
+          "k": "unext",
+          "status": "見放題",
+          "url": "https://video.unext.jp/title/SID0016808"
+        }
+      ]
+    },
+    {
+      "key": "nightmare",
+      "title": "ティム・バートン ナイトメアー・ビフォア・クリスマス",
+      "year": 1993,
+      "minutes": 79,
+      "group": "family",
+      "slug": null,
+      "catch": "ハロウィンの王様が、サンタになろうとした",
+      "text": "毎年同じハロウィンに飽きたカボチャ王ジャックが、クリスマスの楽しさに夢中になり、サンタの代わりをしようとして大騒ぎに。人形を少しずつ動かして撮った映像と歌で、79分があっという間です。",
+      "xmas": "クリスマスを乗っ取ろうとする話",
+      "staff": "監督：ヘンリー・セリック",
+      "pv": {
+        "id": "SHthScqTElo",
+        "title": "4K UHD発売 予告編",
+        "channel": "ディズニー・スタジオ公式"
+      },
+      "services": [
+        {
+          "k": "disney",
+          "status": "見放題",
+          "url": "https://www.disneyplus.com/ja-jp/browse/entity-4aa190d7-6010-410d-b567-b8be3296b521"
+        }
+      ]
+    },
+    {
+      "key": "dog-of-flanders",
+      "title": "劇場版 フランダースの犬",
+      "year": 1997,
+      "minutes": 102,
+      "group": "cry",
+      "slug": "dog-of-flanders",
+      "catch": "クリスマスの夜、ネロが大聖堂で見たもの",
+      "text": "画家を夢見る少年ネロと、愛犬パトラッシュの物語を1本の映画にまとめた作品です。テレビシリーズとは違う組み立てなので、最後を知っている人にも見る意味があります。ハンカチは先に用意してください。",
+      "xmas": "クリスマスの夜が物語の山場",
+      "staff": "監督：黒田昌郎／制作：日本アニメーション",
+      "pv": null,
+      "services": [
+        {
+          "k": "dmmtv",
+          "status": "見放題",
+          "url": "https://tv.dmm.com/vod/detail/?season=rizwr42qrx7mk1nik7csysjp9"
+        },
+        {
+          "k": "hulu",
+          "status": "見放題",
+          "url": "https://www.hulu.jp/the-dog-of-flanders"
+        },
+        {
+          "k": "unext",
+          "status": "見放題",
+          "url": "https://video.unext.jp/title/SID0048815"
+        },
+        {
+          "k": "danime",
+          "status": "配信中",
+          "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=21232"
+        },
+        {
+          "k": "lemino",
+          "status": "見放題",
+          "url": "https://lemino.docomo.ne.jp/contents/Y3JpZDovL3BsYWxhLmlwdHZmLmpwL3ZvZC8wMDAwMDAwMDAwXzAwaXNiaGFrcjI="
+        }
+      ]
+    },
+    {
+      "key": "klaus",
+      "title": "クロース",
+      "year": 2019,
+      "minutes": null,
+      "group": "cry",
+      "slug": null,
+      "catch": "やる気のない郵便屋と、無口なおもちゃ職人",
+      "text": "自分のことしか考えていない郵便配達員が、寒くて暗い町で、人を寄せつけないおもちゃ職人と出会います。2人でおもちゃを届けるうちに、町の空気が少しずつ変わっていく。アカデミー賞にもノミネートされた作品です。",
+      "xmas": "おもちゃを届けて町が変わる、サンタの始まりのような話",
+      "staff": "Netflix映画",
+      "pv": {
+        "id": "t1clK0dkLEA",
+        "title": "予告編",
+        "channel": "Netflix Japan"
+      },
+      "services": [
+        {
+          "k": "netflix",
+          "status": "見放題",
+          "url": "https://www.netflix.com/jp/title/80183187"
+        }
+      ]
+    },
+    {
+      "key": "christmas-carol",
+      "title": "Disney's クリスマス・キャロル",
+      "year": 2009,
+      "minutes": 98,
+      "group": "cry",
+      "slug": null,
+      "catch": "ケチで嫌われ者の老人に訪れる、イブの3人の精霊",
+      "text": "クリスマスイブにもお金を数えているスクルージが、過去・現在・未来をめぐる旅に連れ出されます。ジム・キャリーが主演で、監督は『ポーラー・エクスプレス』と同じロバート・ゼメキス。暗くて怖い場面もあるので、小さい子と見るなら先に大人が確かめておくと安心です。",
+      "xmas": "クリスマスイブの一夜の話",
+      "staff": "監督：ロバート・ゼメキス",
+      "pv": {
+        "id": "Y_kJ9ZEBSr8",
+        "title": "予告編（英語）",
+        "channel": "DisneyMoviesInternational"
+      },
+      "services": [
+        {
+          "k": "disney",
+          "status": "見放題",
+          "url": "https://www.disneyplus.com/ja-jp/browse/entity-8f498e51-90de-4f5d-8cb9-5b4dd4de81dc"
+        }
+      ]
+    }
+  ],
+  "extraSources": [
+    {
+      "name": "クランクイン！（『かがみの孤城』のクリスマスパーティーの場面・公開日）",
+      "url": "https://www.crank-in.net/news/119920/1"
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import { newsItems, newsHref } from '../lib/news';
 import { newsEnItems, newsEnHref } from '../lib/news-en';
 import { enWorks, enHref, enLastmod, indexableEn } from '../lib/en';
 import { parentLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
+import christmas from '../data/christmas.json';
 import { franchises, workHref, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
 export const GET: APIRoute = ({ site }) => {
@@ -29,6 +30,7 @@ export const GET: APIRoute = ({ site }) => {
   add('/anime/ranking/', siteLastmod);
   add('/anime/ikkimi/', siteLastmod);
   add('/muryo/', siteLastmod);
+  add('/anime/christmas/', christmas.checkedAt);
   for (const p of seasonCastPages()) add(`/anime/${p.slug}/seiyu/`, siteLastmod);
   if (newsItems.length) add('/news/', newsItems[0].date);
   for (const n of newsItems) add(newsHref(n), n.checkedAt > n.date ? n.checkedAt : n.date);

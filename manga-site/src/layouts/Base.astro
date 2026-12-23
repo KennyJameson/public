@@ -25,6 +25,9 @@ const { title, description, noindex = false, breadcrumbs = [], ogType = 'article
 import { currentQuarter, seasonSlug, seasonLabel } from '../lib/season';
 const cq = currentQuarter();
 const seasonNow = { href: `/anime/${seasonSlug(cq.y, cq.q)}/`, label: `${seasonLabel(cq.y, cq.q)}アニメ一覧` };
+// 12月のクリスマスまで（日本時間25日）だけ、メニューの先頭にクリスマスのページを出す
+const jst = new Date(Date.now() + 9 * 3600e3);
+const isXmas = jst.getUTCMonth() === 11 && jst.getUTCDate() <= 25;
 const siteName = 'アニメネット';
 // Googleアナリティクス（GA4）の測定ID。Cloudflare Pagesの環境変数 PUBLIC_GA_ID に入れると有効になる
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
@@ -148,6 +151,7 @@ import PvModal from '../components/PvModal.astro';
       </div>
       <nav class="container menu-nav" aria-label="メニュー">
         <p class="menu-grp">いま見られているもの</p>
+        {isXmas && <a class="hot" href="/anime/christmas/">クリスマスに見たいアニメ映画</a>}
         <a class="hot" href="/anime/ikkimi/"><span>無料イッキ見カレンダー<small class="menu-sub">ABEMA・公式YouTubeなどの期間限定</small></span></a>
         <a class="hot" href="/anime/ranking/">今期アニメランキング</a>
         <a class="hot" href={seasonNow.href}>{seasonNow.label}</a>
