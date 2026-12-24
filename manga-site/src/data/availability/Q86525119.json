@@ -1,0 +1,20 @@
+{
+ "title": "デート・ア・ライブ",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0018623"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/4014/"
+  }
+ ]
+}
