@@ -1,0 +1,13 @@
+{
+ "title": "悪魔くん",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "netflix": "配信中"
+ },
+ "sources": [
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/81400498"
+  }
+ ]
+}
