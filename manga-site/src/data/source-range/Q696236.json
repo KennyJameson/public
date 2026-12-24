@@ -1,6 +1,35 @@
 {
  "title": "魔法騎士レイアース",
- "status": "pending",
- "reason": "第1クールは第1部（全3巻）の最後まで。続きは別の題名の『魔法騎士レイアース2』1巻からで、今の欄だと「続きは4巻から」と出てしまうため保留",
- "checkedAt": "2026-12-23"
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "2026年版 第1クール",
+   "volume": 3
+  }
+ ],
+ "nextBook": {
+  "title": "魔法騎士レイアース2",
+  "volume": 1
+ },
+ "basis": "titles",
+ "checkedAt": "2026-12-24",
+ "sources": [
+  {
+   "name": "イーオメディア（第10話と第2クールの記事）",
+   "url": "https://eeo.today/media/2026/12/10/420276/"
+  },
+  {
+   "name": "講談社（原作3巻の内容紹介・第一部完結）",
+   "url": "https://www.kodansha.co.jp/comic/products/0000369973"
+  },
+  {
+   "name": "講談社（『魔法騎士レイアース2』1巻の内容紹介）",
+   "url": "https://www.kodansha.co.jp/comic/products/0000369974"
+  },
+  {
+   "name": "つぎの巻（原作は何巻からの記事）",
+   "url": "https://tsuginokan.com/work/magic-knight-rayearth/"
+  }
+ ]
 }

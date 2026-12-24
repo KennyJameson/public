@@ -21,10 +21,14 @@ export type SourceRange = {
   book?: '漫画' | '小説';
   /** 続きを探すときの本の題名（作品名と違うときだけ） */
   bookTitle?: string;
+  /** 続きが別の題名の本に移るときだけ：その本の題名と巻（「魔法騎士レイアース2」の1巻から など） */
+  nextBook?: { title: string; volume: number };
   aired?: RangeItem[];
   basis?: 'official' | 'titles' | 'media';
   /** 公式が発表した、次の期で描く範囲（「前座修業篇」など） */
   upcomingScope?: string;
+  /** 次に始まるアニメが、いまのアニメの続きではないとき（作り直しなど）の説明。「この期の前に◯巻から」の案内の代わりに出す */
+  upcomingNote?: string;
   reason?: string;
   checkedAt: string;
   /** 次に確認する日（2クールなど、作業リストの自動計算より後に見たいときだけ） */
@@ -45,6 +49,8 @@ export const lastRangeOf = (f: Franchise): RangeItem | null => {
 };
 /** 続きを読み始める巻 */
 export const nextVolumeOf = (x: RangeItem) => (x.partial ? x.volume : x.volume + 1);
+/** 続きの本（題名が変わるときだけ title が入る）と巻 */
+export const nextReadOf = (r: SourceRange, x: RangeItem) => r.nextBook ?? { title: null, volume: nextVolumeOf(x) };
 /** 「9巻の途中」「8巻」 */
 export const volumeText = (x: RangeItem) => `${x.volume}巻${x.partial ? 'の途中' : ''}`;
 
