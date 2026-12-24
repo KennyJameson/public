@@ -1,0 +1,17 @@
+{
+ "title": "おじゃる丸",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "配信中（シリーズにより異なる）"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0310767"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0295402"
+  }
+ ]
+}
