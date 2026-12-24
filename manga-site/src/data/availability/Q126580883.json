@@ -1,0 +1,34 @@
+{
+ "title": "ガチアクタ",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "lemino": "見放題",
+  "netflix": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "ディズニープラス",
+  "FOD",
+  "バンダイチャンネル",
+  "アニメタイムズ",
+  "アニメ放題",
+  "J:COM STREAM",
+  "TELASA",
+  "milplus",
+  "AnimeFesta",
+  "WOWOWオンデマンド"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0200178"
+  },
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://gachiakuta-anime.com/onair/"
+  }
+ ]
+}
