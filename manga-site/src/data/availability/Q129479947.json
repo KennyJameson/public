@@ -1,0 +1,34 @@
+{
+ "title": "雨と君と",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "Disney+",
+  "FOD",
+  "アニメ放題",
+  "バンダイチャンネル",
+  "TELASA",
+  "J:COM STREAM",
+  "milplus",
+  "Pontaパス",
+  "AnimeFesta"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0200154"
+  },
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://amekimi-anime.com/onair/"
+  }
+ ]
+}
