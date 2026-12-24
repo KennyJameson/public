@@ -1,0 +1,30 @@
+{
+ "title": "水属性の魔法使い",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "配信中",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "Disney+",
+  "FOD",
+  "バンダイチャンネル",
+  "TELASA",
+  "アニメ放題"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0200170"
+  },
+  {
+   "name": "アニメ公式サイト 配信情報",
+   "url": "https://mizuzokusei-anime.com/"
+  }
+ ]
+}
