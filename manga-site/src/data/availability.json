@@ -2459,6 +2459,87 @@
      "url": "https://dengekionline.com/article/202612/97727"
     }
    ]
+  },
+  "Q138023781": {
+   "checkedAt": "2026-12-24",
+   "services": {
+    "abema": "見放題",
+    "danime": "見放題",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "netflix": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメタイムズ",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "ニコニコチャンネル",
+    "ふらっと動画"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「チー付与」公式サイト ON AIR",
+     "url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/onair/"
+    }
+   ]
+  },
+  "Q112299509": {
+   "checkedAt": "2026-12-24",
+   "services": {
+    "hulu": "見放題",
+    "netflix": "見放題",
+    "unext": "見放題",
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "danime": "見放題",
+    "prime": "見放題"
+   },
+   "others": [
+    "アニメタイムズ",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "ふらっと動画"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「アオアシ」公式サイト ON AIR",
+     "url": "https://aoashi-pr.com/onair/"
+    }
+   ],
+   "note": "第2期の配信先です。"
+  },
+  "new-mofusand": {
+   "checkedAt": "2026-12-24",
+   "services": {
+    "abema": "配信",
+    "prime": "配信",
+    "dmmtv": "配信",
+    "danime": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "unext": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「mofusand」公式サイト",
+     "url": "https://mofusand-anime.jp/"
+    }
+   ]
   }
  }
 }
