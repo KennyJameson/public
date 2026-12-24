@@ -1,0 +1,27 @@
+{
+ "title": "狼と香辛料",
+ "status": "known",
+ "book": "小説",
+ "aired": [
+  {
+   "label": "2024年版 第1期",
+   "volume": 4
+  }
+ ],
+ "basis": "media",
+ "checkedAt": "2026-12-24",
+ "sources": [
+  {
+   "name": "ABEMA TIMES「狼と香辛料」2期の記事",
+   "url": "https://times.abema.tv/articles/-/10120509"
+  },
+  {
+   "name": "公式サイト（第25幕のあらすじ）",
+   "url": "https://spice-and-wolf.com/story/episode25.html"
+  },
+  {
+   "name": "紀伊國屋書店（原作小説4巻の内容説明）",
+   "url": "https://www.kinokuniya.co.jp/f/dsg-01-9784048690645"
+  }
+ ]
+}
