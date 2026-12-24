@@ -223,6 +223,32 @@
      "url": "https://dengekionline.com/article/202612/97727"
     }
    ]
+  },
+  {
+   "key": "senpai-ga-uzai-2026-12",
+   "title": "先輩がうざい後輩の話",
+   "episodes": "全12話",
+   "channel": "KING AMUSEMENT CREATIVE",
+   "channelUrl": "https://www.youtube.com/@KAC_official",
+   "videos": [
+    {
+     "id": "u0cuslBjymg",
+     "label": "全12話"
+    }
+   ],
+   "start": "2026-12-25T20:00:00+09:00",
+   "end": "2027-01-25T19:59:00+09:00",
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "ファミ通.com（2026年12月）",
+     "url": "https://www.famitsu.com/article/202612/98481"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=u0cuslBjymg"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
@@ -502,11 +528,15 @@
    "end": "2027-01-02T23:59:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/tag/11c9960e-ce9a-4598-932c-9123d53ebc27",
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "電ファミニコゲーマー（2026年12月23日）",
      "url": "https://news.denfaminicogamer.jp/news/2612232g"
+    },
+    {
+     "name": "ABEMA プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004523.000064643.html"
     }
    ]
   },

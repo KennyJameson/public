@@ -36,7 +36,7 @@
    "note": "第3期の配信先です。"
   },
   "Q120490939": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "services": {},
    "sources": [
     {
@@ -534,7 +534,7 @@
    ]
   },
   "Q135658547": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "abema": "見放題（最速）",
     "danime": "見放題（最速）",
@@ -564,7 +564,7 @@
    ]
   },
   "Q140435560": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "netflix": "見放題",
     "prime": "見放題",
@@ -1396,7 +1396,7 @@
    "note": "第2期の配信先です。"
   },
   "Q130239943": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "abema": "配信",
     "dmmtv": "配信",
@@ -1423,7 +1423,7 @@
    "note": "第2期の配信先です。"
   },
   "Q22341674": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-24",
    "services": {
     "abema": "見放題",
     "danime": "見放題",
@@ -1440,7 +1440,9 @@
     "J:COM STREAM",
     "TELASA",
     "バンダイチャンネル",
-    "FOD"
+    "FOD",
+    "Pontaパス",
+    "milplus"
    ],
    "sources": [
     {
