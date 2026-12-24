@@ -1,0 +1,21 @@
+{
+ "title": "BEYBLADE X",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "配信中",
+  "danime": "配信中",
+  "prime": "配信中",
+  "lemino": "配信中"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0091758"
+  },
+  {
+   "name": "アニメ公式サイト 配信情報",
+   "url": "https://beyblade.takaratomy.co.jp/anime/onair/"
+  }
+ ]
+}
