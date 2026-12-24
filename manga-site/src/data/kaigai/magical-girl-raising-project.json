@@ -1,0 +1,120 @@
+{
+ "slug": "magical-girl-raising-project",
+ "anime": [
+  "Q138530504"
+ ],
+ "title": "魔法少女育成計画restart",
+ "short": "まほいくrestart",
+ "date": "2026-12-25",
+ "scope": "最終回のあと",
+ "checkedAt": "2026-12-24",
+ "lead": "最終回のあとに海外で投稿された英語の感想を集めました。目立つのは「よかった」という声と、終盤の盛り返しをほめる声です。",
+ "image": {
+  "src": "/images/kaigai/magical-girl-raising-project.webp",
+  "width": 480,
+  "height": 675,
+  "alt": "TVアニメ『魔法少女育成計画restart』のキービジュアル",
+  "credit": "画像：PR TIMES ©遠藤浅蜊・マルイノ・宝島社／プロジェクトrestart"
+ },
+ "groups": [
+  {
+   "id": "best",
+   "title": "見てよかった！"
+  },
+  {
+   "id": "last",
+   "title": "終盤で盛り返した！"
+  },
+  {
+   "id": "next",
+   "title": "続きも見たい！"
+  },
+  {
+   "id": "but",
+   "title": "ここは惜しい、という声"
+  }
+ ],
+ "voices": [
+  {
+   "group": "top",
+   "ja": "まほいく、本当によかった",
+   "en": "MGRP was really good.",
+   "by": "osha.tgirl.gay",
+   "url": "https://bsky.app/profile/did:plc:hrjpn56wl4db3rktbiz3inoi/post/3n57mibxzis2p",
+   "at": "2026-12-21T22:45Z",
+   "likes": 11
+  },
+  {
+   "group": "best",
+   "ja": "すばらしい作品。すごく気に入った",
+   "en": "Great show, I really liked it",
+   "by": "arugula.sisters.moe",
+   "url": "https://bsky.app/profile/did:plc:735avqzlr2zlqcbo6gdjnyes/post/3n5equeses22j",
+   "at": "2026-12-23T23:46Z",
+   "likes": 1
+  },
+  {
+   "group": "best",
+   "ja": "『restart』は、とんでもなくワイルドな体験だった",
+   "en": "Magical Girl Raising Project Restart was such a wild ride.",
+   "by": "peacemaker9669.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:d4zxs4g5f2mhr7xhb2zdhwsz/post/3n5ejv6kin222",
+   "at": "2026-12-23T21:42Z",
+   "likes": 1
+  },
+  {
+   "group": "best",
+   "ja": "全体としては、けっこう楽しめた",
+   "en": "overall I had a fairly good time with it",
+   "by": "yukinogatari.moe",
+   "url": "https://bsky.app/profile/did:plc:rgzahvqagit73sq2bg4wxxws/post/3n57asr4hz22m",
+   "at": "2026-12-21T19:16Z",
+   "likes": 10
+  },
+  {
+   "group": "last",
+   "ja": "最後の最後で、本当に挽回してくれた",
+   "en": "this show really redeemed itself in the end.",
+   "by": "rucean.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:e4u5bamryfmmpinxeo63qli3/post/3n577vpeofc2s",
+   "at": "2026-12-21T19:00Z",
+   "likes": 2
+  },
+  {
+   "group": "last",
+   "ja": "出だしはゆっくり。でも終盤は、確実に1期の域に戻ってきてる",
+   "en": "Started slow but definitely getting back into season 1 territory at the end",
+   "by": "tulipdraws.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:egumcsitj6jjhnma4zqmj4lc/post/3n5bcs5jbd22e",
+   "at": "2026-12-22T14:57Z",
+   "likes": 1
+  },
+  {
+   "group": "next",
+   "ja": "次のアニメ化まで、また10年待つことになりませんように",
+   "en": "Here's hoping we don't have to wait another decade before another season gets adapted",
+   "by": "kittyladybug.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:p6cv6ltkxptilk25nctsvy5k/post/3n5do3vwgp22n",
+   "at": "2026-12-23T13:24Z",
+   "likes": 0
+  },
+  {
+   "group": "but",
+   "ja": "1作目の目新しさのほうが、ちょっと好きだったかな",
+   "en": "I kinda preferred the OG's novelty",
+   "by": "quistiv.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:kzgmuvexnkr55ffy5jel5z4m/post/3n5a3q5prdc2r",
+   "at": "2026-12-22T03:18Z",
+   "likes": 0
+  },
+  {
+   "group": "but",
+   "ja": "これだけ駆け足で登場人物も多いなかでは、まずまずの最終回",
+   "en": "About as decent of a finale as you could get from something this rushed with too many characters.",
+   "by": "ihateanime.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:5kwuwyesazpn3dtpoq3utmfx/post/3n5cnahvy5c2o",
+   "at": "2026-12-23T03:36Z",
+   "likes": 0
+  }
+ ]
+}
