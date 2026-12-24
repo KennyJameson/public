@@ -1,0 +1,34 @@
+{
+ "title": "グノーシア",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "netflix": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "FOD",
+  "アニメ放題",
+  "バンダイチャンネル",
+  "TELASA",
+  "J:COM STREAM",
+  "milplus",
+  "WOWOWオンデマンド",
+  "AnimeFesta"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0232877"
+  },
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://gnosia-anime.com/onair/"
+  }
+ ]
+}
