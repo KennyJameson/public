@@ -1,6 +1,39 @@
 {
  "title": "ONE PIECE",
- "status": "pending",
- "reason": "TVアニメは第1180話で原作113巻の第1150話まで（題名が一致）。ただし2027年2月の新作『THE ONE PIECE』は最初から作り直す別のアニメで、今の欄だと「新作の前に読むなら113巻から」と出てしまうため保留",
- "checkedAt": "2026-12-24"
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "TVアニメ（第1180話まで）",
+   "volume": 113,
+   "partial": true,
+   "chapter": "第1150話まで"
+  }
+ ],
+ "basis": "titles",
+ "upcomingNote": "2027年2月からNetflixで配信される『THE ONE PIECE』は、原作の第1話から作り直す新シリーズで、いまのTVアニメの続きではありません。TVアニメの続きは2027年に放送される予定です。",
+ "checkedAt": "2026-12-24",
+ "recheckAt": "2027-03-31",
+ "sources": [
+  {
+   "name": "ONE PIECE.com（第1180話の題名）",
+   "url": "https://one-piece.com/anime/82905/index.html"
+  },
+  {
+   "name": "考察大百科（113巻の収録話）",
+   "url": "https://gamepedia.jp/story/archives/14341"
+  },
+  {
+   "name": "ヨミコミ（アニメと原作の対応の記事）",
+   "url": "https://yomikomi.jp/onepiece/op-anime-dokomade/"
+  },
+  {
+   "name": "Netflix（『THE ONE PIECE』の発表）",
+   "url": "https://about.netflix.com/ja/news/the-one-piece-coming-february-2027"
+  },
+  {
+   "name": "TOY PEOPLE（TVアニメの2027年再開の記事）",
+   "url": "https://www.toy-people.com/jp/?p=114848"
+  }
+ ]
 }

@@ -4,7 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 
 const dir = 'src/data/source-range';
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
-const KEYS = ['title', 'status', 'book', 'bookTitle', 'aired', 'basis', 'upcomingScope', 'reason', 'checkedAt', 'recheckAt', 'sources'];
+const KEYS = ['title', 'status', 'book', 'bookTitle', 'aired', 'basis', 'upcomingScope', 'upcomingNote', 'nextBook', 'reason', 'checkedAt', 'recheckAt', 'sources'];
 const errors = [];
 const names = (await readdir(dir)).filter((f) => f.endsWith('.json')).sort();
 for (const name of names) {
@@ -38,7 +38,11 @@ for (const name of names) {
     }
     if (!['official', 'titles', 'media'].includes(d.basis)) err('basis（確認のしかた）は official / titles / media');
     if (d.basis === 'titles' && sources.length < 2) err('basis が titles のときは出典を2件以上（各話の題名と、収録話の題名または巻数の記事）');
-  } else if (d.aired || d.basis) err('aired・basis は status が known のときだけ書く');
+    if (d.nextBook !== undefined && !(d.nextBook?.title && Number.isInteger(d.nextBook.volume) && d.nextBook.volume >= 1 && Object.keys(d.nextBook).length === 2)) err('nextBook は { title, volume } の形');
+    if (d.nextBook && d.aired?.at(-1)?.partial) err('nextBook は、いまの本を最後まで進んだときだけ書く（partial と一緒に使わない）');
+    if (d.upcomingNote !== undefined && (typeof d.upcomingNote !== 'string' || !d.upcomingNote)) err('upcomingNote は文で書く');
+  } else if (d.nextBook || d.upcomingNote) err('nextBook・upcomingNote は status が known のときだけ書く');
+  else if (d.aired || d.basis) err('aired・basis は status が known のときだけ書く');
   if ((d.status === 'pending' || d.status === 'none') && !d.reason) err('reason に理由を書く');
 }
 if (errors.length) {

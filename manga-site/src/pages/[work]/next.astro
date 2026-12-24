@@ -45,8 +45,10 @@ const mainSeries = latest?.series[0];
 const range = lastRangeOf(f);
 const covered = s.coveredTo ?? (range ? { volume: range.volume, note: range.chapter, midway: range.partial } : null);
 const book = !s.coveredTo && rangeOf(f)?.book === '小説' ? '原作小説' : '原作';
-const nextVol = covered ? covered.volume + (covered.midway ? 0 : 1) : null;
-const coveredText = covered ? `アニメは${book}${covered.volume}巻${covered.note ? `の${covered.note}` : covered.midway ? 'の途中まで' : 'まで'}。続きは${nextVol}巻${covered.midway ? 'の途中' : ''}から読めます。` : '';
+// 続きが別の題名の本に移る作品（source-range の nextBook）
+const nextBook = !s.coveredTo && range ? rangeOf(f)?.nextBook ?? null : null;
+const nextVol = nextBook ? nextBook.volume : covered ? covered.volume + (covered.midway ? 0 : 1) : null;
+const coveredText = covered ? `アニメは${book}${covered.volume}巻${covered.note ? `の${covered.note}` : covered.midway ? 'の途中まで' : 'まで'}。続きは${nextBook ? `『${nextBook.title}』の` : ''}${nextVol}巻${covered.midway && !nextBook ? 'の途中' : ''}から読めます。` : '';
 const cast = s.newCast ?? [];
 const songs = [['OP', s.op], ['ED', s.ed]].filter(([, v]) => v) as [string, string][];
 
