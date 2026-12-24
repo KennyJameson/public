@@ -187,6 +187,28 @@
    "works": {
     "Q22127735": {}
    }
+  },
+  {
+   "season": "2027-winter",
+   "service": "Netflix",
+   "region": "Worldwide",
+   "url": "https://x.com/NetflixAnime/status/2129712493668786431",
+   "sources": [
+    {
+     "name": "Anitrendz (Netflix announcement)",
+     "url": "https://anitrendz.net/news/2026/11/08/hirayasumi-gets-worldwide-netflix-release-gen-hoshino-opening-song/"
+    },
+    {
+     "name": "Pixel Twelve (Netflix announcement)",
+     "url": "https://pixeltwelve.com/articles/hirayasumi-gen-hoshino-opening-netflix-january-9-2027"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "works": {
+    "Q111611202": {
+     "start": "2027-01-09"
+    }
+   }
   }
  ]
 }
