@@ -1,0 +1,33 @@
+{
+ "title": "悪役令嬢は隣国の王太子に溺愛される",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "danime": "配信中",
+  "dmmtv": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "アニメ放題",
+  "アニメタイムズ",
+  "FOD",
+  "バンダイチャンネル",
+  "J:COM STREAM",
+  "Pontaパス",
+  "TELASA",
+  "milplus"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0249083"
+  },
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://akudeki-anime.com/onair.html"
+  }
+ ]
+}
