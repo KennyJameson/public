@@ -122,6 +122,10 @@ const ld = JSON.stringify({
 
     <p class="news-more"><a href="/news/">ほかのアニメニュースを見る ›</a></p>
   </div>
+  {/* トップの大きいニュースを選ぶための表示回数（functions/api/news-pv.js）。自動操作のブラウザは送らない */}
+  <script is:inline define:vars={{ slug: n.slug }}>
+    if (!navigator.webdriver && navigator.sendBeacon) navigator.sendBeacon('/api/news-pv', slug);
+  </script>
   <Fragment slot="sources">
     <p class="note">出典（{ymdLabel(n.checkedAt)}確認）：{n.sources.map((s, i) => (<>{i > 0 && '／'}<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
     <p class="note">記事は上記の公式発表・報道をもとに当サイトが作成しました。{n.video && '動画は公式YouTubeの埋め込みです。'}{n.images?.length && '画像は報道向けに配られた公式素材で、権利は各権利者にあります。'}{(official || reactions.length > 0) && 'Xのポストは公式の埋め込み機能で表示しています。'}</p>
