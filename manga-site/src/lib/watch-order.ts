@@ -15,7 +15,7 @@ import seasonsData from '../data/catalog/seasons.json';
 export type SeasonOrder = {
   title: string;
   /** 放送順。name は編の名前、note は見る人に役立つ事実を短く */
-  seasons: { label: string; name?: string; start: string; episodes?: number; note?: string }[];
+  seasons: { label: string; name?: string; start: string; episodes?: number; note?: string; cours?: number }[];
   /** 劇場版・OVAなど（キーはアニメのQ数字）。skip を書くと「見なくても話がつながる作品」に分ける。start は Wikidata の日付が年だけ・まちがっているときの公開日 */
   works?: Record<string, { skip?: '総集編' | '先行上映' | '番外編' | 'OVA'; note?: string; start?: string }>;
   checkedAt: string;
@@ -26,6 +26,13 @@ const files = import.meta.glob<SeasonOrder>('../data/season-order/*.json', { eag
 const orders = new Map(Object.entries(files).map(([p, d]) => [p.split('/').pop()!.replace('.json', ''), d]));
 
 export type OrderRow = {
+  /** この行のアニメ（Q数字） */
+  work: string;
+  /** 最終回の日・クール数（わかる期だけ。「全何話？」の行で使う） */
+  end?: string;
+  cours?: number;
+  /** 話数を確かめてあるか（手で確認した期、または期ごとの合計が合った期） */
+  checked?: boolean;
   /** ページ内リンク用（#Q数字）。1作品につき最初の行だけ */
   id?: string;
   /** 「第2期」。期に分けていない行は null */
@@ -63,7 +70,7 @@ const split = (label: string): { label: string; name: string | null } => {
   return { label: nice(m[1]), name: m[2].replace(/^[「『]|[」』]$/g, '').trim() || null };
 };
 
-type WikiSeason = { no: number; title: string | null; start: string; episodes?: number };
+type WikiSeason = { no: number; title: string | null; start: string; episodes?: number; end?: string; cours?: number };
 const wikiSeasons = (seasonsData as { works: Record<string, WikiSeason[]> }).works ?? {};
 const plain = (t: string) => t.normalize('NFKC').replace(/[\s~〜・!?「」]/g, '').toLowerCase();
 /** 期の題名から、期の番号だけのものを除いた名前。「とある科学の超電磁砲S」→ そのまま、「◯◯ 第2期」「◯◯ 2」→ null、「◯◯ 遊郭編」→ 遊郭編 */
@@ -136,13 +143,13 @@ export const watchOrderRows = (f: Franchise): WatchOrder => {
     const extra = data?.works?.[w.id];
     const list = allPvOf(w);
     const own = orders.get(w.id);
-    const seasons: { label: string; name: string | null; start: string; episodes?: number; note?: string; next?: string }[] =
-      own?.seasons.map((s) => ({ ...s, name: s.name ?? null })) ??
-      (w === sequelWork ? sequel!.seasons!.map((s) => ({ ...s, ...split(s.label) })) : null) ??
+    const seasons: { label: string; name: string | null; start: string; episodes?: number; note?: string; next?: string; end?: string; cours?: number; checked?: boolean }[] =
+      own?.seasons.map((s) => ({ ...s, name: s.name ?? null, checked: true })) ??
+      (w === sequelWork ? sequel!.seasons!.map((s) => ({ ...s, ...split(s.label), checked: true })) : null) ??
       // 期が別の作品としても登録されているとき（続編だけ題名が違うなど）は、二重に出さない
       (wikiSeasons[w.id] ?? [])
         .filter((s) => !works.some((x) => x !== w && x.type === 'TVアニメ' && x.start?.slice(0, 7) === s.start.slice(0, 7)))
-        .map((s) => ({ label: `第${s.no}期`, name: wikiName(s.title, w.title), start: s.start, episodes: s.episodes }));
+        .map((s) => ({ label: `第${s.no}期`, name: wikiName(s.title, w.title), start: s.start, episodes: s.episodes, end: s.end, cours: s.cours, checked: !!s.episodes }));
 
     const planned = (officialOf(w)?.seasons ?? []).filter((s) => s.label && s.start && seasonNo(s.label));
     const head = planned.map((s) => seasonNo(s.label)!).sort((a, b) => a.n - b.n || (a.c ?? 1) - (b.c ?? 1))[0];
@@ -160,7 +167,7 @@ export const watchOrderRows = (f: Franchise): WatchOrder => {
         const a = seasonNo(label);
         return seasons.some((s) => { const b = seasonNo(`${s.label} ${s.name ?? ''}`); return s.label === label || (!!a && !!b && a.n === b.n && (a.c ?? 1) === (b.c ?? 1)); });
       };
-      for (const s of planned) if (!has(s.label!)) seasons.push({ ...split(s.label!), start: s.start! });
+      for (const s of planned) if (!has(s.label!)) seasons.push({ ...split(s.label!), start: s.start!, episodes: s.episodes, end: s.end, cours: s.cours, checked: !!(s.episodes || s.cours) });
       if (w === sequelTarget && sequel?.status === 'dated' && sequel.start && !has(sequelLabel(sequel))) seasons.push({ ...split(sequelLabel(sequel)), start: sequel.start });
       if (w === sequelTarget && sequel) {
         const n = seasonNo(sequelLabel(sequel));
@@ -170,6 +177,10 @@ export const watchOrderRows = (f: Franchise): WatchOrder => {
       seasons.sort((a, b) => a.start.localeCompare(b.start));
       const onair = (officialOf(w)?.seasons ?? []).filter(isOnAir);
       seasons.forEach((s, i) => rows.push({
+        work: w.id,
+        end: s.end,
+        cours: s.cours,
+        checked: s.checked,
         id: i === 0 ? w.id : undefined,
         label: s.label,
         // 作品名がシリーズ名とちがうときは作品名も出す。2期目からは、同じシリーズに別のTVアニメがあって見分けが必要なときだけ
@@ -189,7 +200,7 @@ export const watchOrderRows = (f: Franchise): WatchOrder => {
     const begin = extra?.start ?? w.start;
     const future = !!begin && isFuture(begin.endsWith('-01-01') ? begin.slice(0, 4) : begin);
     rows.push({
-      id: w.id, label: null, name: w.title, kind: w.type,
+      work: w.id, id: w.id, label: null, name: w.title, kind: w.type,
       when: startLabel({ ...w, start: begin }).replace('（予定）', ''), start: begin ?? '9999', episodes: w.episodes,
       note: extra?.note, skip: extra?.skip ?? (RECAP.test(w.title) ? '総集編' : undefined),
       state: future ? 'future' : null, pv: list[0] ?? null, full: w.title,

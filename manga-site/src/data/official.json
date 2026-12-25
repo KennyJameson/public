@@ -216,7 +216,8 @@
        "day": "日",
        "time": "17:30"
       }
-     ]
+     ],
+     "cours": 2
     }
    ],
    "cast": [
@@ -1211,7 +1212,8 @@
        "service": "netflix",
        "tag": "独占"
       }
-     ]
+     ],
+     "episodes": 7
     }
    ],
    "updates": [
@@ -1738,7 +1740,8 @@
        "time": "23:30",
        "tag": "最速"
       }
-     ]
+     ],
+     "cours": 2
     }
    ],
    "cast": [
@@ -2679,7 +2682,8 @@
        "time": "21:55",
        "tag": "先行"
       }
-     ]
+     ],
+     "cours": 2
     }
    ],
    "checkedAt": "2026-12-19",
@@ -2718,7 +2722,8 @@
     {
      "start": "2026-10-05",
      "broadcast": "TOKYO MX・BS11・サンテレビ 毎週月曜23時30分ほか（2クール）",
-     "streamStart": "2026年10月3日（土）21時から国内独占・地上波先行配信"
+     "streamStart": "2026年10月3日（土）21時から国内独占・地上波先行配信",
+     "cours": 2
     }
    ],
    "checkedAt": "2026-12-19",
@@ -4587,7 +4592,8 @@
        "day": "木",
        "time": "12:00"
       }
-     ]
+     ],
+     "episodes": 12
     }
    ],
    "cast": [
@@ -4665,6 +4671,10 @@
     {
      "name": "同 Staff&Cast",
      "url": "https://www.nhk-character.com/chara/irumafia/staffcast/"
+    },
+    {
+     "name": "hashout（全12話）",
+     "url": "https://hashout.jp/anime/13441/"
     }
    ]
   },
@@ -7527,7 +7537,8 @@
     {
      "start": "2027-01-06",
      "broadcast": "TOKYO MX 毎週水曜22時30分、サンテレビ 毎週水曜24時、KBS京都 毎週水曜24時30分、BS11 毎週水曜25時、中京テレビ 毎週水曜26時32分、RKB毎日放送 1月7日から毎週木曜27時ほか",
-     "streamStart": "2027年1月6日（水）22時30分から各配信サイトで地上波と同時に配信"
+     "streamStart": "2027年1月6日（水）22時30分から各配信サイトで地上波と同時に配信",
+     "episodes": 8
     }
    ],
    "cast": [
@@ -7599,6 +7610,10 @@
     {
      "name": "アニメ「SEKIRO: NO DEFEAT」公式サイト STAFF/CAST",
      "url": "https://sekiro-anime.jp/tv/staffcast.html"
+    },
+    {
+     "name": "GameBusiness.jp（全8話の発表）",
+     "url": "https://www.gamebusiness.jp/article/2026/09/26/28143.html"
     }
    ],
    "updates": [
@@ -11496,7 +11511,8 @@
     {
      "start": "2027-01-10",
      "broadcast": "テレ東系列6局ネット「アニもり！」内 毎週日曜7時（連続2クール）",
-     "streamStart": "各話の放送終了後から、公式YouTubeと各配信サービスで順次配信"
+     "streamStart": "各話の放送終了後から、公式YouTubeと各配信サービスで順次配信",
+     "cours": 2
     }
    ],
    "cast": [

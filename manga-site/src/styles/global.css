@@ -1032,6 +1032,12 @@ html.pvm-open { overflow: hidden; }
 .where-line-a { font-size: 16px; }
 .where-line-a b span, .where-line .nw { display: inline-block; }
 .where-line-sub { display: flex; justify-content: space-between; gap: 8px; margin-top: 4px; font-size: 14px; }
+.where-line + .ep-line { margin-top: 8px; }
+.ep-line-link { display: block; min-width: 0; color: inherit; text-decoration: none; }
+/* サムネイルつきの「全何話？」：スマホは幅がせまいので、質問・答え・補足を縦に並べる */
+.ep-line.with-pvt .where-line-q { display: block; margin-right: 0; }
+.ep-line.with-pvt .where-line-sub { flex-wrap: wrap; }
+.ep-line-list { display: flex; flex-wrap: wrap; column-gap: 16px; }
 .where-line-more { flex: none; margin-left: auto; font-weight: 700; text-decoration: underline; }
 .news-box { margin-top: 16px; border: 2px solid var(--ink); border-radius: var(--radius-row); padding: 12px; }
 .news-box-lbl { font-size: 12px; font-weight: 700; color: var(--accent-text); line-height: 1.6; }

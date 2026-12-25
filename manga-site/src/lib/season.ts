@@ -47,6 +47,9 @@ export type SeasonRow = {
   streamFirst?: boolean;
   end?: string;
   broadcast?: string;
+  /** 公式で確かめた全何話・何クール */
+  episodes?: number;
+  cours?: number;
   confirmed: boolean;
   sequel: boolean;
   /** 原作の最初から作り直す新シリーズ（data/remakes.json・期の名前に「リメイク」など） */
@@ -125,6 +128,8 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     start: s?.start ?? w.start ?? undefined,
     end: s?.end,
     broadcast: s?.broadcast,
+    episodes: s?.episodes,
+    cours: s?.cours,
     confirmed,
     sequel: !!s?.label && SEQUEL.test(s.label) || SEQUEL.test(w.title),
     remake: remakeTitles.has(w.title) || (!!s?.label && REMAKE.test(s.label)),

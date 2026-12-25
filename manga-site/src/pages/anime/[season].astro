@@ -1,4 +1,5 @@
 ---
+import { seasonCountText } from '../../lib/episode-count';
 // 季節ごとのアニメ一覧（例 /anime/2027-winter/）。「今期アニメ」「2027冬アニメ」で探す人向け。
 // 放送日・配信先は公式サイトで確認した official.json・availability.json を使い、毎日のビルドで自動更新。
 // 公式でまだ確認していない作品は「確認中」と出し、配信サービスの数には入れない。
@@ -143,6 +144,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
             <h3 class="ss-title">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
             <p class="ss-facts">
               {r.start && r.start.length >= 10 ? `${md(r.start)}${r.streamFirst ? '配信開始' : r.work.type === 'アニメ映画' ? '公開' : '放送開始'}` : r.start && r.start <= thisMonth ? `${label}アニメ（開始日は公式サイトで確認中）` : r.start ? `${r.start.length === 4 ? `${y}年${label.slice(4)}` : dateText(r.start)}放送予定（日付は未発表）` : '放送日は未発表'}
+              {seasonCountText(r) && <><br /><b>{seasonCountText(r)}</b></>}
               {r.broadcast && !/^\d{4}年[春夏秋冬]放送$/.test(r.broadcast) && <><br /><span class="muted">{r.broadcast}</span></>}
               {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
             </p>
