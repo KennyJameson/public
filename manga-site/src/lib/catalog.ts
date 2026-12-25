@@ -32,6 +32,10 @@ export type Availability = {
   note?: string;
   /** 主な配信サービスを確認したが、どこにも配信が見つからなかった */
   none?: boolean;
+  /** none のとき、検索して確かめたサービスの名前（書いてあれば、ページの説明にこの名前を並べる） */
+  checked?: string[];
+  /** DVDの宅配レンタル（TSUTAYA DISCAS）で借りられることを確認した作品。label はどの版か（同じ題名の作品が複数あるとき）、discs は「DVD全42巻」など */
+  rental?: { label?: string; discs: string };
 };
 export type MangaInfo = {
   title: string;

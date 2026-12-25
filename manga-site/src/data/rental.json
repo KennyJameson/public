@@ -1,0 +1,10 @@
+{
+  "_how": "DVDの宅配レンタル（今はTSUTAYA DISCASだけ）の説明。配信が見つからない作品のうち、availability/<key>.json に rental を書いた作品にだけ出す。広告リンクは affiliate.json の discas が承認済みになると自動で使う。DISCASの決まり：「借り放題」「キャンペーン」「無料で見られる」は書かない、作品ページのURLは載せない、取り扱いは「〇年〇月〇日時点」と「最新は本体サイトで」を必ず添える（https://www.discas.net/netdvd/entrance/guideline.html）",
+  "discas": {
+    "name": "TSUTAYA DISCAS",
+    "url": "https://www.discas.net/netdvd/",
+    "how": "DVDが自宅に届き、見終わったらポストに入れて返します。",
+    "price": "定額プランは月1,100円（税込・月4枚）から。1枚ずつ借りることもできます。",
+    "priceCheckedAt": "2026-12-25"
+  }
+}

@@ -30,9 +30,11 @@ for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort(
   const empty = !Object.keys(d.services ?? {}).length && !(d.others ?? []).length;
   if (empty && d.none !== true) err('配信が1つも無いときは "none": true を書く');
   if (!empty && d.none) err('配信があるのに none が付いている');
+  if (d.checked !== undefined && (!d.none || !Array.isArray(d.checked) || !d.checked.length || d.checked.some((x) => typeof x !== 'string' || !x))) err('checked は none の作品だけに書く、サービス名の配列');
+  if (d.rental !== undefined && (!d.none || typeof d.rental?.discs !== 'string' || !d.rental.discs || Object.keys(d.rental).some((k) => !['label', 'discs'].includes(k)))) err('rental は none の作品だけに書く。形は { "label": "1999年版のアニメ", "discs": "DVD全13巻" }（label は無くてもよい）');
   if (!Array.isArray(d.sources) || d.sources.length < 1 || d.sources.length > 8) err('sources は1〜8件');
   for (const s of d.sources ?? []) if (!s?.name || !/^https:\/\/[^\s]+$/.test(s?.url ?? '')) err(`sources の形がおかしい: ${JSON.stringify(s)}`);
-  for (const k of Object.keys(d)) if (!['title', 'checkedAt', 'services', 'others', 'sources', 'note', 'none'].includes(k)) err(`知らない項目: ${k}`);
+  for (const k of Object.keys(d)) if (!['title', 'checkedAt', 'services', 'others', 'sources', 'note', 'none', 'checked', 'rental'].includes(k)) err(`知らない項目: ${k}`);
 }
 // 確認できずに飛ばした作品の記録（skipped/<key>.json）
 let skippedCount = 0;

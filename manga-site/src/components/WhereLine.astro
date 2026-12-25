@@ -2,10 +2,12 @@
 // タイトルのすぐ下に出す「どこで見れる？」の答え（1行）。押すと下の配信先の一覧へ移動する。
 // 配信を公式で確認できていない作品では何も出さない。
 import { noVodCheckedAt, type Franchise } from '../lib/franchise';
+import { rentalsOf } from '../lib/rental';
 import type { WhereAnswer } from '../lib/where';
 interface Props { f: Franchise; answer: WhereAnswer | null }
 const { f, answer: a } = Astro.props;
 const noneAt = a ? null : noVodCheckedAt(f);
+const rental = noneAt ? rentalsOf(f)[0] : undefined;
 // 2行目の補足：ほかのサービス数・確認できた範囲・いつの情報か
 const notes = a
   ? [...(a.more > 0 ? [`ほか${a.more}サービスでも${a.verb === 'で配信予定' ? '配信予定' : '配信'}`] : []), ...a.scope]
@@ -16,12 +18,14 @@ const notes = a
     <span class="where-line-q">どこで見れる？</span>
     {a ? (
       <span class="where-line-a">{a.lead}<b>{a.services.map((s, i) => <span>{s}{i < a.services.length - 1 && '・'}</span>)}</b>{a.verb}</span>
+    ) : rental ? (
+      <span class="where-line-a">配信は見つからず、<b>DVDの宅配レンタル</b>で見られます</span>
     ) : (
       <span class="where-line-a">主な配信サービスでは見つかっていません</span>
     )}
     <span class="where-line-sub">
       <span>{notes.map((n, i) => <>{i > 0 && '・'}<span class="nw">{n}</span></>)}</span>
-      <span class="where-line-more">配信先を見る ›</span>
+      <span class="where-line-more">{rental ? '見る方法を見る' : '配信先を見る'} ›</span>
     </span>
   </a>
 )}

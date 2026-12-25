@@ -42,6 +42,7 @@ import { sequelOf, sequelHref, sequelLabel, statusText } from '../lib/sequels';
 import { episodeAnswerOf } from '../lib/episode-count';
 import { watchOrderRows } from '../lib/watch-order';
 import { availability } from '../lib/catalog';
+import { discas } from '../lib/rental';
 import { dateLabel } from '../lib/offers';
 import AmazonLinks from './AmazonLinks.astro';
 import RelatedGoods from './RelatedGoods.astro';
@@ -209,9 +210,9 @@ import WorkTabs from './WorkTabs.astro';
               const av = availability[w.id];
               return (
                 <div class="card stack">
-                  <h3>{w.title}</h3>
+                  <h3>{w.title}{works.some((x) => x !== w && x.title === w.title) && w.start && `（${w.start.slice(0, 4)}年）`}</h3>
                   {av?.none ? (
-                    <p class="muted">{dateLabel(av.checkedAt)}時点で、主な配信サービス（U-NEXT・DMM TV・dアニメストア・Prime Video など）では配信を確認できませんでした。{av.note}</p>
+                    <p class="muted">{dateLabel(av.checkedAt)}時点で、主な配信サービス（{av.checked?.join('・') ?? 'U-NEXT・DMM TV・dアニメストア・Prime Video など'}）では配信を確認できませんでした。{av.note}{av.rental && <><br />{discas.name}の宅配レンタルでは、{av.rental.discs}の取り扱いがあります（<a href="#buy-anime">借り方を見る</a>）。</>}</p>
                   ) : av ? (
                     <>
                       <VodRows groups={[{ label: w.title, status: av.services }]} showUnknown={false} title={w.title} />
