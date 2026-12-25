@@ -31,6 +31,7 @@ export const GET: APIRoute = ({ site }) => {
   add('/anime/ranking/', siteLastmod);
   add('/anime/ikkimi/', siteLastmod);
   add('/muryo/', siteLastmod);
+  add('/douga/', siteLastmod);
   add('/anime/christmas/', christmas.checkedAt);
   for (const p of seasonCastPages()) add(`/anime/${p.slug}/seiyu/`, siteLastmod);
   add(`/anime/${freeManga.season}/free-manga/`, freeManga.checkedAt);
