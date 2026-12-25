@@ -1183,3 +1183,5 @@ html.pvm-open { overflow: hidden; }
 
 /* アクセストレードの計測用1x1画像（src/middleware.ts）。ボタンの文字の位置をずらさない */
 a > img[src^="https://h.accesstrade.net/sp/rr"] { position: absolute; }
+
+.wo-guide { margin-top: 16px; }
