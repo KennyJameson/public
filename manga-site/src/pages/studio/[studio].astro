@@ -2,7 +2,7 @@
 // 制作会社ページ：/studio/<名前>/「MAPPAのアニメ一覧｜新作・放送予定と配信先」
 // Wikidata の制作会社（P272）から自動で作る。作品が増えれば毎日のビルドで自動更新。
 import Base from '../../layouts/Base.astro';
-import { studios, indexableStudio, recentCutoff, isUpcoming, isVodChecked, studioPicks, studioVodRank, relatedStudios, studioIntroOf, vodLabel, type Studio } from '../../lib/studios';
+import { studios, indexableStudio, listedStudio, recentCutoff, isUpcoming, isVodChecked, studioPicks, studioVodRank, relatedStudios, studioIntroOf, vodLabel, type Studio } from '../../lib/studios';
 import { startLabel, ym, workHref } from '../../lib/franchise';
 import { availability } from '../../lib/catalog';
 import { vodInfo, vodOrder, ctaLabel } from '../../lib/anime';
@@ -29,7 +29,7 @@ const top = studioPicks(s).filter((p) => !p.upcoming).slice(0, 5);
 const rank = studioVodRank(s).slice(0, 3);
 const showRank = rank.length > 0 && rank[0].n >= 3;
 const related = relatedStudios(s);
-const others = studios.filter((o) => o.slug !== s.slug && indexableStudio(o) && !related.includes(o)).slice(0, 8);
+const others = studios.filter((o) => o.slug !== s.slug && listedStudio(o) && !related.includes(o)).slice(0, 8);
 const title = `${N}のアニメ作品一覧【${s.works.length}作品】代表作・新作・まず見る5本`;
 const description = `アニメ制作会社「${N}」が手がけたアニメ${s.works.length}作品をまとめました。${top[0] ? `まず見るなら『${top[0].f.title}』。` : ''}${next ? `次の新作は『${next.w.title}』（${startLabel(next.w)}）。` : ''}${showRank ? `${N}作品がいちばん見れるサブスクは${rank[0].name}です。` : '放送予定と配信サービスもわかります。'}`;
 import PvThumb from '../../components/PvThumb.astro';

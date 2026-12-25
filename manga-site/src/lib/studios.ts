@@ -1,10 +1,11 @@
 // 制作会社ページ（/studio/<名前>/）：Wikidata のアニメ制作会社（P272）から自動で作る
 import { catalog, availability, type CatalogWork } from './catalog';
-import { franchises, franchiseOfAnime, workHref, indexableParent, isUpcoming, animeOf, introOf, type Franchise } from './franchise';
+import indexRules from '../data/index-rules.json';
+import { franchises, franchiseOfAnime, workHref, indexableParent, indexableAnime, isUpcoming, animeOf, introOf, type Franchise } from './franchise';
 import { officialOf } from './official';
 
 export type StudioWork = { w: CatalogWork; f: Franchise | undefined };
-export type Studio = { name: string; slug: string; works: StudioWork[]; indexableCount: number };
+export type Studio = { name: string; slug: string; works: StudioWork[]; readyCount: number; indexableCount: number };
 
 /** URLに使う名前（空白はハイフン、/ は取る） */
 export const studioSlug = (name: string) => name.trim().replace(/\s+/g, '-').replace(/[\/?#%]/g, '');
@@ -47,7 +48,7 @@ const getOrCreate = (name: string): Studio | null => {
   if (hit) return hit;
   const slug = studioSlug(name);
   if (!slug) return null;
-  const s: Studio = { name, slug, works: [], indexableCount: 0 };
+  const s: Studio = { name, slug, works: [], readyCount: 0, indexableCount: 0 };
   map.set(slug, s);
   byNorm.set(norm(name), s);
   return s;
@@ -58,7 +59,7 @@ for (const w of catalog) {
     if (NOT_STUDIO.has(name)) continue;
     const slug = studioSlug(name);
     if (!slug) continue;
-    const s = map.get(slug) ?? (map.set(slug, { name, slug, works: [], indexableCount: 0 }), map.get(slug)!);
+    const s = map.get(slug) ?? (map.set(slug, { name, slug, works: [], readyCount: 0, indexableCount: 0 }), map.get(slug)!);
     if (!byNorm.has(norm(name))) byNorm.set(norm(name), s);
     addWork(s, w);
   }
@@ -100,12 +101,15 @@ for (const s of map.values()) for (const x of s.works) namesByWork.set(x.w.id, [
 
 for (const s of map.values()) {
   s.works.sort((a, b) => (b.w.start ?? '').localeCompare(a.w.start ?? ''));
-  s.indexableCount = new Set(s.works.filter((x) => x.f && indexableParent(x.f)).map((x) => x.f!.key)).size;
+  s.readyCount = new Set(s.works.filter((x) => x.f && indexableParent(x.f)).map((x) => x.f!.key)).size;
+  s.indexableCount = new Set(s.works.filter((x) => x.f && indexableAnime(x.f)).map((x) => x.f!.key)).size;
 }
 /** ページを作る制作会社（3作品以上） */
 export const studios = [...map.values()].filter((s) => s.works.length >= 3).sort((a, b) => b.works.length - a.works.length);
-/** 検索エンジンに出す制作会社：情報のそろった（indexしている）作品が3つ以上 */
-export const indexableStudio = (s: Studio) => s.indexableCount >= 3;
+/** サイトの中の一覧に出す制作会社：情報のそろった作品が3つ以上 */
+export const listedStudio = (s: Studio) => s.readyCount >= 3;
+/** 検索エンジンに出す制作会社：検索に出している作品が studioMin 以上（src/data/index-rules.json） */
+export const indexableStudio = (s: Studio) => listedStudio(s) && (!indexRules.on || s.indexableCount >= indexRules.studioMin);
 export const studioOf = (name: string) => lookup(name);
 /** 制作会社名（公式の表記・Wikidataの表記どちらでも）→ 制作会社ページ（無ければ null） */
 export const findStudio = (name: string): Studio | null => {
@@ -231,7 +235,7 @@ const cos = (a: Map<string, number>, b: Map<string, number>) => {
 export const relatedStudios = (s: Studio, n = 6) => {
   const v = vecOf(s);
   return studios
-    .filter((o) => o.slug !== s.slug && indexableStudio(o))
+    .filter((o) => o.slug !== s.slug && listedStudio(o))
     .map((o) => ({ o, score: cos(v, vecOf(o)) }))
     .filter((x) => x.score > 0)
     .sort((a, b) => b.score - a.score)

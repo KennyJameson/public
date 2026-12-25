@@ -8,10 +8,12 @@ interface Props {
   noindex?: boolean;
   /** 日本語版の同じページ（右上の JP に入れる・hreflang） */
   jaPath?: string;
+  /** 日本語版の同じページが noindex の時は false（hreflang で結ばない） */
+  jaIndexed?: boolean;
   bodyClass?: string;
   breadcrumbs?: { name: string; href?: string }[];
 }
-const { title, description, noindex = true, jaPath = '/', bodyClass, breadcrumbs = [] } = Astro.props;
+const { title, description, noindex = true, jaPath = '/', jaIndexed = true, bodyClass, breadcrumbs = [] } = Astro.props;
 const siteName = 'anime-net';
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -31,9 +33,9 @@ const crumbs = [{ name: 'Home', href: '/en/' }, ...breadcrumbs];
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <meta name="robots" content="max-image-preview:large" />}
     <link rel="canonical" href={canonical} />
-    {!noindex && <link rel="alternate" hreflang="en" href={canonical} />}
-    {!noindex && <link rel="alternate" hreflang="ja" href={jaUrl} />}
-    {!noindex && <link rel="alternate" hreflang="x-default" href={jaUrl} />}
+    {!noindex && jaIndexed && <link rel="alternate" hreflang="en" href={canonical} />}
+    {!noindex && jaIndexed && <link rel="alternate" hreflang="ja" href={jaUrl} />}
+    {!noindex && jaIndexed && <link rel="alternate" hreflang="x-default" href={jaUrl} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

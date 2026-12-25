@@ -3,6 +3,7 @@
 // それがそろうまでは noindex（データだけの薄いページを検索に出さない）
 import BaseEn from '../../layouts/BaseEn.astro';
 import { enWorks, enBySlug, enHref, pvOfEn, studiosOfEn, watchOrderOf, typeEn, yearOf, indexableEn, enStartOf, enLineupOf, dateEn } from '../../lib/en';
+import { indexableAnime } from '../../lib/franchise';
 import { thumbWebp, thumbJpg } from '../../lib/pv';
 
 export function getStaticPaths() {
@@ -36,6 +37,7 @@ const titleOf = (x: (typeof order)[number]) => x.en || x.title;
   title={heading}
   description={description}
   jaPath={`/${w.slug}/anime/`}
+  jaIndexed={indexableAnime(w.f)}
   noindex={!indexableEn(w)}
   breadcrumbs={[{ name: w.en }]}
 >

@@ -1,5 +1,5 @@
 // どのページにどんなOGP画像を付けるか（indexしている作品ページ・ニュース・季節・ランキング）。/og/<id>.png
-import { franchises, indexableParent, indexableAnime, bestVodOf, vodGroupsOf, animeOf, type Franchise } from './franchise';
+import { franchises, indexableParent, readyAnime, bestVodOf, vodGroupsOf, animeOf, type Franchise } from './franchise';
 import { vodInfo, vodOrder } from './anime';
 import { officialOf } from './official';
 import { parentLastmod } from './lastmod';
@@ -82,7 +82,7 @@ const rankingCard = (): OgCard | null => {
 const buildCards = (): { id: string; card: OgCard }[] => {
   const out: { id: string; card: OgCard }[] = [];
   for (const f of franchises) {
-    if (indexableParent(f) || indexableAnime(f)) out.push({ id: f.slug, card: parentCard(f) });
+    if (indexableParent(f) || readyAnime(f)) out.push({ id: f.slug, card: parentCard(f) });
     if (sequelOf(f)) out.push({ id: `${f.slug}-next`, card: nextCard(f) });
     if (hasLatestPage(f)) out.push({ id: `${f.slug}-saishinkan`, card: latestCard(f) });
   }

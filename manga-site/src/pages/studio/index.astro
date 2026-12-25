@@ -2,14 +2,14 @@
 // 制作会社一覧：/studio/「アニメ制作会社一覧｜代表作から探す」
 // 好きな作品の制作会社から、次に見るアニメを見つけるための入口。毎日のビルドで自動更新。
 import Base from '../../layouts/Base.astro';
-import { studios, indexableStudio, studioPicks, studioScore } from '../../lib/studios';
+import { studios, listedStudio, studioPicks, studioScore } from '../../lib/studios';
 import { ym } from '../../lib/franchise';
 import PvThumb from '../../components/PvThumb.astro';
 import { pvOfFranchise, ctaOfFranchise } from '../../lib/pv';
 import { studiosWithNews } from '../../lib/news-studio';
-const hot = studiosWithNews().filter(indexableStudio).slice(0, 8);
+const hot = studiosWithNews().filter(listedStudio).slice(0, 8);
 
-const list = studios.filter(indexableStudio).sort((a, b) => studioScore(b) - studioScore(a));
+const list = studios.filter(listedStudio).sort((a, b) => studioScore(b) - studioScore(a));
 const title = `アニメ制作会社一覧｜代表作から探す【${ym()}】`;
 const description = `アニメ制作会社${list.length}社を、代表作つきでまとめました。好きなアニメの制作会社から、次に見る作品を見つけられます。${list.slice(0, 3).map((s) => s.name).join('・')}など。`;
 ---
