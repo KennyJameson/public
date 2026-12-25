@@ -1,0 +1,46 @@
+{
+ "_how": "記事 /anime/kusuriya-naze/ の数字。公式発表と調査会社の公開記事から書き写したもの。直す時は sources を開いて確かめ、checkedAt も直す",
+ "checkedAt": "2026-12-25",
+ "copies": [
+  { "when": "2023年9月末", "note": "アニメの放送前", "v": 2400 },
+  { "when": "第1期の後", "note": "", "v": 3300 },
+  { "when": "第2期の後", "note": "", "v": 4500 },
+  { "when": "2026年8月", "note": "海外版を含む", "v": 5700, "world": true }
+ ],
+ "fans": [
+  { "season": "第1期", "total": 121, "w40": 45, "w30": 36, "men": 39, "share": 37.5 },
+  { "season": "第2期", "total": 126, "w40": 53, "w30": 33, "men": 39, "share": 42.1 },
+  { "season": "第3期", "total": 138, "w40": 65, "w30": 31, "men": 42, "share": 47.4 }
+ ],
+ "spend": [
+  { "name": "ガンダム", "yen": 5359 },
+  { "name": "ハイキュー!!", "yen": 2788 },
+  { "name": "鬼滅の刃", "yen": 1827 },
+  { "name": "マッシュル", "yen": 938 },
+  { "name": "薬屋のひとりごと", "yen": 545, "self": true },
+  { "name": "葬送のフリーレン", "yen": 540 }
+ ],
+ "otaku": [
+  { "name": "トレーディングカード", "yen": 89297 },
+  { "name": "スマホゲーム", "yen": 32235 },
+  { "name": "アニメ", "yen": 26790 }
+ ],
+ "set": [
+  { "name": "原作小説 1〜16巻", "yen": 13772 },
+  { "name": "漫画（スクウェア・エニックス版）1〜17巻", "yen": 13090 },
+  { "name": "漫画（小学館版）1〜23巻", "yen": 17710, "calc": true }
+ ],
+ "world": [
+  { "where": "フランス", "big": "約250万部", "text": "漫画の累計。2021年の発売から、2026年11月まで" },
+  { "where": "アメリカ", "big": "17位", "text": "2026年10月に売れた漫画の月間順位。1巻が入った" },
+  { "where": "アニメの賞", "big": "5部門で受賞", "text": "クランチロール・アニメアワード2026。猫猫は最優秀主人公に" }
+ ],
+ "voices": [
+  { "ja": "アニメが大嫌いな母に、去年『薬屋』をすすめたら、すっかり夢中になった", "en": "my mom absolutely hates anime but i introduced The Apothecary Diaries to her last year and she's become completely obsessed.", "by": "glacier.catboys.cafe", "url": "https://bsky.app/profile/did:plc:tplhyqzisenx4r6wqywxfmvr/post/3n4mgnxlsy22w", "day": "2026年12月14日", "likes": 62 },
+  { "ja": "お母さんに見せるアニメを探しているなら、ぴったり", "en": "it's a great fit if you're looking for an anime to show your mom", "by": "oto999.bsky.social", "url": "https://bsky.app/profile/did:plc:ldi3jjfoelhmkgwyjj33ovjc/post/3mukeb7cxf22j", "day": "2026年9月3日", "likes": 3 },
+  { "ja": "猫猫はとんでもないいたずらっ子で、大好き", "en": "Maomao is such a gremlin and I love her.", "by": "doodledrops.bsky.social", "url": "https://bsky.app/profile/did:plc:cljr42y2gtha3ocd2lshfsah/post/3n54vkor2722x", "day": "2026年12月21日", "likes": 27 },
+  { "ja": "追いついた。結論、猫猫こそ真の皇帝。みんな猫猫に従え", "en": "Caught up on Apothecary Diaries. I have concluded Maomao is the true Emperor. All submit to Maomao.", "by": "birdhism.com", "url": "https://bsky.app/profile/did:plc:n2riza4hrgabw7ghtnn7dsep/post/3n57gsbmrr22i", "day": "2026年12月22日", "likes": 27 },
+  { "ja": "漫画もアニメも足りない！もっと見たい！", "en": "the manga isn’t enough the show isn’t enough!", "by": "kiwidrawin.bsky.social", "url": "https://bsky.app/profile/did:plc:5fbyxzjyw23xzxax7siq54e4/post/3n52pkxf6sc2t", "day": "2026年12月20日", "likes": 9 },
+  { "ja": "（映画は）かわいい場面と、しっかりした謎解き。ただ、大きな驚きは無かった", "en": "Cute moments, decent mysteries/science, but nothing that rocked the boat hard.", "by": "siliconrose.bsky.social", "url": "https://bsky.app/profile/did:plc:lsuvgdgnzj5tzhvcvllkufpg/post/3n5fyirivsc2m", "day": "2026年12月24日", "likes": 2 }
+ ]
+}

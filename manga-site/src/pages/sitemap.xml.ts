@@ -20,6 +20,7 @@ import hajimete from '../data/hajimete.json';
 import kanketsu from '../data/kanketsu.json';
 import subsc from '../data/subsc.json';
 import unsei from '../data/unsei-2027.json';
+import kusuriya from '../data/kusuriya-naze.json';
 import freeManga from '../data/free-manga/2027-winter.json';
 import { franchises, workHref, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
@@ -47,6 +48,7 @@ export const GET: APIRoute = ({ site }) => {
   for (const g of guides) add(guideHref(g), g.updatedAt);
   add('/anime/unsei-2027/', unsei.checkedAt);
   add('/anime/title-length/');
+  add('/anime/kusuriya-naze/', kusuriya.checkedAt);
   for (const p of seasonCastPages()) add(`/anime/${p.slug}/seiyu/`, siteLastmod);
   add(`/anime/${freeManga.season}/free-manga/`, freeManga.checkedAt);
   if (newsItems.length) add('/news/', newsItems[0].date);
