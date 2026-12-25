@@ -7,16 +7,19 @@ export type Vol = { no: number; chapters: { no: number; title: string }[] };
 
 export type Campaign = { title: string; detail: string; validUntil: string | null; source: string | null };
 type VodEntry = { name: string; url: string; officialUrl: string; affiliate: { asp: string; reward: number; buttonText?: string; ngWords?: string[]; banner?: AffBanner } | null; price: string | null; trial: string | null; trialNote?: string; campaigns: Campaign[] };
-/** buttonText: 案件で指定されたボタン文言（あればこれを使う） / ngWords: 案件で使ってはいけない言葉（「無料」など） */
+/** buttonText: 案件で指定されたボタン文言（あればこれを使う） / ngWords: 案件で使ってはいけない言葉（「無料」など） / ngWorks: 案件のルールで紹介できない作品（題名に含まれる言葉で指定。その作品だけ次に高いリンクを使う） */
 /** banner: ASPの公式バナー素材（画像URL・サイズ・計測用の1x1画像）。あるときだけアニメページの「結論」にバナーを出す */
 export type AffBanner = { img: string; width: number; height: number; alt?: string; pixel?: string };
-type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[]; banner?: AffBanner; pixel?: string };
+type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[]; ngWorks?: string[]; banner?: AffBanner; pixel?: string };
 type AffService = { lock?: boolean; confirmedOnly?: boolean; candidates: AffCandidate[] };
 
-/** affiliate.json から「承認済みで一番単価が高いリンク」を選ぶ。無ければ null（公式URLのまま） */
-export const pickAffiliate = (svc: AffService | undefined): AffCandidate | null => {
+/**
+ * affiliate.json から「承認済みで一番単価が高いリンク」を選ぶ。無ければ null（公式URLのまま）。
+ * title を渡すと、その作品の紹介が案件のルールで禁止されているリンク（ngWorks）を外して選ぶ
+ */
+export const pickAffiliate = (svc: AffService | undefined, title?: string | null): AffCandidate | null => {
   if (!svc || svc.lock) return null;
-  const ok = svc.candidates.filter((c) => c.status === '承認済' && c.url);
+  const ok = svc.candidates.filter((c) => c.status === '承認済' && c.url && !(title && c.ngWorks?.some((w) => title.includes(w))));
   return ok.sort((a, b) => b.reward - a.reward)[0] ?? null;
 };
 
@@ -66,7 +69,9 @@ const workUrlOf: Record<string, (title: string) => string> = {
 export const vodUrl = (k: string, title?: string | null) =>
   (title && workUrlOf[k] && !(affServices[k]?.candidates ?? []).some((c) => c.status === '承認済' && c.url && !affServices[k]?.lock)
     ? workUrlOf[k](title)
-    : vodInfo[k].url);
+    : title && vodInfo[k].affiliate
+      ? pickAffiliate(affServices[k], title)?.url ?? vodInfo[k].officialUrl
+      : vodInfo[k].url);
 
 /** 報酬がつくリンクのあるサービスか（承認済みのASPリンク、または Prime Video＝Amazonアソシエイト）。配信先の先頭に出す・rel=sponsored をつけるかの判断に使う */
 export const isPaid = (k: string) => !!vodInfo[k]?.affiliate || !!workUrlOf[k];
