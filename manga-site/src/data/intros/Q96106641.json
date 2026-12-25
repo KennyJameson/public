@@ -45,7 +45,7 @@
   {
    "type": "breakout",
    "heading": "BBBBダンスで世界に拡散",
-   "text": "「神覚者候補選抜試験編」のオープニング、Creepy Nutsの「Bling-Bang-Bang-Born」は、映像に合わせて踊る「BBBBダンス」がSNSで大流行。YouTubeの週間チャートで7週連続1位を記録しました。第1期のオープニングは岡崎体育さんの「Knock Out」です。",
+   "text": "「神覚者候補選抜試験編」のオープニング、Creepy Nutsの「Bling-Bang-Bang-Born」は、映像に合わせて踊る「BBBBダンス」がSNSで大流行。YouTubeの週間チャートで7週連続1位を記録し、2024年3月には米ビルボードの世界ランキング「Global 200」で8位まで上がりました。第1期のオープニングは岡崎体育さんの「Knock Out」です。",
    "visuals": [
     {
      "kind": "numbers",
@@ -54,6 +54,11 @@
        "value": "7",
        "unit": "週連続",
        "label": "YouTubeチャート1位"
+      },
+      {
+       "value": "8",
+       "unit": "位",
+       "label": "Billboard Global 200 最高位（2024年）"
       }
      ]
     }
@@ -65,9 +70,9 @@
    "text": "マッシュを小林千晃さんが演じ、友人のフィン・エイムズを川島零士さん、ランス・クラウンを石川界人さん、ドット・バレットを江口拓也さん、レモン・アーヴィンを上田麗奈さんが担当。淡々としたマッシュのとぼけた言動と、周りの全力のツッコミが笑いを生みます。"
   },
   {
-   "type": "recommend",
-   "heading": "痛快なバトルギャグ",
-   "text": "魔法対決を物理の力でねじ伏せる痛快さと、シュークリームが大好きなマッシュのマイペースぶりが魅力。真剣な戦いとギャグのバランスがよく、肩の力を抜いて楽しめます。スカッとするバトルものや、笑えるジャンプ作品が好きな人におすすめです。",
+   "type": "history",
+   "heading": "夜勤の警備をしながら連載へ",
+   "text": "作者の甲本一さんは、一度は漫画家をあきらめ、広告の営業の仕事に就きました。その会社をやめて再び挑戦したころは、夜中の0時ごろから朝8時まで警備のバイト。社長は、休憩時間に漫画を描いていいと言ってくれたそうです。何の漫画か分かりづらいと言われていた案は、担当編集の「魔法学校に入れたら？」のひとことで形に。目標にしていた2年での連載をかなえました。",
    "visuals": [
     {
      "kind": "tags",
@@ -83,18 +88,18 @@
  ],
  "sources": [
   {
-   "name": "アニメハック「マッシュル-MASHLE-」",
-   "url": "https://anime.eiga.com/program/110432/"
+   "name": "作者インタビュー（ジャンプの漫画学校）",
+   "url": "https://www.jump-mangasho.com/interview/komoto-sensei-vol3/"
   },
   {
    "name": "ORICON NEWS",
    "url": "https://www.oricon.co.jp/news/2321936/full/"
   },
   {
-   "name": "アニメ公式サイト",
-   "url": "https://mashle.pw/onair/"
+   "name": "Billboard Global 200（2024年3月23日付）",
+   "url": "https://ca.billboard.com/charts/billboard-global-200/2024-03-23"
   }
  ],
  "xPosts": [],
- "updatedAt": "2026-12-22"
+ "updatedAt": "2026-12-25"
 }

@@ -26,6 +26,8 @@ export type EpisodeAnswer = {
   cours: string;
   /** 期ごとの話数・放送された時期 */
   sub: string[];
+  /** 答えに出した作品のID（話数を答えた順）。サムネイルのPVを選ぶのに使う */
+  works: string[];
 };
 
 const Q = '全何話？';
@@ -109,19 +111,20 @@ export const episodeAnswerOf = (f: Franchise): EpisodeAnswer | null => {
     .slice(0, 1).map((x) => `『${x.title}』は${x.items[0].episodes ? `全${x.items[0].episodes}話` : coursText(x.items[0].cours, false)}の予定`);
 
   const past = g.items.filter((x) => !x.future);
+  const ids = [...new Set(g.items.map((x) => x.work))];
   if (g.items.length === 1) {
     const x = g.items[0];
     if (!x.episodes && !x.cours) return null;
     const c = coursText(x.cours, x.split);
     const airing = !x.future && (!x.end || x.end >= today()) && x.start.slice(0, 4) >= String(Number(today().slice(0, 4)) - 1);
     const sub = x.future ? '放送予定' : airing ? '放送中' : period(x.start, x.end);
-    return { q: x.episodes ? Q : '何クール？', lead: x.label ? `${lead.replace(/は$/, '')}${x.label}は` : lead, main: x.episodes ? `全${x.episodes}話` : c, cours: x.episodes ? c : '', sub: [...(sub ? [sub] : []), ...others, ...soon] };
+    return { q: x.episodes ? Q : '何クール？', lead: x.label ? `${lead.replace(/は$/, '')}${x.label}は` : lead, main: x.episodes ? `全${x.episodes}話` : c, cours: x.episodes ? c : '', sub: [...(sub ? [sub] : []), ...others, ...soon], works: ids };
   }
   const name = (x: Item) => x.label ?? x.title;
   const next = g.items.filter((x) => x.future && (x.episodes || x.cours))
     .map((x) => ({ name: name(x), text: [x.episodes ? `全${x.episodes}話` : '', coursText(x.cours, x.split)].filter(Boolean).join('・') }));
   const known = past.filter((x) => x.episodes);
-  if (!known.length) return next.length ? { q: /話/.test(next[0].text) ? Q : '何クール？', lead: `${lead}${next[0].name}は`, main: next[0].text, cours: '', sub: ['放送予定'] } : null;
+  if (!known.length) return next.length ? { q: /話/.test(next[0].text) ? Q : '何クール？', lead: `${lead}${next[0].name}は`, main: next[0].text, cours: '', sub: ['放送予定'], works: ids } : null;
   const sub2 = [...next.map((x) => `${x.name}は${x.text}の予定`), ...soon];
   const count = (x: Item) => (/クール/.test(name(x)) ? `${x.episodes}話` : `全${x.episodes}話`);
   const each = (x: Item) => `${name(x)} ${x.episodes}話${x.cours && !/クール/.test(name(x)) ? `（${coursText(x.cours, x.split)}）` : ''}`;
@@ -131,10 +134,10 @@ export const episodeAnswerOf = (f: Franchise): EpisodeAnswer | null => {
   if (run.length > 1 && !run.some((x) => /年版|クール/.test(name(x)))) {
     const sum = run.reduce((n, x) => n + x.episodes!, 0);
     // 期が多いときは、期ごとの話数は「見る順番」にまかせる
-    return { q: Q, lead: `${lead}${name(run[0])}〜${name(run.at(-1)!)}で`, main: `全${sum}話`, cours: '', sub: [...(run.length <= 4 ? run.map(each) : []), ...sub2] };
+    return { q: Q, lead: `${lead}${name(run[0])}〜${name(run.at(-1)!)}で`, main: `全${sum}話`, cours: '', sub: [...(run.length <= 4 ? run.map(each) : []), ...sub2], works: ids };
   }
   const x = known.at(-1)!;
-  return { q: Q, lead: `${lead.replace(/は$/, '')}${name(x)}は`, main: count(x), cours: /クール/.test(name(x)) ? '' : coursText(x.cours, x.split), sub: [...known.slice(0, -1).slice(-3).map(each), ...sub2] };
+  return { q: Q, lead: `${lead.replace(/は$/, '')}${name(x)}は`, main: count(x), cours: /クール/.test(name(x)) ? '' : coursText(x.cours, x.split), sub: [...known.slice(0, -1).slice(-3).map(each), ...sub2], works: [...new Set([x.work, ...ids])] };
 };
 
 /** 季節の一覧に出す、その期の話数・クール（公式や信頼できる記事で確かめたものだけ）。「全12話（1クール）」「2クール」 */

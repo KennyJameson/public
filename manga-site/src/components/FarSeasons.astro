@@ -1,0 +1,14 @@
+---
+// もっと先の季節（2027夏・2027秋など）への小さいリンク。発表が3作品以上そろった季節だけ出る。
+import { seasonPages, seasonLabel, isFarSeason } from '../lib/season';
+const { except } = Astro.props as { except?: string };
+const pages = seasonPages().filter((p) => isFarSeason(p) && p.slug !== except);
+---
+{pages.length > 0 && (
+  <p class="far-seasons muted">もっと先の季節：{pages.map((p, i) => <>{i > 0 && '・'}<a href={`/anime/${p.slug}/`}>{seasonLabel(p.y, p.q)}アニメ</a></>)}</p>
+)}
+
+<style>
+  .far-seasons { font-size: 12px; margin: 8px 0 0; }
+  .far-seasons a { display: inline-block; padding: 8px 0; }
+</style>

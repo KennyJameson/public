@@ -1,19 +1,28 @@
 ---
-// 「どこで見れる？」の下に出す「全何話？」の答え（1行）。押すと下の「見る順番」へ移動する。
-// 話数を確かめられていない作品では何も出さない。
+// 「どこで見れる？」の下に出す「全何話？」の答え。文を押すと下の「見る順番」へ、サムネイルを押すと公式PVをその場で再生する。
+// 話数を確かめられていない作品では何も出さない。PVが無い作品は、サムネイル無しで文だけ出す。
+import PvThumb from './PvThumb.astro';
 import { episodeAnswerOf } from '../lib/episode-count';
-import type { Franchise } from '../lib/franchise';
+import { allPvOf, ctaOfFranchise, pvOfFranchise } from '../lib/pv';
+import { animeOf, type Franchise } from '../lib/franchise';
 interface Props { f: Franchise }
 const { f } = Astro.props;
 const a = episodeAnswerOf(f);
+// 答えに出した作品の、いちばん最初のPV（第1期から順に探す）。すぐ下の大きいPVは最新のものなので、できるだけ重ならない
+const byId = new Map(animeOf(f).map((w) => [w.id, w]));
+const pvWork = a?.works.map((id) => byId.get(id)).find((w) => w && allPvOf(w).length);
+const pv = pvWork ? allPvOf(pvWork).at(-1)! : a ? pvOfFranchise(f) : null;
 ---
 {a && (
-  <a class="where-line ep-line" href="#order">
-    <span class="where-line-q">{a.q}</span>
-    <span class="where-line-a">{a.lead}<b>{a.main}{a.cours && `（${a.cours}）`}</b></span>
-    <span class="where-line-sub">
-      <span class="ep-line-list">{a.sub.map((n) => <span class="nw">{n}</span>)}</span>
-      <span class="where-line-more">見る順番 ›</span>
-    </span>
-  </a>
+  <div class:list={['where-line', 'ep-line', pv && 'with-pvt']}>
+    <PvThumb pv={pv} work={pvWork?.title ?? f.title} cta={ctaOfFranchise(f)} />
+    <a class="ep-line-link" href="#order">
+      <span class="where-line-q">{a.q}</span>
+      <span class="where-line-a">{a.lead}<b>{a.main}{a.cours && <span class="nw">（{a.cours}）</span>}</b></span>
+      <span class="where-line-sub">
+        <span class="ep-line-list">{a.sub.map((n) => <span class="nw">{n}</span>)}</span>
+        <span class="where-line-more">見る順番 ›</span>
+      </span>
+    </a>
+  </div>
 )}

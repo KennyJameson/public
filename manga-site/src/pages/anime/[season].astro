@@ -6,7 +6,7 @@ import { seasonCountText } from '../../lib/episode-count';
 import freeManga from '../../data/free-manga/2027-winter.json';
 import Base from '../../layouts/Base.astro';
 import { ctaLabel } from '../../lib/anime';
-import { seasonPages, seasonLabel, seasonMonths, currentQuarter, wdNames, buttonsOf, jstToday, type SeasonRow } from '../../lib/season';
+import { seasonPages, seasonLabel, seasonMonths, currentQuarter, wdNames, buttonsOf, jstToday, isFarSeason, type SeasonRow } from '../../lib/season';
 import { vodStats, seasonVodPages } from '../../lib/season-vod';
 import { dateText, news, officialOf } from '../../lib/official';
 import { seasonCastPages } from '../../lib/season-cast';
@@ -25,6 +25,8 @@ const cur = currentQuarter();
 const thisMonth = jstToday().slice(0, 7);
 const isNow = cur.y === y && cur.q === q;
 const isNext = cur.y * 4 + cur.q + 1 === y * 4 + q;
+// 遠い季節は、確認できている配信先が「前の期・これまでのシリーズ」の物なので、この季節の配信として数えない
+const far = isFarSeason({ y, q });
 const confirmed = rows.filter((r) => r.confirmed);
 // 数え方は「配信サービス別の作品数」ページ（/service/）と同じ
 const vod = vodStats(rows, y, q);
@@ -40,6 +42,9 @@ const rankingHere = rankingSeason()?.slug === Astro.props.slug && ranked.length 
 const exclusive = rows.filter((r) => r.exclusive);
 const dated = rows.filter((r) => r.start && r.start.length >= 10);
 const undated = rows.filter((r) => !r.start || r.start.length < 10);
+// 遠い季節は月までの発表が多いので、月が分かる物を早い順→「2027年夏」とだけ発表された物を最後に並べる
+const whenKey = (r: SeasonRow) => (!r.start || r.start.length === 4 ? '9999' : r.start.length === 7 ? `${r.start}-99` : r.start);
+const listed = far ? [...rows].sort((a, b) => whenKey(a).localeCompare(whenKey(b)) || b.views - a.views) : [...dated, ...undated];
 const keys = new Set(rows.map((r) => r.work.id));
 const latest = news(30).filter((n) => keys.has(n.work.id)).slice(0, 6);
 const md = (s?: string) => (s ? dateText(s).replace(/^\d+年/, '') : '未発表');
@@ -47,12 +52,13 @@ const hasCastPage = seasonCastPages().some((p) => p.slug === Astro.props.slug);
 const checked = confirmed.map((r) => officialOf(r.work)?.checkedAt ?? '').sort().pop();
 const title = isNow
   ? `今期アニメ一覧【${label}・全${rows.length}作品】配信サービス・放送日まとめ`
-  : `${label}アニメ一覧【全${rows.length}作品】配信サービス・放送日まとめ`;
-const description = `${label}アニメ（${y}年${seasonMonths(q)}）の新作・続編${rows.length}作品を、放送日・配信サービスつきで一覧に。各作品の公式サイトで確認した情報を毎日更新しています。`;
-const usedSvc = counts.slice(0, 4);
+  : far ? `${label}アニメ一覧【発表済み${rows.length}作品】放送時期・続編まとめ` : `${label}アニメ一覧【全${rows.length}作品】配信サービス・放送日まとめ`;
+const description = `${label}アニメ（${y}年${seasonMonths(q)}）の新作・続編${rows.length}作品を、${far ? '放送時期' : '放送日・配信サービス'}つきで一覧に。各作品の公式サイトで確認した情報を毎日更新しています。`;
+const usedSvc = far ? [] : counts.slice(0, 4);
 const atx = atxOfRows(rows);
 const cal = seasonCalendar({ y, q, slug: Astro.props.slug, rows });
 import PvThumb from '../../components/PvThumb.astro';
+import FarSeasons from '../../components/FarSeasons.astro';
 import AtxBox from '../../components/AtxBox.astro';
 import { atxOfRows } from '../../lib/atx';
 import { pvOfWork } from '../../lib/pv';
@@ -61,10 +67,10 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
 ---
 <Base title={title} ogImage={ogPath(`season-${Astro.props.slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ` }]}>
   <div class="container">
-    <h1>{isNow ? `今期アニメ（${label}）` : `${label}アニメ`}一覧【全{rows.length}作品】配信サービス・放送日まとめ</h1>
-    <p class="muted">{y}年{seasonMonths(q)}に始まる新作・続編を、公式サイトで確認した配信先つきでまとめました。毎日更新{checked ? `・最終確認 ${md(checked).replace(/（.）/, "")}` : ''}。</p>
+    <h1>{isNow ? `今期アニメ（${label}）` : `${label}アニメ`}一覧{far ? `【発表済み${rows.length}作品】放送時期・続編まとめ` : `【全${rows.length}作品】配信サービス・放送日まとめ`}</h1>
+    <p class="muted">{y}年{seasonMonths(q)}に始まる新作・続編を、{far ? '放送・公開時期の早い順に' : '公式サイトで確認した配信先つきで'}まとめました。毎日更新{checked ? `・最終確認 ${md(checked).replace(/（.）/, "")}` : ''}。</p>
 
-    {best && (
+    {!far && best && (
       <section class="section">
         <h2 class="section-title">{isNow ? '今期' : label}いちばん多く見られるのは</h2>
         <div class="card ss-answer">
@@ -77,7 +83,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
       </section>
     )}
 
-    {counts.length > 0 && (
+    {!far && counts.length > 0 && (
       <section class="section">
         <h2 class="section-title">配信サービス別の作品数</h2>
         <div class="ss-count">
@@ -107,7 +113,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
       <section class="section" id="featured">
         <h2 class="section-title">注目作品（人気順）</h2>
         <ol class="ss-rank">
-          {featured.map((r) => <li>{r.href ? <a href={r.href}>{r.title}</a> : r.title}<span class="muted">　{md(r.start)}〜</span></li>)}
+          {featured.map((r) => <li>{r.href ? <a href={r.href}>{r.title}</a> : r.title}<span class="muted">　{r.start?.length === 4 ? '日付は未発表' : `${md(r.start)}〜`}</span></li>)}
         </ol>
         {ranked.length >= 5 ? <p class="note">Wikipediaの閲覧数・公式PVの再生数などから毎日自動で計算した順位です。</p> : <p class="note">人気は日本語版Wikipediaの直近3か月の閲覧数で並べています。</p>}
         {rankingHere && <a class="btn btn-outline ss-wide" href="/anime/ranking/">{label}アニメ ランキングをもっと見る（急上昇・新作だけ）</a>}
@@ -126,7 +132,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
         <button type="button" data-kind="seq">続編だけ</button>
       </div>
       <div class="ss-list">
-        {[...dated, ...undated].map((r) => (
+        {listed.map((r) => (
           <article class="ss-card with-pvt" data-day={String(r.day)} data-time={r.time ? r.time.padStart(5, '0') : '99:99'} data-svc={r.services.map((s) => s.k).join(' ')} data-kind={r.sequel ? 'seq' : 'new'}>
             <PvThumb pv={pvOfWork(r.work)} work={r.title} href={r.href} cta={ctaOfRow(r)} fallback="PV準備中" />
             <div class="pvt-body">
@@ -137,13 +143,14 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
             </p>
             <h3 class="ss-title">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
             <p class="ss-facts">
-              {r.start && r.start.length >= 10 ? `${md(r.start)}${r.streamFirst ? '配信開始' : '放送開始'}` : r.start && r.start <= thisMonth ? `${label}アニメ（開始日は公式サイトで確認中）` : r.start ? `${dateText(r.start)}放送予定（日付は未発表）` : '放送日は未発表'}
+              {r.start && r.start.length >= 10 ? `${md(r.start)}${r.streamFirst ? '配信開始' : r.work.type === 'アニメ映画' ? '公開' : '放送開始'}` : r.start && r.start <= thisMonth ? `${label}アニメ（開始日は公式サイトで確認中）` : r.start ? `${r.start.length === 4 ? `${y}年${label.slice(4)}` : dateText(r.start)}放送予定（日付は未発表）` : '放送日は未発表'}
               {seasonCountText(r) && <><br /><b>{seasonCountText(r)}</b></>}
-              {r.broadcast && <><br /><span class="muted">{r.broadcast}</span></>}
+              {r.broadcast && !/^\d{4}年[春夏秋冬]放送$/.test(r.broadcast) && <><br /><span class="muted">{r.broadcast}</span></>}
               {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
             </p>
             </div>
             <KaigaiLine id={r.work.id} />
+            {far && r.services.length > 0 && <p class="ss-wait pvt-full">{label}の配信サービスは未発表です。下はこれまでのシリーズの配信先です。</p>}
             {r.services.length > 0 ? (
               <div class="ss-svc pvt-full">
                 {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}
@@ -191,6 +198,7 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
     <p class="section"><a class="btn btn-outline ss-wide" href="/anime/schedule/">今日のアニメ・曜日別の配信スケジュールを見る</a></p>
     {hasCastPage && <p style="margin-top:8px"><a class="btn btn-outline ss-wide" href={`/anime/${Astro.props.slug}/seiyu/`}>{label}アニメを声優から探す（出演本数・役名）</a></p>}
     {freeManga.season === Astro.props.slug && <p style="margin-top:8px"><a class="btn btn-outline ss-wide" href={`/anime/${Astro.props.slug}/free-manga/`}>原作漫画を無料で読める作品を見る</a></p>}
+    <FarSeasons except={Astro.props.slug} />
     {isNext && <p style="margin-top:16px"><a href="/anime/upcoming/">これから放送・公開されるアニメの一覧</a></p>}
     <p class="note" style="margin-top:24px">放送日・配信サービスは各作品の公式サイトで確認した時点の情報です。予定は変わることがあるので、最新の情報は公式サイトでご確認ください。</p>
   </div>
