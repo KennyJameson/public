@@ -59,8 +59,20 @@
   },
   {
    "type": "history",
-   "heading": "続編と劇場版FREEDOM",
-   "text": "2004年には続編『機動戦士ガンダムSEED DESTINY』が放送され、2011年からはHDリマスター版も展開。2024年1月26日には完全新作の劇場版『機動戦士ガンダムSEED FREEDOM』が公開され、20年越しの物語の続きに多くのファンが劇場へ足を運びました。"
+   "heading": "監督が諦めかけた新作",
+   "text": "2004年に続編『DESTINY』が放送され、2024年の劇場版『FREEDOM』は興行収入50億円を突破。ガンダム映画の最高記録になりました。2027年1月15日には、この2作をつなぐ『FREEDOM ZERO』が公開されます。2016年に亡くなった両澤千晶さんが、最後に書き上げた作品です。夫の福田監督も半ばお蔵入りを覚悟していましたが、ファンの後押しで形になりました。",
+   "visuals": [
+    {
+     "kind": "numbers",
+     "items": [
+      {
+       "value": "50",
+       "unit": "億円突破",
+       "label": "『SEED FREEDOM』興行収入"
+      }
+     ]
+    }
+   ]
   },
   {
    "type": "recommend",
@@ -83,8 +95,16 @@
   {
    "name": "Wikipedia「機動戦士ガンダムSEED」",
    "url": "https://ja.wikipedia.org/wiki/%E6%A9%9F%E5%8B%95%E6%88%A6%E5%A3%AB%E3%82%AC%E3%83%B3%E3%83%80%E3%83%A0SEED"
+  },
+  {
+   "name": "オリコンニュース（監督のコメント）",
+   "url": "https://www.oricon.co.jp/news/2485448/full/"
+  },
+  {
+   "name": "バンダイナムコフィルムワークス（FREEDOM ZERO）",
+   "url": "https://www.bnfw.co.jp/eye/articles/n29728/"
   }
  ],
  "xPosts": [],
- "updatedAt": "2026-12-21"
+ "updatedAt": "2026-12-25"
 }
