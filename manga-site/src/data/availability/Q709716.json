@@ -2,7 +2,8 @@
  "title": "銀魂",
  "checkedAt": "2026-12-23",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
@@ -12,6 +13,10 @@
   {
    "name": "U-NEXT 作品ページ（4年目）",
    "url": "https://video.unext.jp/title/SID0018479"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=t031izqg6dvngjhbovkcye2ev"
   }
  ],
  "note": "U-NEXTでは年目ごとに分かれて配信されています。"

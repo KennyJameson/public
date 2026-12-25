@@ -1,0 +1,65 @@
+---
+// 「見る順番」と「全話で何時間」の記事の一覧（/guide/）。記事は src/data/guides/ に足すと自動で並ぶ
+import Base from '../../layouts/Base.astro';
+import PvThumb from '../../components/PvThumb.astro';
+import { guides, guideHref, guideTotals, type Guide } from '../../lib/guides';
+import { hm } from '../../lib/extras';
+import { dateLabel } from '../../lib/offers';
+
+const factOf = (g: Guide) => {
+  const t = guideTotals(g);
+  const time = t.main ? `${t.complete ? '約' : 'わかる分だけで約'}${hm(t.main)}` : null;
+  return [g.type === 'nanjikan' ? `全${t.episodes.toLocaleString()}話` : `${g.entries.length}作品`, time && `本編は${time}`].filter(Boolean).join('・');
+};
+const byName = (a: Guide, b: Guide) => a.name.localeCompare(b.name, 'ja');
+const groups = [
+  { id: 'junban', h: 'どの順番で見る？', lead: 'シリーズや映画が多いアニメの、迷わない見る順番です。', list: guides.filter((g) => g.type === 'junban').sort(byName) },
+  { id: 'nanjikan', h: '全話見ると何時間？', lead: '全部見るのにかかる時間と、1日に何話見ればいつ終わるかがわかります。', list: guides.filter((g) => g.type === 'nanjikan').sort(byName) },
+].filter((x) => x.list.length > 0);
+const names = groups.flatMap((x) => x.list).slice(0, 4).map((g) => g.name).join('・');
+const title = 'アニメの見る順番・全話で何時間？の一覧';
+const description = `${names}など、長いアニメやシリーズが多いアニメ${guides.length}作品の、見る順番と全話見るのにかかる時間をまとめました。何から見るか、いつ見終わるかがすぐにわかります。`;
+const updated = guides.map((g) => g.updatedAt).sort().pop()!;
+---
+<Base title={title} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '見る順番・何時間' }]}>
+  <div class="container gi">
+    <h1>アニメの見る順番と、全話見るのにかかる時間</h1>
+    <p class="muted">{dateLabel(updated)}更新・{guides.length}記事</p>
+    {groups.map((x) => (
+      <section class="section" id={x.id}>
+        <h2 class="section-title">{x.h}</h2>
+        <p>{x.lead}</p>
+        <ul class="gi-list">
+          {x.list.map((g) => (
+            <li>
+              <PvThumb pv={g.pvs[0]} work={g.name} href={guideHref(g)} />
+              <a href={guideHref(g)}><b>{g.name}</b><span>{factOf(g)}</span></a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <section class="section" id="more">
+      <h2 class="section-title">見るアニメを探すなら</h2>
+      <ul class="gi-more">
+        <li><a href="/anime/hajimete/">まず見るべきアニメ</a></li>
+        <li><a href="/anime/kanketsu/">1クールで完結する名作アニメ</a></li>
+        <li><a href="/anime/nakeru/">泣けるアニメおすすめ</a></li>
+      </ul>
+    </section>
+  </div>
+</Base>
+<style>
+  .gi h1 { font-size: 26px; line-height: 1.4; }
+  .gi-list, .gi-more { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .gi-list li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .gi-list :global(.pvt) { flex: 0 0 128px; width: 128px; }
+  .gi-list a { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; min-height: 72px; line-height: 1.5; text-decoration: none; }
+  .gi-list b { font-size: 18px; text-decoration: underline; }
+  .gi-list span { font-size: 14px; color: var(--sub); }
+  .gi-more a { display: flex; align-items: center; min-height: 48px; border-bottom: 1px solid var(--line); }
+  @media (min-width: 768px) {
+    .gi-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+    .gi-list :global(.pvt) { flex-basis: 160px; width: 160px; }
+  }
+</style>

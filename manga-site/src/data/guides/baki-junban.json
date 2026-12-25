@@ -233,6 +233,7 @@
   "title": "刃牙のアニメはどこで見られる？",
   "text": [
    "2018年の『バキ』から『刃牙道』までは、Netflixで全話見られます。アニメの公式サイトでも、Netflixでの配信が案内されています（2026年12月25日に確認）。",
+   "『バキ』と『範馬刃牙』は、DMM TVで1話ずつ買って見ることもできます（見放題ではありません。2026年12月25日に確認）。",
    "2001年の『グラップラー刃牙』は、いま配信しているサービスを公式の案内で確かめられませんでした。見つからない時は『バキ』から始めて大丈夫です。"
   ],
   "items": [
@@ -251,8 +252,19 @@
    {
     "name": "『範馬刃牙VSケンガンアシュラ』をNetflixで見る",
     "url": "https://www.netflix.com/title/81648184"
+   },
+   {
+    "name": "『バキ』『範馬刃牙』をDMM TVで1話ずつ買う",
+    "url": "https://tv.dmm.com/vod/",
+    "service": "dmmtv"
    }
   ]
+ },
+ "manga": {
+  "title": "バキ道",
+  "vol": 1,
+  "h": "続きを読むなら漫画『バキ道』",
+  "text": "『刃牙道』の次の物語です。題名がよく似ているので、『バキ道』の1巻を選んでください。"
  },
  "sections": [
   {
@@ -433,6 +445,14 @@
   {
    "name": "範馬刃牙 公式（配信の案内）",
    "url": "https://baki-anime.jp/3rd/"
+  },
+  {
+   "name": "DMM TV（『バキ ＜TV放送版＞』の作品ページ）",
+   "url": "https://tv.dmm.com/vod/detail/?season=qu21q2i0wcrn3zss37p6bdvh2"
+  },
+  {
+   "name": "DMM TV（『範馬刃牙』の作品ページ）",
+   "url": "https://tv.dmm.com/vod/detail/?season=tov6c4xd4ea2k5tj3v1zavsh9"
   }
  ],
  "checkedAt": "2026-12-25",

@@ -2,12 +2,17 @@
  "title": "劇場版「進撃の巨人」完結編 THE LAST ATTACK",
  "checkedAt": "2026-12-21",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://www.video.unext.jp/title/SID0201307"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=r66w24o320kc7tbyv9sqy89ym"
   }
  ]
 }

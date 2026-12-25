@@ -46,7 +46,9 @@ export type Guide = {
   extraTitle?: string;
   latest?: { title: string; text: string[]; items?: { date: string; text: string; url: string }[] };
   /** 作品ページの配信情報が、記事で扱うシリーズと合わない時だけ書く（「見るなら」の箱の代わりに出す） */
-  watch?: { title: string; text: string[]; items: { name: string; url: string }[] };
+  watch?: { title: string; text: string[]; items: { name: string; url: string; /** 配信サービスのキー。書くと、報酬の出るリンクがある間はそのリンクになる（公式で配信を確かめた作品だけ） */ service?: string }[] };
+  /** 原作の漫画がある作品だけ。続きや1巻を読む人向けの箱（vol は公式で確かめた巻。わからなければ1） */
+  manga?: { title: string; slug?: string; vol: number; h: string; text: string };
   sections: { h: string; body: string[]; table?: GuideTable; list?: string[] }[];
   faq: { q: string; a: string }[];
   /** 計算の仮定や、数え方の注意 */

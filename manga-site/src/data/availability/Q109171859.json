@@ -2,12 +2,17 @@
  "title": "映画 ゆるキャン△",
  "checkedAt": "2026-12-24",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0095777"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=idpe33sas2ckd7n4aouk7hq3"
   }
  ]
 }

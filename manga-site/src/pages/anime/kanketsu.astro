@@ -13,7 +13,7 @@ import { ogPath } from '../../lib/og-cards';
 const works = data.works.map((w) => ({ ...w, ...pickLook(w as PickItem) }));
 const of = (key: string) => works.find((w) => w.key === key)!;
 const grand = works.filter((w) => w.prize === '大賞');
-const unext = works.filter((w) => w.services.some((s) => s.k === 'unext' && !/レンタル|課金/.test(s.status)));
+const unext = works.filter((w) => w.services.some((s) => s.k === 'unext' && !/レンタル|購入|課金/.test(s.status)));
 const eps = works.map((w) => w.episodes);
 const hour = (ep: number) => ((ep * 24) / 60).toFixed(1).replace('.0', '');
 
@@ -66,7 +66,7 @@ const description = `全12話くらいで終わるアニメを探している人
       <ul class="nk-more">
         {data.more.map(([name, slug, ep, no]) => { const href = pickHref(slug as string); return <li><span>{href ? <a href={href}>{name}</a> : name}</span><span>全{ep}話・第{no}回</span></li>; })}
       </ul>
-      <p class="nk-after">涙が出る作品だけを探すなら、<a href="/anime/nakeru/">泣けるアニメおすすめ</a>へ。はじめてアニメを見る人は、<a href="/anime/hajimete/">まず見るべきアニメ</a>から選べます。</p>
+      <p class="nk-after">涙が出る作品だけを探すなら、<a href="/anime/nakeru/">泣けるアニメおすすめ</a>へ。はじめてアニメを見る人は、<a href="/anime/hajimete/">まず見るべきアニメ</a>から選べます。長いシリーズに進むなら、<a href="/guide/">見る順番と、全話見るのにかかる時間</a>を先にどうぞ。</p>
     </section>
 
     <section class="section" id="how">

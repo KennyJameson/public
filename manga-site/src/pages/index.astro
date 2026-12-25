@@ -81,6 +81,7 @@ const mangaCount = mangaFranchises.length;
 const recentYears = years.slice(0, 8);
 const kanaCount = (k: string) => mangaFranchises.filter((f) => rowOf(f) === k).length;
 const kanaLinks = kanaRows.filter((r) => r.chars && kanaCount(r.key));
+import { guides, guideHref } from '../lib/guides';
 import { homeNewsOf } from '../lib/lead-news';
 import { studios as allStudios, indexableStudio, studioScore } from '../lib/studios';
 const topStudios = allStudios.filter(indexableStudio).sort((a, b) => studioScore(b) - studioScore(a)).slice(0, 8);
@@ -211,6 +212,18 @@ const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : le
       </section>
     )}
 
+    <section class="hu-row" id="guide">
+      <div class="hu-head"><h2><a href="/guide/">見る順番・全話で何時間？<small>{guides.length}作品</small><i aria-hidden="true"></i></a></h2></div>
+      <ul class="hu-rail">
+        {guides.map((g) => (
+          <li>
+            <PvThumb pv={g.pvs[0]} work={g.name} href={guideHref(g)} />
+            <div class="b"><a class="t" href={guideHref(g)}>{g.name}{g.type === 'nanjikan' ? 'は全話で何時間？' : 'の見る順番'}</a></div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
     <section class="hu-row" id="trial">
       <div class="hu-head"><h2>無料で始められる配信サービス</h2></div>
       <ul class="hu-svc">
@@ -288,7 +301,7 @@ const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : le
           <p class="hu-note">画像はマークの見本です。当サイトは配信サービスではなく、ABJマークの使用許諾を受けたサービスではありません。<a href="https://aebs.or.jp/ABJ_mark.html" target="_blank" rel="noopener">ABJマークについて（公式）</a></p>
         </div>
       </div>
-      <p class="hu-note">当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用で運営者が報酬を受け取ることがあります。掲載順は報酬額ではなく、無料で見られる範囲とお得さで決めています。運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
+      <p class="hu-note">当サイトはアフィリエイトプログラムに参加しており、紹介したサービスの利用で運営者が報酬を受け取ることがあります。配信サービスの並び順は、見られる範囲や無料体験のほか、広告リンクの有無や報酬も参考にして決めています。運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
     </section>
   </div>
   <script>

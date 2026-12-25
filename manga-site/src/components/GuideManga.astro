@@ -1,0 +1,37 @@
+---
+// 記事（/guide/<slug>/）の「漫画で読むなら」箱。何巻から読むかは記事データの manga に書く（公式で確かめた事だけ）。
+// DMMブックスは作品別リンク（dmmbooks-links.json）があればそのページ、無ければストアのトップへ。Amazonは紙とKindle。
+import affiliate from '../data/affiliate.json';
+import dmmLinks from '../data/dmmbooks-links.json';
+import { pickAffiliate } from '../lib/anime';
+import { amazonPaper, amazonKindle } from '../lib/amazon';
+import type { Guide } from '../lib/guides';
+interface Props { manga: NonNullable<Guide['manga']> }
+const { manga } = Astro.props;
+const { title, vol, slug } = manga;
+const dmm = pickAffiliate((affiliate as any).services.dmmbooks);
+const work = slug ? (dmmLinks as any).links[slug] : null;
+const dmmUrl: string | undefined = work?.url ?? dmm?.url ?? undefined;
+---
+<section class="section" id="buy-manga">
+  <div class="buy-box">
+    <h2>{manga.h}</h2>
+    <p class="buy-lead">{manga.text}</p>
+    <div class="buy-row">
+      <span class="buy-kind">紙・Kindleで{vol}巻から</span>
+      <h3>Amazon</h3>
+      <div class="buy-two">
+        <a class="btn" href={amazonPaper(title, vol)} target="_blank" rel="sponsored nofollow noopener">{vol}巻（紙）</a>
+        <a class="btn btn-outline" href={amazonKindle(title, vol)} target="_blank" rel="sponsored nofollow noopener">Kindle版{vol}巻</a>
+      </div>
+    </div>
+    {dmmUrl && (
+      <div class="buy-row">
+        <span class="buy-kind">電子書籍で1冊ずつ買う</span>
+        <h3>DMMブックス</h3>
+        <a class="btn btn-outline" href={dmmUrl} target="_blank" rel="sponsored nofollow noopener">{work ? 'DMMブックスで見る' : 'DMMブックスで探す'}</a>
+      </div>
+    )}
+    <p class="buy-note">広告リンクを含みます。価格・在庫はリンク先でご確認ください。</p>
+  </div>
+</section>

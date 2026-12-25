@@ -35,7 +35,7 @@ const pick = [
 
 /** サービスごとの、見放題の本数 */
 const counts = [...new Set(all.flatMap((w) => w.services.map((s) => s.k)))]
-  .map((k) => ({ k, name: nameOf(k), list: all.filter((w) => w.services.some((s) => s.k === k && !/レンタル|課金/.test(s.status))) }))
+  .map((k) => ({ k, name: nameOf(k), list: all.filter((w) => w.services.some((s) => s.k === k && !/レンタル|購入|課金/.test(s.status))) }))
   .filter((c) => c.list.length > 0)
   .sort((a, b) => b.list.length - a.list.length);
 
@@ -113,6 +113,7 @@ const description = `「泣けるアニメ」のアンケート${total}回（${y
         ))}
       </div>
       <p class="nk-after">『ヴァイオレット・エヴァーガーデン』には、テレビシリーズの続きを描く劇場版もあります。先にテレビシリーズを見てください。</p>
+      <p class="nk-after">シリーズが多い作品は、<a href="/guide/">アニメの見る順番と、全話見るのにかかる時間</a>も見てください。</p>
     </section>
 
     <section class="section" id="service">

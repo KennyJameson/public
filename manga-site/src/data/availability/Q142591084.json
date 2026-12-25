@@ -2,12 +2,17 @@
  "title": "「進撃の巨人」～クロニクル～",
  "checkedAt": "2026-12-21",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://www.video.unext.jp/title/SID0058629"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=jgtcwqobicgknj2trv3xso6j8"
   }
  ]
 }
