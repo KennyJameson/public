@@ -3,20 +3,34 @@
  "checkedAt": "2026-12-25",
  "services": {
   "unext": "見放題",
-  "dmmtv": "見放題"
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "abema": "見放題"
  },
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "DMM TV「CLANNAD」",
+   "url": "https://tv.dmm.com/vod/detail/?season=icgqf1cuyu5b0iehuyda4tp9b"
+  },
+  {
+   "name": "DMM TV「AFTER STORY」",
+   "url": "https://tv.dmm.com/vod/detail/?season=ayo6jrh2gojsexeb9x2nosm8a"
+  },
+  {
+   "name": "U-NEXT「CLANNAD」",
    "url": "https://video.unext.jp/title/SID0002554"
   },
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "U-NEXT「AFTER STORY」",
    "url": "https://video.unext.jp/title/SID0002555"
   },
   {
-   "name": "DMM TV 作品ページ",
-   "url": "https://tv.dmm.com/vod/detail/?season=icgqf1cuyu5b0iehuyda4tp9b"
+   "name": "dアニメストア「CLANNAD」の検索結果",
+   "url": "https://animestore.docomo.ne.jp/animestore/sch_pc?vodTypeList=svod_tvod&searchKey=CLANNAD"
+  },
+  {
+   "name": "ABEMA「CLANNAD」の検索結果",
+   "url": "https://abema.tv/search?q=CLANNAD"
   }
  ]
 }

@@ -1,0 +1,102 @@
+{
+ "where": {
+  "h": "『サマータイムレンダ』は4つのサービスで見放題",
+  "body": [
+   "全25話で完結する作品です。1つのサービスで、始まりから終わりまで続けて見られます。ABEMAには作品がありませんでした。"
+  ],
+  "rows": [
+   {
+    "name": "全25話",
+    "sub": "2022年・これで完結",
+    "flat": [
+     "DMM TV",
+     "U-NEXT",
+     "dアニメストア",
+     "Hulu"
+    ]
+   }
+  ],
+  "prime": "Prime Videoでの出方は、公式の画面で確かめられていません。作品ページを開いて、下の3つのどれなのかを先に見てください。会員になってから「追加のお金がいる」と気づくのを防げます。",
+  "btns": [
+   {
+    "k": "dmmtv",
+    "label": "全25話を"
+   },
+   {
+    "k": "danime",
+    "label": "全25話を"
+   },
+   {
+    "k": "unext",
+    "label": "全25話を"
+   },
+   {
+    "k": "hulu",
+    "label": "作品を"
+   }
+  ],
+  "note": "NetflixとDisney+は、会員の画面でしか確かめられないため書いていません。"
+ },
+ "sections": [
+  {
+   "h": "無料体験の間に見終わる？",
+   "body": [
+    "1話はおよそ24分なので、全25話で約10時間です。1日2話ずつなら、13日で見終わります。"
+   ],
+   "chart": {
+    "title": "1日に見る話数と、見終わるまでの日数",
+    "unit": "日",
+    "rows": [
+     {
+      "label": "1日1話",
+      "value": 25
+     },
+     {
+      "label": "1日2話",
+      "value": 13,
+      "hl": true
+     },
+     {
+      "label": "1日3話",
+      "value": 9
+     },
+     {
+      "label": "1日5話",
+      "value": 5
+     }
+    ]
+   },
+   "after": [
+    "DMM TVの無料体験は14日間なので、1日2話で間に合います。U-NEXTとdアニメストアは31日間なので、1日1話でも見終わります。前に入ったことがある人は、無料体験の対象にならないことがあります。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "『サマータイムレンダ』は無料体験の間に見終わる？",
+   "strong": "1日2話なら13日",
+   "after": "で全25話を見終わります。DMM TVの無料体験は14日間です。",
+   "href": "#deep-1",
+   "more": "日数の目安を見る"
+  }
+ ],
+ "sources": [
+  {
+   "name": "DMM TV「サマータイムレンダ」",
+   "url": "https://tv.dmm.com/vod/detail/?season=bh87uis4b25se4z4z2453qk8d"
+  },
+  {
+   "name": "U-NEXT「サマータイムレンダ」",
+   "url": "https://video.unext.jp/title/SID0075204"
+  },
+  {
+   "name": "Hulu「サマータイムレンダ」",
+   "url": "https://www.hulu.jp/summer-time-rendering"
+  },
+  {
+   "name": "dアニメストア「サマータイムレンダ」の検索結果",
+   "url": "https://animestore.docomo.ne.jp/animestore/sch_pc?vodTypeList=svod_tvod&searchKey=%E3%82%B5%E3%83%9E%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AC%E3%83%B3%E3%83%80"
+  }
+ ],
+ "checkedAt": "2026-12-25"
+}

@@ -1,0 +1,81 @@
+---
+// 期ごとの配信先の表と、Prime Video での出方。配信先が期によって違う作品だけに出す。データは src/data/deep/<slug>.json の where（lib/deep.ts）
+import { deepOf } from '../lib/deep';
+import { vodInfo, vodUrl, ctaLabel, isPaid } from '../lib/anime';
+import { dateLabel } from '../lib/offers';
+import type { Franchise } from '../lib/franchise';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+const d = deepOf(f);
+const w = d?.where;
+const PRIME = [
+  { kind: '会員だけで見られる', text: 'Prime会員なら、追加のお金はかかりません。' },
+  { kind: '追加チャンネル', text: '会費のほかに、チャンネルの月額がかかります。' },
+  { kind: '1話ごとの課金', text: '会員でも、見たい話の分だけお金を払います。' },
+];
+/** サービス名の途中では折り返さない */
+const names = (xs: string[]) => xs.map((x, i) => `<span class="nw">${x}${i < xs.length - 1 ? '・' : ''}</span>`).join('');
+const btns = (w?.btns ?? []).filter((b) => vodInfo[b.k]).sort((a, b) => Number(isPaid(b.k)) - Number(isPaid(a.k)));
+---
+{w && (
+  <section class="section sw" id="where-season">
+    <h2 class="section-title">{w.h}</h2>
+    <div class="stack">
+      {w.body.map((p) => <p>{p}</p>)}
+      <ul class="sw-list">
+        {w.rows.map((r) => (
+          <li>
+            <p class="sw-name"><b>{r.name}</b><span>{r.sub}</span></p>
+            <dl>
+              <dt>見放題</dt>
+              <dd><Fragment set:html={names(r.flat)} />{r.only && <em>ここだけ</em>}</dd>
+              {r.pay && <><dt>1話ごとの課金</dt><dd set:html={names(r.pay)} /></>}
+              {r.free && <><dt>無料</dt><dd>{r.free}</dd></>}
+            </dl>
+          </li>
+        ))}
+      </ul>
+      {btns.length > 0 && (
+        <div class="sw-btns">
+          {btns.map((b) => (
+            <a class="btn btn-outline" href={vodUrl(b.k, f.title)} target="_blank" rel={vodInfo[b.k].affiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}>{ctaLabel(b.k, `${b.label}${vodInfo[b.k].name}で見る`)}</a>
+          ))}
+        </div>
+      )}
+      <h3 class="sw-h3">Prime Videoで見つけた時は、3つのどれかを確かめる</h3>
+      <p>{w.prime}</p>
+      <ul class="sw-prime">
+        {PRIME.map((p) => (
+          <li class={w.primeKind === p.kind ? 'on' : undefined}><b>{p.kind}</b><span>{p.text}</span></li>
+        ))}
+      </ul>
+      <p class="sw-note">{dateLabel(d!.checkedAt)}に確認しました。{w.note}{btns.some((b) => vodInfo[b.k].affiliate) && '広告リンクを含みます。'}配信先は変わることがあるので、登録の前にリンク先で確かめてください。</p>
+    </div>
+  </section>
+)}
+
+<style>
+  .sw-list, .sw-prime { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .stack > .sw-list, .stack > .sw-prime { margin-top: 16px; }
+  .sw-list :global(.nw) { display: inline-block; }
+  .sw-list li { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  .sw-name { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: baseline; line-height: 1.5; }
+  .sw-name span { font-size: 14px; color: var(--sub); }
+  .sw-list dl { display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 12px; margin: 12px 0 0; font-size: 14px; line-height: 1.6; }
+  .sw-list dt { color: var(--sub); }
+  .sw-list dd { margin: 0; }
+  .sw-list dt:first-of-type + dd { font-weight: 700; }
+  .sw-list em { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 4px; background: var(--accent); color: #fff; font-style: normal; font-size: 12px; line-height: 20px; vertical-align: 1px; }
+  .sw-btns { display: grid; gap: 12px; }
+  .sw-btns .btn { width: 100%; height: auto; min-height: 48px; padding: 8px 16px; white-space: normal; text-align: center; line-height: 1.4; }
+  .sw-h3 { margin-top: 24px; }
+  .sw-prime li { padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); line-height: 1.6; }
+  .sw-prime li.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .sw-prime b, .sw-prime span { display: block; }
+  .sw-prime span { font-size: 14px; }
+  .sw-note { font-size: 12px; line-height: 1.7; color: var(--sub); }
+  @media (min-width: 720px) {
+    .sw-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sw-prime { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+</style>

@@ -26,6 +26,7 @@ import OfficialInfo from './OfficialInfo.astro';
 import AtxBox from './AtxBox.astro';
 import { atxOf } from '../lib/atx';
 import DeepSections from './DeepSections.astro';
+import SeasonWhere from './SeasonWhere.astro';
 import { deepOf } from '../lib/deep';
 import Awards from './Awards.astro';
 import ThemeSongs from './ThemeSongs.astro';
@@ -169,7 +170,7 @@ import WorkTabs from './WorkTabs.astro';
       { ids: ['studio'], label: '制作会社' },
       { ids: ['order'], label: '見る順番' },
       { ids: ['where'], label: '配信先' },
-      { ids: ['deep'], label: 'くわしく' },
+      { ids: ['deep-1'], label: 'くわしく' },
       { ids: ['songs'], label: '主題歌' },
       { ids: ['episodes'], label: '各話' },
       { ids: ['map', 'amazon'], label: '原作' },
@@ -230,6 +231,7 @@ import WorkTabs from './WorkTabs.astro';
           </div>
         </section>
       )}
+      <SeasonWhere f={f} />
       {banner && (
         <a class="aff-banner" href={vodUrl(banner.k, T)} rel="sponsored nofollow noopener" target="_blank">
           <img src={banner.b!.img} width={banner.b!.width} height={banner.b!.height} alt={banner.b!.alt ?? vodInfo[banner.k].name} loading="lazy" />
