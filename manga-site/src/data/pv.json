@@ -8490,6 +8490,106 @@
      "channel": "アニプレックス チャンネル"
     }
    ]
+  },
+  "Q110962162": {
+   "checkedAt": "2026-12-25",
+   "videos": [
+    {
+     "id": "XUPewTvbu3I",
+     "title": "第2期 PV第3弾",
+     "channel": "NBCUniversal Anime/Music",
+     "date": "2026-11-05"
+    },
+    {
+     "id": "kbtRqqa2GyA",
+     "title": "第2期 PV第2弾",
+     "channel": "NBCUniversal Anime/Music",
+     "date": "2026-08-16"
+    },
+    {
+     "id": "TDN4Rh7VvkU",
+     "title": "第1期 PV第2弾",
+     "channel": "NBCUniversal Anime/Music",
+     "date": "2022-08-10"
+    }
+   ]
+  },
+  "Q107612221": {
+   "checkedAt": "2026-12-25",
+   "videos": [
+    {
+     "id": "_JgOMtS2FkE",
+     "title": "PV第2弾",
+     "channel": "ジャンプチャンネル",
+     "date": "2022-03-28"
+    },
+    {
+     "id": "wtjP_PzzhTU",
+     "title": "後半PV",
+     "channel": "ジャンプチャンネル",
+     "date": "2022-07-05"
+    },
+    {
+     "id": "y25UYqY_1ck",
+     "title": "PV第1弾",
+     "channel": "ジャンプチャンネル",
+     "date": "2021-12-19"
+    }
+   ]
+  },
+  "Q1095034": {
+   "checkedAt": "2026-12-25",
+   "videos": [
+    {
+     "id": "QCH4sQwotsA",
+     "title": "再放送決定の予告映像",
+     "channel": "TBSアニメ",
+     "date": "2026-12-25"
+    }
+   ]
+  },
+  "Q6888619": {
+   "checkedAt": "2026-12-25",
+   "videos": [
+    {
+     "id": "f-_BPUz-Rxs",
+     "title": "予告編（英語字幕つき）",
+     "channel": "TBS Global Business",
+     "date": "2015-10-28"
+    }
+   ]
+  },
+  "Q11296848": {
+   "checkedAt": "2026-12-25",
+   "videos": [
+    {
+     "id": "vUhHLyP3yHM",
+     "title": "オープニング・エンディング映像 総集編",
+     "channel": "【公式】ドラえもん / 藤子・F・不二雄チャンネル"
+    }
+   ]
+  },
+  "Q134390735": {
+   "checkedAt": "2026-12-25",
+   "videos": [
+    {
+     "id": "M2sRkqzgViE",
+     "title": "シリーズ35周年スペシャルPV",
+     "channel": "刃牙シリーズ公式YouTubeチャンネル",
+     "date": "2026-01-29"
+    }
+   ]
+  },
+  "Q70209136": {
+   "checkedAt": "2026-12-25",
+   "videos": [
+    {
+     "id": "TQUBtoqdZ5A",
+     "title": "原作1億部突破の記念PV",
+     "channel": "ジャンプチャンネル",
+     "date": "2026-07-02"
+    }
+   ]
   }
  }
 }

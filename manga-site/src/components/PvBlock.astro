@@ -27,7 +27,7 @@ const ld = JSON.stringify(dated.map((v) => ({
           <source srcset={thumbWebp(main.id)} type="image/webp" />
           <img src={thumbJpg(main.id)} width="480" height="360" alt={`${main.work} ${main.title}`} fetchpriority="high" />
         </picture>
-        <span class="pv-label">公式PV</span>
+        <span class="pv-label">{main.title.includes('PV') ? '公式PV' : '公式動画'}</span>
         <span class="pv-play" aria-hidden="true"></span>
       </button>
     </div>
