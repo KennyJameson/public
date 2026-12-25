@@ -2,10 +2,13 @@
 // 1記事1ファイル：src/data/guides/<slug>.json。書き方と検査は scripts/check-guides.mjs の先頭。
 import { hm } from './extras';
 import type { Franchise } from './franchise';
+import type { Pv } from './pv';
 
 export type GuideEntry = {
   /** アニメのQ数字。書くと、作品ページの「見る順番」の話数もこの数字になる */
   id?: string;
+  /** 公式チャンネルのPV。書かなければ id の作品のいちばん新しいPV */
+  pv?: Pv;
   /** 「第1期」など */
   label?: string;
   title: string;

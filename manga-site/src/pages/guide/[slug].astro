@@ -22,13 +22,25 @@ const f = works[0];
 const pv = works.flatMap((w) => animeOf(w).flatMap((a) => allPvOf(a))).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0] ?? null;
 const main = g.entries.filter((e) => e.group === 'main');
 const extra = g.entries.filter((e) => e.group === 'extra');
+// PVのサムネイルは、表の半分以上の作品にPVがあるときだけ全部の行に出す（無い行は「PV準備中」の枠）
+const byId = new Map(works.flatMap((w) => animeOf(w)).map((a) => [a.id, a]));
+const pvFor = (e: (typeof g.entries)[number]) => e.pv ?? (e.id && byId.has(e.id) ? allPvOf(byId.get(e.id)!)[0] : null) ?? null;
+const withPv = (l: typeof g.entries) => l.length > 0 && l.filter(pvFor).length * 2 >= l.length;
+const [mainPv, extraPv] = [withPv(main), withPv(extra)];
 const isTime = g.type === 'nanjikan';
-const lengthOf = (e: (typeof g.entries)[number]) => (e.future ? '放送前' : minutesOf(e) ? `${e.approx ? '約' : ''}${hm(minutesOf(e))}` : '確認中');
+const lengthOf = (e: (typeof g.entries)[number]) => (e.future ? (e.kind === '映画' ? '公開前' : '放送前') : minutesOf(e) ? `${e.approx ? '約' : ''}${hm(minutesOf(e))}` : '確認中');
+const yearOf = (e: (typeof g.entries)[number]) => (/^\d{4}$/.test(e.year) ? `${e.year}年` : e.year);
 const countOf = (e: (typeof g.entries)[number]) => (e.episodes && e.episodes > 1 ? `全${e.episodes}話` : null);
 
 // 1日に見る話数ごとの、見終わるまでの日数（本編のTVアニメだけ。1日24時間ぶっ通しの行は本編の合計から）
 const eps = total.episodes;
-const span = (d: number) => (d >= 365 ? `約${Math.floor(d / 365)}年${Math.round((d % 365) / 30.4) ? `${Math.round((d % 365) / 30.4)}か月` : ''}` : d >= 60 ? `約${Math.round(d / 30.4)}か月` : `${d}日`);
+const span = (d: number) => {
+  if (d < 60) return `${d}日`;
+  const m = Math.round(d / 30.4);
+  if (m < 12) return `約${m}か月`;
+  return `約${Math.floor(m / 12)}年${m % 12 ? `${m % 12}か月` : ''}`;
+};
+const isNum = (c: string) => c.length <= 10 && /^約?[\d,]+(話|本|分|時間|日|巻)/.test(c);
 const paces = isTime && eps > 0 ? [1, 3, 5, 10, 20].map((n) => ({ n, days: Math.ceil(eps / n) })).filter((x) => x.days >= 2) : [];
 const nonstop = total.main / 60 / 24;
 const speeds = isTime ? [1.25, 1.5, 2].map((x) => ({ x, m: Math.round(total.main / x) })) : [];
@@ -70,13 +82,14 @@ const ld = JSON.stringify({
 
     <section class="section" id="list">
       <h2 class="section-title">{isTime ? `${g.name}のアニメは全部で何時間？内訳の表` : `${g.name}のアニメを見る順番の一覧`}</h2>
-      <ol class="gd-list">
+      <ol class:list={['gd-list', mainPv && 'has-pv']}>
         {main.map((e, i) => (
           <li class:list={{ 'is-future': e.future }}>
             <span class="gd-no" aria-hidden="true">{i + 1}</span>
+            {mainPv && <PvThumb pv={pvFor(e)} work={`${e.label ?? ''} ${e.title}`.trim()} fallback="PV準備中" />}
             <div class="gd-body">
               <p class="gd-title">{e.label && <b>{e.label}</b>}<span>{e.title}</span></p>
-              <p class="gd-meta"><span class="wo-kind">{e.kind}</span>{[e.year, countOf(e)].filter(Boolean).join('・')}</p>
+              <p class="gd-meta"><span class="wo-kind">{e.kind}</span>{[yearOf(e), countOf(e)].filter(Boolean).join('・')}</p>
               {e.note && <p class="gd-note">{t(e.note)}</p>}
             </div>
             <span class="gd-time">{lengthOf(e)}</span>
@@ -87,12 +100,13 @@ const ld = JSON.stringify({
       {extra.length > 0 && (
         <>
           <h3 class="gd-h3">{g.extraTitle ?? '見なくても本編の話はつながる作品'}</h3>
-          <ul class="gd-list">
+          <ul class:list={['gd-list', extraPv && 'has-pv']}>
             {extra.map((e) => (
               <li class:list={{ 'is-future': e.future }}>
+                {extraPv && <PvThumb pv={pvFor(e)} work={`${e.label ?? ''} ${e.title}`.trim()} fallback="PV準備中" />}
                 <div class="gd-body">
                   <p class="gd-title">{e.label && <b>{e.label}</b>}<span>{e.title}</span></p>
-                  <p class="gd-meta"><span class="wo-kind">{e.kind}</span>{[e.year, countOf(e)].filter(Boolean).join('・')}</p>
+                  <p class="gd-meta"><span class="wo-kind">{e.kind}</span>{[yearOf(e), countOf(e)].filter(Boolean).join('・')}</p>
                   {e.note && <p class="gd-note">{t(e.note)}</p>}
                 </div>
                 <span class="gd-time">{lengthOf(e)}</span>
@@ -142,7 +156,7 @@ const ld = JSON.stringify({
           {s.table && (
             <table class="gd-table">
               <thead><tr>{s.table.head.map((h) => <th>{t(h)}</th>)}</tr></thead>
-              <tbody>{s.table.rows.map((r) => <tr>{r.map((c) => <td>{t(c)}</td>)}</tr>)}</tbody>
+              <tbody>{s.table.rows.map((r) => <tr>{r.map((c) => <td class={isNum(c) ? 'num' : undefined}>{t(c)}</td>)}</tr>)}</tbody>
             </table>
           )}
           {s.list && <ul class="list">{s.list.map((x) => <li>{t(x)}</li>)}</ul>}
@@ -187,17 +201,24 @@ const ld = JSON.stringify({
   .gd-list li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .gd-no { flex: 0 0 24px; height: 24px; display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; line-height: 1; }
   .is-future .gd-no { background: var(--sub); }
+  .gd-list :global(.pvt) { flex: 0 0 96px; width: 96px; }
   .gd-body { flex: 1; min-width: 0; }
   .gd-title { font-size: 16px; line-height: 1.5; }
   .gd-title b { margin-right: 8px; }
   .gd-meta { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--sub); }
   .gd-note { margin-top: 4px; font-size: 14px; line-height: 1.6; }
-  .gd-time { flex: 0 0 96px; text-align: right; font-size: 14px; font-weight: 700; line-height: 24px; }
+  .gd-time { flex: none; white-space: nowrap; text-align: right; font-size: 14px; font-weight: 700; line-height: 24px; }
   .gd-h3 { margin-top: 24px; font-size: 16px; }
   .gd-notes { margin: 16px 0 0; padding-left: calc(16px + 1.2em); }
-  .gd-table { min-width: 0; margin-top: 16px; border-top: 1px solid var(--line); }
-  .gd-table th, .gd-table td { padding: 12px 8px; line-height: 1.6; vertical-align: top; }
-  .gd-table thead th { white-space: normal; font-size: 14px; }
+  /* 表は、スマホでも横に並べたまま見せる（サイト共通の「1行ずつの箱」にしない） */
+  .guide .gd-table { display: table; min-width: 0; margin-top: 16px; border-top: 1px solid var(--line); }
+  .guide .gd-table thead { display: table-header-group; }
+  .guide .gd-table tbody { display: table-row-group; }
+  .guide .gd-table tr { display: table-row; }
+  .guide .gd-table th, .guide .gd-table td { display: table-cell; padding: 12px 8px; border-bottom: 1px solid var(--line); line-height: 1.6; vertical-align: top; }
+  .guide .gd-table thead th { white-space: normal; font-size: 14px; }
+  /* 数字だけの短いマスは、途中で折り返さない */
+  .guide .gd-table .num { white-space: nowrap; }
   .gd-table small { font-size: 12px; color: var(--sub); }
   .gd-after { margin-top: 16px; }
   .gd-pv { max-width: 480px; }
@@ -207,4 +228,10 @@ const ld = JSON.stringify({
   .gd-faq p { margin-top: 8px; }
   .gd-more { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
   .gd-more a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+  @media (max-width: 599px) {
+    /* サムネイルがある表は、時間を題名の下に置く */
+    .gd-list.has-pv li { flex-wrap: wrap; }
+    .gd-list.has-pv .gd-time { flex: 0 0 100%; padding-left: 144px; margin-top: -8px; text-align: left; }
+    .gd-list.has-pv:not(ol) .gd-time { padding-left: 108px; }
+  }
 </style>
