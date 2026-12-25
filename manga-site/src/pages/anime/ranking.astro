@@ -8,6 +8,7 @@ import FaqList from '../../components/FaqList.astro';
 import type { Faq } from '../../lib/work-faq';
 import MioCard from '../../components/MioCard.astro';
 import { seasonLabel } from '../../lib/season';
+import { seasonVodPages } from '../../lib/season-vod';
 import { ogPath } from '../../lib/og-cards';
 import { dateText } from '../../lib/official';
 import { pvOf, thumbMqWebp, thumbMqJpg } from '../../lib/pv';
@@ -47,6 +48,7 @@ const faq: Faq[] = s && list.length >= 3 ? [{
   after: `です。次に『${list[1].row.title}』『${list[2].row.title}』が続きます。面白さの感じ方は人によって違うので、見ている人の数や検索された回数から順位をつけています。`,
   href: '#how', more: '順位の決め方を見る',
 }] : [];
+const servicePage = s ? seasonVodPages().find((p) => p.slug === s.slug) : undefined;
 const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
 ---
 <Base title={title} ogImage={ogPath('anime-ranking')} description={description} noindex={list.length < 5} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(s ? [{ name: `${label}アニメ`, href: `/anime/${s.slug}/` }] : []), { name: 'ランキング' }]}>
@@ -63,6 +65,7 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
   </header>
   <div class="container">
     <p class="muted rk-lead">{updText && `${updText}更新｜`}{s?.preview ? `${label}アニメはまだ放送前なので、放送前の注目度で並べた「期待度」の順位です。放送が始まると、放送中の盛り上がりで毎日入れ替わります。` : `${label}アニメを、いま話題になっている順に並べています。毎日自動で入れ替わります。`}</p>
+    <p class="rk-svc">{servicePage ? <a href={`/anime/${servicePage.slug}/service/`}>どのサブスクで見る？作品数と月額で比べる ›</a> : <a href="/anime/subsc/">アニメが多いサブスクを、作品数と月額で比べる ›</a>}</p>
 
     {list.length === 0 ? (
       <p class="card">ランキングのデータを集めています。明日以降にもう一度ご覧ください。</p>
@@ -172,6 +175,7 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
 </Base>
 
 <style>
+  .rk-svc { margin: 8px 0 16px; font-size: 14px; line-height: 24px; }
   /* 細いヒーロー：濃い地に文字、右にみお。みおは帯の下端にそろえて、頭だけ少し上に余白をとる */
   .rk-hero { background: var(--ink); color: #fff; overflow: hidden; }
   .rk-hero-in { position: relative; display: flex; align-items: center; height: 176px; }
