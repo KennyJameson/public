@@ -1,0 +1,85 @@
+{
+ "slug": "suikoden",
+ "anime": [
+  "Q132916278"
+ ],
+ "title": "幻想水滸伝",
+ "short": "幻想水滸伝",
+ "date": "2026-12-26",
+ "scope": "第12話のあと",
+ "checkedAt": "2026-12-25",
+ "lead": "料理対決を描いた第12話（12月22日放送）のあとに、海外で投稿された英語の感想を集めました。目立つのは、本筋から離れた料理回を「楽しかった」と喜ぶ声です。",
+ "image": {
+  "src": "/images/kaigai/suikoden.webp",
+  "width": 480,
+  "height": 320,
+  "alt": "アニメ『幻想水滸伝』の公式グッズ（オンラインくじ）の画像",
+  "credit": "画像：PR TIMES（公式グッズの画像）©Konami Digital Entertainment／アニメ「幻想水滸伝」製作委員会"
+ },
+ "groups": [
+  {
+   "id": "fun",
+   "title": "料理回、楽しかった！"
+  },
+  {
+   "id": "game",
+   "title": "ゲームを知るファンの、正直な声"
+  }
+ ],
+ "voices": [
+  {
+   "group": "top",
+   "ja": "ハイ・ヨーの特別回、楽しかった！",
+   "en": "Fun Hai Yo special episode!",
+   "by": "justgburst.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:6apqc2ojfono5zsrcqp7c4nd/post/3n5bd5uf2kk27",
+   "at": "2026-12-22T15:03Z",
+   "likes": 2
+  },
+  {
+   "group": "fun",
+   "ja": "今週のアニメ『幻想水滸伝』、最高だった",
+   "en": "AMAZING Suikoden: The Anime episode this week.",
+   "by": "diomuller.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:d76yfeigyv67c5ovhxfahu36/post/3n5eh6724a22c",
+   "at": "2026-12-23T20:53Z",
+   "likes": 1
+  },
+  {
+   "group": "fun",
+   "ja": "料理の話で1話まるごと？ 文句なし、ぜひお願い！",
+   "en": "No notes, yes please",
+   "by": "cmdrking.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:yfvl2h576lthhbh4xooclwbs/post/3n5bjso5rlk22",
+   "at": "2026-12-22T17:02Z",
+   "likes": 1
+  },
+  {
+   "group": "fun",
+   "ja": "今週の回は楽しかった",
+   "en": "This weeks episode was fun.",
+   "by": "hylian.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:js3qzunysy5boawzqvquwamy/post/3n5bqehdmg22z",
+   "at": "2026-12-22T19:00Z",
+   "likes": 1
+  },
+  {
+   "group": "game",
+   "ja": "（ゲームの料理対決は大好きだけど）アニメの最新話は、あまりハマらなかった",
+   "en": "the latest episode of the anime doesn't really do it for me.",
+   "by": "calidris.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:24xgmlr4ymlonr54jhimprsd/post/3n5bxrvz6fs2p",
+   "at": "2026-12-22T21:12Z",
+   "likes": 0
+  },
+  {
+   "group": "game",
+   "ja": "10〜15時間ぶんを、まるごと1話に詰め込んだ",
+   "en": "condensed 10-15 hours into an entire episode",
+   "by": "mendinso.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:cey6xxj4cir5bpcmraxjnwdk/post/3n5cmy34us22i",
+   "at": "2026-12-23T03:32Z",
+   "likes": 1
+  }
+ ]
+}
