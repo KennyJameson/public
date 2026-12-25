@@ -1,0 +1,99 @@
+---
+// 作品ページの「くわしい中身」。データは src/data/deep/<slug>.json（lib/deep.ts）
+import GuideChart from './GuideChart.astro';
+import PvThumb from './PvThumb.astro';
+import { deepOf, deepPicksOf } from '../lib/deep';
+import { vodInfo, vodUrl, ctaLabel } from '../lib/anime';
+import { workHref, type Franchise } from '../lib/franchise';
+import { pvOfFranchise, ctaOfFranchise } from '../lib/pv';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+const d = deepOf(f);
+const picks = d ? deepPicksOf(d) : [];
+/** 「76〜136話」のような短い数字のマスは、途中で折り返さない */
+const isCount = (c: string) => /^[\d〜]+話$/.test(c);
+const paid = picks.some((p) => vodInfo[p.services[0]].affiliate);
+---
+{d && (
+  <div id="deep">
+    {d.sections.map((s, i) => (
+      <section class="section" id={`deep-${i + 1}`}>
+        <h2 class="section-title">{s.h}</h2>
+        <div class="stack">
+          {s.body.map((p) => <p>{p}</p>)}
+          {s.timeline && (
+            <ol class="dp-line">
+              {s.timeline.map((t) => <li><b>{t.when}</b><span>{t.text}</span></li>)}
+            </ol>
+          )}
+          {s.chart && <GuideChart chart={s.chart} />}
+          {s.table && (
+            <table class="dp-table">
+              <thead><tr>{s.table.head.map((h) => <th>{h}</th>)}</tr></thead>
+              <tbody>{s.table.rows.map((r) => <tr>{r.map((c, j) => <td class={(j === 0 && s.table!.keepFirst) || isCount(c) ? 'nw' : undefined}>{c}</td>)}</tr>)}</tbody>
+            </table>
+          )}
+          {(s.after ?? []).map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+    ))}
+    {picks.length > 0 && (
+      <section class="section" id="deep-picks">
+        <h2 class="section-title">{d.picks!.h}</h2>
+        <p>{d.picks!.lead}</p>
+        <ul class="dp-picks">
+          {picks.map((p) => {
+            const k = p.services[0];
+            return (
+              <li>
+                <PvThumb pv={pvOfFranchise(p.f)} work={p.f.title} href={workHref(p.f)} cta={ctaOfFranchise(p.f)} fallback="PV準備中" />
+                <div class="dp-pick">
+                  <a class="dp-name" href={workHref(p.f)}>{p.work.title}</a>
+                  <p>{p.why}</p>
+                  <p class="dp-vod">見放題：{p.services.slice(0, 4).map((x) => vodInfo[x].name).join('・')}{p.services.length > 4 && ' ほか'}</p>
+                </div>
+                <a class="btn btn-outline" href={vodUrl(k, p.work.title)} target="_blank" rel={vodInfo[k].affiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}>{ctaLabel(k, `${vodInfo[k].name}で見る`)}</a>
+              </li>
+            );
+          })}
+        </ul>
+        <p class="dp-note">{paid && '広告リンクを含みます。'}配信状況と料金はリンク先でご確認ください。</p>
+      </section>
+    )}
+  </div>
+)}
+
+<style>
+  .dp-line { list-style: none; margin: 16px 0 0; padding: 0; }
+  .dp-line li { position: relative; padding: 0 0 20px 28px; }
+  .dp-line li::before { content: ''; position: absolute; left: 4px; top: 8px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .dp-line li::after { content: ''; position: absolute; left: 7px; top: 20px; bottom: -4px; width: 2px; background: var(--line); }
+  .dp-line li:last-child { padding-bottom: 0; }
+  .dp-line li:last-child::after { display: none; }
+  .dp-line b { display: block; font-size: 14px; line-height: 24px; }
+  .dp-line span { display: block; line-height: 1.7; }
+  /* 表は、スマホでも横に並べたまま見せる（サイト共通の「1行ずつの箱」にしない） */
+  #deep .dp-table { display: table; min-width: 0; margin-top: 16px; border-top: 1px solid var(--line); }
+  #deep .dp-table thead { display: table-header-group; }
+  #deep .dp-table tbody { display: table-row-group; }
+  #deep .dp-table tr { display: table-row; }
+  #deep .dp-table th, #deep .dp-table td { display: table-cell; padding: 12px 8px; border-bottom: 1px solid var(--line); line-height: 1.6; text-align: left; vertical-align: top; }
+  #deep .dp-table tbody tr { background: none; }
+  #deep .dp-table thead th { white-space: normal; font-size: 14px; }
+  #deep .dp-table .nw { white-space: nowrap; }
+  .dp-picks { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 16px; }
+  .dp-picks li { display: grid; grid-template-columns: 144px minmax(0, 1fr); gap: 12px; align-items: start; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  .dp-picks li > .btn { grid-column: 1 / -1; width: 100%; }
+  .dp-name { font-weight: 700; line-height: 1.5; color: var(--ink); }
+  .dp-pick p { margin-top: 4px; font-size: 14px; line-height: 1.6; }
+  .dp-note { margin-top: 16px; font-size: 12px; line-height: 1.6; color: var(--sub); }
+  .dp-pick .dp-vod { color: var(--sub); }
+  @media (min-width: 720px) {
+    .dp-picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .dp-picks li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; }
+  }
+  @media (max-width: 359px) {
+    #deep .dp-table th, #deep .dp-table td { padding-inline: 4px; }
+    .dp-picks li { grid-template-columns: 112px minmax(0, 1fr); }
+  }
+</style>
