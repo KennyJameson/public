@@ -502,7 +502,7 @@
    "cast": [
     {
      "role": "クラフト・ロレンス",
-     "name": "福山潤"
+     "name": "福山 潤"
     },
     {
      "role": "ホロ",
@@ -510,7 +510,23 @@
     },
     {
      "role": "エーブ・ボラン",
-     "name": "朴璐美"
+     "name": "朴 璐美"
+    },
+    {
+     "role": "トート・コル",
+     "name": "潘めぐみ"
+    },
+    {
+     "role": "アロルド・エクルンド",
+     "name": "廣田行生"
+    },
+    {
+     "role": "リゴロ・デドリ",
+     "name": "内田夕夜"
+    },
+    {
+     "role": "メルタ",
+     "name": "豊崎愛生"
     }
    ],
    "staff": [
@@ -545,7 +561,7 @@
      "text": "第2期の放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「狼と香辛料」公式サイト",
@@ -1196,7 +1212,7 @@
      "text": "放送日・放送枠が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「気になってる人が男じゃなかった」公式サイト ON AIR",
@@ -1623,7 +1639,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「風を継ぐもの」公式サイト ON AIR",
@@ -1714,7 +1730,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「ブレス」公式サイト ON AIR",
@@ -1810,7 +1826,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「電撃デイジー」公式サイト ON AIR",
@@ -2032,7 +2048,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「茉莉花官吏伝」公式サイト ON AIR",
@@ -2180,7 +2196,7 @@
      "text": "放送日・放送局が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する」公式サイト ON AIR",
@@ -2273,7 +2289,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「おデブ悪女に転生したら、なぜかラスボス王子様に執着されています」公式サイト ON AIR",
@@ -3377,7 +3393,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「ゾンビのあふれた世界で俺だけが襲われない」公式サイト ON AIR",
@@ -4218,7 +4234,7 @@
      "text": "TBS系28局での放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「カリスマ」公式サイト ON AIR & STREAMING",
@@ -4235,7 +4251,18 @@
    "seasons": [
     {
      "start": "2027-01-07",
-     "broadcast": "tvkテレビ神奈川 毎週木曜24時"
+     "broadcast": "tvkテレビ神奈川 毎週木曜24時",
+     "streamStart": "TVerで2027年1月8日（金）0時15分から毎週配信",
+     "free": [
+      "TVer"
+     ],
+     "stream": [
+      {
+       "service": "TVer",
+       "day": "木",
+       "time": "24:15"
+      }
+     ]
     }
    ],
    "cast": [
@@ -4288,7 +4315,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「異世界道楽に飽きたら」公式サイト",
@@ -4784,7 +4811,18 @@
    "seasons": [
     {
      "start": "2027-01-07",
-     "broadcast": "tvkテレビ神奈川 毎週木曜21時55分"
+     "broadcast": "tvkテレビ神奈川 毎週木曜21時55分",
+     "streamStart": "TVerで2027年1月7日（木）22時から毎週配信",
+     "free": [
+      "TVer"
+     ],
+     "stream": [
+      {
+       "service": "TVer",
+       "day": "木",
+       "time": "22:00"
+      }
+     ]
     }
    ],
    "cast": [
@@ -4837,7 +4875,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「モブ顔令嬢」公式サイト",
@@ -5652,7 +5690,7 @@
      "url": "https://www.marriagetoxin-anime.com/onair/index.html"
     }
    ],
-   "checkedAt": "2026-12-19"
+   "checkedAt": "2026-12-25"
   },
   "Q130239943": {
    "officialSite": "https://yaiba-pr.com/",
@@ -7689,7 +7727,7 @@
     {
      "label": "第2クール",
      "start": "2027-01-10",
-     "broadcast": "テレビ東京系 毎週日曜23時45分",
+     "broadcast": "テレビ東京系 毎週日曜23時45分、AT-X 1月12日（火）23時30分から",
      "streamStart": "2027年1月11日（月）0時15分から各配信サービスで順次配信"
     }
    ],
@@ -7699,7 +7737,7 @@
      "text": "第2クールの放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
@@ -14040,6 +14078,206 @@
     {
      "name": "KADOKAWAアニメ 公式「緋弾のアリア Corto」",
      "url": "https://kadokawa-animation.jp/lineup/aria_corto"
+    }
+   ]
+  },
+  "Q120282932": {
+   "officialSite": "https://returners-magic.com",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2026-10-07",
+     "end": "2026-12-23",
+     "broadcast": "フジテレビ「+Ultra」 毎週水曜24時45分、関西テレビ 毎週木曜26時15分、東海テレビ 毎週土曜26時、AT-X 毎週土曜21時30分",
+     "streamStart": "dアニメストア・U-NEXT・アニメ放題で10月7日（水）25時15分から先行配信、10月11日（日）12時からほかのサービスで配信"
+    },
+    {
+     "label": "第3期",
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "cast": [
+    {
+     "role": "デジール・アルマン",
+     "name": "寺島拓篤"
+    },
+    {
+     "role": "ロマンティカ・エル",
+     "name": "鈴代紗弓"
+    },
+    {
+     "role": "プラム・シュナイザー",
+     "name": "藤原夏海"
+    },
+    {
+     "role": "アゼスト・キングスクラウン",
+     "name": "瀬戸麻沙美"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "第3期の制作が決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「帰還者の魔法は特別です」公式サイト NEWS（2026年12月24日）",
+     "url": "https://returners-magic.com"
+    },
+    {
+     "name": "TVアニメ「帰還者の魔法は特別です」公式サイト ON AIR",
+     "url": "https://returners-magic.com/onair/"
+    },
+    {
+     "name": "アニメハック（2026年12月24日）",
+     "url": "https://anime.eiga.com/news/128194/"
+    }
+   ]
+  },
+  "Q110962162": {
+   "officialSite": "https://tenken-anime.com/",
+   "seasons": [
+    {
+     "label": "第3期",
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "cast": [
+    {
+     "role": "フラン",
+     "name": "加隈亜衣"
+    },
+    {
+     "role": "師匠",
+     "name": "三木眞一郎"
+    },
+    {
+     "role": "ウルシ",
+     "name": "後藤ヒロキ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "第3期の制作が決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年12月24日）",
+     "url": "https://dengekionline.com/article/202612/98416"
+    },
+    {
+     "name": "アニメハック（2026年12月24日）",
+     "url": "https://anime.eiga.com/news/128192/"
+    }
+   ]
+  },
+  "Q61779950": {
+   "officialSite": "https://www.ten-sura.com/anime/tensura",
+   "seasons": [
+    {
+     "label": "第4期 第3・第4クール",
+     "start": "2027-07",
+     "broadcast": "日本テレビ系「FRIDAY ANIME NIGHT」枠、BS11（2クール連続）",
+     "cours": 2
+    },
+    {
+     "label": "第4期 第5クール",
+     "start": "2028-04",
+     "broadcast": "日本テレビ系「FRIDAY ANIME NIGHT」枠、BS11"
+    }
+   ],
+   "cast": [
+    {
+     "role": "リムル",
+     "name": "岡咲美保"
+    },
+    {
+     "role": "智慧之王",
+     "name": "豊口めぐみ"
+    },
+    {
+     "role": "ヴェルドラ",
+     "name": "前野智昭"
+    },
+    {
+     "role": "ユウキ",
+     "name": "花江夏樹"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "川上泰樹・伏瀬・みっつばー"
+    },
+    {
+     "role": "監督",
+     "name": "津田尚克"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "小川ひとみ"
+    },
+    {
+     "role": "音楽",
+     "name": "R・O・N"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "エイトビット"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "第4期の続きが2027年7月から2クール連続で放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "「転スラ」ポータルサイト ニュース（2026年12月23日）",
+     "url": "https://www.ten-sura.com/news/anime/tensura/news/post/12167"
+    }
+   ]
+  },
+  "Q141992902": {
+   "seasons": [
+    {
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "cast": [
+    {
+     "role": "有門ヒナ",
+     "name": "市ノ瀬加那"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "鈴木ジュリエッタ（白泉社「花とゆめ」連載）"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-25",
+     "text": "主人公・有門ヒナ役が市ノ瀬加那に決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "白泉社 プレスリリース（PR TIMES・アニメ化決定）",
+     "url": "https://prtimes.jp/main/html/rd/p/000002505.000046848.html"
+    },
+    {
+     "name": "アニメハック（2026年12月25日・キャスト）",
+     "url": "https://anime.eiga.com/news/128195/"
     }
    ]
   }

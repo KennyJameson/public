@@ -249,6 +249,32 @@
      "url": "https://www.youtube.com/watch?v=u0cuslBjymg"
     }
    ]
+  },
+  {
+   "key": "chiikawa-pajama-2026-12",
+   "title": "ちいかわ",
+   "episodes": "「パジャマパーティーズ」編 全12話（第144話〜第155話）",
+   "channel": "めざましテレビチャンネル",
+   "channelUrl": "https://www.youtube.com/channel/UCrrsHarrLoiLTqu1LHxDJpw",
+   "videos": [
+    {
+     "id": "mOo0O5CENHY",
+     "label": "第144話〜第155話"
+    }
+   ],
+   "start": null,
+   "end": "2027-01-01T07:59:00+09:00",
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年12月25日）",
+     "url": "https://dengekionline.com/article/202612/98556"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=mOo0O5CENHY"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
@@ -608,7 +634,7 @@
    "end": "2027-01-02T23:59:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/video/genre/animation",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "DELLOWS NEWS（蒼天の拳ほか6シリーズ）",
@@ -632,7 +658,7 @@
    "end": "2026-12-31T23:59:00+09:00",
    "free": "無料の終了日時は発表されていないので、早めがおすすめ",
    "url": "https://abema.tv/video/genre/2026ye",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月4日・PR TIMES）",
@@ -676,7 +702,7 @@
    "end": "2026-12-29T23:59:00+09:00",
    "free": "放送後に無料で見られる期間は発表されていないので、放送時間に見るのが確実",
    "url": "https://abema.tv/channels/abema-anime/slots/Aabs9h768ZqmWX",
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -706,7 +732,7 @@
    "end": "2027-01-03T22:30:00+09:00",
    "free": "放送は登録なしで無料。見逃し（タイムシフト）は7日間・要アカウント",
    "url": "https://live.nicovideo.jp/watch/lv351918556",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "電ファミニコゲーマー（2026年12月11日）",
@@ -738,7 +764,7 @@
    "end": "2027-01-03T23:59:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/channels/family-anime-3/slots/8cZ1zHQUKVPEVd",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "DELLOWS NEWS（火の鳥・ジャングル大帝）",
@@ -766,7 +792,7 @@
    "end": "2027-01-03T23:59:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/video/genre/animation",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "DELLOWS NEWS（蒼天の拳ほか6シリーズ）",
@@ -790,7 +816,7 @@
    "end": "2027-01-08T23:59:00+09:00",
    "free": "1月8日（金）までの期間限定チャンネル",
    "url": "https://abema.tv/now-on-air/shinchan-special",
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -814,7 +840,7 @@
    "end": "2027-01-04T23:59:00+09:00",
    "free": "放送後3日間は無料で見られます",
    "url": "https://abema.tv/channels/special-plus-7/slots/9Hhvw7btQqEhdH",
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -850,7 +876,7 @@
    "end": "2027-01-04T23:59:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/video/genre/animation",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "DELLOWS NEWS（蒼天の拳ほか6シリーズ）",
@@ -874,7 +900,7 @@
    "end": "2026-12-31T23:59:00+09:00",
    "free": "無料の終了日時は発表されていないので、早めがおすすめ",
    "url": "https://abema.tv/video/genre/2026ye",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月4日・PR TIMES）",
@@ -912,7 +938,7 @@
    "end": "2027-01-06T23:59:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/channels/family-anime-3/slots/8frxzkjFUh8Xpj",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "DELLOWS NEWS（火の鳥・ジャングル大帝）",
@@ -952,7 +978,7 @@
    "end": "2027-01-08T23:59:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/video/genre/animation",
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "DELLOWS NEWS（蒼天の拳ほか6シリーズ）",
@@ -976,7 +1002,7 @@
    "end": "2027-01-10T23:30:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/channels/90s-anime-1/slots/8conPv58tA34zj",
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
