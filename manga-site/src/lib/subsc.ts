@@ -1,16 +1,22 @@
 // サブスクの月額と作品数の比べ方（/anime/subsc/ と /anime/<季節>/service/ で共通）。月額は vod.json、確認日と公表数は subsc.json。
 import data from '../data/subsc.json';
 import vod from '../data/vod.json';
-import { vodInfo, isPaid } from './anime';
+import { vodInfo, isPaid, priceNow, priceSoon, priceChanged, type PriceNext } from './anime';
 import { currentQuarter } from './season';
 import { seasonVodPages, type VodStat } from './season-vod';
 
-type Svc = { app: string | null; official: { text: string; note: string; url: string } | null; price: string | null; source: string | null; checkedAt: string | null };
+type Svc = { app: string | null; appNext?: string; official: { text: string; note: string; url: string } | null; price: string | null; source: string | null; checkedAt: string | null };
 export const subscInfo = data.services as Record<string, Svc>;
 
 /** 月額は vod.json をそのまま読む（vodInfo の price は、広告の条件で伏せていることがある） */
-const listPrice = (k: string) => (vod as Record<string, { price: string | null }>)[k]?.price ?? null;
+type VodPrice = { price: string | null; priceNext?: PriceNext };
+const rawOf = (k: string) => (vod as Record<string, VodPrice>)[k];
+const listPrice = (k: string) => (rawOf(k) ? priceNow(rawOf(k)) : null);
 export const priceOf = (k: string) => listPrice(k) ?? subscInfo[k]?.price ?? null;
+/** 「2/1から660円」。月額が変わる予定が無ければ null */
+export const soonOf = (k: string) => (rawOf(k) ? priceSoon(rawOf(k)) : null);
+/** アプリから申し込んだときの月額（「アプリ650円」） */
+export const appOf = (k: string) => (rawOf(k) && priceChanged(rawOf(k)) && subscInfo[k]?.appNext) || (subscInfo[k]?.app ?? null);
 /** 「月額1,180円（広告つき680円）」→ 1180。読めないときは null */
 export const yenOf = (k: string) => {
   const m = priceOf(k)?.match(/月額([\d,]+)円/);

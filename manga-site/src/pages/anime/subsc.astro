@@ -12,7 +12,7 @@ import data from '../../data/subsc.json';
 import type { Faq } from '../../lib/work-faq';
 import { vodInfo, ctaLabel } from '../../lib/anime';
 import { seasonLabel } from '../../lib/season';
-import { costRows, subscInfo, subscLink, subscSeason, yenOf, priceOf } from '../../lib/subsc';
+import { appOf, costRows, soonOf, subscInfo, subscLink, subscSeason, yenOf, priceOf } from '../../lib/subsc';
 import { dateLabel } from '../../lib/offers';
 import { ogPath } from '../../lib/og-cards';
 
@@ -43,10 +43,20 @@ const restNote: Record<string, string> = {
 };
 
 const [yenU, yenA, yenD] = ['unext', 'danime', 'dmmtv'].map((k) => yenOf(k) ?? 0);
+/** DMM TVの値上げ（2027-02-01）の前と後で文章を切り替える。値段は vod.json の priceNext から */
+const soonD = soonOf('dmmtv');
+const nextD = Number(soonD?.match(/([\d,]+)円/)?.[1].replace(/,/g, '') ?? 0);
+/** いちばん安いサービス。値上げのあとは DMM TV とは限らないので、月額から計算して選ぶ */
+const [cheapK] = Object.keys(vodInfo).filter((k) => yenOf(k) !== null).sort((a, b) => yenOf(a)! - yenOf(b)!);
+const dmmCheapest = yenD <= yenOf(cheapK)!;
+const cheapName = dmmCheapest ? 'DMM TV' : vodInfo[cheapK].name;
+const tieText = yenA === yenD ? `DMM TVとdアニメストア（どちらも${priceOf('dmmtv')}）` : `DMM TV（${priceOf('dmmtv')}）`;
+const willSame = nextD === yenA;
+const appYen = (k: string) => appOf(k)?.replace('アプリ', '');
 const times = (yenU / yenA).toFixed(1);
 const cards = [
   { k: 'danime', head: 'アニメだけ見るなら、まずここ', text: `公式が案内している数は${subscInfo.danime.official!.text}で、今回公式で数字を確認できた中ではいちばん多いサービスです。アニメ専門なので、ドラマや洋画も見たい人には向きません。` },
-  { k: 'dmmtv', head: '安さで選ぶなら', text: `月額は、この記事で比べた中でいちばん安い料金です。公式が案内している${subscInfo.dmmtv.official!.text}には、別料金のレンタルや購入の作品も一部入っています。` },
+  { k: 'dmmtv', head: dmmCheapest ? '安さで選ぶなら' : '安さと、ドラマや映画も少しほしいなら', text: `${dmmCheapest ? `月額は、この記事で比べた中でいちばん安い料金です${soonD ? `（${soonD}に上がります）` : ''}` : `月額はdアニメストアと同じ${num(yenD)}円で、アニメのほかにドラマや映画も見られます`}。公式が案内している${subscInfo.dmmtv.official!.text}には、別料金のレンタルや購入の作品も一部入っています。` },
   { k: 'unext', head: 'アニメのほかに映画やドラマも見るなら', text: `そろえて数えた調査では、アニメの数がいちばん多いサービスでした。そのかわり、月額はdアニメストアの${times}倍ほどです。アニメしか見ない人には高めです。` },
 ];
 
@@ -62,10 +72,10 @@ const methods = {
 };
 const [y, m] = data.checkedAt.split('-').map(Number);
 const title = `アニメが多いサブスクはどこ？作品数と月額を比較【${y}年${m}月】`;
-const description = `アニメの作品数が多いサブスクを、公式の発表・同じ数え方の調査・${short || '新作アニメ'}の3つで比べました。アニメだけ見るならdアニメストア、安さならDMM TV、映画やドラマも見るならU-NEXT。月額は公式ページで確認しています。`;
+const description = `アニメの作品数が多いサブスクを、公式の発表・同じ数え方の調査・${short || '新作アニメ'}の3つで比べました。アニメだけ見るならdアニメストア、安さなら${cheapName}、映画やドラマも見るならU-NEXT。月額は公式ページで確認しています。`;
 const faq: Faq[] = [
   { q: 'アニメがいちばん多いサブスクはどこ？', before: '公式の発表で比べると、', strong: `dアニメストア（${subscInfo.danime.official!.text}）`, after: `です。ただし、同じ数え方でそろえた${survey.month}の調査では、U-NEXT（約${num(survey.counts.unext)}作品）がいちばんでした。`, href: '#compare', more: '数え方の違いを見る' },
-  { q: 'アニメのサブスクで、いちばん安いのは？', before: 'この記事で比べた8つの中では、', strong: `DMM TVの${priceOf('dmmtv')}`, after: `がいちばん安いです。アニメ専門のdアニメストアは${priceOf('danime')}で、差は${yenA - yenD}円です。`, href: '#cost', more: '月額で割った数を見る' },
+  { q: 'アニメのサブスクで、いちばん安いのは？', before: 'この記事で比べた8つの中では、', strong: `${cheapName}の${priceOf(dmmCheapest ? 'dmmtv' : cheapK)}`, after: !dmmCheapest ? `がいちばん安いです。次に安いのは、${tieText}です。` : `がいちばん安いです。アニメ専門のdアニメストアは${priceOf('danime')}で、差は${yenA - yenD}円です。${soonD ? `DMM TVは${soonD}に上がり${willSame ? '、dアニメストアと同じ月額になり' : ''}ます。` : ''}`, href: '#cost', more: '月額で割った数を見る' },
   { q: 'お金をかけずに見る方法はある？', before: '公式のYouTubeやTVer、ABEMAなどで、', strong: '期間限定の無料公開', after: 'があります。初めて登録する人なら、サブスクの無料体験も使えます。', href: '/muryo/', more: 'アニメを無料で見る方法' },
 ];
 ---
@@ -73,14 +83,15 @@ const faq: Faq[] = [
   <SubscHero kicker="8つのサービスを比較" lines={['アニメが多い', 'サブスクはどこ？']} sub={`作品数と月額で比べる・${y}年${m}月`} />
   <div class="container su">
     <p class="nk-lead">アニメだけを見るなら、<b>dアニメストア</b>がいちばん選びやすいです。月額660円で、公式は「7,400作品以上が見放題」と案内しています。</p>
-    <p>ただ、どこが1位かは数え方で変わります。同じ数え方でそろえた調査ではU-NEXTが1位で、月額がいちばん安いのはDMM TVでした。この3つの違いがわかれば、自分に合うサービスを選べます。</p>
+    <p>ただ、どこが1位かは数え方で変わります。同じ数え方でそろえた調査ではU-NEXTが1位で、月額がいちばん安いのは{cheapName}でした。この3つの違いがわかれば、自分に合うサービスを選べます。</p>
+    {soonD && <p class="su-soon"><b>DMM TVは{soonD}に上がります。</b>{willSame && 'dアニメストアと同じ月額になります。'}<a href="https://premium.dmm.com/feature/pricing-update/" target="_blank" rel="nofollow noopener">公式のお知らせ</a></p>}
     <p class="muted">月額と作品数の確認は{dateLabel(data.checkedAt)}。料金は税込です。</p>
 
     <section class="section" id="answer">
       <h2 class="section-title">目的で選ぶなら、この3つ</h2>
       <dl class="card nk-pick">
         <div><dt>アニメだけを、たくさん見たい</dt><dd><a href="#danime">dアニメストア（{priceOf('danime')}）</a></dd></div>
-        <div><dt>できるだけ安くすませたい</dt><dd><a href="#dmmtv">DMM TV（{priceOf('dmmtv')}）</a></dd></div>
+        <div><dt>できるだけ安くすませたい</dt><dd>{dmmCheapest ? <a href="#dmmtv">DMM TV（{priceOf('dmmtv')}{soonD && `・${soonD}`}）</a> : <a href="#service">{cheapName}（{priceOf(cheapK)}）</a>}</dd></div>
         <div><dt>映画やドラマもまとめて見たい</dt><dd><a href="#unext">U-NEXT（{priceOf('unext')}）</a></dd></div>
       </dl>
     </section>
@@ -105,7 +116,7 @@ const faq: Faq[] = [
       <h2 class="section-title">月額で割ると、DMM TVとdアニメストアが強い</h2>
       <p>そろえた調査の作品数を月額で割り、「100円で何作品見られるか」を計算しました。</p>
       <SubscBars items={per100.map((r) => ({ name: r.name, sub: `（${num(r.yen)}円）`, value: r.per, text: `約${num(Math.round(r.per))}作品` }))} />
-      <p class="nk-after">上の2つは差が小さいので、見たい作品がある方を選ぶのがいちばんです。</p>
+      <p class="nk-after">{nextD > 0 && `DMM TVが${nextD}円になると、100円あたり約${num(Math.round((survey.counts.dmmtv / nextD) * 100))}作品です。`}上の2つは差が小さいので、見たい作品がある方を選ぶのがいちばんです。</p>
     </section>
 
     {p && (
@@ -127,7 +138,7 @@ const faq: Faq[] = [
           <div class="card nk-svc" id={c.k}>
             <p class="nk-kicker">{c.head}</p>
             <h3>{vodInfo[c.k].name}</h3>
-            <p class="muted">{priceOf(c.k)}{subscInfo[c.k].app && `（${subscInfo[c.k].app}）`}／無料体験：{vodInfo[c.k].trial}</p>
+            <p class="muted">{priceOf(c.k)}{appOf(c.k) && `（${appOf(c.k)}）`}{soonOf(c.k) && `・${soonOf(c.k)}`}／無料体験：{vodInfo[c.k].trial}</p>
             <p>{c.text}</p>
             <a class="btn" {...subscLink(c.k)} target="_blank">{ctaLabel(c.k, `${vodInfo[c.k].name}を見てみる`)}</a>
           </div>
@@ -147,7 +158,7 @@ const faq: Faq[] = [
       <h2 class="section-title">登録する前に、2つだけ確認</h2>
       <ol class="su-steps">
         <li><b>見たい作品があるか。</b>作品数が多くても、見たい1本がなければ意味がありません。公式サイトの検索で、題名を入れて確かめてください。</li>
-        <li><b>Webから申し込んでいるか。</b>スマホのアプリから申し込むと、dアニメストアは760円、DMM TVは650円と、月額が100円ずつ高くなります。</li>
+        <li><b>Webから申し込んでいるか。</b>スマホのアプリから申し込むと、dアニメストアは{appYen('danime')}、DMM TVは{appYen('dmmtv')}と、月額が100円ずつ高くなります。</li>
       </ol>
       <p class="nk-after">見る作品がまだ決まっていない人は、<a href="/anime/hajimete/">まず見るべきアニメ</a>や<a href="/anime/ranking/">今期アニメランキング</a>から探せます。</p>
     </section>
@@ -167,6 +178,7 @@ const faq: Faq[] = [
   <Fragment slot="sources">
     <ul>
       {Object.entries(subscInfo).filter(([, s]) => s.source).map(([k, s]) => <li><a href={s.source!} target="_blank" rel="nofollow noopener">{vodInfo[k].name}の月額</a>（{dateLabel(s.checkedAt!)}確認）</li>)}
+      <li><a href="https://premium.dmm.com/feature/pricing-update/" target="_blank" rel="nofollow noopener">DMMプレミアムの料金改定のお知らせ</a></li>
       {Object.entries(subscInfo).filter(([, s]) => s.official).map(([k, s]) => <li><a href={s.official!.url} target="_blank" rel="nofollow noopener">{vodInfo[k].name}の作品数</a>（{dateLabel(s.checkedAt!)}確認）</li>)}
       <li><a href={survey.url} target="_blank" rel="noopener">{survey.name}「動画配信サービスのアニメ作品数」</a>（{survey.month}の調査）</li>
     </ul>
@@ -186,4 +198,9 @@ const faq: Faq[] = [
   .su-steps li + li { margin-top: 12px; }
   .nk-svc { scroll-margin-top: 16px; }
   @media (min-width: 768px) { .container .nk-svcs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>
+
+<style>
+  .su-soon { margin: 16px 0 12px; padding: 12px 16px; border-left: 4px solid var(--accent, #ea551b); background: #fff4ee; font-size: 15px; line-height: 1.7; }
+  .su-soon a { margin-left: 4px; }
 </style>

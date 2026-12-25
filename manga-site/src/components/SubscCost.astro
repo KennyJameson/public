@@ -1,6 +1,6 @@
 ---
 // 月額と、その季節に見られる作品数を並べた表（/anime/subsc/・/anime/<季節>/service/）
-import { subscInfo, type CostRow } from '../lib/subsc';
+import { soonOf, subscInfo, type CostRow } from '../lib/subsc';
 import { dateLabel } from '../lib/offers';
 interface Props { rows: CostRow[]; label: string }
 const { rows, label } = Astro.props;
@@ -16,7 +16,7 @@ const adOnly = rows.filter((r) => r.adOnly);
     {rows.map((r) => <tr><th scope="row">{r.name}</th><td>{yen(r.yen)}円{r.adOnly && '※'}</td><td>{r.works}作品</td><td><b>約{Math.round(r.per)}円</b></td></tr>)}
   </tbody>
 </table>
-<p class="note sc-note">1作品あたりが安い順です。月額は税込で、Webから申し込んだときの料金。{same && `${dateLabel(same)}に各社の公式ページや公式の発表で確認しました`}{older.length > 0 && `（${older.map((r) => `${r.name}は${dateLabel(subscInfo[r.k].checkedAt!)}`).join('、')}）`}。{unread.length > 0 && `${unread.map((r) => r.name).join('・')}の月額は、公式ページでの確認がまだです。`}{adOnly.length > 0 && `※${adOnly.map((r) => r.name).join('・')}は、いちばん安い広告つきプランの料金です。`}</p>
+<p class="note sc-note">1作品あたりが安い順です。月額は税込で、Webから申し込んだときの料金。{same && `${dateLabel(same)}に各社の公式ページや公式の発表で確認しました`}{older.length > 0 && `（${older.map((r) => `${r.name}は${dateLabel(subscInfo[r.k].checkedAt!)}`).join('、')}）`}。{unread.length > 0 && `${unread.map((r) => r.name).join('・')}の月額は、公式ページでの確認がまだです。`}{adOnly.length > 0 && `※${adOnly.map((r) => r.name).join('・')}は、いちばん安い広告つきプランの料金です。`}{rows.filter((r) => soonOf(r.k)).map((r) => `${r.name}は${soonOf(r.k)}に変わります。`).join('')}</p>
 
 <style>
   .sc-table { display: table; width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
