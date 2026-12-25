@@ -1,13 +1,23 @@
 {
  "title": "劇場版 魔法少女まどか☆マギカ 前編: 始まりの物語",
- "checkedAt": "2026-12-23",
+ "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0012328"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=r88thn3r8sa43zcopm84wg9he"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=23481"
   }
  ]
 }

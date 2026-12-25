@@ -1,0 +1,18 @@
+{
+ "title": "銀魂 THE SEMI-FINAL",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "dmmtv": "見放題",
+  "danime": "見放題"
+ },
+ "sources": [
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=ihja394vuff7gu1shwmd4v1j5"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=28344"
+  }
+ ]
+}

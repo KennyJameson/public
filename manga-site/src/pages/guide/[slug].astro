@@ -12,6 +12,7 @@ import { franchises, vodGroupsOf, workHref } from '../../lib/franchise';
 import { vodOrder, vodUrl, isPaid } from '../../lib/anime';
 import { availability } from '../../lib/catalog';
 import { hm } from '../../lib/extras';
+import { isAdLink } from '../../lib/amazon';
 import { dateLabel } from '../../lib/offers';
 import { ogPath } from '../../lib/og-cards';
 
@@ -52,7 +53,7 @@ const speeds = isTime ? [1.25, 1.5, 2].map((x) => ({ x, m: Math.round(total.main
 const groups = f ? vodGroupsOf(f) : [];
 const svcAll = vodOrder.filter((k) => groups.length > 0 && groups.every((x) => x[k]?.includes('見放題')));
 const svcSome = vodOrder.filter((k) => !svcAll.includes(k) && groups.some((x) => x[k]?.includes('見放題')));
-const watchItems = (g.watch?.items ?? []).map((x) => (x.service && isPaid(x.service) ? { ...x, url: vodUrl(x.service, x.name), paid: true } : { ...x, paid: false }));
+const watchItems = (g.watch?.items ?? []).map((x) => (x.service && isPaid(x.service) ? { ...x, url: vodUrl(x.service, x.name), paid: true } : { ...x, paid: isAdLink(x.url) }));
 // 「まだ見ていない人」への案内。最初の1本を見放題で見られるサービスだけ（作品の id が無い記事は、シリーズ全部が見放題のサービスか、記事に書いた配信先）
 const first = main.find((e) => !e.future);
 const firstVod = first?.id ? availability[first.id]?.services : undefined;
