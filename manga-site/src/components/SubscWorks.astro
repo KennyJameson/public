@@ -1,0 +1,31 @@
+---
+// 季節の人気作品を公式PVのサムネイルつきで並べ、見られるサービスを書く（順番は今期アニメランキングと同じ）
+import PvThumb from './PvThumb.astro';
+import { pvOf } from '../lib/pv';
+import { rankRows } from '../lib/ranking';
+import { PAID } from '../lib/season-vod';
+import type { SeasonRow } from '../lib/season';
+interface Props { rows: SeasonRow[]; n?: number }
+const { rows, n = 6 } = Astro.props;
+const list = rankRows(rows)
+  .map((x) => ({ row: x.row, pv: pvOf(x.row.work)?.[0], on: x.row.services.filter((s) => !PAID.test(s.status)) }))
+  .filter((x) => x.pv && x.on.length > 0)
+  .slice(0, n);
+const short = (s: string) => s.replace('Amazonプライム・ビデオ', 'Prime Video').replace('ABEMAプレミアム', 'ABEMA').replace('dアニメストア', 'dアニメ');
+---
+<ul class="sw">
+  {list.map(({ row, pv, on }) => (
+    <li>
+      <PvThumb pv={pv} work={row.title} href={row.href} />
+      <p class="sw-t">{row.href ? <a href={row.href}>{row.title}</a> : row.title}</p>
+      <p class="sw-s">{on.map((s) => short(s.name)).join('・')}</p>
+    </li>
+  ))}
+</ul>
+<style>
+  .sw { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+  .sw p { margin: 0; }
+  .sw-t { margin-top: 8px !important; font-size: 14px; font-weight: 700; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .sw-s { margin-top: 4px !important; font-size: 12px; line-height: 1.6; color: var(--sub); }
+  @media (min-width: 720px) { .sw { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 16px; } }
+</style>

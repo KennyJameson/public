@@ -5,7 +5,7 @@ import { vodInfo, vodOrder } from './anime';
 import { quarterOf, seasonPages, type SeasonRow } from './season';
 
 /** 別料金（レンタル・都度課金）は「入会すれば見られる作品」に数えない */
-const PAID = /レンタル|都度課金|購入/;
+export const PAID = /レンタル|都度課金|購入/;
 const EARLY = /最速|先行/;
 const EXCLUSIVE = /独占/;
 

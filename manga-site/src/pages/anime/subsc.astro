@@ -4,6 +4,9 @@
 import '../../styles/picks.css';
 import Base from '../../layouts/Base.astro';
 import FaqList from '../../components/FaqList.astro';
+import SubscHero from '../../components/SubscHero.astro';
+import SubscBars from '../../components/SubscBars.astro';
+import SubscWorks from '../../components/SubscWorks.astro';
 import SubscCost from '../../components/SubscCost.astro';
 import data from '../../data/subsc.json';
 import type { Faq } from '../../lib/work-faq';
@@ -47,6 +50,16 @@ const cards = [
   { k: 'unext', head: 'アニメのほかに映画やドラマも見るなら', text: `そろえて数えた調査では、アニメの数がいちばん多いサービスでした。そのかわり、月額はdアニメストアの${times}倍ほどです。アニメしか見ない人には高めです。` },
 ];
 
+const three = ['danime', 'unext', 'dmmtv'];
+const bar = (k: string, value: number | null, text: string) => ({ name: vodInfo[k].name, value, text });
+const methods = {
+  official: three.map((k) => {
+    const o = subscInfo[k].official;
+    return bar(k, o ? Number(o.text.replace(/[^0-9]/g, '')) : null, o?.text ?? '記載なし');
+  }),
+  survey: surveyRows.filter((r) => three.includes(r.k)).map((r) => bar(r.k, r.n, `約${num(r.n)}作品`)),
+  season: three.map((k) => bar(k, worksOf(k), `${worksOf(k)}本`)).sort((a, b) => (b.value ?? 0) - (a.value ?? 0)),
+};
 const [y, m] = data.checkedAt.split('-').map(Number);
 const title = `アニメが多いサブスクはどこ？作品数と月額を比較【${y}年${m}月】`;
 const description = `アニメの作品数が多いサブスクを、公式の発表・同じ数え方の調査・${short || '新作アニメ'}の3つで比べました。アニメだけ見るならdアニメストア、安さならDMM TV、映画やドラマも見るならU-NEXT。月額は公式ページで確認しています。`;
@@ -57,8 +70,8 @@ const faq: Faq[] = [
 ];
 ---
 <Base title={title} description={description} ogImage={ogPath('anime-subsc')} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: 'アニメが多いサブスク' }]}>
-  <div class="container">
-    <h1><span class="su-nb">アニメが多い</span><span class="su-nb">サブスクはどこ？</span><span class="nk-sub">作品数と月額を比較（{y}年{m}月）</span></h1>
+  <SubscHero kicker="8つのサービスを比較" lines={['アニメが多い', 'サブスクはどこ？']} sub={`作品数と月額で比べる・${y}年${m}月`} />
+  <div class="container su">
     <p class="nk-lead">アニメだけを見るなら、<b>dアニメストア</b>がいちばん選びやすいです。月額660円で、公式は「7,400作品以上が見放題」と案内しています。</p>
     <p>ただ、どこが1位かは数え方で変わります。同じ数え方でそろえた調査ではU-NEXTが1位で、月額がいちばん安いのはDMM TVでした。この3つの違いがわかれば、自分に合うサービスを選べます。</p>
     <p class="muted">月額と作品数の確認は{dateLabel(data.checkedAt)}。料金は税込です。</p>
@@ -74,14 +87,11 @@ const faq: Faq[] = [
 
     <section class="section" id="compare">
       <h2 class="section-title">アニメの作品数を、3つの数え方で比べる</h2>
-      <table class="su-table">
-        <thead><tr><th scope="col">サービス</th><th scope="col">公式の<br />発表</th><th scope="col">そろえた<br />調査</th>{p && <th scope="col">{short}<br />（{total}本中）</th>}</tr></thead>
-        <tbody>
-          {(['danime', 'unext', 'dmmtv'] as const).map((k) => (
-            <tr><th scope="row">{vodInfo[k].name}</th><td>{subscInfo[k].official?.text.replace('作品', '') ?? '記載なし'}</td><td>約{num(survey.counts[k])}</td>{p && <td>{worksOf(k)}本</td>}</tr>
-          ))}
-        </tbody>
-      </table>
+      <h3 class="su-h3">公式の発表なら、dアニメストア</h3>
+      <SubscBars items={methods.official} />
+      <h3 class="su-h3">同じ数え方の調査なら、U-NEXT</h3>
+      <SubscBars items={methods.survey} />
+      {p && <><h3 class="su-h3">新作の{short}（{total}本中）なら、{tops}</h3><SubscBars items={methods.season} /></>}
       <ul class="note nk-notes">
         <li>公式の発表：各社の公式ページに書かれている数です。dアニメストアは、いつの数かが書かれていません。DMM TVは2026年10月時点で、レンタルや購入の作品を一部含みます。U-NEXTは、アニメだけの数を公式ページで見つけられませんでした。</li>
         <li>そろえた調査：<a href={survey.url} target="_blank" rel="noopener">{survey.name}</a>が、{survey.month}に{survey.how}です。</li>
@@ -94,9 +104,7 @@ const faq: Faq[] = [
     <section class="section" id="cost">
       <h2 class="section-title">月額で割ると、DMM TVとdアニメストアが強い</h2>
       <p>そろえた調査の作品数を月額で割り、「100円で何作品見られるか」を計算しました。</p>
-      <ul class="nk-more">
-        {per100.map((r) => <li><span><b>{r.name}</b>（{num(r.yen)}円）</span><span>100円あたり約{num(Math.round(r.per))}作品</span></li>)}
-      </ul>
+      <SubscBars items={per100.map((r) => ({ name: r.name, sub: `（${num(r.yen)}円）`, value: r.per, text: `約${num(Math.round(r.per))}作品` }))} />
       <p class="nk-after">上の2つは差が小さいので、見たい作品がある方を選ぶのがいちばんです。</p>
     </section>
 
@@ -105,6 +113,9 @@ const faq: Faq[] = [
         <h2 class="section-title">新作の{short}が多いのは{tops}</h2>
         <p>{label}では、{total}本のうち{max}本が{tops}で見られます。{pair && pair.n > max && <>2つ入るなら、{pair.a.name}と{pair.b.name}で{pair.n}本まで増えます。</>}</p>
         <SubscCost rows={costs} label={short} />
+        <h3 class="su-h3">人気の{short}は、どこで見られる？</h3>
+        <SubscWorks rows={p.vod.known} />
+        <p class="note su-pv">画像を押すと、公式PVが見られます。順番は<a href="/anime/ranking/">今期アニメランキング</a>と同じ決め方です。</p>
         <p class="nk-after"><a href={seasonHref!}>{label}の作品名と、最速配信の数を見る ›</a></p>
       </section>
     )}
@@ -163,17 +174,10 @@ const faq: Faq[] = [
 </Base>
 
 <style>
-  .su-table { display: table; width: 100%; min-width: 0; margin-top: 16px; table-layout: fixed; border-collapse: collapse; line-height: 1.5; }
-  .su-table thead { display: table-header-group; }
-  .su-table tbody { display: table-row-group; }
-  .su-table tr { display: table-row; background: none; }
-  .su-table th, .su-table td, .su-table td:not(.store):not(.cta) { display: table-cell; margin: 0; padding: 12px 0 12px 8px; border: 0; border-bottom: 1px solid var(--line); background: none; font-size: 14px; text-align: right; vertical-align: middle; }
-  .su-table th:first-child { width: 31%; padding-left: 0; text-align: left; }
-  .su-table thead th { padding-block: 8px; font-size: 12px; font-weight: 400; color: var(--sub); vertical-align: bottom; }
-  .su-nb { display: inline-block; }
-  .nk-lead + p { margin-top: 12px; }
-  .nk-lead + p + .muted { margin-top: 12px; }
+  .su > .nk-lead { margin-top: 24px; }
+  .nk-lead + p, .nk-lead + p + .muted { margin-top: 12px; }
   .su-h3 { margin: 32px 0 8px; font-size: 18px; line-height: 1.5; }
+  .su-pv { margin-top: 16px; }
   .su-rest { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .su-rest li { padding: 12px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
   .su-rest a { font-weight: 700; }
