@@ -243,9 +243,12 @@ async function video(at) {
     await Promise.all(tabs.map(async (tab) => { for (let i; (i = next++) < N; ) await writeFile(`${dir}/${String(i).padStart(4, '0')}.jpg`, await tab.shot(i / FPS)); }));
     const out = `${TMP}/${today}_ランキング動画.mp4`;
     // 音（scripts/ranking-card/bgm.m4a）は自作で、順位の出る時間に合わせてある。video3d.html・video.html の時間を変えたら音も作り直す
-    await promisify(execFile)('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`, '-i', 'scripts/ranking-card/bgm.m4a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'copy', '-t', String(T), '-movflags', '+faststart', out], { timeout: 300000 });
+    // 最後に、アニメネットのロゴの場面（logo-end.mp4、約2.4秒・音つき）をつなげる。ニュース動画と同じ形（2026-12-25 ユーザー決定）
+    const v = 'fps=30,setsar=1,scale=in_range=auto:out_range=tv,format=yuv420p', a = 'aformat=sample_rates=44100:channel_layouts=stereo';
+    const join = `[0:v]trim=duration=${T},${v}[v0];[2:v]${v}[v1];[1:a]${a},apad,atrim=duration=${T}[a0];[2:a]${a}[a1];[v0][a0][v1][a1]concat=n=2:v=1:a=1[v][a]`;
+    await promisify(execFile)('ffmpeg', ['-v', 'error', '-y', '-framerate', String(FPS), '-i', `${dir}/%04d.jpg`, '-i', 'scripts/ranking-card/bgm.m4a', '-i', 'scripts/ranking-card/logo-end.mp4', '-filter_complex', join, '-map', '[v]', '-map', '[a]', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', out], { timeout: 300000 });
     await rm(dir, { recursive: true, force: true });
-    console.log(`OK ${out}（${T}秒・${((await stat(out)).size / 1024 / 1024).toFixed(1)}MB）`);
+    console.log(`OK ${out}（ランキング${T}秒＋最後のロゴ・${((await stat(out)).size / 1024 / 1024).toFixed(1)}MB）`);
   } finally { for (const c of chromes) c.close(); }
 }
 
