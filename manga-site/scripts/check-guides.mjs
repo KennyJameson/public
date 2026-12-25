@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 const dir = new URL('../src/data/guides/', import.meta.url);
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const KINDS = ['TV', '映画', 'OVA', '配信', '特番'];
+const NO_CHART_OK = new Set(['baki-junban', 'bungo-stray-dogs-junban', 'danganronpa-junban', 'ghost-in-the-shell-junban', 'higurashi-junban', 'macross-junban', 'naruto-nanjikan', 'one-piece-nanjikan', 'shingeki-nanjikan', 'yurucamp-junban']);
 let bad = 0;
 for (const file of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   const errors = [];
@@ -27,7 +28,11 @@ for (const file of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   for (const s of g.sections ?? []) {
     need(s.h && Array.isArray(s.body), 'sections は h と body[]');
     for (const r of s.table?.rows ?? []) need(r.length === s.table.head.length, `「${s.h}」の表の列の数が合わない`);
+    if (s.chart) need(s.chart.title && s.chart.rows?.length >= 2 && s.chart.rows.every((r) => r.label && r.value > 0), `「${s.h}」のグラフの title・rows を確認`);
+    if (s.calendar) need(s.calendar.title && DATE.test(s.calendar.start) && DATE.test(s.calendar.goal?.date ?? '') && s.calendar.count > 0, `「${s.h}」の予定表の start・goal・count を確認`);
   }
+  // 2026-12-25 の決まり：新しい記事には、画像のほかにグラフか図を入れる（それより前の10本はそのまま）
+  need(NO_CHART_OK.has(g.slug) || g.sections?.some((s) => s.chart || s.calendar), 'グラフ（sections[].chart か calendar）が1つも無い');
   need(g.sections?.length >= 2 && g.faq?.length >= 3 && g.notes?.length, 'sections 2個・faq 3個・notes 1個以上');
   need(g.sources?.length && g.sources.every((s) => s.name && /^https?:\/\//.test(s.url)), 'sources が無いかURLがおかしい');
   need(DATE.test(g.checkedAt) && DATE.test(g.updatedAt), 'checkedAt・updatedAt は 2026-12-25 の形');
