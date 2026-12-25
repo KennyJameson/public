@@ -4,6 +4,8 @@ import { enPathOf } from '../lib/en';
 import Base from '../layouts/Base.astro';
 import XPosts from './XPosts.astro';
 import WorkNews from './WorkNews.astro';
+import FaqList from './FaqList.astro';
+import { workFaqOf } from '../lib/work-faq';
 import KaigaiTop from './KaigaiTop.astro';
 import ShareButtons from './ShareButtons.astro';
 import VodCampaigns from './VodCampaigns.astro';
@@ -154,6 +156,7 @@ import WorkTabs from './WorkTabs.astro';
     <WorkHead f={f} h1={`『${T}』アニメのこと、ぜんぶ`} whereLine studioBar />
     {withTabs && <WorkTabs f={f} on="anime" />}
     <ShortToc items={[
+      { ids: ['faq'], label: 'よくある質問' },
       { ids: ['news'], label: 'ニュース' },
       { ids: ['voices'], label: '感想' },
       { ids: ['kaigai'], label: '海外の反応' },
@@ -166,6 +169,8 @@ import WorkTabs from './WorkTabs.astro';
       { ids: ['awards'], label: '受賞歴' },
       { ids: ['similar'], label: '次に見るなら' },
     ]} />
+
+    <FaqList title={`『${T}』のよくある質問`} items={workFaqOf(f)} />
 
     <WorkNews f={f} />
 

@@ -4,6 +4,8 @@
 // 季節の最後の月（12・3・6・9月）は、次の季節の「期待度ランキング」を出す。
 import Base from '../../layouts/Base.astro';
 import VodAll from '../../components/VodAll.astro';
+import FaqList from '../../components/FaqList.astro';
+import type { Faq } from '../../lib/work-faq';
 import MioCard from '../../components/MioCard.astro';
 import { seasonLabel } from '../../lib/season';
 import { ogPath } from '../../lib/og-cards';
@@ -37,6 +39,14 @@ const kind = s?.preview ? '期待度ランキング' : '人気ランキング';
 const title = `今期アニメランキング【${label}アニメ ${kind}】毎日更新`;
 const description = `${label}アニメの${kind}。アニメ視聴記録サービスAnnictの登録者数、Wikipediaの閲覧数、海外の人気など、公開されている数字から毎日自動で順位をつけています。急上昇・新作だけのランキングも。`;
 const pct = (g: number | null) => (g === null ? '' : `+${Math.round(g * 100)}%`);
+// 質問の答えは、上のランキングと同じ順位から作る（同点は同じ順位なので、先頭から3つ）
+const faq: Faq[] = s && list.length >= 3 ? [{
+  q: `${label}アニメで、いちばん面白いのはどれ？`,
+  before: s.preview ? 'まだ放送前ですが、いまいちばん注目されているのは' : 'いまいちばん話題になっているのは',
+  strong: `『${list[0].row.title}』`,
+  after: `です。次に『${list[1].row.title}』『${list[2].row.title}』が続きます。面白さの感じ方は人によって違うので、見ている人の数や検索された回数から順位をつけています。`,
+  href: '#how', more: '順位の決め方を見る',
+}] : [];
 const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
 ---
 <Base title={title} ogImage={ogPath('anime-ranking')} description={description} noindex={list.length < 5} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(s ? [{ name: `${label}アニメ`, href: `/anime/${s.slug}/` }] : []), { name: 'ランキング' }]}>
@@ -129,6 +139,8 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
         ))}
       </>
     )}
+
+    <FaqList title={`${label}アニメのよくある質問`} items={faq} />
 
     <MioCard class="section" />
 
