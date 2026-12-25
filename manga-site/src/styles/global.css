@@ -430,6 +430,20 @@ td.cta { width: 1%; }
   td:not(.store):not(.cta):empty, td.dash { display: none; }
 }
 
+/* 幅374px以下の小さいスマホで、比較表・配信の行・長いボタンが横にはみ出さないようにする */
+@media (max-width: 374px) {
+  tbody { grid-template-columns: minmax(0, 1fr); }
+  tr { grid-template-columns: minmax(0, 1fr) auto; }
+  td.store { white-space: normal; }
+  main .vod-rows { grid-template-columns: minmax(0, 1fr); }
+  main .vod-row { grid-template-columns: minmax(0, 1fr) 48px 118px; }
+  main .vod-row > div { min-width: 0; padding-left: 4px; padding-right: 4px; }
+  main .vod-row > div:first-child { padding-left: 2px; padding-right: 2px; }
+  main .vod-row .name { font-size: 12px; word-break: normal; }
+  main .vod-row .status { font-size: 11px; }
+  main .btn[href="/anime/ikkimi/"] { width: 100%; height: auto; min-height: 48px; padding: 8px 12px; white-space: normal; text-align: center; line-height: 1.4; }
+}
+
 /* 表のボタンは幅をそろえる */
 td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 
