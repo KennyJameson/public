@@ -48,6 +48,12 @@ try {
     await sleep(1500);
   }
 
+  // 同じ作品の二重登録は、外す方のジャンルを残す方に足す
+  const sameWorks = JSON.parse(await readFile('src/data/same-works.json', 'utf8')).works;
+  for (const [from, to] of Object.entries(sameWorks)) {
+    if (anime[to]) for (const g of anime[from]?.genres ?? []) add(anime[to].genres, g, 5);
+  }
+
   // 原作（アニメの原作 + アニメ化されていない漫画）
   const animeList = JSON.parse(await readFile('src/data/catalog/anime.json', 'utf8')).works;
   const mangaWorks = JSON.parse(await readFile('src/data/catalog/manga-works.json', 'utf8').catch(() => '{"works":[]}')).works;

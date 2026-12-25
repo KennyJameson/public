@@ -4,6 +4,7 @@
 //   2) キャラクターの項目に書かれた「声優」（キャラクター P1441=登場作品 → P725）
 // 日本の声優だけ（国籍=日本 か よみがな(P1814)がある人）。吹き替え版の海外の声優は除く。
 // 声優ページ /seiyu/<slug>/ と、作品ページの「キャスト（声優）」に使う。
+import { readFile } from 'node:fs/promises';
 import { loadState, saveState } from './persist.mjs';
 
 const ENDPOINT = 'https://query.wikidata.org/sparql';
@@ -26,12 +27,16 @@ async function sparql(q) {
   throw new Error('キャストの取得に失敗しました');
 }
 
+// 同じ作品の二重登録は、残す方の作品にキャストを合わせる
+const sameWorks = JSON.parse(await readFile('src/data/same-works.json', 'utf8')).works;
+
 const prev = await loadState('cast.json', { fetchedAt: null, works: {}, people: {} });
 
 try {
   // 作品ID → [{ va, ch, rank }]  rank が小さいほど主要キャスト
   const raw = {};
-  const push = (item, va, ch, rank) => {
+  const push = (id, va, ch, rank) => {
+    const item = sameWorks[id] ?? id;
     const list = (raw[item] ??= []);
     const same = list.find((x) => x.va === va && (x.ch === ch || !x.ch || !ch));
     if (same) { same.ch ??= ch; same.rank = Math.min(same.rank, rank); return; }
