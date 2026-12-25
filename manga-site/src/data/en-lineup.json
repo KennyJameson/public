@@ -209,6 +209,26 @@
      "start": "2027-01-09"
     }
    }
+  },
+  {
+   "season": "2027-spring",
+   "service": "Crunchyroll",
+   "region": "Worldwide except Japan, Mainland China, North Korea and South Korea",
+   "url": "https://www.crunchyroll.com/news/latest/2026/6/26/kagurabachi-anime-april-2027-stream-crunchyroll",
+   "sources": [
+    {
+     "name": "SciFi Japan (Crunchyroll announcement)",
+     "url": "https://www.scifijapan.com/news/crunchyroll-announces-it-will-stream-highly-anticipated-new-shonen-anime-kagurabachi-beginning-april-2027"
+    },
+    {
+     "name": "Anime Corner (premiere date and streaming)",
+     "url": "https://animecorner.me/kagurabachi-anime-reveals-new-trailer-key-visual-and-cast-ahead-of-april-2027-premiere/"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "works": {
+    "Q122713274": {}
+   }
   }
  ]
 }
