@@ -1,0 +1,33 @@
+{
+ "title": "よわよわ先生",
+ "checkedAt": "2026-12-26",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "FOD",
+  "バンダイチャンネル",
+  "アニメ放題",
+  "アニメタイムズ",
+  "AnimeFesta"
+ ],
+ "sources": [
+  {
+   "name": "アニメ公式サイト 放送・配信情報",
+   "url": "https://www.yowayowasensei-anime.com/onair.html"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0284837"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/9713/"
+  }
+ ]
+}

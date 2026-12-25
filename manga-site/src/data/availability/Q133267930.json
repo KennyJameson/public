@@ -1,0 +1,28 @@
+{
+ "title": "ALL YOU NEED IS KILL",
+ "checkedAt": "2026-12-26",
+ "services": {
+  "unext": "レンタル",
+  "lemino": "レンタル"
+ },
+ "others": [
+  "バンダイチャンネル",
+  "FOD",
+  "TELASA",
+  "J:COM STREAM"
+ ],
+ "sources": [
+  {
+   "name": "映画公式サイト 配信情報",
+   "url": "https://aynk-anime.com/"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0287190"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/9617/"
+  }
+ ]
+}
