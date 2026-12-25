@@ -322,7 +322,7 @@
    ]
   },
   "Q136243033": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "unext": "見放題（最速）",
     "netflix": "見放題",
@@ -354,7 +354,7 @@
    ]
   },
   "Q138581827": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "prime": "見放題（最速先行）",
     "danime": "見放題",
@@ -385,7 +385,7 @@
    ]
   },
   "Q140135377": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "abema": "見放題（最速）",
     "unext": "見放題（最速）",
@@ -512,7 +512,7 @@
    ]
   },
   "Q138284603": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "danime": "配信（最速）",
     "abema": "配信（最速）",
@@ -1049,7 +1049,7 @@
    ]
   },
   "Q124407941": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-25",
    "services": {
     "danime": "配信",
     "unext": "配信",
@@ -1417,7 +1417,7 @@
    ]
   },
   "Q136407355": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "danime": "見放題",
     "dmmtv": "見放題",
@@ -2711,6 +2711,36 @@
      "url": "https://gachanime.jp/onair/"
     }
    ]
+  },
+  "Q120282932": {
+   "checkedAt": "2026-12-25",
+   "services": {
+    "danime": "配信（最速）",
+    "unext": "配信（最速）",
+    "abema": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "prime": "配信",
+    "dmmtv": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "バンダイチャンネル",
+    "アニメタイムズ",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "ニコニコチャンネル",
+    "dアニメストア for Prime Video"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「帰還者の魔法は特別です」公式サイト ON AIR",
+     "url": "https://returners-magic.com/onair/"
+    }
+   ],
+   "note": "第2期の配信先です。"
   }
  }
 }
