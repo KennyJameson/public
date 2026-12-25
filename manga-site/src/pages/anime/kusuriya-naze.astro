@@ -56,6 +56,7 @@ const toc = [
   { id: 'money', label: 'ファンが使うお金は月545円？' },
   { id: 'set', label: '本を全部そろえるといくら？' },
   { id: 'near', label: '薬屋が好きな人へ、1月のアニメ2本' },
+  { id: 'world', label: '海外でも売れて、お母さんも夢中に' },
   { id: 'method', label: 'この記事の数字について' },
 ];
 const ld = JSON.stringify({
@@ -211,10 +212,7 @@ const ld = JSON.stringify({
       </div>
     </section>
 
-    {f && <VodBuyBox f={f} title={NAME} all={svcAll} some={svcSome} multi={groups.length > 1} />}
     <MangaBuyBox title={NAME} slug="the-apothecary-diaries" vol={bg.latest.vol} />
-    {href && <p class="kn-more"><a class="btn btn-outline kn-work" href={href}>薬屋の見る順番と最新情報</a></p>}
-
     <section class="section" id="near">
       <h2 class="section-title">薬屋が好きな人へ、1月のアニメ2本</h2>
       <p>どちらも、中華風の後宮が舞台で、女性が主人公です。『茉莉花官吏伝』は1月に始まる新作、『ふつつかな悪女ではございますが』は夏の続きです。</p>
@@ -230,6 +228,34 @@ const ld = JSON.stringify({
         ))}
       </div>
     </section>
+
+    <section class="section" id="world">
+      <h2 class="section-title">海外でも売れて、お母さんも夢中に</h2>
+      <div class="stack">
+        <p>薬屋の本は、英語やフランス語など16の言語で読まれています。海外だけの合計は発表されていませんが、国ごとの数字からも人気がわかります。</p>
+        <figure class="kn-fig">
+          <figcaption>海外での薬屋</figcaption>
+          <dl class="kn-world">
+            {d.world.map((x) => <div><dt>{x.where}</dt><dd><b>{x.big}</b>{x.text}</dd></div>)}
+          </dl>
+        </figure>
+        <p>海外のファンの声も集めました。「お母さんがはまった」という話もありました。</p>
+        <ul class="kv-list kn-voices">
+          {d.voices.map((v) => (
+            <li>
+              <p class="kv-ja">{v.ja}</p>
+              <p class="kv-en" lang="en">“{v.en}”</p>
+              <p class="kv-by"><a href={v.url} target="_blank" rel="nofollow noopener">@{v.by}</a>・{v.day}・いいね{v.likes}</p>
+            </li>
+          ))}
+        </ul>
+        <p class="kn-cap">Blueskyの英語の投稿から、一部を短く引用しています。日本語訳はアニメネット。選んだ声なので、海外のファン全体の割合ではありません。</p>
+        <p><strong>ふだんアニメを見ない大人にも届く。</strong>日本で薬屋が流行った理由と同じことが、海外でも起きているのかもしれません（ここは編集部の見方です）。</p>
+      </div>
+    </section>
+
+    {f && <VodBuyBox f={f} title={NAME} all={svcAll} some={svcSome} multi={groups.length > 1} />}
+    {href && <p class="kn-more"><a class="btn btn-outline kn-work" href={href}>薬屋の見る順番と最新情報</a></p>}
 
     <section class="section" id="method">
       <h2 class="section-title">この記事の数字について</h2>
@@ -258,6 +284,8 @@ const ld = JSON.stringify({
       <li>スマホゲームの課金と、よく遊ぶジャンル：<a href="https://www.zaikei.co.jp/releases/2925337/" target="_blank" rel="noopener">SBペイメントサービスの調査（財経新聞の掲載）</a></li>
       <li>韓国・アジアのドラマを見る年代：<a href="https://markezine.jp/news/detail/49115" target="_blank" rel="noopener">MarkeZine（LINEリサーチの調査）</a></li>
       <li>1月のアニメ：<a href="https://matsurika-anime.com/" target="_blank" rel="noopener">『茉莉花官吏伝』公式サイト</a>／<a href="https://futsutsuka.net/" target="_blank" rel="noopener">『ふつつかな悪女ではございますが』公式サイト</a></li>
+      <li>海外版の言語：<a href="https://prtimes.com/main/html/rd/p/000001775.000007785.html" target="_blank" rel="noopener">PR TIMES</a>／フランスの部数：<a href="https://www.livreshebdo.fr/article/tome-17-des-carnets-de-lapothicaire-ki-oon-le-collector-vendu-14-000-exemplaires-en-trois" target="_blank" rel="noopener">Livres Hebdo（2026年11月）</a></li>
+      <li>アメリカの漫画の順位：<a href="https://icv2.com/articles/markets/view/63851/october-2026-circana-bookscan-top-20-author-manga-superhero-graphic-novels" target="_blank" rel="noopener">ICv2（2026年10月）</a>／アニメの賞：<a href="https://www.animenewsnetwork.com/press-release/2026-05-24/crunchyroll-reveals-2026-anime-awards-winners-in-tokyo-after-record-73-million-votes-cast-globally/.237756" target="_blank" rel="noopener">Anime News Network</a></li>
       <li>本の値段：<a href="https://store.tsite.jp/item-detail/humanities/32912.html" target="_blank" rel="noopener">蔦屋書店</a>／<a href="https://www.mangazenkan.com/items/12828669/" target="_blank" rel="noopener">漫画全巻ドットコム</a>／<a href="https://collabo-cafe.com/events/collabo/sundaygx-kusuriya-no-hitorigoto-comics23-release/" target="_blank" rel="noopener">コラボカフェ</a></li>
     </ul>
   </Fragment>
@@ -289,6 +317,12 @@ const ld = JSON.stringify({
   .kn-legend { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 8px; font-size: 14px; line-height: 24px; }
   .kn-legend span { display: flex; align-items: center; gap: 8px; }
   .kn-legend i { width: 12px; height: 12px; }
+  .kn-world { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 16px 0 0; }
+  .kn-world dt { font-size: 14px; line-height: 24px; color: var(--sub); }
+  .kn-world dd { margin: 0; font-size: 14px; line-height: 1.6; }
+  .kn-world b { display: block; font-size: 26px; line-height: 1.4; color: var(--accent-text); }
+  .stack > .kn-voices { margin-top: 24px; }
+  .kn-voices li:last-child { border-bottom: 0; }
   .kn-cap { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--sub); }
   .kn-set { margin: 16px 0 0; border-top: 1px solid var(--line); }
   .kn-set div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
@@ -305,6 +339,7 @@ const ld = JSON.stringify({
     .kn .pc { display: inline; }
     .kn-fig { padding: 24px; }
     .kn-work { width: auto; }
+    .kn-world { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
     .kn-near { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>
