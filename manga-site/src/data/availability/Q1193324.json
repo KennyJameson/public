@@ -1,0 +1,33 @@
+{
+ "title": "涼宮ハルヒの消失",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "dmmtv": "見放題",
+  "unext": "見放題",
+  "danime": "見放題",
+  "hulu": "見放題",
+  "netflix": "配信中"
+ },
+ "sources": [
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=sjexm7w4pqfpdsdw5q7wm1b1t"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0034755"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10748"
+  },
+  {
+   "name": "Hulu 作品ページ",
+   "url": "https://www.hulu.jp/the-disappearance-of-haruhi-suzumiya"
+  },
+  {
+   "name": "ファミ通.com（Netflixの配信）",
+   "url": "https://www.famitsu.com/article/202603/69743"
+  }
+ ]
+}
