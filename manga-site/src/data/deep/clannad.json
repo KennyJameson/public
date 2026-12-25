@@ -1,8 +1,9 @@
 {
  "where": {
-  "h": "『CLANNAD』は、続編のAFTER STORYまで見られる所で選ぶ",
+  "h": "『CLANNAD』は1月14日からTBSで再放送。続編まで見るなら配信で",
   "body": [
-   "CLANNADは、第1期の続きの『AFTER STORY』まで見て話が完結します。下の4つのサービスは、どれも2つとも見放題です。京都アニメーションとは別の会社が作った劇場版は、U-NEXTで見つかりました。"
+   "アニメの放送20周年を記念して、第1期がTBSで再放送されます。2027年1月14日（木）の深夜1時28分から、毎週2話ずつ、全22話です。地上波では初めてのHDマスター版で放送されます。",
+   "話は、続きの『AFTER STORY』まで見て完結します。下の4つのサービスは、第1期も『AFTER STORY』も見放題です。京都アニメーションとは別の会社が作った劇場版は、U-NEXTで見つかりました。"
   ],
   "rows": [
    {
@@ -13,7 +14,8 @@
      "U-NEXT",
      "dアニメストア",
      "ABEMAプレミアム"
-    ]
+    ],
+    "free": "TBSの再放送 1月14日（木）深夜1時28分から"
    },
    {
     "name": "CLANNAD AFTER STORY",
@@ -57,6 +59,13 @@
  "sections": [],
  "faq": [
   {
+   "q": "『CLANNAD』の再放送はいつから？",
+   "strong": "2027年1月14日（木）の深夜1時28分から",
+   "after": "、TBSで毎週2話ずつ放送されます。第1期の全22話です。",
+   "href": "#where-season",
+   "more": "再放送と配信先を見る"
+  },
+  {
    "q": "『CLANNAD』の続編も同じサービスで見られる？",
    "strong": "見られます",
    "after": "。DMM TV・U-NEXT・dアニメストア・ABEMAプレミアムは、第1期も『AFTER STORY』も見放題です。",
@@ -65,6 +74,10 @@
   }
  ],
  "sources": [
+  {
+   "name": "TBSアニメ公式YouTube（再放送の発表）",
+   "url": "https://www.youtube.com/watch?v=QCH4sQwotsA"
+  },
   {
    "name": "DMM TV「CLANNAD」",
    "url": "https://tv.dmm.com/vod/detail/?season=icgqf1cuyu5b0iehuyda4tp9b"
