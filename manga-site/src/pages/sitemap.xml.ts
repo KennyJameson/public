@@ -14,6 +14,7 @@ import { newsEnItems, newsEnHref } from '../lib/news-en';
 import { enWorks, enHref, enLastmod, indexableEn } from '../lib/en';
 import { parentLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import christmas from '../data/christmas.json';
+import unsei from '../data/unsei-2027.json';
 import freeManga from '../data/free-manga/2027-winter.json';
 import { franchises, workHref, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
 
@@ -33,6 +34,7 @@ export const GET: APIRoute = ({ site }) => {
   add('/muryo/', siteLastmod);
   add('/douga/', siteLastmod);
   add('/anime/christmas/', christmas.checkedAt);
+  add('/anime/unsei-2027/', unsei.checkedAt);
   for (const p of seasonCastPages()) add(`/anime/${p.slug}/seiyu/`, siteLastmod);
   add(`/anime/${freeManga.season}/free-manga/`, freeManga.checkedAt);
   if (newsItems.length) add('/news/', newsItems[0].date);

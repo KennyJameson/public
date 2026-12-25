@@ -1,0 +1,234 @@
+---
+// 2027年、一番運がいい“かもしれない”アニメキャラランキング。点と順位は src/data/unsei-2027.json（計算ずみ。手で直さない）。
+// キャラの画像は使わない。画像は公式YouTubeのサムネイル（PvThumb）だけ。
+import Base from '../../layouts/Base.astro';
+import PvThumb from '../../components/PvThumb.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import Mark from '../../components/UnseiMark.astro';
+import data from '../../data/unsei-2027.json';
+import { franchises, workHref } from '../../lib/franchise';
+import { dateLabel } from '../../lib/offers';
+import { ogPath } from '../../lib/og-cards';
+
+type Char = (typeof data.chars)[number];
+type Key = keyof Char['points'];
+const chars = data.chars;
+const checked = dateLabel(data.checkedAt);
+const hrefOf = (slug: string) => {
+  const f = franchises.find((x) => x.slug === slug);
+  return f ? workHref(f) : null;
+};
+
+const fortunes: { key: Key; name: string; max: number }[] = [
+  { key: 'name', name: '姓名判断', max: 40 },
+  { key: 'star', name: '星座占い', max: 20 },
+  { key: 'branch', name: '十二支', max: 10 },
+  { key: 'number', name: '数秘術', max: 15 },
+  { key: 'rokuyo', name: '六曜', max: 15 },
+];
+const markOf = (p: number, max: number) => (p >= max * 0.8 ? '◎' : p >= max * 0.5 ? '○' : '△');
+
+// 木星は2027年7月26日まで獅子座、そのあと乙女座
+const starWhy: Record<string, string> = {
+  獅子: '幸運の星・木星が7月26日までいる星座',
+  乙女: '幸運の星・木星が7月26日から入る星座',
+  牡羊: '木星と7月26日まで120度（とても良い角度）',
+  射手: '木星と7月26日まで120度（とても良い角度）',
+  双子: '木星と7月26日まで60度（良い角度）',
+  蟹: '木星と7月26日から60度（良い角度）',
+};
+const branchWhy: Record<string, string> = { 亥: '未と「三合」の良い相性', 卯: '未と「三合」の良い相性', 午: '未と「六合」の良い相性' };
+const numberWhy: Record<number, string> = { 8: '収穫と成功の年', 1: '新しく始まる年', 5: '変化の年', 3: 'ふつうの年', 4: 'ふつうの年', 6: 'ふつうの年' };
+const week = (c: Char) => '日月火水木金土'[new Date(Date.UTC(2027, c.month - 1, c.day)).getUTCDay()];
+/** 「4＋4＋2027＝2035 → 2＋0＋3＋5＝10 → 1＋0＝1」 */
+const numberSum = (c: Char) => {
+  let n = c.month + c.day + 2027;
+  let s = `${c.month}＋${c.day}＋2027＝${n}`;
+  while (n > 9) {
+    const ds = [...String(n)].map(Number);
+    n = ds.reduce((a, b) => a + b, 0);
+    s += ` → ${ds.join('＋')}＝${n}`;
+  }
+  return s;
+};
+const why: Record<Key, (c: Char) => string> = {
+  name: (c) => `画数 ${c.strokes.map((x) => x.join('・')).join('＋')}。${c.kaku.map((k) => `${k.name}${k.n}（${k.luck}）`).join('、')}`,
+  star: (c) => `${c.sign}座。${starWhy[c.sign]}`,
+  branch: (c) => `生まれ月は${c.branch}。${branchWhy[c.branch] ?? '未との相性はふつう'}`,
+  number: (c) => `${numberSum(c)}。${numberWhy[c.number]}`,
+  rokuyo: (c) => `2027年${c.month}月${c.day}日（${week(c)}）は${c.rokuyo}`,
+};
+
+const title = '2027年、一番運がいい“かもしれない”アニメキャラランキングTOP10';
+const description = `姓名判断・星座・十二支・数秘術・六曜の5つの占いで、有名アニメキャラ${data.candidates}人の2027年の運を計算しました。1位は『${chars[0].work}』の${chars[0].name}、2位は『${chars[1].work}』の${chars[1].name}。10位までの点数と、何をどう計算したかも全部載せています。`;
+const methods = [
+  { name: '姓名判断', max: 40, text: '今の漢字の画数から五格を出します。名前全体の「総格」は、大吉16点・吉11点・半吉6点・凶0点。「人格」「地格」「外格」は、それぞれ大吉8点・吉5.5点・半吉3点・凶0点です。「天格」は家の運とされるので数えません。' },
+  { name: '星座占い', max: 20, text: '幸運の星とされる木星は、2027年7月26日まで獅子座、そのあと乙女座にいます。木星と同じ星座か、良い角度にいる日数が長いほど高い点です。獅子座20点、乙女座15点、牡羊座・射手座13点、牡牛座・山羊座10点、双子座・天秤座7点、蟹座・蠍座5点、水瓶座・魚座0点になります。' },
+  { name: '十二支', max: 10, text: '2027年は未年です。生まれた月にあてはまる十二支と、未の相性を見ます。亥・卯・午は10点、反対の位置の丑は0点、そのほかは5点です。' },
+  { name: '数秘術', max: 15, text: '誕生日の月と日に2027を足し、1桁になるまで足していきます。8は15点、1と5は12点、3・4・6は7点、2・7・9は2点です。' },
+  { name: '六曜', max: 15, text: '2027年の誕生日が何の日かを見ます。大安15点、友引12点、先勝9点、先負6点、赤口3点、仏滅0点です。' },
+];
+const methodSources = [
+  { name: '姓名判断の計算と吉凶', url: 'https://jobcannon.io/ja/seimei-handan' },
+  { name: '2027年の木星の動き', url: 'https://bestcalendar.jp/2027/horoscope' },
+  { name: '木星は幸運の星（HugKum）', url: 'https://hugkum.sho.jp/795710' },
+  { name: '星の角度の意味（Astrosofa）', url: 'https://www.astrosofa.com/astrology/Basic-astrology-knowledge/Aspects-in-Astrology' },
+  { name: '未と相性のよい十二支', url: 'https://www.masterseanchan.com/ja/bazi-earthly-branch-goat/' },
+  { name: '数秘術の計算と年の意味', url: 'https://uranai-tenohira.jp/numerology-guide/articles/personal-year-cycle' },
+  { name: '六曜の縁起の順番（マイナビニュース）', url: 'https://news.mynavi.jp/article/20220406-2307019/' },
+  { name: '2027年の大安の日（ゼクシィ）', url: 'https://zexy.net/man/rokki/cal/2027/' },
+];
+---
+<Base title={title} description={description} ogImage={ogPath('anime-unsei-2027')} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '2027年 運がいいアニメキャラ' }]}>
+  <div class="container">
+    <h1>2027年、一番運がいい<br class="un-br" />“かもしれない”<br class="un-br" />アニメキャラランキング<span class="un-sub">5つの占いで164人を計算したTOP10</span></h1>
+    <p>名前の画数と誕生日から、2027年の運を100点満点で計算しました。占いの結果を楽しむ遊びの企画で、作品や公式の設定とは関係ありません。</p>
+
+    <section class="section" id="top10">
+      <h2 class="section-title">1位から10位まで</h2>
+      <ol class="card un-top">
+        {chars.map((c) => (
+          <li>
+            <span class:list={['un-no', c.rank <= 3 && 'top']}>{c.rank}</span>
+            <PvThumb pv={c.pv} work={c.work} href={hrefOf(c.slug)} fallback="PV準備中" />
+            <a href={`#rank${c.rank}`}>
+              <span class="un-who"><b>{c.name}</b><small>{c.work}</small></span>
+              <span class="un-pt"><b>{c.total}</b>点</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="section" id="detail">
+      <h2 class="section-title">1人ずつの結果と、計算の中身</h2>
+      <p class="un-legend"><span><Mark m="◎" />満点の80%以上</span><span><Mark m="○" />50%以上</span><span><Mark m="△" />50%未満</span></p>
+      <div class="un-list">
+        {chars.map((c) => {
+          const href = hrefOf(c.slug);
+          return (
+            <article class="card un-char" id={`rank${c.rank}`}>
+              <div class="un-head">
+                <p class:list={['un-rank', c.rank <= 3 && 'top']}><b>{c.rank}</b>位</p>
+                <div>
+                  <p class="un-work">『{c.work}』</p>
+                  <h3>{c.name}<small>{c.kana}</small></h3>
+                </div>
+                <p class="un-total"><b>{c.total}</b>点</p>
+              </div>
+              <PvThumb pv={c.pv} work={c.work} href={href} label fallback="PV準備中" />
+              <p class="un-catch">{c.catch}</p>
+              <p>{c.text}</p>
+              <div class="un-calc">
+                <h4>{c.name}の点数（誕生日 {c.month}月{c.day}日）</h4>
+                <ul>
+                  {fortunes.map((f) => {
+                    const p = c.points[f.key];
+                    const m = markOf(p, f.max);
+                    return (
+                      <li>
+                        <b class="un-f">{f.name}</b>
+                        <Mark m={m} />
+                        <span class="un-why">{why[f.key](c)}</span>
+                        <span class="un-p"><b>{p}</b>/{f.max}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+              {href && <p class="un-link"><a href={href}>『{c.work}』はどこで見られる？</a></p>}
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <h2 class="section-title">何をどう計算したか</h2>
+      <p>5つの占いに点を割りふり、合計100点で順位を決めました。{data.candidates}人全員に、同じ計算をしています。</p>
+      <dl class="card un-how">
+        {methods.map((m) => <div><dt>{m.name}<span>{m.max}点満点</span></dt><dd>{m.text}</dd></div>)}
+      </dl>
+      <h3 class="un-h3">知っておいてほしいこと</h3>
+      <ul class="un-notes">
+        <li>それぞれの占いを何点にするかは、アニメネットが決めました。点を出す前に決めて、結果を見てからは変えていません。</li>
+        <li>対象は、姓と名がそろった日本名の有名キャラ{data.candidates}人です。アニメネットが選んだ人たちで、すべてのアニメのキャラを調べた順位ではありません。</li>
+        <li>姓名判断は流派によって画数の数え方が違います。旧字体で数えると結果が変わります。</li>
+        <li>生まれ年は公式にわからないキャラが多いため、使っていません。十二支は生まれた月で見ています。</li>
+        <li>誕生日を公式の発表で確かめたのは、この10人です。点数では10位以内だった渚カヲルと真島太一は、公式の発表で誕生日を確かめられなかったため、順位から外しました。</li>
+      </ul>
+    </section>
+
+    <ShareButtons title="運がいいアニメキャラ" text={`2027年、一番運がいい“かもしれない”アニメキャラは『${chars[0].work}』の${chars[0].name}でした`} />
+  </div>
+  <Fragment slot="sources">
+    <ul>
+      {chars.map((c) => <li>{c.name}：<a href={c.birthday.url} target="_blank" rel="nofollow noopener">誕生日（{c.birthday.name}）</a>{c.sources.map((s) => <>、<a href={s.url} target="_blank" rel="nofollow noopener">人物の紹介（{s.name}）</a></>)}</li>)}
+      {methodSources.map((s) => <li><a href={s.url} target="_blank" rel="nofollow noopener">{s.name}</a></li>)}
+    </ul>
+    <p>{checked}に確認。予告動画は、各作品の公式YouTubeチャンネルのものです。</p>
+  </Fragment>
+</Base>
+
+<style>
+  .un-sub { display: block; margin: 8px 0; font-size: 16px; line-height: 1.5; }
+  .un-top { list-style: none; margin: 16px 0 0; padding-block: 0; }
+  .un-top li { display: grid; grid-template-columns: 32px 80px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .un-top li:last-child { border-bottom: 0; }
+  .un-top a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; color: inherit; text-decoration: none; }
+  .un-no { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius); background: var(--warm); font-weight: 700; line-height: 1; }
+  .un-no.top { background: var(--ink); color: #fff; }
+  .un-who b, .un-who small { display: block; line-height: 1.5; }
+  .un-who small { font-size: 14px; color: var(--sub); }
+  .un-pt { font-size: 14px; }
+  .un-pt b { margin-right: 2px; font-size: 20px; }
+  .un-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
+  .un-char { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; scroll-margin-top: 16px; }
+  .un-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+  .un-head p, .un-head h3 { margin: 0; }
+  .un-rank { display: grid; grid-auto-flow: column; place-content: center; align-items: baseline; width: 56px; height: 56px; border-radius: var(--radius); background: var(--warm); font-size: 14px; font-weight: 700; line-height: 1; }
+  .un-rank.top { background: var(--ink); color: #fff; }
+  .un-rank b { font-size: 26px; }
+  .un-work { font-size: 14px; line-height: 1.5; color: var(--sub); }
+  .un-head h3 { font-size: 20px; line-height: 1.4; }
+  .un-head h3 small { display: block; font-size: 14px; font-weight: 400; color: var(--sub); }
+  .un-total { font-size: 14px; }
+  .un-total b { margin-right: 2px; font-size: 26px; }
+  .un-char > p { margin: 0; }
+  .un-catch { font-weight: 700; line-height: 1.6; text-wrap: balance; }
+  .un-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
+  .un-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .un-calc h4 { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
+  .un-calc ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .un-calc li { display: grid; grid-template-columns: 64px 20px minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+  .un-why { grid-column: 1 / -1; grid-row: 2; }
+  .un-p { text-align: right; white-space: nowrap; color: var(--sub); }
+  .un-p b { color: var(--ink); }
+  .un-link { font-size: 14px; }
+  .un-how { margin: 16px 0 0; padding-block: 0; }
+  .un-how > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .un-how > div:last-child { border-bottom: 0; }
+  .un-how dt { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+  .un-how dt span { font-size: 14px; font-weight: 400; color: var(--sub); }
+  .un-how dd { margin: 8px 0 0; }
+  .un-h3 { margin: 24px 0 8px; font-size: 20px; }
+  .un-notes { margin: 0; padding-left: 1.4em; }
+  .un-notes li + li { margin-top: 8px; }
+  @media (max-width: 359px) {
+    .un-top li { grid-template-columns: 24px 64px minmax(0, 1fr); gap: 8px; }
+    .un-no { width: 24px; }
+    .un-pt b { font-size: 16px; }
+  }
+  @media (min-width: 768px) {
+    .un-br { display: none; }
+    .un-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 32px; }
+    .un-top li:nth-child(5) { border-bottom: 0; }
+    .un-char { grid-template-columns: 320px minmax(0, 1fr); column-gap: 24px; }
+    .un-calc li { grid-template-columns: 64px 20px minmax(0, 1fr) 64px; }
+    .un-why { grid-column: auto; grid-row: auto; }
+    .un-head h3 small { display: inline; margin-left: 8px; }
+    .un-head, .un-calc, .un-link { grid-column: 1 / -1; }
+    .un-char > :global(.pvt) { grid-row: 2 / span 2; align-self: start; }
+    .un-catch { align-self: end; }
+  }
+</style>

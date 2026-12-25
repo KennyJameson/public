@@ -1,0 +1,11 @@
+---
+// 占いの印（◎○△）。文字だとスマホの種類で大きさが変わるので、同じ大きさのSVGで出す
+interface Props { m: '◎' | '○' | '△' }
+const { m } = Astro.props;
+const label = { '◎': 'とても良い', '○': '良い', '△': 'ひかえめ' }[m];
+const color = { '◎': 'var(--accent-text)', '○': 'var(--ink)', '△': 'var(--sub)' }[m];
+---
+<svg width="20" height="20" viewBox="0 0 20 20" role="img" aria-label={label} fill="none" stroke={color} stroke-width="2" stroke-linejoin="round">
+  {m === '△' ? <path d="M10 3 18 17H2z" /> : <circle cx="10" cy="10" r="8" />}
+  {m === '◎' && <circle cx="10" cy="10" r="4" />}
+</svg>

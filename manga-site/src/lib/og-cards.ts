@@ -14,6 +14,7 @@ import { rankRows, rankingSeason, rankingUpdatedAt } from './ranking';
 import { createHash } from 'node:crypto';
 import type { OgCard } from './og';
 import christmas from '../data/christmas.json';
+import unsei from '../data/unsei-2027.json';
 import freeManga from '../data/free-manga/2027-winter.json';
 
 const checked = (d: string | null | undefined) => (d ? `${dateLabel(d)}に確認` : undefined);
@@ -82,6 +83,7 @@ const buildCards = (): { id: string; card: OgCard }[] => {
   const rk = rankingCard();
   if (rk) out.push({ id: 'anime-ranking', card: rk });
   out.push({ id: 'anime-christmas', card: { kicker: '今見られる配信先つき', title: `クリスマスに見たい\nアニメ映画${christmas.films.length}選`, chips: [{ text: '東京ゴッドファーザーズ', tone: 'orange' }, { text: '涼宮ハルヒの消失' }], date: checked(christmas.checkedAt) } });
+  out.push({ id: 'anime-unsei-2027', card: { kicker: `5つの占いで${unsei.candidates}人を計算`, title: '2027年、一番運がいい\n“かもしれない”アニメキャラ', chips: unsei.chars.slice(0, 2).map((c) => ({ text: `${c.rank}位 ${c.name}`, tone: c.rank === 1 ? 'orange' as const : 'teal' as const })), date: checked(unsei.checkedAt) } });
   out.push({ id: `free-manga-${freeManga.season}`, card: { kicker: '公式の漫画アプリで', title: '冬アニメの原作漫画\nいま無料で読める作品', chips: [{ text: '何話まで無料？', tone: 'orange' }, { text: 'いつまで？' }], date: checked(freeManga.checkedAt) } });
   return out;
 };
