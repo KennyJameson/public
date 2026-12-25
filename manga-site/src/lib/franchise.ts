@@ -6,6 +6,7 @@ import pageviewsData from '../data/catalog/pageviews.json';
 import { catalog, availability, manga, type CatalogWork, type MangaInfo } from './catalog';
 import { vodInfo } from './anime';
 import { officialOf } from './official';
+import indexFreeze from '../data/index-freeze.json';
 import jk from '../data/jujutsu-kaisen.json';
 import jkOffers from '../data/jujutsu-kaisen.offers.json';
 import jkVols from '../data/jujutsu-kaisen.volumes.json';
@@ -120,14 +121,20 @@ export const isLowDemand = (f: Franchise) => {
   const m = pvItems[f.key]?.months ?? [];
   return m.length >= 6 && Math.max(...m.map((x) => x[1])) < LOW_DEMAND_PEAK;
 };
-export const indexableParent = (f: Franchise) =>
+// 似たページを増やさないため、新しい作品のページは検索の対象にしない（2026-12-25決定。設定と戻し方は src/data/index-freeze.json）
+// もう検索の対象だった作品・公式情報がある作品・2027年からの作品は、今までどおり下の条件で決める
+const publishedWorks = new Set<string>(indexFreeze.works);
+const mayIndex = (f: Franchise) =>
+  indexFreeze.newWorks || publishedWorks.has(f.key) || !!richOf(f) || !!latestWorks[f.key] ||
+  animeOf(f).some((w) => officialOf(w) || (w.start ?? '') >= indexFreeze.newWorksFrom);
+export const indexableParent = (f: Franchise) => mayIndex(f) && (
   !!latestWorks[f.key] || !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
-  (!!introOf(f) && !isLowDemand(f)) || (!!f.mangaOnly && !!mangaOf(f));
+  (!!introOf(f) && !isLowDemand(f)) || (!!f.mangaOnly && !!mangaOf(f)));
 // 12/19 作品ページの中身（紹介文・人気の推移・受賞歴・感想など）をアニメページへ集めたので、
 // 紹介文がある作品もアニメページを検索エンジンに出す（親ページと同じく、需要がとても低い作品は除く）
-export const indexableAnime = (f: Franchise) =>
+export const indexableAnime = (f: Franchise) => mayIndex(f) && (
   (!f.mangaOnly && !!latestWorks[f.key]) || !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
-  (!!introOf(f) && !isLowDemand(f));
+  (!!introOf(f) && !isLowDemand(f)));
 export const indexableManga = (f: Franchise) => !!richOf(f);
 
 export const franchiseOfAnime = new Map<string, Franchise>();

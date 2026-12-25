@@ -9,6 +9,7 @@ anime-net.com/en/<slug>/ の英語ページに、**英語で新しく書いた�
 英文と米国配信の確認がそろった作品から、検索エンジンに載る（index）。
 
 ## 1. 作業する作品を選ぶ
+> 2026-12-25 似たページを増やさないため、`write` は優先する季節の作品だけが作業リストに出る（ケニーさん決定）。`write` が無い日は書かずに終わる。`recheck` は今までどおり。設定は `src/data/index-freeze.json`。
 1. WebFetch で `https://anime-net.com/data/en-queue.txt` を読む（「本文をそのまま返して」と頼む）。
    - タブ区切り: `rank key slug en ja todo start us`。先頭は優先する季節の作品（始まる日の順）、その後は人気順。
    - `todo`: `write`＝英文がまだ、`recheck`＝米国配信の再確認の時期（季節の作品は3日・14日、ほかは30日）。

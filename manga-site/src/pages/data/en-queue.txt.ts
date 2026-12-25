@@ -5,6 +5,7 @@
 // recheck の間隔: 季節の作品は配信先が開幕前後に決まるので、未発表なら3日・配信ありなら14日。ほかは30日
 // /data/* は _headers で noindex
 import type { APIRoute } from 'astro';
+import indexFreeze from '../../data/index-freeze.json';
 import { enWorks, enSeasonWorks, enStartOf, enLineupOf, enLastUsCheck } from '../../lib/en';
 
 const DAY = 864e5;
@@ -18,7 +19,8 @@ export const GET: APIRoute = () => {
       const l = enLineupOf(w);
       const interval = !s ? 30 : w.c?.us?.length ? 14 : 3;
       const due = l && s?.future ? false : enLastUsCheck(w) <= before(interval);
-      const todo = !w.c?.sections?.length ? 'write' : due ? 'recheck' : null;
+      // 新しい作品のページを増やさない間は、季節の作品だけを新しく書く（src/data/index-freeze.json）
+      const todo = !w.c?.sections?.length ? (indexFreeze.newWorks || first.has(w.key) ? 'write' : null) : due ? 'recheck' : null;
       return todo ? [w.rank, w.key, w.slug, w.en, w.f.title, todo, s?.start ?? '', l ? 'announced' : w.c?.us?.length ? 'us' : w.c?.usNoneCheckedAt ? 'none' : 'unknown'].join('\t') : null;
     })
     .filter(Boolean);
