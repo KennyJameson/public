@@ -28,7 +28,7 @@ const pvFor = (e: (typeof g.entries)[number]) => e.pv ?? (e.id && byId.has(e.id)
 const withPv = (l: typeof g.entries) => l.length > 0 && l.filter(pvFor).length * 2 >= l.length;
 const [mainPv, extraPv] = [withPv(main), withPv(extra)];
 const isTime = g.type === 'nanjikan';
-const lengthOf = (e: (typeof g.entries)[number]) => (e.future ? (e.kind === '映画' ? '公開前' : '放送前') : minutesOf(e) ? `${e.approx ? '約' : ''}${hm(minutesOf(e))}` : '確認中');
+const lengthOf = (e: (typeof g.entries)[number]) => (e.future ? (e.kind === '映画' ? '公開前' : '放送前') : minutesOf(e) ? `${e.approx ? '約' : ''}${hm(minutesOf(e))}` : '長さ不明');
 const yearOf = (e: (typeof g.entries)[number]) => (/^\d{4}$/.test(e.year) ? `${e.year}年` : e.year);
 const countOf = (e: (typeof g.entries)[number]) => (e.episodes && e.episodes > 1 ? `全${e.episodes}話` : null);
 
