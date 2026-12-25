@@ -1,0 +1,19 @@
+---
+// 「どこで見れる？」の下に出す「全何話？」の答え（1行）。押すと下の「見る順番」へ移動する。
+// 話数を確かめられていない作品では何も出さない。
+import { episodeAnswerOf } from '../lib/episode-count';
+import type { Franchise } from '../lib/franchise';
+interface Props { f: Franchise }
+const { f } = Astro.props;
+const a = episodeAnswerOf(f);
+---
+{a && (
+  <a class="where-line ep-line" href="#order">
+    <span class="where-line-q">{a.q}</span>
+    <span class="where-line-a">{a.lead}<b>{a.main}{a.cours && `（${a.cours}）`}</b></span>
+    <span class="where-line-sub">
+      <span class="ep-line-list">{a.sub.map((n) => <span class="nw">{n}</span>)}</span>
+      <span class="where-line-more">見る順番 ›</span>
+    </span>
+  </a>
+)}
