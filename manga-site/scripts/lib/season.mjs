@@ -9,8 +9,6 @@ const names = ['冬', '春', '夏', '秋'];
 
 /** 季節が変わる何日前から次の季節に切り替えるか */
 const LEAD_DAYS = 30;
-/** その次の季節も、始まるまでこの日数以内なら「2番目に優先」にする（例: 12月下旬〜3月1日ごろは 冬 → 春） */
-const NEXT_DAYS = 100;
 
 /** 優先する季節（日本時間の LEAD_DAYS 日後が入る季節）。12月2日ごろ〜3月1日ごろは冬、のように自動で切り替わる */
 export const focusSeason = (now = Date.now()) => {
@@ -19,13 +17,18 @@ export const focusSeason = (now = Date.now()) => {
   return { y, q, slug: `${y}-${slugs[q]}`, label: `${y}${names[q]}アニメ` };
 };
 
-/** 優先する季節の次の季節。始まるまで NEXT_DAYS 日より先なら null */
-export const nextFocusSeason = (now = Date.now()) => {
+/**
+ * 紹介文・公式確認を優先する順番。優先する季節から1年分（例: 12月下旬は 冬→春→夏→秋）と、
+ * 最後に「2027年」とだけ発表されていて季節が分からない作品（yearOnly）。時期が来ると自動でずれる
+ */
+export const focusSeasons = (now = Date.now()) => {
   const f = focusSeason(now);
-  const n = f.y * 4 + f.q + 1;
-  const y = Math.floor(n / 4), q = n % 4;
-  const start = Date.UTC(y, q * 3, 1) - 9 * 3600e3;
-  return start - now <= NEXT_DAYS * 86400e3 ? { y, q, slug: `${y}-${slugs[q]}`, label: `${y}${names[q]}アニメ` } : null;
+  const list = [0, 1, 2, 3].map((d) => {
+    const n = f.y * 4 + f.q + d;
+    const y = Math.floor(n / 4), q = n % 4;
+    return { y, q, slug: `${y}-${slugs[q]}`, label: `${y}${names[q]}アニメ` };
+  });
+  return [...list, { y: f.y, q: null, slug: String(f.y), label: `${f.y}年アニメ`, yearOnly: true }];
 };
 
 /** "2027-04-03"・"2027-04" がその季節に入るか */
@@ -35,18 +38,22 @@ export const inSeasonOf = ({ y, q }, s) => {
   return sy === y && Math.floor((sm - 1) / 3) === q;
 };
 
+/** official.json の1つの期が、その季節に入るか（「2027年夏」とだけ発表された期は quarter で見る） */
+export const seasonHas = (season, x) =>
+  season.yearOnly ? x.start === season.slug && !x.quarter : x.quarter && x.start?.length === 4 ? x.quarter === season.slug : inSeasonOf(season, x.start);
+
 /** その季節に始まるアニメのid。works は catalog/anime.json の作品 */
 export async function seasonAnimeIds(season, works) {
   const { slug } = season;
   const official = (await read('src/data/official.json', { works: {} })).works;
   const annict = Object.values((await read('src/data/catalog/ranking.json', { annict: {} })).annict ?? {});
-  const inSeason = (s) => inSeasonOf(season, s);
+  const inSeason = (s) => !season.yearOnly && inSeasonOf(season, s);
   // Wikidataの「1月1日」は年だけの意味のことが多いので使わない（公式で確認した1月1日は使う）
   const byId = new Map(works.map((w) => [w.id, w]));
   const ids = new Set();
   for (const w of works) {
     const seasons = (official[w.id] ?? official[w.officialKey])?.seasons ?? [];
-    if (seasons.length ? seasons.some((s) => inSeason(s.start)) : w.type !== 'アニメ映画' && !w.start?.endsWith('-01-01') && inSeason(w.start)) ids.add(w.id);
+    if (seasons.length ? seasons.some((s) => seasonHas(season, s)) : w.type !== 'アニメ映画' && !w.start?.endsWith('-01-01') && inSeason(w.start)) ids.add(w.id);
   }
   for (const a of annict) {
     const w = a.season === slug ? byId.get(a.workId) : null;

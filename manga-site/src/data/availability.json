@@ -2741,6 +2741,31 @@
     }
    ],
    "note": "第2期の配信先です。"
+  },
+  "new-steel-ball-run-jojos-bizarre-adventure": {
+   "checkedAt": "2026-12-25",
+   "services": {
+    "netflix": "配信中"
+   },
+   "sources": [
+    {
+     "name": "ジョジョ公式ポータル「スティール・ボール・ラン」",
+     "url": "https://jojo-portal.com/anime/sbr/"
+    }
+   ]
+  },
+  "Q135214933": {
+   "checkedAt": "2026-12-25",
+   "services": {},
+   "others": [
+    "公式YouTube"
+   ],
+   "sources": [
+    {
+     "name": "アニメ「フリーファイア デイブレイク」公式サイト",
+     "url": "https://freefire-anime.jp/"
+    }
+   ]
   }
  }
 }

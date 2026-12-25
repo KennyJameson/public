@@ -9110,7 +9110,8 @@
     {
      "label": "TVスペシャル「暴走列車編」",
      "start": "2027",
-     "broadcast": "2027年夏放送"
+     "broadcast": "2027年夏放送",
+     "quarter": "2027-summer"
     }
    ],
    "cast": [
@@ -10630,7 +10631,8 @@
    "seasons": [
     {
      "start": "2027",
-     "broadcast": "2027年夏に劇場公開"
+     "broadcast": "全国の劇場で公開",
+     "quarter": "2027-summer"
     }
    ],
    "staff": [
@@ -12088,7 +12090,8 @@
    "seasons": [
     {
      "start": "2027",
-     "broadcast": "2027年春に放送開始予定"
+     "broadcast": "ショートアニメ",
+     "quarter": "2027-spring"
     }
    ],
    "staff": [
@@ -14278,6 +14281,742 @@
     {
      "name": "アニメハック（2026年12月25日・キャスト）",
      "url": "https://anime.eiga.com/news/128195/"
+    }
+   ]
+  },
+  "Q133854878": {
+   "officialSite": "https://tenkaichi-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "宮本武蔵",
+     "name": "佐藤元"
+    },
+    {
+     "role": "本多忠勝",
+     "name": "松田健一郎"
+    },
+    {
+     "role": "織田信長",
+     "name": "堀内賢雄"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "中丸洋介（漫画：あずま京太郎）"
+    },
+    {
+     "role": "監督",
+     "name": "阿部雅司"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "佐藤和治"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中森良治"
+    },
+    {
+     "role": "音楽",
+     "name": "松尾早人"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "冨嶽"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「テンカイチ 日本最強武芸者決定戦」公式サイト",
+     "url": "https://tenkaichi-anime.com/"
+    }
+   ]
+  },
+  "Q115768736": {
+   "officialSite": "https://bousyoku-anime.com/",
+   "seasons": [
+    {
+     "label": "Season 2",
+     "start": "2027-04",
+     "notes": [
+      "第1期の再放送は、BS11で2027年1月6日（水）から"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "フェイト",
+     "name": "逢坂良太"
+    },
+    {
+     "role": "グリード",
+     "name": "関智一"
+    },
+    {
+     "role": "ロキシー",
+     "name": "東城日沙子"
+    },
+    {
+     "role": "マイン",
+     "name": "松岡美里"
+    },
+    {
+     "role": "エリス",
+     "name": "関根瞳"
+    },
+    {
+     "role": "アーロン",
+     "name": "子安武人"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "一色一凛"
+    },
+    {
+     "role": "総監督",
+     "name": "柳沢テツヤ"
+    },
+    {
+     "role": "監督",
+     "name": "石倉賢一"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "國澤真理子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "古澤貴文（原案：fame）"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "エー・シー・ジー・ティー"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "第1期の再放送が1月6日からBS11で決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "アニメ「暴食のベルセルク Season 2」公式サイト",
+     "url": "https://bousyoku-anime.com/"
+    }
+   ]
+  },
+  "Q140455751": {
+   "officialSite": "https://7-sleepingbeauties.com/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "テレ東ほか"
+    }
+   ],
+   "cast": [
+    {
+     "role": "アレク",
+     "name": "熊谷俊輝"
+    },
+    {
+     "role": "フローラ",
+     "name": "山根綺"
+    },
+    {
+     "role": "キアラ",
+     "name": "青山吉能"
+    },
+    {
+     "role": "クレア",
+     "name": "伊藤美来"
+    },
+    {
+     "role": "ミア",
+     "name": "伊藤彩沙"
+    },
+    {
+     "role": "シャルロッテ",
+     "name": "市ノ瀬加那"
+    },
+    {
+     "role": "ユーカ",
+     "name": "和泉風花"
+    },
+    {
+     "role": "エリザ",
+     "name": "川口莉奈"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "Fiok Lee"
+    },
+    {
+     "role": "監督",
+     "name": "まんきゅう"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大知慶一郎"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "小関雅"
+    },
+    {
+     "role": "音楽",
+     "name": "塚越廉、守谷勇人、中町友洋、吉川美矩"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Studio五組／AXsiZ SMASH"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-18",
+     "text": "2027年4月からテレ東ほかで放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「7人の眠り姫」公式サイト",
+     "url": "https://7-sleepingbeauties.com/"
+    },
+    {
+     "name": "電撃オンライン（スタッフ）",
+     "url": "https://dengekionline.com/article/202612/97859"
+    }
+   ]
+  },
+  "Q140676427": {
+   "officialSite": "https://kusunokisan-debut.com/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "志月恵助",
+     "name": "上村祐翔"
+    },
+    {
+     "role": "楠木 静",
+     "name": "楠木ともり"
+    },
+    {
+     "role": "蛇川梨里沙",
+     "name": "石川由依"
+    },
+    {
+     "role": "乙部 萌",
+     "name": "富田美憂"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "みいみつき"
+    },
+    {
+     "role": "監督",
+     "name": "由井翠"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "由井翠"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "羽田浩二"
+    },
+    {
+     "role": "音楽",
+     "name": "ヒャダイン"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "パッショーネ×ハヤブサフィルム"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「楠木さんは高校デビューに失敗している」公式サイト",
+     "url": "https://kusunokisan-debut.com/"
+    }
+   ]
+  },
+  "Q139505865": {
+   "officialSite": "https://otasukebu.com/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "壱倉 煖",
+     "name": "清水大登"
+    },
+    {
+     "role": "百瀬 尋",
+     "name": "原涼子"
+    },
+    {
+     "role": "オハナちゃん",
+     "name": "ともちかゆま"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "なるき"
+    },
+    {
+     "role": "監督",
+     "name": "星野真"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "清水恵"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "渡辺るりこ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオフラッド×ワオワールド"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "アニメ「メガネ、時々、ヤンキーくん」公式サイト",
+     "url": "https://otasukebu.com/"
+    }
+   ]
+  },
+  "Q140626747": {
+   "officialSite": "https://yurayura-queen.com/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "TBS系全国28局ネット 毎週日曜16時30分"
+    }
+   ],
+   "cast": [
+    {
+     "role": "今野久子（きゅーこ）",
+     "name": "明智璃子"
+    },
+    {
+     "role": "水島春人",
+     "name": "福原かつみ"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "雨隠ギド"
+    },
+    {
+     "role": "監督",
+     "name": "大西健太"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "ヤスカワショウゴ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "山内玲奈"
+    },
+    {
+     "role": "音楽",
+     "name": "立山秋航"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオエル"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「ゆらゆらQ」公式サイト",
+     "url": "https://yurayura-queen.com/"
+    }
+   ]
+  },
+  "Q135214933": {
+   "officialSite": "https://freefire-anime.jp/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "streamStart": "2027年4月から公式YouTubeチャンネルで全話を世界同時公開"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ケリー",
+     "name": "市ノ瀬加那"
+    },
+    {
+     "role": "ハヤト",
+     "name": "山下誠一郎"
+    },
+    {
+     "role": "モコ",
+     "name": "七蒼花梨"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "高橋賢"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "浅藤蛍"
+    },
+    {
+     "role": "音楽",
+     "name": "藤本コウジ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "studio CANDYBOX"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-08",
+     "text": "公式YouTubeで全話を世界同時公開と発表"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "アニメ「フリーファイア デイブレイク」公式サイト",
+     "url": "https://freefire-anime.jp/"
+    }
+   ]
+  },
+  "Q141192298": {
+   "officialSite": "https://bokusuki.com/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "秋月奏良",
+     "name": "梶原岳人"
+    },
+    {
+     "role": "涼風朝陽",
+     "name": "三川華月"
+    },
+    {
+     "role": "不破美夜",
+     "name": "稗田寧々"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "葵せきな（漫画：つづら涼）"
+    },
+    {
+     "role": "監督",
+     "name": "古賀一臣"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "冨田頼子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "野口孝行"
+    },
+    {
+     "role": "音楽",
+     "name": "田山里奈"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "project No.9"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「ぼくの好きな人が好きな人」公式サイト",
+     "url": "https://bokusuki.com/"
+    },
+    {
+     "name": "電撃オンライン（キャスト・スタッフ）",
+     "url": "https://dengekionline.com/article/202611/93425"
+    }
+   ]
+  },
+  "Q142471897": {
+   "officialSite": "https://sumipen-anime.jp/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "TOKYO MX",
+     "streamStart": "放送終了後に、SNSと配信サービスで順次配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ぴのちゃん",
+     "name": "寺澤百花"
+    },
+    {
+     "role": "たまきさん",
+     "name": "東山奈央"
+    },
+    {
+     "role": "みやび先輩",
+     "name": "伊藤美来"
+    },
+    {
+     "role": "ペンギンたち",
+     "name": "麦穂あんな"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "岡田ありさ"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "吉月生"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "矢立きょう"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "レスプリ"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "アニメ「すみだペンギン恋愛白書」公式サイト",
+     "url": "https://sumipen-anime.jp/"
+    }
+   ]
+  },
+  "Q127327627": {
+   "seasons": [
+    {
+     "start": "2027",
+     "quarter": "2027-summer"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "高津マコト"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "ワニブックス プレスリリース（2026年11月25日）",
+     "url": "https://prtimes.com/main/html/rd/p/000000506.000129409.html"
+    }
+   ]
+  },
+  "new-the-crow": {
+   "title": "THE CROW -楚烏-",
+   "en": "The Crow",
+   "type": "TVアニメ",
+   "officialSite": "http://thecrow-chuwu.com/",
+   "seasons": [
+    {
+     "start": "2027",
+     "quarter": "2027-spring",
+     "broadcast": "日本語吹き替え版を放送"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ジャン・ジャー",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "シャオ・イエ",
+     "name": "田丸篤志"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "墨飛"
+    },
+    {
+     "role": "監督",
+     "name": "明戈（総監督）"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "明戈"
+    },
+    {
+     "role": "音楽",
+     "name": "楊芮"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "荔時光"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "日本語吹き替え版が2027年春に放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "アニメ「THE CROW -楚烏-」日本公式サイト",
+     "url": "http://thecrow-chuwu.com/"
+    }
+   ]
+  },
+  "new-steel-ball-run-jojos-bizarre-adventure": {
+   "title": "スティール・ボール・ラン ジョジョの奇妙な冒険",
+   "en": "Steel Ball Run: JoJo's Bizarre Adventure",
+   "type": "Webアニメ",
+   "basedOn": [
+    {
+     "id": "Q696918",
+     "title": "ジョジョの奇妙な冒険"
+    }
+   ],
+   "officialSite": "https://jojo-portal.com/anime/sbr/",
+   "seasons": [
+    {
+     "label": "1st STAGE",
+     "start": "2026-03-19",
+     "streamStart": "2026年3月19日からNetflixで独占先行配信",
+     "episodes": 1
+    },
+    {
+     "label": "2nd・3rd STAGE",
+     "start": "2026-09-25",
+     "streamStart": "2026年9月25日からNetflixで毎週金曜に独占先行配信"
+    },
+    {
+     "label": "4th〜6th STAGE",
+     "start": "2027-06-25",
+     "streamStart": "2027年6月25日（金）からNetflixで毎週金曜に独占先行配信",
+     "stream": [
+      {
+       "service": "netflix",
+       "day": "金",
+       "tag": "独占"
+      }
+     ],
+     "episodes": 12
+    }
+   ],
+   "cast": [
+    {
+     "role": "ジョニィ・ジョースター",
+     "name": "坂田将吾"
+    },
+    {
+     "role": "ジャイロ・ツェペリ",
+     "name": "阿座上洋平"
+    },
+    {
+     "role": "ディエゴ・ブランドー",
+     "name": "石川界人"
+    },
+    {
+     "role": "ルーシー・スティール",
+     "name": "高橋李依"
+    },
+    {
+     "role": "スティーブン・スティール",
+     "name": "三宅健太"
+    },
+    {
+     "role": "ファニー・ヴァレンタイン",
+     "name": "杉田智和"
+    },
+    {
+     "role": "ホット・パンツ",
+     "name": "日笠陽子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "荒木飛呂彦"
+    },
+    {
+     "role": "監督",
+     "name": "木村泰大、高橋秀弥"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "小林靖子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "津曲大介"
+    },
+    {
+     "role": "音楽",
+     "name": "菅野祐悟"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "david production"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-04",
+     "text": "4th〜6th STAGEの配信日が6月25日に決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "ジョジョ公式ポータル「スティール・ボール・ラン」",
+     "url": "https://jojo-portal.com/anime/sbr/"
+    },
+    {
+     "name": "ファミ通（4th〜6th STAGEの配信日）",
+     "url": "https://www.famitsu.com/article/202612/96192"
     }
    ]
   }

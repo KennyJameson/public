@@ -34,7 +34,7 @@ const people = items.find((x) => (x.o!.staff?.length ?? 0) > 0);
             <div>
               {s.label && <p class="official-season">{s.label}</p>}
               <dl class="facts">
-                <dt>放送開始</dt><dd>{s.start ? dateText(s.start) : '未発表'}{s.start && s.start.length < 10 && '（日付は未発表）'}</dd>
+                <dt>{!s.broadcast && /^\d{4}年.*から/.test(s.streamStart ?? '') ? '開始' : '放送開始'}</dt><dd>{s.start ? `${dateText(s.start)}${s.start.length === 4 && s.quarter ? { winter: '冬', spring: '春', summer: '夏', autumn: '秋' }[s.quarter.slice(5)] ?? '' : ''}` : '未発表'}{s.start && s.start.length < 10 && '（日付は未発表）'}</dd>
                 {s.end && <><dt>放送終了</dt><dd>{dateText(s.end)}</dd></>}
                 {s.broadcast && <><dt>放送</dt><dd>{s.broadcast}</dd></>}
                 {s.streamStart && <><dt>配信開始</dt><dd>{s.streamStart}</dd></>}
