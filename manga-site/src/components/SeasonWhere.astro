@@ -38,7 +38,7 @@ const btns = (w?.btns ?? []).filter((b) => vodInfo[b.k]).sort((a, b) => Number(i
       {btns.length > 0 && (
         <div class="sw-btns">
           {btns.map((b) => (
-            <a class="btn btn-outline" href={vodUrl(b.k, f.title)} target="_blank" rel={vodInfo[b.k].affiliate ? 'sponsored nofollow noopener' : 'nofollow noopener'}>{ctaLabel(b.k, `${b.label}${vodInfo[b.k].name}で見る`)}</a>
+            <a class="btn btn-outline" href={vodUrl(b.k, f.title)} target="_blank" rel={isPaid(b.k) ? 'sponsored nofollow noopener' : 'nofollow noopener'}>{ctaLabel(b.k, `${b.label}${vodInfo[b.k].name}で見る`)}</a>
           ))}
         </div>
       )}
@@ -49,7 +49,7 @@ const btns = (w?.btns ?? []).filter((b) => vodInfo[b.k]).sort((a, b) => Number(i
           <li class={w.primeKind === p.kind ? 'on' : undefined}><b>{p.kind}</b><span>{p.text}</span></li>
         ))}
       </ul>
-      <p class="sw-note">{dateLabel(d!.checkedAt)}に確認しました。{w.note}{btns.some((b) => vodInfo[b.k].affiliate) && '広告リンクを含みます。'}配信先は変わることがあるので、登録の前にリンク先で確かめてください。</p>
+      <p class="sw-note">{dateLabel(d!.checkedAt)}に確認しました。{w.note}{btns.some((b) => isPaid(b.k)) && '広告リンクを含みます。'}配信先は変わることがあるので、登録の前にリンク先で確かめてください。</p>
     </div>
   </section>
 )}
