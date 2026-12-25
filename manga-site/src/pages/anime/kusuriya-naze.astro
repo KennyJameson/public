@@ -1,0 +1,308 @@
+---
+// 『薬屋のひとりごと』はなぜ流行ったか。部数・ファン層・お金の数字は src/data/kusuriya-naze.json。
+// グラフは公開されている数字から自分たちで描いた物。調査会社の図は載せない。理由の部分は「編集部の見方」と書く
+import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import PvThumb from '../../components/PvThumb.astro';
+import VodBuyBox from '../../components/VodBuyBox.astro';
+import MangaBuyBox from '../../components/MangaBuyBox.astro';
+import { franchises, vodGroupsOf, workHref } from '../../lib/franchise';
+import { vodOrder } from '../../lib/anime';
+import { pickLook, serviceName } from '../../lib/picks';
+import { ogPath } from '../../lib/og-cards';
+import { dateLabel } from '../../lib/offers';
+import pvData from '../../data/pv.json';
+import volumes from '../../data/latest-volumes.json';
+import d from '../../data/kusuriya-naze.json';
+
+const NAME = '薬屋のひとりごと';
+const f = franchises.find((x) => x.slug === 'the-apothecary-diaries');
+const href = f ? workHref(f) : undefined;
+const groups = f ? vodGroupsOf(f) : [];
+const svcAll = vodOrder.filter((k) => groups.length > 0 && groups.every((x) => x[k]?.includes('見放題')));
+const svcSome = vodOrder.filter((k) => !svcAll.includes(k) && groups.some((x) => x[k]?.includes('見放題')));
+const works = pvData.works as Record<string, { videos: { id: string; title: string; channel: string; date?: string }[] }>;
+const pvs = [works.Q116787865.videos[0], ...works.Q140411994.videos.slice(0, 2)];
+const bg = (volumes as any).works.Q48751907.series.find((s: any) => s.id === 'bg');
+
+// 後宮が舞台の、2027年1月に始まるアニメ。あらすじと放送日は公式サイトで確認（2026-12-25）
+const near = [
+  { title: '茉莉花官吏伝', slug: franchises.find((x) => x.anime.includes('Q136409695'))?.slug ?? '', work: 'Q136409695', when: '1月5日（火）スタート', text: '後宮で働く女官の茉莉花が、見たものを完璧に覚える力を皇帝に見出されます。頭の良さで道を開く主人公が好きな人に。' },
+  { title: 'ふつつかな悪女ではございますが', slug: 'though-i-am-an-inept-villainess', work: 'Q133300331', when: '1月10日（日）から第2クール', text: '次の妃を育てる後宮で、2人の姫の体が入れ替わります。後宮の陰謀と、たくましい主人公が好きな人に。' },
+].map((x) => ({ ...x, look: pickLook(x) }));
+
+const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`;
+const [s1, , s3] = d.fans;
+const self = d.spend.find((x) => x.self)!;
+const gundam = d.spend[0];
+const [card, game, anime] = d.otaku;
+const setYen = d.set.reduce((s, x) => s + x.yen, 0);
+const top = (l: { yen?: number; v?: number }[]) => Math.max(...l.map((x) => x.yen ?? x.v ?? 0));
+const pct = (n: number, max: number) => `width:${(n / max) * 100}%`;
+const fanMax = Math.max(...d.fans.map((x) => x.total));
+const parts = [
+  { k: 'w40', cls: 'k-acc', label: '女性 40代以上' },
+  { k: 'w30', cls: 'k-ink', label: '女性 30代以下' },
+  { k: 'men', cls: 'k-gray', label: '男性' },
+] as const;
+
+const title = `${NAME}はなぜ流行った？ファンの半分近くは40代以上の女性だった`;
+const description = `『${NAME}』が流行った理由を、部数・ファン層・お金の数字で調べました。第3期のファンは${s3.share}%が40代以上の女性。1人が使うお金が少なく見える理由も、カードやゲームの数字と比べて紹介します。`;
+const og = ogPath('anime-kusuriya-naze');
+const toc = [
+  { id: 'copies', label: 'アニメのたびに本が売れた' },
+  { id: 'fans', label: 'ファンの中心は40代以上の女性' },
+  { id: 'why', label: '流行った4つの理由' },
+  { id: 'money', label: 'ファンが使うお金は月545円？' },
+  { id: 'set', label: '本を全部そろえるといくら？' },
+  { id: 'near', label: '薬屋が好きな人へ、1月のアニメ2本' },
+  { id: 'method', label: 'この記事の数字について' },
+];
+const ld = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'ja',
+  datePublished: `${d.checkedAt}T00:00:00+09:00`,
+  dateModified: `${d.checkedAt}T00:00:00+09:00`,
+  ...(og && { image: new URL(og, Astro.site).href }),
+  author: { '@type': 'Organization', name: 'アニメネット', url: new URL('/about/', Astro.site).href },
+  publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
+}).replace(/</g, '\\u003c');
+---
+<Base title={title} description={description} ogImage={og} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(href ? [{ name: NAME, href }] : []), { name: 'なぜ流行った？' }]}>
+  <script type="application/ld+json" set:html={ld} />
+  <div class="container article kn">
+    <section class="section card stack page-head">
+      <h1>{NAME}はなぜ流行った？<br class="pc" />ファンの半分近くは40代以上の女性だった</h1>
+      <p class="checked">{dateLabel(d.checkedAt)}に確認</p>
+    </section>
+
+    <div class="kn-hero">
+      {pvs.map((v, i) => <PvThumb pv={v} work={NAME} href={href} large={i === 0} label={i === 0} />)}
+    </div>
+
+    <div class="answer">
+      <p class="q">答え</p>
+      <p class="kn-lead">ふだんアニメを見ない人まで、広く届いたからです。とくに40代以上の女性が、期を重ねるごとに増えました。</p>
+      <ul class="kn-points">
+        <li>第3期のファンは月平均{s3.total}万人。<strong>{s3.share}%が40代以上の女性</strong>です。</li>
+        <li>本はアニメの放送前に2,400万部。第2期の後には<strong>4,500万部</strong>になりました。</li>
+        <li>ファンが使うお金は1人あたり月{self.yen}円。ただし<strong>約3年前の数字</strong>で、薬屋のカードゲームも公式アプリも、まだ出ていない頃です。</li>
+      </ul>
+    </div>
+
+    <Toc items={toc} />
+
+    <section class="section" id="copies">
+      <h2 class="section-title">アニメのたびに本が売れた</h2>
+      <div class="stack">
+        <p>『{NAME}』は、日向夏さんの小説が原作です。アニメが始まる前から、小説と漫画を合わせて2,400万部の人気作でした。</p>
+        <figure class="kn-fig">
+          <figcaption>シリーズの累計部数</figcaption>
+          <div class="kn-bars">
+            {d.copies.map((x) => (
+              <div class="kn-row">
+                <p><span>{x.when}{x.note && <small>（{x.note}）</small>}</span><b>{x.v.toLocaleString('ja-JP')}万部</b></p>
+                <i class={x.world ? 'k-gray' : 'k-acc'} style={pct(x.v, top(d.copies))}></i>
+              </div>
+            ))}
+          </div>
+          <p class="kn-cap">2026年8月の数字は、16の言語の海外版を足したものです。ほかの3つとは数え方が違うので、色を変えています。</p>
+        </figure>
+        <p>第1期の後は3,300万部、第2期の後は4,500万部。放送前の<strong>約1.9倍</strong>です。アニメで知った人が、本も手に取ったと考えられます。</p>
+      </div>
+    </section>
+
+    <section class="section" id="fans">
+      <h2 class="section-title">ファンの中心は40代以上の女性</h2>
+      <div class="stack">
+        <p>調査会社のGEM Partnersは、毎月約3万人に「推している作品」を聞いています。薬屋のファンは、放送のたびに増えていました。</p>
+        <figure class="kn-fig">
+          <figcaption>放送中のファンの人数（月平均）</figcaption>
+          <p class="kn-legend">{parts.map((p) => <span><i class={p.cls}></i>{p.label}</span>)}</p>
+          <div class="kn-bars">
+            {d.fans.map((x) => (
+              <div class="kn-row">
+                <p><span>{x.season}</span><b>{x.total}万人</b></p>
+                <div class="kn-stack" style={pct(x.total, fanMax)}>
+                  {parts.map((p) => <i class={p.cls} style={`flex-grow:${x[p.k]}`}><em>{x[p.k]}</em></i>)}
+                </div>
+              </div>
+            ))}
+          </div>
+          <p class="kn-cap">第3期は2026年10月と11月の平均。四捨五入のため、足した数が合計と合わない所があります。出典：GEM Partners。グラフはアニメネットが作成。</p>
+        </figure>
+        <p>40代以上の女性は、第1期の{s1.w40}万人から第3期の{s3.w40}万人へ。40代、50代、60代が、どれも20万人台でほぼ同じ厚みです。</p>
+        <p>反対に、10〜20代の女性は24万人から16万人に減りました。男性も{s3.men}万人いるので、「女性だけの作品」ではありません。</p>
+        <p>韓国やアジアのドラマは、50〜60代と10〜20代の女性でやや人気が高めです（LINEリサーチの2025年の調査）。薬屋のファンとは、50〜60代の女性の所が重なります。華やかな宮廷と謎解きの薬屋は、ドラマが好きな大人にも入りやすかったのかもしれません（ここは編集部の見方です）。</p>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <h2 class="section-title">流行った4つの理由</h2>
+      <div class="stack">
+        <p>数字と、作った人たちの話から、編集部は次の4つと見ています。</p>
+        <h3>1. はじめから「幅広い人」に向けて作った</h3>
+        <p>アニメのプロデューサーの菱山光輝さんは、アニメ好きだけでなく幅広い人に見てもらうことを意識したと話しています。長沼範裕監督も、第1話の冒頭で世界観が伝わる作りにしたそうです。</p>
+        <h3>2. 主人公が、恋より薬と謎に夢中</h3>
+        <p>ファン122人への調査では、好きな所の1位は「猫猫のキャラや生き方」で77%。2位は「謎解き」の68%でした。この調査は、映画の東宝側が提供した記事のものです。</p>
+        <h3>3. 謎解きが中心で、大人も入りやすい</h3>
+        <p>舞台は後宮ですが、中心にあるのは事件と謎解きです。ミステリーや韓国ドラマが好きな人にも、すすめやすい作品です。</p>
+        <h3>4. 放送が始まるたびに、人が戻ってくる</h3>
+        <p>ファンの人数は、放送が無かった2026年9月は50万人。第3期が始まった後の11月は158万人で、3倍以上です。12月に公開された映画も、10日間で145万人が見て、21.4億円を集めました。</p>
+      </div>
+    </section>
+
+    <section class="section" id="money">
+      <h2 class="section-title">ファンが使うお金は月{self.yen}円？</h2>
+      <div class="stack">
+        <p>同じ調査会社の数字では、薬屋のファンが使うお金は1人あたり月{self.yen}円でした。ガンダムの約10分の1です。</p>
+        <figure class="kn-fig">
+          <figcaption>ファン1人が1か月に使ったお金</figcaption>
+          <div class="kn-bars">
+            {d.spend.map((x) => (
+              <div class="kn-row">
+                <p><span>{x.name}</span><b>{yen(x.yen)}</b></p>
+                <i class={x.self ? 'k-acc' : 'k-ink'} style={pct(x.yen, top(d.spend))}></i>
+              </div>
+            ))}
+          </div>
+          <p class="kn-cap">2023年12月〜2024年2月の平均。出典：GEM Partners。グラフはアニメネットが作成。</p>
+        </figure>
+        <p>でも、「薬屋のファンはお金を使わない」と決めるのは早そうです。考えられる理由を3つ挙げます。</p>
+        <h3>軽く好きな人が多いと、平均は下がる</h3>
+        <p>この調査では、薬屋を好きな人のうち「大ファン」は18%でした。いちばん多いのは「ファンとは言えないが、好き」の39%です。たくさん使う人がいても、平均にすると小さく見えます。</p>
+        <h3>当時は、カードゲームも公式アプリも出ていなかった</h3>
+        <p>お金を多く使う場所の代表が、カードとゲームです。自分を「その分野のオタク」と答えた人が、1年に使う金額を比べました。</p>
+        <figure class="kn-fig">
+          <figcaption>オタク1人が1年に使うお金（分野別）</figcaption>
+          <div class="kn-bars">
+            {d.otaku.map((x) => (
+              <div class="kn-row">
+                <p><span>{x.name}</span><b>{yen(x.yen)}</b></p>
+                <i class={x === card ? 'k-acc' : 'k-ink'} style={pct(x.yen, card.yen)}></i>
+              </div>
+            ))}
+          </div>
+          <p class="kn-cap">2026年7月の調査。出典：矢野経済研究所（オタク総研の記事より）。グラフはアニメネットが作成。</p>
+        </figure>
+        <p>カードは{yen(card.yen)}で、アニメの<strong>{(card.yen / anime.yen).toFixed(1)}倍</strong>。スマホゲームも{yen(game.yen)}で、アニメより多めです。</p>
+        <p>ガンダムには、プラモデルもカードもゲームもあります。薬屋がカードゲーム「ヴァイスシュヴァルツブラウ」に登場したのは2025年6月。初めての公式ゲームアプリ『まおまじ』は、2027年春の予定です。どちらも、月{self.yen}円の調査より後の話です。</p>
+        <h3>女の子が主役の作品は、低めに出ている</h3>
+        <p>6作品のうち、金額が低い2つは『葬送のフリーレン』と薬屋で、どちらも主人公が女性です。女性ファンが多い作品では、男性キャラの多さがグッズの売れ方に関わるのかもしれません。ただ、比べたのは6作品だけで、低い2つはアニメが始まったばかりでした。主役の性別が理由とは言い切れません。</p>
+        <h3>これから変わるかもしれない</h3>
+        <p>今の薬屋のファンがいくら使っているかは、公開されている数字では見つかりませんでした。カードとゲームがそろうこれからは、{yen(gundam.yen)}との差が縮まるかもしれません（ここは編集部の見方です）。</p>
+      </div>
+    </section>
+
+    <section class="section" id="set">
+      <h2 class="section-title">本を全部そろえるといくら？</h2>
+      <div class="stack">
+        <p>原作小説と、2種類ある漫画を新品で全部そろえると、<strong>約{(Math.round(setYen / 100) * 100).toLocaleString('ja-JP')}円</strong>です。</p>
+        <dl class="kn-set">
+          {d.set.map((x) => <div><dt>{x.name}</dt><dd>{x.calc && '約'}{yen(x.yen)}</dd></div>)}
+        </dl>
+        <p class="kn-cap">税込。小学館版は、23巻の770円に23冊をかけた計算です。</p>
+        <p>はじめて読むなら、漫画の1巻からが入りやすいです。2種類の漫画は、同じ原作を別の漫画家さんが描いています。</p>
+      </div>
+    </section>
+
+    {f && <VodBuyBox f={f} title={NAME} all={svcAll} some={svcSome} multi={groups.length > 1} />}
+    <MangaBuyBox title={NAME} slug="the-apothecary-diaries" vol={bg.latest.vol} />
+    {href && <p class="kn-more"><a class="btn btn-outline kn-work" href={href}>薬屋の見る順番と最新情報</a></p>}
+
+    <section class="section" id="near">
+      <h2 class="section-title">薬屋が好きな人へ、1月のアニメ2本</h2>
+      <p>どちらも、中華風の後宮が舞台で、女性が主人公です。『茉莉花官吏伝』は1月に始まる新作、『ふつつかな悪女ではございますが』は夏の続きです。</p>
+      <div class="kn-near">
+        {near.map((x) => (
+          <article class="card">
+            <PvThumb pv={x.look.pv} work={x.title} href={x.look.href} label />
+            <h3>{x.look.href ? <a href={x.look.href}>{x.title}</a> : x.title}</h3>
+            <p class="kn-when">{x.when}</p>
+            <p>{x.text}</p>
+            {x.look.services.some((v) => v.paid) && <p class="kn-vod">見る所：{x.look.services.filter((v) => v.paid).map((v) => <a href={v.url} target="_blank" rel="sponsored nofollow noopener">{serviceName(v.k)}</a>)}<small>広告リンク</small></p>}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <h2 class="section-title">この記事の数字について</h2>
+      <ul class="list">
+        <li>ファンの人数は、15〜69歳への調査から出した推計です。実際に数えた人数ではありません。</li>
+        <li>月{self.yen}円は、第1期の放送中の3か月の平均です。何の買い物まで含むかの細かい内訳は、確認できませんでした。</li>
+        <li>ハイキュー!!は、調査の期間に映画の公開（2024年2月16日）が重なっています。</li>
+        <li>オタクの金額は、その分野が好きな人の全部の買い物です。薬屋だけに使う金額とは比べられません。</li>
+        <li>作品ごとの売上は、東宝の決算資料でも公開されていません。</li>
+      </ul>
+    </section>
+
+    <ShareButtons title={`${NAME}はなぜ流行った？`} text={`『${NAME}』のファンは、${s3.share}%が40代以上の女性だった。流行った理由を数字で調べた記事`} />
+  </div>
+  <Fragment slot="sources">
+    <ul>
+      <li>累計部数：<a href="https://prtimes.com/main/html/rd/p/000001775.000007785.html" target="_blank" rel="noopener">PR TIMES</a></li>
+      <li>ファンの人数と年代：<a href="https://www.gem-standard.com/columns/2001" target="_blank" rel="noopener">GEM Standard（2026年12月）</a></li>
+      <li>ファンが使うお金、好きの度合い：<a href="https://www.gem-standard.com/columns/790" target="_blank" rel="noopener">GEM Standard（2024年3月）</a></li>
+      <li>分野別のオタクの金額：<a href="https://0115765.com/archives/216842" target="_blank" rel="noopener">オタク総研</a>／調査の説明：<a href="https://www.yano.co.jp/press-release/show/press_id/4265" target="_blank" rel="noopener">矢野経済研究所</a></li>
+      <li>プロデューサーの話：<a href="https://thetv.jp/news/detail/1190394/" target="_blank" rel="noopener">WEBザテレビジョン</a>／監督の話：<a href="https://kusuriyanohitorigoto.jp/season1/special/interview_01.html" target="_blank" rel="noopener">アニメ公式サイト</a></li>
+      <li>ファン122人の調査（東宝側の提供記事）：<a href="https://www.lmaga.jp/news/2026/12/1119401/" target="_blank" rel="noopener">Lmaga.jp</a></li>
+      <li>映画の興行収入：<a href="https://collabo-cafe.com/events/collabo/kusuriya-movie-hiho-boxoffice-214oku-2026/" target="_blank" rel="noopener">コラボカフェ</a></li>
+      <li>カードゲーム：<a href="https://www.gamer.ne.jp/news/202506190038/" target="_blank" rel="noopener">Gamer</a>／ゲームアプリ：<a href="https://www.famitsu.com/article/202612/96710" target="_blank" rel="noopener">ファミ通.com</a></li>
+      <li>ガンダムの商品：<a href="https://gamebiz.jp/news/425805" target="_blank" rel="noopener">gamebiz</a>／ハイキュー!!の映画：<a href="https://press.moviewalker.jp/news/article/1182797/" target="_blank" rel="noopener">MOVIE WALKER PRESS</a></li>
+      <li>韓国・アジアのドラマを見る年代：<a href="https://markezine.jp/news/detail/49115" target="_blank" rel="noopener">MarkeZine（LINEリサーチの調査）</a></li>
+      <li>1月のアニメ：<a href="https://matsurika-anime.com/" target="_blank" rel="noopener">『茉莉花官吏伝』公式サイト</a>／<a href="https://futsutsuka.net/" target="_blank" rel="noopener">『ふつつかな悪女ではございますが』公式サイト</a></li>
+      <li>本の値段：<a href="https://store.tsite.jp/item-detail/humanities/32912.html" target="_blank" rel="noopener">蔦屋書店</a>／<a href="https://www.mangazenkan.com/items/12828669/" target="_blank" rel="noopener">漫画全巻ドットコム</a>／<a href="https://collabo-cafe.com/events/collabo/sundaygx-kusuriya-no-hitorigoto-comics23-release/" target="_blank" rel="noopener">コラボカフェ</a></li>
+    </ul>
+  </Fragment>
+</Base>
+<style>
+  .kn .pc { display: none; }
+  .kn-hero { display: grid; grid-template-columns: minmax(0, 1fr) calc((100% - 25px) / 3); gap: 9px; margin-top: 16px; }
+  .kn-hero > :global(:first-child) { grid-row: 1 / 3; }
+  .kn > .answer { margin-top: 24px; }
+  .kn-lead { margin-top: 4px; font-size: 18px; font-weight: 700; line-height: 1.6; }
+  .kn-points { margin: 12px 0 0; padding-left: 1.2em; }
+  .kn-points li + li { margin-top: 8px; }
+  .kn h3 { font-size: 18px; line-height: 1.6; }
+  .kn .stack > h3 { margin-top: 24px; }
+  .kn-fig { margin: 24px 0; padding: 16px; background: var(--warm); border-radius: var(--radius); }
+  .kn-fig figcaption { font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .k-ink { background: var(--ink); color: #fff; }
+  .k-acc { background: var(--accent); color: var(--ink); }
+  .k-gray { background: #a39d92; color: var(--ink); }
+  .kn-bars { display: grid; gap: 16px; margin-top: 16px; }
+  .kn-row p { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 14px; line-height: 24px; }
+  .kn-row small { font-size: 14px; color: var(--sub); }
+  .kn-row b { flex: none; font-size: 16px; font-variant-numeric: tabular-nums; }
+  .kn-row > i { display: block; height: 24px; margin-top: 4px; border-radius: 0 4px 4px 0; }
+  .kn-stack { display: flex; gap: 2px; height: 32px; margin-top: 4px; }
+  .kn-stack i { flex: 1 1 0; display: flex; align-items: center; justify-content: center; min-width: 0; font-style: normal; }
+  .kn-stack i:last-child { border-radius: 0 4px 4px 0; }
+  .kn-stack em { font-style: normal; font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kn-legend { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 8px; font-size: 14px; line-height: 24px; }
+  .kn-legend span { display: flex; align-items: center; gap: 8px; }
+  .kn-legend i { width: 12px; height: 12px; }
+  .kn-cap { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--sub); }
+  .kn-set { margin: 16px 0 0; border-top: 1px solid var(--line); }
+  .kn-set div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .kn-set dd { flex: none; margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .kn-more { margin-top: 24px; }
+  .kn-work { width: 100%; }
+  .kn-near { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+  .kn-near h3 { margin-top: 12px; }
+  .kn-near p { margin-top: 8px; }
+  .kn-when { font-size: 14px; font-weight: 700; color: var(--accent-text); }
+  .kn-vod { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; font-size: 14px; line-height: 32px; }
+  .kn-vod small { font-size: 12px; color: var(--sub); }
+  @media (min-width: 720px) {
+    .kn .pc { display: inline; }
+    .kn-fig { padding: 24px; }
+    .kn-work { width: auto; }
+    .kn-near { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
