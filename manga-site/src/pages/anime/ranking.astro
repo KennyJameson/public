@@ -46,8 +46,8 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
         <h1><b class="rk-hero-k">{label}アニメ</b><span>今期アニメ</span><span>ランキング</span><small>{kind}・毎日更新</small></h1>
       </div>
       <picture>
-        <source media="(min-width: 600px)" srcset="/images/mio/ranking-pc.webp" width="587" height="440" />
-        <img src="/images/mio/ranking.webp" width="429" height="400" alt="アニメネットの案内役みお" fetchpriority="high" />
+        <source media="(min-width: 720px)" srcset="/images/mio/ranking-3d-pc.webp" width="587" height="440" />
+        <img src="/images/mio/ranking-3d.webp" width="429" height="400" alt="アニメネットの案内役みお" fetchpriority="high" />
       </picture>
     </div>
   </header>
@@ -181,6 +181,8 @@ const num = (n: number) => Math.round(n).toLocaleString('ja-JP');
     .rk-hero h1 span { display: inline-block; }
     .rk-hero img { right: 32px; height: 192px; }
   }
+  /* 題名が1行になる幅のうち狭い間は、みおの顔に題名がかからないよう小さく右端へ */
+  @media (min-width: 600px) and (max-width: 719px) { .rk-hero img { right: 0; height: 160px; } }
   .rk-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--ink); border-radius: var(--radius); overflow: hidden; margin: 16px 0 8px; }
   .rk-tabs button { height: 48px; border: 0; background: #fff; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .rk-tabs button + button { border-left: 1px solid var(--ink); }
