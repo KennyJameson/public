@@ -2,6 +2,8 @@
 // 配信サービス別の作品数（例 /anime/2027-winter/service/）。「冬アニメ どのサブスク」「冬アニメ 配信 比較」で探す人向け。
 // 数字は lib/season-vod.ts が official.json・availability.json から毎日のビルドで数え直す。文章の中の数字もすべて自動。
 import Base from '../../../layouts/Base.astro';
+import FaqList from '../../../components/FaqList.astro';
+import type { Faq } from '../../../lib/work-faq';
 import { ctaLabel } from '../../../lib/anime';
 import { seasonLabel, seasonMonths, currentQuarter, type SeasonRow } from '../../../lib/season';
 import { seasonVodPages, type vodStats } from '../../../lib/season-vod';
@@ -31,6 +33,17 @@ const unannounced = waiting.filter((r) => r.confirmed);
 const unchecked = waiting.filter((r) => !r.confirmed);
 const title = `${label}アニメはどのサブスクで見る？配信サービス別の作品数を比較【${total}作品】`;
 const description = `${label}アニメ${total}作品の配信先を公式サイトで確認し、配信サービス別に数えました。いちばん多いのは${topNames}の${max}作品。最速・先行配信の数、2つ入るならどの組み合わせかも、毎日更新の数字でわかります。`;
+// 「どのサブスクがいちばんいい？」の答え。作品数・安さ・早さで分けて、上の集計から自動で作る
+const yen = (p: string | null) => Number(p?.match(/月額([\d,]+)円/)?.[1].replace(/,/g, '') ?? Infinity);
+// 安いサービスは、半分以上の作品が見られるものだけから選ぶ
+const cheap = stats.filter((s) => s.works.length * 2 >= total && Number.isFinite(yen(s.price))).sort((a, b) => yen(a.price) - yen(b.price))[0];
+const faq: Faq[] = [{
+  q: `${label}アニメを見るなら、どのサブスクがいちばんいい？`,
+  before: '作品の多さで選ぶなら、',
+  strong: `${topNames}（${total}作品中${max}作品）`,
+  after: `です。${cheap && !tops.includes(cheap) ? `安さで選ぶなら${cheap.name}（${cheap.price}・${cheap.works.length}作品）、` : ''}${early[0] ? `早く見たいなら最速・先行配信が多い${early.filter((s) => s.early === maxEarly).map((s) => s.name).join('・')}（${maxEarly}作品）` : ''}${(cheap && !tops.includes(cheap)) || early[0] ? 'が向いています。' : ''}見たい作品が決まっているときは、その作品があるかを先に確かめてください。`.replace('、が向いて', 'が向いて'),
+  href: '#works', more: 'サービスごとの作品を見る',
+}];
 const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
 ---
 <Base title={title} ogImage={ogPath(`season-${slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ`, href: `/anime/${slug}/` }, { name: '配信サービス別の作品数' }]}>
@@ -131,6 +144,8 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
         <p class="note">配信先が発表されて確認できしだい、上の数字に加わります。</p>
       </section>
     )}
+
+    <FaqList title={`${label}アニメのサブスク選びの質問`} items={faq} />
 
     <section class="section" id="how">
       <h2 class="section-title">数え方と引用について</h2>
