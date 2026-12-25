@@ -1,0 +1,33 @@
+{
+ "title": "涼宮ハルヒの憂鬱",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "dmmtv": "見放題",
+  "unext": "見放題",
+  "danime": "見放題",
+  "hulu": "見放題",
+  "netflix": "配信中"
+ },
+ "sources": [
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=j77k8sojd4h45qckbmp8mst7a"
+  },
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://www.video.unext.jp/title/SID0015307"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10853"
+  },
+  {
+   "name": "Hulu 作品ページ",
+   "url": "https://www.hulu.jp/the-melancholy-of-haruhi-suzumiya"
+  },
+  {
+   "name": "ファミ通.com（Netflixの配信）",
+   "url": "https://www.famitsu.com/article/202603/69743"
+  }
+ ]
+}

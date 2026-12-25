@@ -2,6 +2,7 @@
 // 「◯◯ 全話 何時間」「◯◯ 見る順番」の記事。データは src/data/guides/<slug>.json（1記事1ファイル）、合計時間は表から自動計算
 import Base from '../../layouts/Base.astro';
 import VodBuyBox from '../../components/VodBuyBox.astro';
+import GuideStart from '../../components/GuideStart.astro';
 import GuideManga from '../../components/GuideManga.astro';
 import GuideChart from '../../components/GuideChart.astro';
 import GuideCalendar from '../../components/GuideCalendar.astro';
@@ -9,6 +10,7 @@ import PvThumb from '../../components/PvThumb.astro';
 import { guides, guideHref, guideTotals, guideWorks, fillGuide, minutesOf, type Guide } from '../../lib/guides';
 import { franchises, vodGroupsOf, workHref } from '../../lib/franchise';
 import { vodOrder, vodUrl, isPaid } from '../../lib/anime';
+import { availability } from '../../lib/catalog';
 import { hm } from '../../lib/extras';
 import { dateLabel } from '../../lib/offers';
 import { ogPath } from '../../lib/og-cards';
@@ -51,6 +53,10 @@ const groups = f ? vodGroupsOf(f) : [];
 const svcAll = vodOrder.filter((k) => groups.length > 0 && groups.every((x) => x[k]?.includes('見放題')));
 const svcSome = vodOrder.filter((k) => !svcAll.includes(k) && groups.some((x) => x[k]?.includes('見放題')));
 const watchItems = (g.watch?.items ?? []).map((x) => (x.service && isPaid(x.service) ? { ...x, url: vodUrl(x.service, x.name), paid: true } : { ...x, paid: false }));
+// 「まだ見ていない人」への案内。最初の1本を見放題で見られるサービスだけ（作品の id が無い記事は、シリーズ全部が見放題のサービスか、記事に書いた配信先）
+const first = main.find((e) => !e.future);
+const firstVod = first?.id ? availability[first.id]?.services : undefined;
+const startVod = firstVod ? vodOrder.filter((k) => firstVod[k]?.includes('見放題')) : g.watch ? [] : svcAll;
 const others = guides.filter((x) => x !== g).sort((a, b) => Number(b.type === g.type) - Number(a.type === g.type)).slice(0, 5);
 
 const site = Astro.site!;
@@ -85,6 +91,7 @@ const ld = JSON.stringify({
       <dl class="gd-points">
         {g.answer.points.map((p) => <div><dt>{t(p.q)}</dt><dd>{t(p.a)}</dd></div>)}
       </dl>
+      {first && <GuideStart name={f?.title ?? g.name} label={first.label} title={first.title} unlimited={startVod} more={g.watch ? '#watch' : '#buy-anime'} />}
     </section>
 
     <section class="section" id="list">

@@ -1,0 +1,42 @@
+---
+// 記事（/guide/<slug>/）の答えのすぐ下に出す「まだ見ていない人」への案内。最初の1本と、それを見放題で見られるサービスを2つまで。
+// 公式で見放題を確認できたサービスが無い作品には出さない。
+import { vodInfo, vodOrder, vodUrl, ctaLabel, isPaid } from '../lib/anime';
+interface Props { name: string; label?: string; title: string; unlimited: string[]; more: string }
+const { name, label, title, unlimited, more } = Astro.props;
+const lead = label && !/まず|最初/.test(label) ? label : '';
+// 題名に『』が入っている記事や、「第1〜25話」のように話数だけの記事もある
+const work = title.includes('『') ? title : /^第[\d〜]/.test(title) ? `『${name}』${lead}` : `${lead && `${lead} `}『${title}』`;
+const list = vodOrder.filter((k) => unlimited.includes(k)).sort((a, b) => Number(isPaid(b)) - Number(isPaid(a))).slice(0, 2);
+---
+{list.length > 0 && (
+  <aside class="gs" id="start">
+    <p class="gs-head">まだ見ていない人は、ここから</p>
+    <p class="gs-work">{work}</p>
+    <ul>
+      {list.map((k, i) => {
+        const v = vodInfo[k];
+        return (
+          <li>
+            <p>{['見放題', v.trial, v.price].filter(Boolean).join('・')}</p>
+            <a class:list={['btn', i > 0 && 'btn-outline']} href={vodUrl(k, name)} target="_blank" rel={isPaid(k) ? 'sponsored nofollow noopener' : 'nofollow noopener'}>{ctaLabel(k, `${v.name}で見る`)}</a>
+          </li>
+        );
+      })}
+    </ul>
+    <p class="gs-note">{list.some((k) => isPaid(k)) && '広告リンクを含みます。'}<a href={more}>ほかの配信先を見る</a></p>
+  </aside>
+)}
+
+<style>
+  .gs { margin-top: 16px; padding: 16px; background: var(--warm); border-radius: var(--radius); }
+  .gs-head { font-size: 14px; line-height: 1.6; color: var(--sub); }
+  .gs-work { font-weight: 700; line-height: 1.5; }
+  .gs ul { display: grid; gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .gs li p { font-size: 14px; line-height: 1.6; }
+  .gs .btn { width: 100%; margin-top: 4px; }
+  .gs-note { margin-top: 12px; font-size: 14px; line-height: 1.6; }
+  @media (min-width: 600px) {
+    .gs ul { grid-template-columns: 1fr 1fr; align-items: end; }
+  }
+</style>
