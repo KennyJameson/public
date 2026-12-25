@@ -1,0 +1,152 @@
+{
+ "where": {
+  "h": "『ゴールデンカムイ』は、最終章の見放題がPrime Videoだけ",
+  "body": [
+   "第一期から第四期までは、多くのサービスで見放題です。2026年に放送された最終章は、見放題がPrime Videoだけになり、ほかのサービスでは1話ごとの課金になります。"
+  ],
+  "rows": [
+   {
+    "name": "第一期〜第四期",
+    "sub": "2018〜2023年・1〜49話",
+    "flat": [
+     "DMM TV",
+     "U-NEXT",
+     "dアニメストア",
+     "Hulu",
+     "Prime Video",
+     "Netflix",
+     "FOD",
+     "Lemino"
+    ]
+   },
+   {
+    "name": "最終章",
+    "sub": "2026年1〜3月・50〜62話",
+    "flat": [
+     "Prime Video"
+    ],
+    "only": true,
+    "pay": [
+     "DMM TV",
+     "U-NEXT",
+     "dアニメストア",
+     "FOD",
+     "Lemino"
+    ]
+   },
+   {
+    "name": "暴走列車編",
+    "sub": "完結編・2027年3月26日に劇場で先行公開",
+    "flat": [
+     "まだ発表されていません"
+    ]
+   }
+  ],
+  "prime": "第一期から最終章まで、Prime会員なら見放題で見られます。公式サイトの「月額見放題サービス」に、どの期もPrime Videoが載っています。",
+  "primeKind": "会員だけで見られる",
+  "btns": [
+   {
+    "k": "dmmtv",
+    "label": "第一期を"
+   },
+   {
+    "k": "danime",
+    "label": "第一期を"
+   },
+   {
+    "k": "unext",
+    "label": "第一期を"
+   },
+   {
+    "k": "hulu",
+    "label": "第一期を"
+   },
+   {
+    "k": "prime",
+    "label": "最終章を"
+   }
+  ],
+  "note": "DMM TVとU-NEXTの最終章は、1話275円です。"
+ },
+ "sections": [
+  {
+   "h": "暴走列車編までに、どこから見る？",
+   "body": [
+    "テレビアニメは最終章まで62話あります。物語の結末は、2027年3月26日から劇場で先に公開される「暴走列車編」で描かれます。テレビでの放送は2027年夏の予定です。"
+   ],
+   "timeline": [
+    {
+     "when": "2018年4月",
+     "text": "第一期の放送が始まる。10月から第二期。合わせて24話。"
+    },
+    {
+     "when": "2020年10月",
+     "text": "第三期の放送が始まる。全12話。"
+    },
+    {
+     "when": "2022年10月",
+     "text": "第四期の放送が始まる。全13話。"
+    },
+    {
+     "when": "2026年1月5日",
+     "text": "最終章の放送が始まる。3月30日まで、全13話。"
+    },
+    {
+     "when": "2027年3月26日",
+     "text": "劇場先行版「暴走列車編」を公開。"
+    },
+    {
+     "when": "2027年夏",
+     "text": "「暴走列車編」をテレビスペシャルとして放送する予定。"
+    }
+   ],
+   "after": [
+    "第四期まで見た人は、残りは最終章の13話だけです。1話275円で全部買うと3,575円になるので、Prime Videoで見放題で見る方が安くなります。はじめての人は、第一期から第四期の49話を先に見てください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "『ゴールデンカムイ』の最終章が見放題なのはどこ？",
+   "strong": "Prime Videoだけ",
+   "after": "です。DMM TVやU-NEXT、dアニメストアでは、1話ごとの課金になります。",
+   "href": "#where-season",
+   "more": "期ごとの配信先を見る"
+  }
+ ],
+ "sources": [
+  {
+   "name": "ゴールデンカムイ公式サイト「第一期・第二期」の配信情報",
+   "url": "https://kamuy-anime.com/onair/"
+  },
+  {
+   "name": "ゴールデンカムイ公式サイト「第三期」の配信情報",
+   "url": "https://kamuy-anime.com/onair/index3.html"
+  },
+  {
+   "name": "ゴールデンカムイ公式サイト「第四期」の配信情報",
+   "url": "https://kamuy-anime.com/onair/index4.html"
+  },
+  {
+   "name": "ゴールデンカムイ公式サイト「最終章」の配信情報",
+   "url": "https://kamuy-anime.com/onair/index5.html"
+  },
+  {
+   "name": "ゴールデンカムイ公式サイト「NEWS」（暴走列車編の公開日）",
+   "url": "https://kamuy-anime.com/news/"
+  },
+  {
+   "name": "アニメの各期の話数のまとめ（個人ブログ）",
+   "url": "https://animanga-lab.hatenablog.com/entry/2026/10/15/002312"
+  },
+  {
+   "name": "DMM TV「最終章」",
+   "url": "https://tv.dmm.com/vod/detail/?season=eg02rxmeu9zew1dk057vt5o6"
+  },
+  {
+   "name": "U-NEXT「最終章」",
+   "url": "https://video.unext.jp/title/SID0264713"
+  }
+ ],
+ "checkedAt": "2026-12-26"
+}

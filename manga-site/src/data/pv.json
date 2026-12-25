@@ -8809,6 +8809,26 @@
      "channel": "アニプレックス チャンネル"
     }
    ]
+  },
+  "Q113953999": {
+   "checkedAt": "2026-12-26",
+   "videos": [
+    {
+     "id": "DpozCJug4bo",
+     "title": "第2期 PV第2弾",
+     "channel": "ぽにきゃん-Anime PONY CANYON"
+    },
+    {
+     "id": "8LPyvgi9hOM",
+     "title": "第2期 PV第1弾",
+     "channel": "ぽにきゃん-Anime PONY CANYON"
+    },
+    {
+     "id": "Jg3OeBPJHrQ",
+     "title": "第1期 PV第1弾",
+     "channel": "ぽにきゃん-Anime PONY CANYON"
+    }
+   ]
   }
  }
 }

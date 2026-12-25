@@ -1,0 +1,155 @@
+{
+ "where": {
+  "h": "『メダリスト』は、第2期の見放題がDisney+だけ",
+  "body": [
+   "第1期は主なサービスで見放題です。2026年1月から放送された第2期は、見放題で見られるのがDisney+だけで、ほかのサービスでは1話ごとの課金になります。"
+  ],
+  "rows": [
+   {
+    "name": "第1期",
+    "sub": "2025年・1〜13話",
+    "flat": [
+     "DMM TV",
+     "U-NEXT",
+     "dアニメストア",
+     "Hulu"
+    ]
+   },
+   {
+    "name": "第2期",
+    "sub": "2026年1〜3月・14〜22話",
+    "flat": [
+     "Disney+"
+    ],
+    "only": true,
+    "pay": [
+     "DMM TV",
+     "U-NEXT",
+     "dアニメストア",
+     "Hulu",
+     "Prime Video",
+     "FOD",
+     "TELASA"
+    ]
+   },
+   {
+    "name": "劇場版",
+    "sub": "2027年2月19日公開",
+    "flat": [
+     "まだ発表されていません"
+    ]
+   }
+  ],
+  "prime": "第2期は、Prime会員でも1話ごとの課金です（アニメ！アニメ！の記事による）。第1期が会員だけで見られるかは確かめられていないので、作品ページで見てください。",
+  "primeKind": "1話ごとの課金",
+  "btns": [
+   {
+    "k": "dmmtv",
+    "label": "第1期を"
+   },
+   {
+    "k": "danime",
+    "label": "第1期を"
+   },
+   {
+    "k": "unext",
+    "label": "第1期を"
+   },
+   {
+    "k": "hulu",
+    "label": "第1期を"
+   }
+  ],
+  "note": "DMM TVとU-NEXTの第2期は、1話220円です。Disney+だけが見放題という点は、アニメ！アニメ！とオリコンの記事で確かめました。"
+ },
+ "sections": [
+  {
+   "h": "2月19日の映画までに見るなら",
+   "body": [
+    "劇場版は、第2期の続きの「全日本ノービス大会」を描きます。先に第1期と第2期の22話を見ておくと、話がつながります。"
+   ],
+   "timeline": [
+    {
+     "when": "2025年1月",
+     "text": "第1期の放送が始まる。全13話。"
+    },
+    {
+     "when": "2026年1月24日",
+     "text": "第2期の放送が始まる。3月21日まで、全9話。"
+    },
+    {
+     "when": "2026年12月23日",
+     "text": "劇場版の本予告と主題歌を発表。"
+    },
+    {
+     "when": "2027年2月19日",
+     "text": "劇場版を公開。"
+    }
+   ],
+   "table": {
+    "head": [
+     "見たい所",
+     "合う見方"
+    ],
+    "keepFirst": false,
+    "rows": [
+     [
+      "まず第1期だけ",
+      "無料体験があるサービスで、13話を見る"
+     ],
+     [
+      "第2期も見たい",
+      "全9話を1話220円で払うと1,980円。Disney+に1か月入る方が安い"
+     ]
+    ]
+   },
+   "after": [
+    "22話を続けて見ると、およそ9時間です。1日1話でも、1月28日までに始めれば公開日に間に合います。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "『メダリスト』の2期が見放題なのはどこ？",
+   "strong": "Disney+だけ",
+   "after": "です。DMM TVやU-NEXT、Prime Videoなどでは、1話ごとの課金になります。",
+   "href": "#where-season",
+   "more": "期ごとの配信先を見る"
+  }
+ ],
+ "sources": [
+  {
+   "name": "アニメ！アニメ！（第2期の配信先）",
+   "url": "https://animeanime.jp/article/2026/01/30/95598.html"
+  },
+  {
+   "name": "オリコン（第2期の放送日と配信先）",
+   "url": "https://life.oricon.co.jp/rank-svod/special/column/medalist-anime-season2/"
+  },
+  {
+   "name": "劇場版『メダリスト』公式サイト",
+   "url": "https://medalist-pr.com/"
+  },
+  {
+   "name": "U-NEXT「第1期」",
+   "url": "https://video.unext.jp/title/SID0163336"
+  },
+  {
+   "name": "DMM TV「第2期」",
+   "url": "https://tv.dmm.com/vod/detail/?season=85ypfg5n6q2tih7op05pt7qwh"
+  },
+  {
+   "name": "U-NEXT「第2期」",
+   "url": "https://video.unext.jp/title/SID0264714"
+  },
+  {
+   "name": "Hulu「第1期」",
+   "url": "https://www.hulu.jp/medalist"
+  },
+  {
+   "name": "dアニメストア「メダリスト」の検索結果",
+   "url": "https://animestore.docomo.ne.jp/animestore/sch_pc?vodTypeList=svod_tvod&searchKey=%E3%83%A1%E3%83%80%E3%83%AA%E3%82%B9%E3%83%88"
+  }
+ ],
+ "checkedAt": "2026-12-26"
+}

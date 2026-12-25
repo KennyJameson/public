@@ -1,13 +1,18 @@
 {
  "title": "日本三國",
- "checkedAt": "2026-12-20",
+ "checkedAt": "2026-12-26",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "prime": "見放題"
  },
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "U-NEXT「日本三國」",
    "url": "https://video.unext.jp/title/SID0282460"
+  },
+  {
+   "name": "アニメ！アニメ！（2026年10月19日）",
+   "url": "https://animeanime.jp/article/2026/10/19/103994.html"
   }
  ]
 }

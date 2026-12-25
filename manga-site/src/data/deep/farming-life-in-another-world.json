@@ -1,0 +1,118 @@
+{
+ "where": {
+  "h": "『異世界のんびり農家』は、第2期の見放題がPrime Videoだけ",
+  "body": [
+   "第1期は主なサービスで見放題です。2026年4月から放送された第2期は、見放題がPrime Videoだけで、ほかのサービスでは1話ごとの課金になります。"
+  ],
+  "rows": [
+   {
+    "name": "第1期",
+    "sub": "2023年・全12話",
+    "flat": [
+     "DMM TV",
+     "U-NEXT",
+     "dアニメストア",
+     "Hulu"
+    ]
+   },
+   {
+    "name": "第2期",
+    "sub": "2026年・全12話",
+    "flat": [
+     "Prime Video"
+    ],
+    "only": true,
+    "pay": [
+     "DMM TV",
+     "dアニメストア",
+     "Hulu",
+     "FOD",
+     "Lemino",
+     "TELASA"
+    ]
+   }
+  ],
+  "prime": "第2期は、Prime会員なら見放題で見られます。公式サイトに「Prime Videoにて国内見放題独占配信」と書かれています。",
+  "primeKind": "会員だけで見られる",
+  "btns": [
+   {
+    "k": "dmmtv",
+    "label": "第1期を"
+   },
+   {
+    "k": "danime",
+    "label": "第1期を"
+   },
+   {
+    "k": "unext",
+    "label": "第1期を"
+   },
+   {
+    "k": "hulu",
+    "label": "第1期を"
+   },
+   {
+    "k": "prime",
+    "label": "第2期を"
+   }
+  ],
+  "note": "DMM TVの第2期は、1話220円です。U-NEXTでは第2期が見つかりませんでした。"
+ },
+ "sections": [
+  {
+   "h": "第1期と第2期を、続けて見るなら",
+   "body": [
+    "2つの期は同じ村の話が続くので、第1期から順番に見るのがおすすめです。"
+   ],
+   "timeline": [
+    {
+     "when": "2023年1月",
+     "text": "第1期の放送が始まる。全12話。"
+    },
+    {
+     "when": "2026年4月6日",
+     "text": "第2期の放送と、Prime Videoでの見放題が始まる。全12話。"
+    },
+    {
+     "when": "2026年4月27日",
+     "text": "ほかのサービスで、第2期の1話ごとの課金が始まる。"
+    }
+   ],
+   "after": [
+    "第2期を1話220円で全部買うと2,640円です。まとめて見るなら、Prime Videoの見放題の方が安くなります。第3期の発表は、2026年12月26日の時点で見つかりませんでした。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "『異世界のんびり農家』の2期が見放題なのはどこ？",
+   "strong": "Prime Videoだけ",
+   "after": "です。DMM TVやdアニメストアなどでは、1話ごとの課金になります。",
+   "href": "#where-season",
+   "more": "期ごとの配信先を見る"
+  }
+ ],
+ "sources": [
+  {
+   "name": "異世界のんびり農家2公式サイト「配信情報」",
+   "url": "https://nonbiri-nouka2.com/streaming/"
+  },
+  {
+   "name": "DMM TV「第1期」",
+   "url": "https://tv.dmm.com/vod/detail/?season=hvhoh68s0iqfa6ba102pjxuf4"
+  },
+  {
+   "name": "DMM TV「第2期」",
+   "url": "https://tv.dmm.com/vod/detail/?season=9vo98scqb5w4vc775dnh3cver"
+  },
+  {
+   "name": "U-NEXT「第1期」",
+   "url": "https://video.unext.jp/title/SID0077287"
+  },
+  {
+   "name": "dアニメストア「異世界のんびり農家」の検索結果",
+   "url": "https://animestore.docomo.ne.jp/animestore/sch_pc?vodTypeList=svod_tvod&searchKey=%E7%95%B0%E4%B8%96%E7%95%8C%E3%81%AE%E3%82%93%E3%81%B3%E3%82%8A%E8%BE%B2%E5%AE%B6"
+  }
+ ],
+ "checkedAt": "2026-12-26"
+}
