@@ -2730,7 +2730,9 @@
    "officialSite": "https://hotaru-anime.com/",
    "seasons": [
     {
+     "label": "第1期",
      "start": "2026-10-09",
+     "end": "2026-12-25",
      "broadcast": "フジテレビ系ノイタミナ 毎週金曜23時30分ほか",
      "streamStart": "2026年10月9日（金）24時から順次配信",
      "free": [
@@ -2738,13 +2740,92 @@
       "TVer",
       "ニコニコ生放送"
      ]
+    },
+    {
+     "label": "第2期",
+     "start": "2027",
+     "broadcast": "フジテレビ系「ノイタミナ」（2027年放送）"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-26",
    "sources": [
+    {
+     "name": "アニメ「ホタルの嫁入り」公式サイト",
+     "url": "https://hotaru-anime.com/"
+    },
     {
      "name": "アニメ「ホタルの嫁入り」公式サイト 放送・配信情報",
      "url": "https://hotaru-anime.com/onair/"
+    },
+    {
+     "name": "アニメ!アニメ!（2026年12月26日）",
+     "url": "https://animeanime.jp/article/2026/12/26/105977.html"
+    }
+   ],
+   "cast": [
+    {
+     "role": "桐ヶ谷紗都子",
+     "name": "Lynn"
+    },
+    {
+     "role": "後藤進平",
+     "name": "内山昂輝"
+    },
+    {
+     "role": "小川康太郎",
+     "name": "伊東健人"
+    },
+    {
+     "role": "三枝",
+     "name": "津田健次郎"
+    },
+    {
+     "role": "朝霧",
+     "name": "伊藤静"
+    },
+    {
+     "role": "葵",
+     "name": "阿部菜摘子"
+    },
+    {
+     "role": "紫",
+     "name": "天希かのん"
+    },
+    {
+     "role": "新渡戸栄進",
+     "name": "興津和幸"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "橘オレコ"
+    },
+    {
+     "role": "監督",
+     "name": "亀井隆広"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "柿原優子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "愛敬由紀子"
+    },
+    {
+     "role": "音楽",
+     "name": "KAY、佐藤浩一、Nic Gitter（NOGRID）"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "david production"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-25",
+     "text": "第2期が2027年に放送決定"
     }
    ]
   },
@@ -3212,7 +3293,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「一式さんは恋を知りたい。」公式サイト ON AIR",
@@ -3304,7 +3385,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「ペンと手錠と事実婚」公式サイト ON AIR&STREAMING",
@@ -3518,7 +3599,7 @@
      "text": "放送局・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「メラ×デス 死神と僕の異常な恋」公式サイト ON AIR",
@@ -3607,7 +3688,7 @@
      "text": "ABEMA・dアニメで1週間先行配信が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「魔術を極めて旅に出た転生エルフ」公式サイト ON AIR",
@@ -3684,7 +3765,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「傷口と包帯」公式サイト ON AIR",
@@ -3778,7 +3859,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「はぐれアイドル地獄変」公式サイト ON AIR",
@@ -4028,7 +4109,30 @@
     {
      "start": "2027-01-03",
      "broadcast": "TOKYO MX 毎週日曜25時05分、BS11 毎週日曜25時10分",
-     "streamStart": "AnimeFesta・DMM TVで1月3日（日）25時05分から配信（完全デレギュラ版はAnimeFesta独占）。ほかのサービスは1月6日（水）25時05分から順次配信"
+     "streamStart": "AnimeFesta・DMM TVで1月3日（日）25時05分から配信（完全デレギュラ版はAnimeFesta独占）。ほかのサービスは1月6日（水）25時05分から順次配信",
+     "stream": [
+      {
+       "service": "AnimeFesta",
+       "day": "日",
+       "time": "25:05",
+       "tag": "独占"
+      },
+      {
+       "service": "dmmtv",
+       "day": "日",
+       "time": "25:05"
+      },
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "25:05"
+      },
+      {
+       "service": "unext",
+       "day": "水",
+       "time": "25:05"
+      }
+     ]
     }
    ],
    "cast": [
@@ -4073,7 +4177,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「同居している剣聖の女師匠が可愛すぎて毎日幸せです」公式サイト",
@@ -4156,7 +4260,7 @@
      "text": "放送日・独占配信が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「異世界転生騒動記」公式サイト ON AIR",
@@ -4414,7 +4518,7 @@
      "text": "放送日・dアニメ最速配信が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「姫騎士様のヒモ」公式サイト ONAIR",
@@ -4497,7 +4601,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「鍋に弾丸を受けながら」公式サイト ONAIR",
@@ -4715,7 +4819,7 @@
      "text": "放送日・配信スケジュールが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "アニメ「魔入りました！入間くん if Episode of 魔フィア」NHK公式サイト",
@@ -4741,7 +4845,34 @@
     {
      "start": "2027-01-07",
      "broadcast": "TOKYO MX 毎週木曜23時30分、BS朝日 毎週金曜23時（1月8日から）、AT-X 毎週月曜21時（1月11日から）、ABCテレビ 毎週水曜26時15分（1月13日から）",
-     "streamStart": "1月8日（金）からdアニメストア・U-NEXTほかで配信"
+     "streamStart": "U-NEXT・dアニメストア・アニメ放題で1月7日（木）24時から見放題先行配信。ほかのサービスは1月12日（火）24時から",
+     "free": [
+      "TVer"
+     ],
+     "stream": [
+      {
+       "service": "unext",
+       "day": "木",
+       "time": "24:00",
+       "tag": "先行"
+      },
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "24:00",
+       "tag": "先行"
+      },
+      {
+       "service": "prime",
+       "day": "火",
+       "time": "24:00"
+      },
+      {
+       "service": "abema",
+       "day": "火",
+       "time": "24:00"
+      }
+     ]
     }
    ],
    "cast": [
@@ -4802,7 +4933,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「虎鶫 －TSUGUMI PROJECT－」公式サイト ONAIR",
@@ -5104,7 +5235,7 @@
      "text": "放送日・ABEMA最速配信が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「ゲーム世界転生〈ダン活〉」公式サイト ONAIR",
@@ -5121,7 +5252,7 @@
    "seasons": [
     {
      "start": "2027-01-10",
-     "broadcast": "TOKYO MX 毎週日曜23時、関西テレビ 毎週日曜26時24分、BS日テレ 毎週月曜24時30分（1月11日から）、AT-X 毎週火曜21時30分（1月12日から）",
+     "broadcast": "TOKYO MX 毎週日曜23時、関西テレビ 毎週日曜26時24分、BS日テレ 毎週月曜24時30分（1月11日から）、AT-X 毎週火曜21時30分（1月12日から）、宮城テレビ 毎週火曜25時29分（1月19日から）",
      "streamStart": "dアニメストア・U-NEXT・アニメ放題で1月10日（日）から毎週日曜23時30分に見放題先行配信",
      "stream": [
       {
@@ -5142,6 +5273,10 @@
        "time": "23:30",
        "tag": "先行"
       }
+     ],
+     "free": [
+      "ABEMA",
+      "ニコニコ生放送"
      ]
     }
    ],
@@ -5209,9 +5344,13 @@
     {
      "date": "2026-12-20",
      "text": "放送日・先行配信が決定"
+    },
+    {
+     "date": "2026-12-26",
+     "text": "宮城テレビの放送日時を追加"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「真の聖女である私は追放されました。」公式サイト ON AIR",
@@ -5286,7 +5425,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「ハルとゲン」公式サイト On Air / Staff&Cast",
@@ -15209,6 +15348,64 @@
     {
      "name": "ファミ通（キャスト・スタッフ）",
      "url": "https://www.famitsu.com/article/202610/90497"
+    }
+   ]
+  },
+  "Q66105329": {
+   "officialSite": "https://toaru-project.com/railgun/",
+   "seasons": [
+    {
+     "label": "第4期「とある科学の超電磁砲F」",
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "cast": [
+    {
+     "role": "御坂美琴",
+     "name": "佐藤利奈"
+    },
+    {
+     "role": "白井黒子",
+     "name": "新井里美"
+    },
+    {
+     "role": "初春飾利",
+     "name": "豊崎愛生"
+    },
+    {
+     "role": "佐天涙子",
+     "name": "伊藤かな恵"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "鎌池和馬・冬川基"
+    },
+    {
+     "role": "監督",
+     "name": "長井龍雪"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "J.C.STAFF"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-25",
+     "text": "第4期の題名が「超電磁砲F」に決定"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年12月26日）",
+     "url": "https://dengekionline.com/article/202612/98649"
+    },
+    {
+     "name": "MANTANWEB（2026年12月25日）",
+     "url": "https://mantan-web.jp/article/20261225dog00m200077000a.html"
     }
    ]
   }

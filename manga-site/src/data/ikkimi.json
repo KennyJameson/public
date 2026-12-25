@@ -65,32 +65,6 @@
    ]
   },
   {
-   "key": "hozuki-1-7-13-2026-12",
-   "title": "鬼灯の冷徹",
-   "episodes": "第壱期 第7話〜第13話",
-   "channel": "KING AMUSEMENT CREATIVE",
-   "channelUrl": "https://www.youtube.com/@KAC_official",
-   "videos": [
-    {
-     "id": "va6Gz8EbnXI",
-     "label": "第壱期 第7話〜第13話"
-    }
-   ],
-   "start": "2026-12-11T21:00:00+09:00",
-   "end": "2026-12-25T20:59:00+09:00",
-   "checkedAt": "2026-12-22",
-   "sources": [
-    {
-     "name": "キングレコード（2026年11月26日）",
-     "url": "https://news.kingrecords.co.jp/2026/11/61127/"
-    },
-    {
-     "name": "YouTube 公式チャンネルの動画",
-     "url": "https://www.youtube.com/watch?v=va6Gz8EbnXI"
-    }
-   ]
-  },
-  {
    "key": "umamusume-1-2026-12",
    "title": "ウマ娘 プリティーダービー",
    "episodes": "第1期 全13話",
@@ -273,6 +247,32 @@
     {
      "name": "YouTube 公式チャンネルの動画",
      "url": "https://www.youtube.com/watch?v=mOo0O5CENHY"
+    }
+   ]
+  },
+  {
+   "key": "hozuki-2-1-6-2026-12",
+   "title": "鬼灯の冷徹",
+   "episodes": "第弐期 第1話〜第6話",
+   "channel": "KING AMUSEMENT CREATIVE",
+   "channelUrl": "https://www.youtube.com/@KAC_official",
+   "videos": [
+    {
+     "id": "8Tn3GEWWfmA",
+     "label": "第弐期 第1話〜第6話"
+    }
+   ],
+   "start": "2026-12-25T21:00:00+09:00",
+   "end": "2027-01-08T20:59:00+09:00",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "キングレコード（2026年11月26日）",
+     "url": "https://news.kingrecords.co.jp/2026/11/61127/"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画（題名に終了日時）",
+     "url": "https://www.youtube.com/watch?v=8Tn3GEWWfmA"
     }
    ]
   }
@@ -1121,6 +1121,332 @@
     {
      "name": "ABEMA プレスリリース（2026年12月23日・PR TIMES）",
      "url": "https://prtimes.com/main/html/rd/p/000004532.000064643.html"
+    }
+   ]
+  },
+  {
+   "key": "nico-dorohedoro-2026-12",
+   "title": "ドロヘドロ",
+   "parts": "Season2 全11話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2026-12-25T19:00:00+09:00",
+     "label": "Season2 全11話"
+    }
+   ],
+   "airEnd": "2026-12-25T23:46:00+09:00",
+   "end": "2027-01-01T23:46:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351965459",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-watanare-2026-12",
+   "title": "わたしが恋人になれるわけないじゃん、ムリムリ!（※ムリじゃなかった!?）",
+   "parts": "全17話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2026-12-28T17:00:00+09:00",
+     "label": "全17話"
+    }
+   ],
+   "airEnd": "2026-12-29T00:22:00+09:00",
+   "end": "2027-01-05T00:22:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351965724",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-frieren2-2026-12",
+   "title": "葬送のフリーレン",
+   "parts": "第2期 全10話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2026-12-31T17:30:00+09:00",
+     "label": "第2期 全10話"
+    }
+   ],
+   "airEnd": "2026-12-31T21:50:00+09:00",
+   "end": "2027-01-07T21:50:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351965496",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-rezero4-2027-01",
+   "title": "Re:ゼロから始める異世界生活",
+   "parts": "4th season 全19話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2027-01-01T16:00:00+09:00",
+     "label": "4th season 全19話"
+    }
+   ],
+   "airEnd": "2027-01-02T00:14:00+09:00",
+   "end": "2027-01-09T00:14:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351942816",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-borg-2027-01",
+   "title": "人造昆虫カブトボーグ V×V",
+   "parts": "全52話（4回に分けて放送）",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2027-01-02T12:50:00+09:00",
+     "label": "1〜13話",
+     "url": "https://live.nicovideo.jp/watch/lv351973964"
+    },
+    {
+     "start": "2027-01-03T12:50:00+09:00",
+     "label": "14〜26話",
+     "url": "https://live.nicovideo.jp/watch/lv351973977"
+    },
+    {
+     "start": "2027-01-09T12:50:00+09:00",
+     "label": "27〜39話",
+     "url": "https://live.nicovideo.jp/watch/lv351973987"
+    },
+    {
+     "start": "2027-01-10T12:50:00+09:00",
+     "label": "40〜52話",
+     "url": "https://live.nicovideo.jp/watch/lv351974085"
+    }
+   ],
+   "airEnd": "2027-01-10T18:28:00+09:00",
+   "end": "2027-01-17T18:28:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351973964",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-youjo2-2027-01",
+   "title": "幼女戦記",
+   "parts": "第2期「幼女戦記Ⅱ」全12話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2027-01-02T19:00:00+09:00",
+     "label": "「幼女戦記Ⅱ」全12話"
+    }
+   ],
+   "airEnd": "2027-01-03T00:12:00+09:00",
+   "end": "2027-01-10T00:12:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351942827",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-ichijoma-2027-01",
+   "title": "一畳間まんきつ暮らし!",
+   "parts": "全11話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2027-01-03T19:00:00+09:00",
+     "label": "全11話"
+    }
+   ],
+   "airEnd": "2027-01-03T23:46:00+09:00",
+   "end": "2027-01-10T23:46:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351965511",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-isekai4-3-2027-01",
+   "title": "異世界かるてっと",
+   "parts": "第3期「異世界かるてっと3」全11話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2027-01-04T21:00:00+09:00",
+     "label": "「異世界かるてっと3」全11話"
+    }
+   ],
+   "airEnd": "2027-01-04T23:50:00+09:00",
+   "end": "2027-01-11T23:50:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351942836",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-touring-2027-01",
+   "title": "終末ツーリング",
+   "parts": "全12話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2027-01-09T19:00:00+09:00",
+     "label": "全12話"
+    }
+   ],
+   "airEnd": "2027-01-10T00:12:00+09:00",
+   "end": "2027-01-17T00:12:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351942841",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "nico-saihito-2027-01",
+   "title": "最後にひとつだけお願いしてもよろしいでしょうか",
+   "parts": "全13話",
+   "service": "ニコニコ生放送",
+   "channel": "ニコニコ生放送",
+   "slots": [
+    {
+     "start": "2027-01-10T19:00:00+09:00",
+     "label": "全13話"
+    }
+   ],
+   "airEnd": "2027-01-11T00:38:00+09:00",
+   "end": "2027-01-18T00:38:00+09:00",
+   "free": "放送は会員登録なしで無料。見逃し（タイムシフト）は放送後7日間・1回まで",
+   "url": "https://live.nicovideo.jp/watch/lv351984966",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ドワンゴ（年末年始のニコ生アニメ無料一挙放送）",
+     "url": "https://dwango.co.jp/news/5104324711546880/"
+    }
+   ]
+  },
+  {
+   "key": "abema-spyfamily-2027-01",
+   "title": "SPY×FAMILY",
+   "parts": "Season 1〜3（#1〜50）",
+   "service": "ABEMA",
+   "channel": "ABEMAアニメチャンネル2",
+   "slots": [
+    {
+     "start": "2027-01-02T12:00:00+09:00",
+     "label": "Season 1（#1〜25）",
+     "url": "https://abema.tv/channels/abema-anime-2/slots/8coohhNBfwGLJ3"
+    },
+    {
+     "start": "2027-01-03T12:30:00+09:00",
+     "label": "Season 2（#26〜37）",
+     "url": "https://abema.tv/channels/abema-anime-2/slots/8coo3CFyQVuET9"
+    },
+    {
+     "start": "2027-01-03T18:30:00+09:00",
+     "label": "Season 3（#38〜50）",
+     "url": "https://abema.tv/channels/abema-anime-2/slots/8conNh9m94Y8cF"
+    }
+   ],
+   "airEnd": "2027-01-04T01:00:00+09:00",
+   "end": "2027-01-11T01:00:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/abema-anime-2/slots/8coohhNBfwGLJ3",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004549.000064643.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-pokemon-2026-12",
+   "title": "ポケットモンスター",
+   "parts": "2023年からの最新シリーズと、劇場版・OVA・ショートアニメ 計57作品",
+   "service": "ABEMA",
+   "channel": "アニメ「ポケットモンスター」チャンネル1・2",
+   "slots": [
+    {
+     "start": "2026-12-26T12:00:00+09:00",
+     "label": "最新シリーズ（2023年〜）をノンストップ放送（チャンネル2）",
+     "url": "https://abema.tv/now-on-air/pokemon-2"
+    },
+    {
+     "start": "2026-12-28T10:00:00+09:00",
+     "label": "31日まで毎日10時から、劇場版13作品・短編・OVA（チャンネル1）",
+     "url": "https://abema.tv/now-on-air/pokemon-1"
+    },
+    {
+     "start": "2027-01-01T10:00:00+09:00",
+     "label": "4日まで毎日10時から、劇場版11作品・短編・ショートアニメ（チャンネル2）",
+     "url": "https://abema.tv/now-on-air/pokemon-2"
+    }
+   ],
+   "airEnd": "2027-01-04T23:59:00+09:00",
+   "end": "2027-01-11T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/now-on-air/pokemon-2",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月25日・PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004546.000064643.html"
     }
    ]
   }

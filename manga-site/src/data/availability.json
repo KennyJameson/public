@@ -695,7 +695,7 @@
    ]
   },
   "Q137759805": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-26",
    "services": {
     "abema": "見放題",
     "prime": "見放題",
@@ -722,7 +722,8 @@
      "name": "アニメ「ホタルの嫁入り」公式サイト 放送・配信情報",
      "url": "https://hotaru-anime.com/onair/"
     }
-   ]
+   ],
+   "note": "第1期の配信先です。"
   },
   "Q130270243": {
    "checkedAt": "2026-12-19",
@@ -996,7 +997,7 @@
    ]
   },
   "Q136523468": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "abema": "配信（最速）",
     "danime": "配信（最速）",
@@ -1013,7 +1014,10 @@
     "TELASA",
     "J:COM STREAM",
     "FOD",
-    "TVer"
+    "TVer",
+    "アニメフェスタ",
+    "カンテレドーガ",
+    "milplus"
    ],
    "sources": [
     {
@@ -1023,7 +1027,7 @@
    ]
   },
   "Q139390978": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "danime": "配信（同時）",
     "unext": "配信",
@@ -1039,7 +1043,11 @@
     "バンダイチャンネル",
     "TELASA",
     "niconico",
-    "TVer"
+    "TVer",
+    "J:COM STREAM",
+    "milplus",
+    "Rチャンネル",
+    "ふらっと動画"
    ],
    "sources": [
     {
@@ -1076,7 +1084,7 @@
    "note": "Prime Videoは2027年4月30日から全話一挙配信。"
   },
   "Q141576973": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "abema": "見放題",
     "prime": "見放題",
@@ -1105,7 +1113,7 @@
    ]
   },
   "Q136834183": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "abema": "独占見放題（先行）",
     "danime": "独占見放題（先行）",
@@ -1129,7 +1137,7 @@
    ]
   },
   "Q140529296": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "abema": "配信（最速）",
     "danime": "配信",
@@ -1148,7 +1156,8 @@
     "バンダイチャンネル",
     "TVer",
     "TELASA",
-    "J:COM STREAM"
+    "J:COM STREAM",
+    "milplus"
    ],
    "sources": [
     {
@@ -1158,7 +1167,7 @@
    ]
   },
   "Q142066756": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "dmmtv": "配信（同時）",
     "danime": "見放題",
@@ -1185,7 +1194,7 @@
    ]
   },
   "Q137808881": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-26",
    "services": {
     "dmmtv": "配信",
     "unext": "配信",
@@ -1214,7 +1223,7 @@
    ]
   },
   "Q138659521": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "danime": "独占見放題（地上波1週間先行）",
     "abema": "独占見放題（地上波1週間先行）",
@@ -1228,7 +1237,7 @@
    ]
   },
   "Q132449638": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-26",
    "services": {
     "danime": "配信（最速）",
     "unext": "見放題",
@@ -1261,7 +1270,7 @@
    ]
   },
   "Q140354983": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "danime": "配信（先行）",
     "prime": "見放題",
@@ -1289,7 +1298,7 @@
    ]
   },
   "Q138006524": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "unext": "配信（先行）",
     "abema": "配信",
@@ -1316,20 +1325,36 @@
    ]
   },
   "Q140546578": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
-    "danime": "配信",
-    "unext": "配信"
+    "unext": "見放題（先行）",
+    "danime": "見放題（先行）",
+    "prime": "配信",
+    "abema": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "dmmtv": "配信"
    },
    "sources": [
     {
      "name": "TVアニメ「虎鶫 －TSUGUMI PROJECT－」公式サイト ONAIR",
      "url": "https://toratsugumi.jp/#onair"
     }
+   ],
+   "others": [
+    "アニメ放題",
+    "WOWOWオンデマンド",
+    "バンダイチャンネル",
+    "J:COM STREAM",
+    "TELASA",
+    "milplus",
+    "ニコニコ動画",
+    "TVer",
+    "FOD"
    ]
   },
   "Q138643962": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "abema": "配信（最速）",
     "danime": "配信",
@@ -1358,7 +1383,7 @@
    ]
   },
   "Q140677570": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-26",
    "services": {
     "danime": "見放題（先行）",
     "unext": "見放題（先行）",
@@ -1389,7 +1414,7 @@
    ]
   },
   "Q141467137": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-26",
    "services": {
     "danime": "配信",
     "unext": "配信",
