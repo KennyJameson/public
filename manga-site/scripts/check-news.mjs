@@ -14,14 +14,14 @@ const https = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
 const str = (v) => typeof v === 'string' && v.trim().length > 0;
 const len = (v) => [...String(v ?? '')].length;
 const todayJst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
-const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'images', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'publishedAt', 'xPosts', 'sns', 'checkedAt', 'sources', 'credit'];
+const ITEM_KEYS = ['slug', 'date', 'tag', 'franchise', 'title', 'searchTitle', 'headline', 'subject', 'short', 'description', 'officialPost', 'officialTop', 'video', 'images', 'lead', 'factsTitle', 'facts', 'studios', 'links', 'sections', 'publishedAt', 'xPosts', 'sns', 'checkedAt', 'sources', 'credit'];
 const TAGS = ['アニメ化決定', '放送決定', '放送日決定', '続編決定', '新作映画', '新PV', 'キャスト発表', '主題歌', '配信決定', 'イベント', '新作漫画', 'ゲーム', '第1話', 'ランキング', 'その他'];
 /** 第1話の反応まとめ（EP1_GUIDE.md）。英語版は作らない。感想は放送の数日後に足すので、最初は0件でよい */
 const EP1 = '第1話';
 /** 毎週日曜の今週のランキング（WEEKLY_RANKING_GUIDE.md）。自社の集計なので、公式X・英語版・公式の出典は無くてよい。画像は複数作品の権利表記（credits）つき */
 const RANKING = 'ランキング';
 const EP1_MIN = 3; // 題名に「反応・感想」と書いてよい件数
-const EN_KEYS = ['slug', 'work', 'tag', 'title', 'headline', 'description', 'videoTitle', 'videoChannel', 'imageAlts', 'lead', 'factsTitle', 'facts', 'linkNames', 'sections', 'sourceNames', 'checkedAt'];
+const EN_KEYS = ['slug', 'work', 'tag', 'title', 'searchTitle', 'headline', 'description', 'videoTitle', 'videoChannel', 'imageAlts', 'lead', 'factsTitle', 'facts', 'linkNames', 'sections', 'sourceNames', 'checkedAt'];
 
 const errors = [];
 const readJson = async (path, err) => {
@@ -51,6 +51,7 @@ for (const f of files) {
   if (!TAGS.includes(n.tag)) err(`tag は ${TAGS.join('／')} のどれか（今 ${n.tag}）`);
   if (n.tag !== RANKING && !/^[a-z0-9-]+$/.test(n.franchise ?? '')) err('franchise は作品ページのslug（/<slug>/ の部分）');
   if (!str(n.title) || len(n.title) < 20 || len(n.title) > 70) err(`title は20〜70字（今 ${len(n.title)}字）`);
+  if (n.searchTitle !== undefined && (!str(n.searchTitle) || len(n.searchTitle) > 45)) err('searchTitle は45字以内（検索結果に出す題名。書かなければ title が出る）');
   if (!str(n.headline) || len(n.headline) > 45) err(`headline は45字以内（今 ${len(n.headline)}字）`);
   if (!str(n.subject) || len(n.subject) > 30) err('subject（何の作品の話か）は30字以内');
   if (!str(n.short) || len(n.short) > 25) err(`short は25字以内の一言（今 ${len(n.short)}字）`);

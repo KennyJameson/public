@@ -49,8 +49,11 @@ const day = (v) => (v ? v.slice(0, 10) : null);
 
 // 公式の表記と違う作品名は title-overrides.json で直す（前回のデータを使うときも）
 const titleOverrides = JSON.parse(await readFile('src/data/title-overrides.json', 'utf8')).titles;
-const fixTitle = (w) => ({
+// 日本での公開日と違う開始日（映画祭での先行上映など）は start-overrides.json で直す
+const startOverrides = JSON.parse(await readFile('src/data/start-overrides.json', 'utf8')).starts;
+const fixWork = (w) => ({
   ...w,
+  start: startOverrides[w.id]?.start ?? w.start,
   title: titleOverrides[w.id] ?? w.title,
   // 原作の名前も同じ一覧で直す（作品ページの「原作」の欄と年表に出る）
   basedOn: (w.basedOn ?? []).map((b) => (titleOverrides[b.id] ? { ...b, title: titleOverrides[b.id] } : b)),
@@ -82,7 +85,7 @@ const prevById = new Map(prev.works.map((w) => [w.id, w]));
 /** 前回公開したデータのまま終わる */
 const usePrev = async (reason) => {
   console.warn(`${reason}。前回のデータを使います`);
-  await saveState('anime.json', { ...prev, works: foldSame(prev.works.map(fixTitle)) });
+  await saveState('anime.json', { ...prev, works: foldSame(prev.works.map(fixWork)) });
   process.exit(0);
 };
 
@@ -157,7 +160,7 @@ for (const w of prev.works) {
 }
 
 // ラベルがQIDのまま（日本語名なし）のものは除外
-const list = foldSame(Object.values(works).filter((w) => !/^Q\d+$/.test(w.title)).map(fixTitle))
+const list = foldSame(Object.values(works).filter((w) => !/^Q\d+$/.test(w.title)).map(fixWork))
   .sort((a, b) => (b.start ?? '').localeCompare(a.start ?? '') || a.id.localeCompare(b.id));
 
 // /data/anime.json としても公開する（次回ビルドの予備、Xの感想を探す定期タスクの作品リスト）

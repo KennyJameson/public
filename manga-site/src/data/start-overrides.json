@@ -1,0 +1,7 @@
+{
+  "_説明": "Wikidataの放送・公開の開始日が、日本での一般公開の日と違う作品だけ、正しい日付を書く。キーはWikidataのID。sourceに確認したページ",
+  "starts": {
+    "Q842292": { "start": "1995-07-15", "title": "耳をすませば", "source": "https://eiga.com/movie/39618/" },
+    "Q6434185": { "start": "2013-05-31", "title": "言の葉の庭", "source": "https://eiga.com/movie/77989/" }
+  }
+}
