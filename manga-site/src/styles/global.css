@@ -1,11 +1,11 @@
 /*
   アニメネット 共通スタイル（デザイン v3・2026-12-15）
-  配色はロゴに合わせる：文字 #303841／キーカラー #ea551b（2026-12-19 新ロゴ）／地 白と温かい灰色／見放題ラベル #76abae
+  配色はロゴに合わせる：文字と濃い地 #000a17（トップの背景と同じ紺がかった黒。2026-12-25）／差し色 #ea551b（2026-12-19 新ロゴ）／地 白と温かい灰色／見放題ラベル #76abae
   参考：Filmarks（ヘッダー・探すパネル）、note（順位カード）、無印良品（地の色・四角いタイル）、igoshogi（配信一覧の行）
   文字サイズは 12・14・16・20・26px、余白は 4px・8px 単位、ボタンの高さは 48px（表の中は 40px）
 */
 :root {
-  --ink: #303841;
+  --ink: #000a17;
   --sub: #646b73;
   --line: #e2ded6;
   --bg: #ffffff;
@@ -90,7 +90,7 @@ p { margin: 0; }
 .search-results {
   position: absolute; z-index: 10; top: 48px; left: 0; right: 80px;
   margin: 0; padding: 0; list-style: none;
-  background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(48, 56, 65, .12);
+  background: #fff; border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 10, 23, .12);
 }
 .search-results a { display: block; padding: 10px 12px; font-size: 14px; line-height: 1.5; text-decoration: none; border-bottom: 1px solid var(--line); }
 .search-results li:last-child a { border-bottom: 0; }
@@ -336,7 +336,7 @@ td.cta { width: 1%; }
 .hero-svc-row a small { font-size: 12px; font-weight: 400; color: var(--teal); }
 .hero-svc-row a.is-top { border-color: var(--accent); }
 .hero-svc-row a.is-top small { color: var(--accent); }
-.hero-soon { position: relative; margin-top: 32px; background: #3a434d; padding: 24px 0 32px; }
+.hero-soon { position: relative; margin-top: 32px; background: #141e2b; padding: 24px 0 32px; }
 .hero-soon-head { display: flex; align-items: baseline; justify-content: space-between; }
 .hero-soon-head h2 { display: flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 900; color: #fff; }
 .hero-soon-head h2::before { content: ""; border-left: 12px solid var(--accent); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
@@ -612,7 +612,7 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 /* トップのヒーロー：画面いっぱいの公式PV（2026-12-19 見本 design/hero-video/mock-v1 承認）
    参考: Apple TV（幅いっぱいの映像）・Prime Video（左に大きな文字／右に映像）・呪術廻戦公式（背景に巨大な文字）
    【規約】YouTubeプレーヤーの上には何も重ねない。巨大な順位は z-index を動画より下にして「後ろ」にもぐらせる */
-.hero-pv { --hero-line: #4a545f; --hero-sub: #b9c0c7; position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; min-height: calc(100svh - 80px); margin: -32px 0 32px; background: #14181c; }
+.hero-pv { --hero-line: #4a545f; --hero-sub: #b9c0c7; position: relative; z-index: 1; overflow: hidden; display: flex; flex-direction: column; min-height: calc(100svh - 80px); margin: -32px 0 32px; background: var(--ink); }
 .hero-pv-bg { position: absolute; left: -8px; top: 8px; font-size: 96px; font-weight: 900; line-height: 1; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, .07); white-space: nowrap; pointer-events: none; }
 .hero-pv-in { position: relative; }
 .hero-pv-head { position: relative; z-index: 1; padding: 16px var(--pad) 0; }
@@ -685,6 +685,8 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
   .hero-pv-sub { font-size: 14px; }
   .hero-pv-act { margin-top: 24px; }
   .hero-pv-go { flex: 0 0 184px; }
+/* 紺がかった黒の地の上では、主ボタンの面だけ少し明るくしてボタンだとわかるようにする */
+.hero-pv .btn.hero-pv-go { background: #303841; }
   .hero-pv-next { padding: 16px var(--hp-in) 32px; }
   .hero-pv-next-head, .hero-pv-rail { padding-left: 0; padding-right: 0; }
   .hero-pv-rail button { flex-basis: max(232px, calc((100% - 32px) / 5)); }
@@ -898,7 +900,7 @@ html.pvm-open { overflow: hidden; }
 .song-th img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .song-none { background: #e9e4da; color: #8a8f95; font-size: 12px; display: flex; align-items: center; justify-content: center; cursor: default; }
 .song-text { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
-.song-type { font-size: 11px; font-weight: 700; border: 1px solid var(--ink, #303841); border-radius: 3px; padding: 0 4px; line-height: 16px; margin-bottom: 4px; }
+.song-type { font-size: 11px; font-weight: 700; border: 1px solid var(--ink); border-radius: 3px; padding: 0 4px; line-height: 16px; margin-bottom: 4px; }
 .song-text strong { font-size: 16px; line-height: 1.4; }
 .song-artist { font-size: 14px; }
 .song.is-playing { flex-direction: column; align-items: stretch; }
