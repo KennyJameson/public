@@ -1,5 +1,6 @@
 // サブスクの月額と作品数の比べ方（/anime/subsc/ と /anime/<季節>/service/ で共通）。月額は vod.json、確認日と公表数は subsc.json。
 import data from '../data/subsc.json';
+import vod from '../data/vod.json';
 import { vodInfo, isPaid } from './anime';
 import { currentQuarter } from './season';
 import { seasonVodPages, type VodStat } from './season-vod';
@@ -7,7 +8,9 @@ import { seasonVodPages, type VodStat } from './season-vod';
 type Svc = { app: string | null; official: { text: string; note: string; url: string } | null; price: string | null; source: string | null; checkedAt: string | null };
 export const subscInfo = data.services as Record<string, Svc>;
 
-export const priceOf = (k: string) => vodInfo[k].price ?? subscInfo[k]?.price ?? null;
+/** 月額は vod.json をそのまま読む（vodInfo の price は、広告の条件で伏せていることがある） */
+const listPrice = (k: string) => (vod as Record<string, { price: string | null }>)[k]?.price ?? null;
+export const priceOf = (k: string) => listPrice(k) ?? subscInfo[k]?.price ?? null;
 /** 「月額1,180円（広告つき680円）」→ 1180。読めないときは null */
 export const yenOf = (k: string) => {
   const m = priceOf(k)?.match(/月額([\d,]+)円/);
@@ -20,7 +23,7 @@ export const costRows = (stats: VodStat[]): CostRow[] =>
   stats
     .flatMap((s) => {
       const yen = yenOf(s.k);
-      return yen === null ? [] : [{ k: s.k, name: s.name, yen, adOnly: !vodInfo[s.k].price, works: s.works.length, per: yen / s.works.length }];
+      return yen === null ? [] : [{ k: s.k, name: s.name, yen, adOnly: !listPrice(s.k), works: s.works.length, per: yen / s.works.length }];
     })
     .sort((a, b) => a.per - b.per || b.works - a.works);
 

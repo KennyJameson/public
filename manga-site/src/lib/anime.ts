@@ -11,7 +11,7 @@ type VodEntry = { name: string; url: string; officialUrl: string; affiliate: { a
 /** banner: ASPの公式バナー素材（画像URL・サイズ・計測用の1x1画像）。あるときだけアニメページの「結論」にバナーを出す */
 export type AffBanner = { img: string; width: number; height: number; alt?: string; pixel?: string };
 type AffCandidate = { asp: string; program?: string; reward: number; status: string; url: string | null; buttonText?: string; ngWords?: string[]; ngWorks?: string[]; banner?: AffBanner; pixel?: string };
-type AffService = { lock?: boolean; confirmedOnly?: boolean; candidates: AffCandidate[] };
+type AffService = { lock?: boolean; confirmedOnly?: boolean; hidePrice?: boolean; candidates: AffCandidate[] };
 
 /**
  * affiliate.json から「承認済みで一番単価が高いリンク」を選ぶ。無ければ null（公式URLのまま）。
@@ -32,7 +32,9 @@ export const confirmedOnly = (k: string) => !!affServices[k]?.confirmedOnly;
 export const vodInfo: Record<string, VodEntry> = Object.fromEntries(
   Object.entries(vod as Record<string, Omit<VodEntry, 'officialUrl' | 'affiliate'>>).map(([k, v]) => {
     const pick = pickAffiliate(affServices[k]);
-    return [k, { ...v, url: pick?.url ?? v.url, officialUrl: v.url, affiliate: pick ? { asp: pick.asp, reward: pick.reward, buttonText: pick.buttonText, ngWords: pick.ngWords, banner: pick.banner } : null }];
+    // 広告の条件で価格を書けないサービス（affiliate.json の hidePrice）は、広告を出している間だけ月額を出さない
+    const price = pick && affServices[k].hidePrice ? '月額は公式で確認' : v.price;
+    return [k, { ...v, price, url: pick?.url ?? v.url, officialUrl: v.url, affiliate: pick ? { asp: pick.asp, reward: pick.reward, buttonText: pick.buttonText, ngWords: pick.ngWords, banner: pick.banner } : null }];
   }),
 );
 export const campaignsCheckedAt = '2026-12-07';
