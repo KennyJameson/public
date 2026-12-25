@@ -1,0 +1,365 @@
+---
+// 独自データの記事：アニメの題名は長くなったか（1963〜2026年）
+// 数字はすべて src/data/title-length.json（集計の手順は記事の「調べ方」）。文章に数字を直接書かず、できるだけデータから出す
+import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import { ogPath } from '../../lib/og-cards';
+import d from '../../data/title-length.json';
+
+const P = d.periods;
+const first = P[0];
+const base = P.find((p) => p.label === '2000年代')!;
+const last = P[P.length - 1];
+const total = d.total.toLocaleString('ja-JP');
+const times = (last.mean / first.mean).toFixed(1);
+const title = `アニメの題名は60年で${times}倍の長さに。「なろう」とラノベの影響は？${total}本を数えた`;
+const description = `1963年から2026年に始まったTVアニメ${total}本の題名を数えました。平均は${first.mean}文字から${last.mean}文字へ。「小説家になろう」発とラノベ原作の影響、増えた記号、時代ごとによく使われた言葉をグラフで紹介します。`;
+const unk = d.origins[5];
+const now = (o: any) => o.v[4];
+const old = (o: any) => o.v[0];
+const g = d.group; // なろう発＋ラノベ（nl）と、漫画など（other）の2つのまとまり
+const pairs = [
+  { label: 'なろうとラノベ', sub: '「小説家になろう」発と、ライトノベルが原作のアニメ', v: g.nl, ex: ['とある魔術の禁書目録', 'クラスの大嫌いな女子と結婚することになった。'], ey: ['2008年', '2025年'] },
+  { label: '漫画など', sub: '漫画、オリジナル、ゲームや小説などのアニメ', v: g.other, ex: ['ハチミツとクローバー', '九龍ジェネリックロマンス'], ey: ['2005年', '2025年'] },
+];
+const len = (t: string) => [...t.replace(/\s/g, '')].length;
+const f1 = (n: number | null) => (n ?? 0).toFixed(1);
+const max = 15;
+const w = (n: number) => `${(n / max) * 100}%`;
+const narouYears = d.years.filter((y) => y.y >= 2013);
+const narouMax = Math.max(...narouYears.map((y) => y.narou));
+const lastYear = d.years[d.years.length - 1];
+const M = d.marks;
+const marks = [
+  { name: '「、」', sub: '読点', v: M.comma },
+  { name: '「。」', sub: '句点', v: M.period },
+  { name: '「！」', sub: 'びっくりマーク', v: M.bang },
+  { name: '英字', sub: 'AからZ', v: M.latin },
+];
+const markMax = 30;
+const i60 = (v: { p: number }[]) => v[0].p.toFixed(1);
+const words = [
+  { era: '1963〜79年', n: 272, list: [['冒険', 12], ['少年', 11], ['宇宙', 9], ['物語', 8], ['少女', 5]] },
+  { era: '1980〜90年代', n: 725, list: [['物語', 31], ['魔法', 17], ['戦士', 16], ['伝説', 15], ['冒険', 14]] },
+  { era: '2020〜26年', n: 1224, list: [['世界', 59], ['最強', 35], ['転生', 31], ['魔法', 23], ['令嬢', 21]] },
+] as { era: string; n: number; list: [string, number][] }[];
+const longest = '追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～';
+const toc = [
+  { id: 'length', label: '題名の長さは60年でこう変わった' },
+  { id: 'why', label: '「なろう」とラノベだけのせいじゃない' },
+  { id: 'narou', label: '「なろう」発のアニメは、13年で1本から44本に' },
+  { id: 'marks', label: '増えた記号は「、」と「。」' },
+  { id: 'words', label: 'よく使われた言葉は「冒険」から「異世界」へ' },
+  { id: 'longest', label: '一番長い題名と、短い題名' },
+  { id: 'method', label: '調べ方と、この数字の弱い所' },
+];
+const articleLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  inLanguage: 'ja',
+  author: { '@type': 'Organization', name: 'アニメネット', url: new URL('/about/', Astro.site).href },
+  publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
+});
+---
+<Base title={title} description={description} ogImage={ogPath('anime-title-length')} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: 'アニメの題名の長さ' }]}>
+  <script type="application/ld+json" set:html={articleLd} />
+  <div class="container article tl">
+    <section class="section card stack page-head">
+      <h1>アニメの題名は60年で{times}倍の長さに。<br class="pc" />「なろう」とラノベの影響は？{total}本を数えた</h1>
+      <p>最近のアニメ、題名が長くなった気がしませんか。気のせいかどうか、1963年の『鉄腕アトム』から2026年まで、TVアニメ{total}本の題名を1文字ずつ数えました。</p>
+      <p class="checked">2026年12月25日に集計／アニメネット調べ</p>
+    </section>
+
+    <div class="answer">
+      <p class="q">わかったこと</p>
+      <ul class="tl-points">
+        <li>題名の平均は、1960年代の{first.mean}文字から、2025〜26年は<strong>{last.mean}文字</strong>に。</li>
+        <li>2000年代から伸びた{Math.round(g.gain)}文字のうち、約{Math.round(g.gainNl)}文字は<strong>「なろう」とラノベ</strong>の分。</li>
+        <li>残りの約{Math.round(g.gainOther)}文字は、<strong>漫画など</strong>の題名も長くなった分。</li>
+        <li>1980年代まで1本も見つからなかった「、」入りの題名が、今は<strong>約10本に1本</strong>。</li>
+      </ul>
+    </div>
+
+    <Toc items={toc} />
+
+    <section class="section" id="length">
+      <h2 class="section-title">題名の長さは60年でこう変わった</h2>
+      <div class="stack">
+        <p>1960年代の題名は、平均{first.mean}文字でした。『鉄腕アトム』は5文字、『ジャングル大帝』は7文字です。70年代に8文字台へ伸びたあと、2000年代まではゆっくりとしか変わっていません。大きく動いたのは2020年代で、2025〜26年は{last.mean}文字になりました。</p>
+        <figure class="tl-fig">
+          <figcaption>TVアニメの題名の平均文字数</figcaption>
+          <div class="tl-bars">
+            {P.map((p) => (
+              <div class="tl-row">
+                <span class="tl-l">{p.label}</span>
+                <span class="tl-b"><i class={p === last ? 'k-acc' : 'k-ink'} style={`width:${w(p.mean)}`}></i></span>
+                <span class="tl-v">{p.mean.toFixed(1)}</span>
+              </div>
+            ))}
+          </div>
+        </figure>
+        <p>20文字以上の題名は、1970年代までは0本でした。2000年代は{base.over20}%、2025〜26年は{last.over20}%で、今は<strong>5本に1本</strong>が20文字以上です。</p>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <h2 class="section-title">「なろう」とラノベだけのせいじゃない。漫画なども長くなった</h2>
+      <div class="stack">
+        <p>題名の平均は、2000年代の{base.mean}文字から、2025〜26年は{last.mean}文字へ。{Math.round(g.gain)}文字伸びました。</p>
+        <figure class="tl-fig">
+          <figcaption>伸びた{Math.round(g.gain)}文字は、だれの分？</figcaption>
+          <div class="tl-five" aria-hidden="true">
+            {Array.from({ length: Math.round(g.gain) }, (_, i) => <i class={i < Math.round(g.gainNl) ? 'k-acc' : 'k-ink'}></i>)}
+          </div>
+          <ul class="tl-sl">
+            <li><i class="k-acc"></i><span>「なろう」とラノベの分</span><b>約{Math.round(g.gainNl)}文字</b></li>
+            <li><i class="k-ink"></i><span>漫画などの分</span><b>約{Math.round(g.gainOther)}文字</b></li>
+          </ul>
+        </figure>
+        <p>一番の理由は「なろう」とラノベです。でも、それだけではありません。昔と今の平均を、2つに分けて比べてみます。</p>
+        <figure class="tl-fig">
+          <figcaption>題名の平均文字数、昔と今</figcaption>
+          <div class="tl-two">
+            {pairs.map((p) => (
+              <div class="tl-pair">
+                <p class="tl-ph"><strong>{p.label}</strong><span>{p.sub}</span></p>
+                {[p.v.old, p.v.now].map((v, i) => (
+                  <div class="tl-ex">
+                    <p>{i ? '今（2025〜26年）' : '昔（2000年代）'}</p>
+                    <div class="tl-pr"><span class="tl-b"><i class={i ? 'k-acc' : 'k-gray'} style={`width:${(v.mean / 23) * 100}%`}></i></span><b>{f1(v.mean)}文字</b></div>
+                    <p class="tl-cap">例：『{p.ex[i]}』<br />{p.ey[i]}・{len(p.ex[i])}文字</p>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </figure>
+        <p>「なろう」とラノベの題名は、2倍以上の長さになりました。</p>
+        <p>本数も増えています。2000年代は{g.nl.old.all.toLocaleString('ja-JP')}本のうち{g.nl.old.n}本でしたが、2025〜26年は{g.nl.now.all}本のうち<strong>{g.nl.now.n}本</strong>。今は4本に1本以上です。</p>
+        <p>漫画などの題名も、約{Math.round(g.gainOther)}文字長くなりました。こちらがなぜ長くなったのかは、この数字だけではわかりません。</p>
+      </div>
+    </section>
+
+    <section class="section" id="narou">
+      <h2 class="section-title">「なろう」発のアニメは、13年で1本から{lastYear.narou}本に</h2>
+      <div class="stack">
+        <p>「小説家になろう」は、だれでも小説を投稿できるサイトです。2004年に始まりました。</p>
+        <figure class="tl-fig">
+          <figcaption>なろう発のTVアニメの本数（始まった年ごと）</figcaption>
+          <div class="tl-cols" style={`--n:${narouYears.length}`}>
+            {narouYears.map((y) => (
+              <div class="tl-col"><b>{y.narou}</b><i class="k-acc" style={`height:${(y.narou / narouMax) * 120}px`}></i><span>{String(y.y).slice(2)}</span></div>
+            ))}
+          </div>
+          <p class="tl-cap">横の数字は西暦の下2けた（13は2013年）</p>
+        </figure>
+        <p>今回の集計で最初のなろう発アニメは、2013年の『ログ・ホライズン』です。2026年は{lastYear.narou}本。この年に始まったアニメの、およそ5本に1本です。</p>
+      </div>
+    </section>
+
+    <section class="section" id="marks">
+      <h2 class="section-title">増えた記号は「、」と「。」</h2>
+      <div class="stack">
+        <p>記号が1つでも入った題名は、1960年代の{M.any[0].p}%から、2025〜26年は{M.any[8].p}%に増えました。ただ、中身は時代で入れ替わっています。</p>
+        <figure class="tl-fig">
+          <figcaption>その文字が入った題名の割合</figcaption>
+          <div class="tl-multi">
+            {marks.map((m) => (
+              <div class="tl-m">
+                <p class="tl-mh"><strong>{m.name}</strong>{m.sub}</p>
+                <p class="tl-mv">{i60(m.v)}% → <b>{m.v[8].p.toFixed(1)}%</b></p>
+                <div class="tl-mc">
+                  {m.v.map((x, i) => (
+                    <div class="tl-col" title={`${P[i].label}：${x.p}%（${x.c}本）`}>
+                      <i class={i === 8 ? 'k-acc' : 'k-ink'} style={`height:${(x.p / markMax) * 96}px`}></i>
+                    </div>
+                  ))}
+                </div>
+                <p class="tl-mx"><span>60年代</span><span>25〜26年</span></p>
+              </div>
+            ))}
+          </div>
+        </figure>
+        <p>「、」は、1980年代まで1本も見つかりませんでした。それが2025〜26年は{M.comma[8].p}%です。「。」も80年代までは0本でした。90年代に『ハニ太郎です。』の1本があり、今は{M.period[8].p}%あります。</p>
+        <p>反対に「！」は2010年代前半の{M.bang[5].p.toFixed(1)}%が一番多く、そこから減って{M.bang[8].p}%です。英字も2000年代の{M.latin[4].p}%から{M.latin[8].p}%へ減りました。</p>
+        <p>「、」と「。」が増えたということは、題名が「名前」から「文章」に近づいた、と読めそうです（ここは編集部の見方です）。</p>
+      </div>
+    </section>
+
+    <section class="section" id="words">
+      <h2 class="section-title">よく使われた言葉は「冒険」から「異世界」へ</h2>
+      <div class="stack">
+        <p>題名の中で、漢字2文字の並びとして多かった言葉を時代ごとに並べました。</p>
+        <div class="tl-words">
+          {words.map((e) => (
+            <div class="tl-word">
+              <h3>{e.era}</h3>
+              <ol>{e.list.map(([t, n]) => <li><strong>{t}</strong><span>{n}本</span></li>)}</ol>
+              <p>{e.n.toLocaleString('ja-JP')}本のうち</p>
+            </div>
+          ))}
+        </div>
+        <p>1963〜79年の1位は「冒険」で、「少年」が続きます。2020〜26年の1位は「世界」で、59本のうち41本が「異世界」です。「令嬢」は2010年代まで1本もなく、2020年代に入ってから21本出ています。</p>
+        <p>1文字で見ると、2000年代からずっと一番多い漢字は「女」です。「少女」「彼女」「魔女」など、いろいろな言葉に入っています。</p>
+      </div>
+    </section>
+
+    <section class="section" id="longest">
+      <h2 class="section-title">一番長い題名と、短い題名</h2>
+      <div class="stack">
+        <p>{total}本の中で一番長かったのは、2026年10月に始まったこの作品です。</p>
+        <div class="card tl-long"><p>{longest}</p><p class="muted">97文字（空白を除く）</p></div>
+        <p>一方で、短い題名がなくなったわけではありません。『地獄楽』『全修。』『MAO』は、どれも2020年代に始まった3文字のアニメです。</p>
+        <p>もっと短く見えるのが、2024年の『チ。』です。ただ、正式な題名は『チ。 ―地球の運動について―』。大きく見せる名前は2文字、全部書くと13文字です。この記事では副題も数えるので、13文字の仲間に入れています。</p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <h2 class="section-title">調べ方と、この数字の弱い所</h2>
+      <div class="stack">
+        <ul class="list">
+          <li>対象は、1963〜2026年に始まったTVアニメの{total}本です。Wikidataの一覧をもとに、抜けていた作品や、始まった年の抜けと誤りを、Wikipediaの放送一覧で確かめて直しました。</li>
+          <li>副題と記号も1文字と数え、空白は数えていません。</li>
+          <li>2期や3期は、別の作品としてWikidataに登録がある物だけ入っています。実写まじりの作品や海外との合作は、一部しか入っていません。</li>
+          <li>題名はWikidataの表記です。公式の表記と、記号や副題が少し違う作品があります。</li>
+          <li>なろう発かどうかは、Wikipedia「小説家になろう」のアニメ化作品の表で判定しました。表にない作品は、なろう発に入れていません。</li>
+          <li>なろう発の作品は、ラノベとして本になっていても「なろう発」だけに数えています。</li>
+          <li>ラノベ原作は、Wikidataの分類か、Wikipedia「ライトノベルのアニメ化作品一覧」にある作品です。漫画原作などはWikidataとWikipediaの分類を使いました。</li>
+          <li>{total}本のうち{unk.total}本は、原作の種類がわかりませんでした（2025〜26年は{now(unk).n}本）。</li>
+          <li>「漫画など」には、漫画、オリジナル、ゲームや小説など、原作の種類がわからない作品をまとめて入れています。</li>
+          <li>「なろうとラノベの分」は、それを全部抜いて数え直した平均との差です。抜いても平均は{f1(g.other.old.mean)}文字から{f1(g.other.now.mean)}文字へ約{Math.round(g.gainOther)}文字伸びたので、残りの約{Math.round(g.gainNl)}文字を「なろうとラノベの分」としました。割合では約{g.pNl}%ですが、作品の選ばれ方による幅を見ると{g.nlLo}〜{g.nlHi}%の間になる目安です。</li>
+          <li>英字の題名をカタカナで登録している作品が残っているため、英字の割合は実際より少なめに出ている可能性があります。</li>
+          <li>1960年代は{first.n}本と少ないので、1本の影響が大きめです。</li>
+        </ul>
+        <details class="tl-more">
+          <summary>時代ごとの数字を表で見る</summary>
+          <div class="tl-stats">
+            {P.map((p) => (
+              <section>
+                <h3>{p.label}<span>{p.n}本</span></h3>
+                <dl>
+                  <dt>平均</dt><dd>{p.mean.toFixed(1)}文字</dd>
+                  <dt>中央値</dt><dd>{p.median}文字</dd>
+                  <dt>なろう発</dt><dd>{p.narou}本</dd>
+                  <dt>なろう発を除いた平均</dt><dd>{p.exMean.toFixed(1)}文字</dd>
+                  <dt>20文字以上</dt><dd>{p.over20.toFixed(1)}%</dd>
+                </dl>
+              </section>
+            ))}
+          </div>
+        </details>
+        <details class="tl-more">
+          <summary>原作の種類ごとの数字を表で見る</summary>
+          <div class="tl-stats">
+            {d.origins.map((o) => (
+              <section>
+                <h3>{o.label}<span>全部で{o.total}本</span></h3>
+                <dl>
+                  <dt>2000年代の平均</dt><dd>{old(o).n ? `${f1(old(o).mean)}文字（${old(o).n}本）` : '0本'}</dd>
+                  <dt>2025〜26年の平均</dt><dd>{f1(now(o).mean)}文字（{now(o).n}本）</dd>
+                </dl>
+              </section>
+            ))}
+          </div>
+        </details>
+        <a class="btn tl-dl" href="/files/anime-title-length.csv" download>{total}本の表をダウンロード（CSV）</a>
+        <div class="card stack">
+          <h3>記事やSNSで使いたい方へ</h3>
+          <p>グラフと数字は自由に使えます。「アニメネット調べ」と書いて、このページへのリンクを付けてください。取材や、別の切り口の集計の相談は<a href="/contact/">お問い合わせ</a>からどうぞ。</p>
+          <p class="muted">集計と文：アニメネット編集部／運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
+        </div>
+      </div>
+    </section>
+
+    <ShareButtons title="アニメの題名の長さ" text={`アニメの題名は60年で${times}倍の長さになっていた。${total}本を数えた結果`} />
+  </div>
+  <Fragment slot="sources">
+    <ul>
+      <li>題名と始まった年：<a href="https://www.wikidata.org/" target="_blank" rel="noopener">Wikidata</a>（CC0）</li>
+      <li>抜けていた作品と始まった年の確認：<a href="https://ja.wikipedia.org/wiki/日本のテレビアニメ作品一覧" target="_blank" rel="noopener">Wikipedia「日本のテレビアニメ作品一覧」</a></li>
+      <li>なろう発の作品：<a href="https://ja.wikipedia.org/wiki/小説家になろう" target="_blank" rel="noopener">Wikipedia「小説家になろう」</a></li>
+      <li>ラノベ原作の作品：<a href="https://ja.wikipedia.org/wiki/ライトノベルのアニメ化作品一覧" target="_blank" rel="noopener">Wikipedia「ライトノベルのアニメ化作品一覧」</a></li>
+      <li>「小説家になろう」の開始年：<a href="https://koubo.jp/article/23070" target="_blank" rel="noopener">Koubo「小説投稿サイトのすべて」</a></li>
+      <li>『チ。 ―地球の運動について―』の表記：<a href="https://anime-chi.jp/" target="_blank" rel="noopener">アニメ公式サイト</a></li>
+      <li>一番長い題名の表記：<a href="https://sh-anime.shochiku.co.jp/chiifuyo-anime/" target="_blank" rel="noopener">アニメ公式サイト</a></li>
+    </ul>
+  </Fragment>
+</Base>
+<style>
+  .tl .pc { display: none; }
+  .tl > .answer { margin-top: 24px; }
+  .tl-points { margin: 8px 0 0; padding-left: 1.2em; }
+  .tl-points li + li { margin-top: 8px; }
+  .tl-fig { margin: 24px 0; padding: 16px; background: var(--warm); border-radius: var(--radius); }
+  .tl-fig figcaption { font-size: 16px; font-weight: 700; line-height: 1.5; }
+  .k-ink { background: var(--ink); }
+  .k-acc { background: var(--accent); }
+  .k-gray { background: #a39d92; }
+  .tl-five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 16px; }
+  .tl-five i { height: 48px; border-radius: var(--radius); }
+  .tl-two { display: grid; gap: 32px; margin-top: 16px; }
+  .tl-ph strong { display: block; font-size: 20px; line-height: 1.6; }
+  .tl-ph span { display: block; font-size: 14px; line-height: 24px; color: var(--sub); }
+  .tl-ex { margin-top: 16px; }
+  .tl-ex > p:first-child { font-size: 14px; line-height: 24px; }
+  .tl-pr { display: grid; grid-template-columns: 1fr 80px; gap: 8px; align-items: center; height: 24px; }
+  .tl-pr > b { text-align: right; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; }
+  .tl-sl { margin: 8px 0 0; padding: 0; list-style: none; }
+  .tl-sl li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 14px; line-height: 32px; }
+  .tl-sl li + li { margin-top: 0 !important; }
+  .tl-sl i { height: 12px; }
+  .tl-sl b { font-size: 16px; }
+  .tl-legend { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 8px; font-size: 14px; }
+  .tl-legend span { display: flex; align-items: center; gap: 8px; }
+  .tl-legend i { width: 12px; height: 12px; }
+  .tl-bars { display: grid; gap: 8px; margin-top: 16px; }
+  .tl-row { display: grid; grid-template-columns: 88px 1fr 40px; gap: 8px; align-items: center; height: 24px; font-size: 14px; line-height: 24px; }
+  .tl-b { display: flex; gap: 2px; height: 24px; }
+  .tl-b i { height: 24px; }
+  .tl-b i:last-child { border-radius: 0 4px 4px 0; }
+  .tl-l { white-space: nowrap; }
+  .tl-v { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .tl-cols { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; margin-top: 16px; align-items: end; }
+  .tl-col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; font-size: 14px; line-height: 24px; }
+  .tl-col b { font-variant-numeric: tabular-nums; }
+  .tl-col i { display: block; width: 100%; max-width: 32px; border-radius: 4px 4px 0 0; }
+  .tl-cols .tl-col span { width: 100%; text-align: center; border-top: 1px solid var(--ink); }
+  .tl-cap { font-size: 14px; color: var(--sub); line-height: 1.6; }
+  .tl-multi { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; margin-top: 16px; }
+  .tl-mh { font-size: 14px; line-height: 24px; }
+  .tl-mh strong { font-size: 16px; margin-right: 4px; }
+  .tl-mv { font-size: 14px; line-height: 24px; font-variant-numeric: tabular-nums; }
+  .tl-mv b { font-size: 16px; }
+  .tl-mc { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; height: 96px; margin-top: 8px; align-items: end; border-bottom: 1px solid var(--ink); }
+  .tl-mc .tl-col i { border-radius: 2px 2px 0 0; }
+  .tl-mx { display: flex; justify-content: space-between; font-size: 14px; line-height: 24px; color: var(--sub); }
+  .tl-words { display: grid; gap: 16px; }
+  .tl-word { padding: 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .tl-word h3 { font-size: 16px; }
+  .tl-word ol { margin: 8px 0; padding: 0; list-style: none; }
+  .tl-word li { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid var(--line); }
+  .tl-word p { font-size: 14px; color: var(--sub); }
+  .tl-long p:first-child { font-size: 20px; font-weight: 700; line-height: 1.6; overflow-wrap: anywhere; }
+  .tl-long .muted { margin-top: 8px; }
+  .tl-more { border: 1px solid var(--line); border-radius: var(--radius); }
+  .tl-more summary { padding: 12px 16px; line-height: 24px; font-weight: 700; cursor: pointer; }
+  .tl-stats { display: grid; gap: 24px; padding: 8px 16px 16px; }
+  .tl-stats h3 { display: flex; justify-content: space-between; font-size: 16px; }
+  .tl-stats h3 span { font-size: 14px; }
+  .tl-stats dl { display: grid; grid-template-columns: 1fr auto; margin: 8px 0 0; font-size: 14px; }
+  .tl-stats dt, .tl-stats dd { margin: 0; padding: 4px 0; border-top: 1px solid var(--line); }
+  .tl-stats dd { text-align: right; font-variant-numeric: tabular-nums; }
+  .tl-dl { width: 100%; }
+  @media (min-width: 720px) {
+    .tl .pc { display: inline; }
+    .tl-fig { padding: 24px; }
+    .tl-two { grid-template-columns: 1fr 1fr; }
+    .tl-row { grid-template-columns: 104px 1fr 48px; }
+    .tl-multi { grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .tl-words, .tl-stats { grid-template-columns: repeat(3, 1fr); }
+    .tl-dl { width: auto; }
+  }
+</style>

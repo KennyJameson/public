@@ -37,6 +37,7 @@ export const GET: APIRoute = ({ site }) => {
   add('/anime/christmas/', christmas.checkedAt);
   for (const g of guides) add(guideHref(g), g.updatedAt);
   add('/anime/unsei-2027/', unsei.checkedAt);
+  add('/anime/title-length/');
   for (const p of seasonCastPages()) add(`/anime/${p.slug}/seiyu/`, siteLastmod);
   add(`/anime/${freeManga.season}/free-manga/`, freeManga.checkedAt);
   if (newsItems.length) add('/news/', newsItems[0].date);

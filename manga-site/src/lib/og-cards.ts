@@ -17,6 +17,7 @@ import { guides, guideTotals } from './guides';
 import { hm } from './extras';
 import christmas from '../data/christmas.json';
 import unsei from '../data/unsei-2027.json';
+import titleLength from '../data/title-length.json';
 import freeManga from '../data/free-manga/2027-winter.json';
 
 const checked = (d: string | null | undefined) => (d ? `${dateLabel(d)}に確認` : undefined);
@@ -91,6 +92,9 @@ const buildCards = (): { id: string; card: OgCard }[] => {
   }
   out.push({ id: 'anime-christmas', card: { kicker: '今見られる配信先つき', title: `クリスマスに見たい\nアニメ映画${christmas.films.length}選`, chips: [{ text: '東京ゴッドファーザーズ', tone: 'orange' }, { text: '涼宮ハルヒの消失' }], date: checked(christmas.checkedAt) } });
   out.push({ id: 'anime-unsei-2027', card: { kicker: `5つの占いで${unsei.candidates}人を計算`, title: '2027年、一番運がいい\n“かもしれない”アニメキャラ', chips: unsei.chars.slice(0, 2).map((c) => ({ text: `${c.rank}位 ${c.name}`, tone: c.rank === 1 ? 'orange' as const : 'teal' as const })), date: checked(unsei.checkedAt) } });
+  const tl = titleLength.periods;
+  const [tl0, tl1] = [tl[0].mean, tl[tl.length - 1].mean];
+  out.push({ id: 'anime-title-length', card: { kicker: `TVアニメ${titleLength.total.toLocaleString('ja-JP')}本を数えた`, title: `アニメの題名は60年で\n${(tl1 / tl0).toFixed(1)}倍の長さに`, chips: [{ text: `1960年代 ${tl0}文字`, tone: 'teal' }, { text: `いま ${tl1}文字`, tone: 'orange' }], date: checked('2026-12-25') } });
   out.push({ id: `free-manga-${freeManga.season}`, card: { kicker: '公式の漫画アプリで', title: '冬アニメの原作漫画\nいま無料で読める作品', chips: [{ text: '何話まで無料？', tone: 'orange' }, { text: 'いつまで？' }], date: checked(freeManga.checkedAt) } });
   return out;
 };
