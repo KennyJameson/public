@@ -3,11 +3,12 @@
   "name": "DMM TV",
   "url": "https://tv.dmm.com/vod/",
   "price": "月額550円",
+  "priceNext": { "from": "2027-02-01", "price": "月額660円", "source": "https://premium.dmm.com/feature/pricing-update/" },
   "trial": "14日間無料",
   "campaigns": [
    {
     "title": "初回14日間無料＋550ポイント",
-    "detail": "DMMプレミアムに初めて登録すると、14日間の無料体験と550円分のDMMポイントがもらえます。※支払い方法に「DMMポイント払い」を選ぶと無料体験の対象外。※App Store／Google Playからの登録は月額650円",
+    "detail": "DMMプレミアムに初めて登録すると、14日間の無料体験と550円分のDMMポイントがもらえます。※支払い方法に「DMMポイント払い」を選ぶと無料体験の対象外。※App Store／Google Playからの登録は月額650円（2027年2月1日からは760円）",
     "validUntil": null,
     "source": "https://premium.dmm.com/welcome/"
    }

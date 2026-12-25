@@ -11,6 +11,7 @@
   },
   "dmmtv": {
    "app": "アプリ650円",
+   "appNext": "アプリ760円",
    "official": { "text": "約6,800作品", "note": "2026年10月時点。一部にレンタル・購入の作品を含む", "url": "https://prtimes.jp/main/html/rd/p/000000429.000122725.html" },
    "price": null,
    "source": "https://prtimes.jp/main/html/rd/p/000000429.000122725.html",
