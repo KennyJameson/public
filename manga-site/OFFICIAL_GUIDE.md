@@ -58,7 +58,7 @@ anime-net.com（アニメネット）の作品ページと「放送・公開予�
 ```json
 "Q116787865": { "checkedAt": "2026-12-17", "services": { "unext": "見放題", "dmmtv": "見放題" }, "others": ["Disney+", "FOD"], "sources": [{ "name": "…公式サイト On Air", "url": "https://..." }], "note": "第3期の配信先です。" }
 ```
-- services のキーは vod.json のもの: `dmmtv` `unext` `danime` `prime` `lemino` `netflix` `hulu` `abema`（ABEMAプレミアム）。値は「見放題」「独占見放題」「レンタル」など公式の区分。それ以外のサービス名は `others`。期間限定の無料配信（ABEMA無料・TVer など）は official.json の `free` に書く。
+- services のキーは vod.json のもの: `dmmtv` `unext` `danime` `prime` `lemino` `netflix` `hulu` `abema`（ABEMAプレミアム）。値は「見放題」「独占見放題」「レンタル」など公式の区分。それ以外のサービス名は `others`。期間限定の無料配信（ABEMA無料・TVer など）は official.json の `free` に書く。 「dアニメストア for Prime Video」などの支店は本家の `danime` でも `prime` でもないので、`others` に書く。
 - 公式に「配信」とだけあり見放題かレンタルかわからないものは、値を **「配信」** にして書く（2026-12-18 変更。何も書かないと「今期アニメ一覧」で配信先が空になるため）。「レンタル」「都度課金」とあるものはそのとおり書く。
 - 期ごとに配信先が違うときは、最新の期の配信先を書き、note を「第N期の配信先です。」にする。
 
