@@ -33,7 +33,9 @@ for (const f of await readdir('src/data/intro-skip').catch(() => [])) {
   if (d.reason === 'info' && (Date.now() - new Date(d.date)) / 86400000 >= (seasonal.has(f.slice(0, -5)) ? 30 : 90)) continue;
   skip.add(f.slice(0, -5));
 }
-const writable = fr.filter((g) => !skip.has(g.key));
+// 新しい作品のページを増やさない間は、優先する季節（1年分）の作品だけを書く（src/data/index-freeze.json）
+const freeze = await read('src/data/index-freeze.json', { newWorks: true });
+const writable = fr.filter((g) => !skip.has(g.key) && (freeze.newWorks || seasonal.has(g.key)));
 const avail = await loadAvailability();
 const pageviews = (await read('src/data/catalog/pageviews.json', { items: {} })).items ?? {};
 const N = Number(process.env.INTRO_QUEUE_SIZE ?? 600);
@@ -74,7 +76,7 @@ const rows = writable
     return [g.key, g.slug, clean(g.title), s, clean(focus >= 0 ? `【${seasons[focus].label}】${info}` : info)].join('\t');
   });
 
-const head = `# 紹介文がまだ無い作品（${seasons.map((s) => s.label).join('→')}→人気順）。列: key\tslug\ttitle\tscore\tinfo`;
+const head = `# 紹介文がまだ無い作品（${seasons.map((s) => s.label).join('→')}${freeze.newWorks ? '→人気順' : '。ほかの作品は休み'}）。列: key\tslug\ttitle\tscore\tinfo`;
 await mkdir('public/data', { recursive: true });
 await writeFile('public/data/intro-queue.txt', [head, ...rows].join('\n') + '\n');
 console.log(`紹介文の作業リスト ${rows.length}件（先頭から ${seasons.map((s) => `${s.label} ${rows.filter((r) => r.includes(`\t【${s.label}】`)).length}件`).join('・')}、紹介文あり ${Object.keys(intros).length}件）`);

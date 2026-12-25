@@ -3,6 +3,7 @@
 import castData from '../data/catalog/cast.json';
 import { animeFranchises, animeOf, indexableAnime, type Franchise } from './franchise';
 import { officialOf } from './official';
+import indexFreeze from '../data/index-freeze.json';
 import type { CatalogWork } from './catalog';
 import { recentViewsOf } from './extras';
 
@@ -107,5 +108,5 @@ export const listedSeiyu = (s: Seiyu) => s.works.filter((x) => indexableAnime(x.
 /** 声優ページを検索エンジンに出す最低出演作品数。これより少ないページは作品名の一覧だけに近く薄いので、サイト内だけで見せる */
 export const SEIYU_INDEX_MIN_WORKS = 11;
 
-/** 声優ページを検索エンジンに出すか（出演作が増えて基準を超えたら自動で出る） */
-export const indexableSeiyu = (s: Seiyu) => listedSeiyu(s) && s.works.length >= SEIYU_INDEX_MIN_WORKS;
+/** 声優ページを検索エンジンに出すか。2026-12-25から全員分を出していない（検索に出たページが0だったため。戻す時は src/data/index-freeze.json の seiyu を true に） */
+export const indexableSeiyu = (s: Seiyu) => indexFreeze.seiyu && listedSeiyu(s) && s.works.length >= SEIYU_INDEX_MIN_WORKS;
