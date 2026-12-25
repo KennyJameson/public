@@ -13,6 +13,8 @@ const TYPES = ['Q63952888', 'Q1047299', 'Q220898', 'Q20650540'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const qidOf = (uri) => uri.split('/').pop();
 
+const rowKey = (r) => Object.keys(r).sort().map((k) => `${k}=${r[k].value}`).join('|');
+
 async function sparql(q) {
   for (let i = 0; i < 3; i++) {
     const res = await fetch(ENDPOINT, {
@@ -20,7 +22,8 @@ async function sparql(q) {
       headers: { Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': UA },
       body: new URLSearchParams({ query: q, format: 'json' }),
     });
-    if (res.ok) return (await res.json()).results.bindings;
+    // Wikidataは返す順番が毎回変わる。並べ直して、同じデータなら必ず同じ結果にする
+    if (res.ok) return (await res.json()).results.bindings.map((r) => [rowKey(r), r]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((x) => x[1]);
     console.warn(`Wikidata: HTTP ${res.status}（${i + 1}回目）`);
     await sleep(10000 * (i + 1));
   }
@@ -44,7 +47,7 @@ try {
   };
   for (const t of TYPES) {
     const a = await sparql(`SELECT ?item ?va ?ch ?ord WHERE { ?item wdt:P31 wd:${t} ; p:P725 ?st . ?st ps:P725 ?va . OPTIONAL { ?st pq:P453 ?ch } OPTIONAL { ?st pq:P1545 ?ord } }`);
-    a.forEach((r, i) => push(qidOf(r.item.value), qidOf(r.va.value), r.ch ? qidOf(r.ch.value) : null, r.ord ? Number(r.ord.value) : 1000 + i));
+    a.forEach((r) => push(qidOf(r.item.value), qidOf(r.va.value), r.ch ? qidOf(r.ch.value) : null, r.ord ? Number(r.ord.value) : 1000));
     await sleep(1500);
     const b = await sparql(`SELECT ?item ?va ?ch ?sl WHERE { ?item wdt:P31 wd:${t} . ?ch wdt:P1441 ?item ; wdt:P725 ?va ; wikibase:sitelinks ?sl . }`);
     // キャラクターはWikipediaの言語数が多いほど主要キャラ
@@ -79,9 +82,13 @@ try {
   // 作品ごと：日本の声優だけ、主要キャスト順、最大40人
   const works = {};
   for (const [item, list] of Object.entries(raw)) {
+    // 同じ順位の声優は前回と同じ順（新しい人・新しい役は後ろ）に並べる。40人の境目で声優ページが出たり消えたりしないようにするため
+    const key = (va, role) => `${va}|${role ?? ''}`;
+    const at = new Map((prev.works[item] ?? []).map((x, i) => [key(x.va, x.role), i]));
+    const pos = (x) => at.get(key(x.va, chars[x.ch])) ?? 1e9;
     const cast = list
       .filter((x) => people[x.va])
-      .sort((a, b) => a.rank - b.rank)
+      .sort((a, b) => a.rank - b.rank || pos(a) - pos(b))
       .slice(0, 40)
       .map((x) => ({ va: x.va, role: x.ch ? chars[x.ch] ?? null : null }));
     if (cast.length) works[item] = cast;
