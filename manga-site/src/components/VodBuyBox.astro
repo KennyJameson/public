@@ -44,7 +44,7 @@ const list = unknown
           </div>
         );
       })}
-      <p class="buy-note">{list.some(({ k }) => isPaid(k)) && '広告リンクを含みます。'}配信状況・料金・無料体験の条件は変わることがあるので、リンク先でご確認ください。</p>
+      <p class="buy-note">{list.some(({ k }) => isPaid(k)) && (list.length > 1 ? '広告リンクを含み、広告リンクのあるサービスを先に並べています。' : '広告リンクを含みます。')}配信状況・料金・無料体験の条件は変わることがあるので、リンク先でご確認ください。</p>
     </div>
   </section>
 )}
