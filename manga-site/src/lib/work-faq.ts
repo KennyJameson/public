@@ -7,7 +7,7 @@ import { seasonHeadOf } from './season-head';
 import { sequelOf, sequelHref, sequelAnswer, sequelLabel, hasStarted } from './sequels';
 import { rangeOf, lastRangeOf, nextReadOf, volumeText } from './source-range';
 import { nextPicksOf } from './similar';
-import { watchOrderRows, type OrderRow } from './watch-order';
+import { watchOrderRows, seasonNo, type OrderRow } from './watch-order';
 import { whereAnswerOf } from './where';
 import { episodeAnswerOf } from './episode-count';
 import { guidesOf, guideHref } from './guides';
@@ -16,7 +16,7 @@ export type Faq = { q: string; /** 答え。strong は太字にする所（本�
 
 /** 質問がこれより少ない作品には、欄そのものを出さない（すぐ上の1行と同じ中身だけになるため） */
 const MIN = 3;
-/** 見る順番を1行に並べる数。多い作品は最初の1本と本数だけ書く */
+/** 見る順番を1行に並べる数。多い作品は「第1期から、放送された順」とだけ書く */
 const MAX_ORDER = 4;
 /** 1行に並べる文字数。題名が長い作品は並べない */
 const MAX_LINE = 80;
@@ -48,28 +48,35 @@ const whereFaq = (f: Franchise): Faq | null => {
   return { q: `『${T}』はどこで見れる？${freeText ? '無料で見れる？' : ''}`, before: a.lead, strong: names, after: `${tail}${more}${freeText}`, href: '#where', more: '配信先を見る' };
 };
 
-/** 話数は、確かめてあるもの（期ごとの確認済み、または上の「全何話？」の答えと同じ数字）だけ書く */
+/** 番号はそろっていても、題名の違う続きの期が一覧に無い作品（To LOVEる は「ダークネス」が別の作品ページ）。順番は答えない */
+const ORDER_GAP = new Set(['to-love-ru']);
+
+/**
+ * 見る順番。「この順です」と言い切るのは、第1期・第2期…と番号が抜けずにそろった作品だけ。
+ * 劇場版や題名だけの作品がまざるときは、一覧に抜けがあっても気づけず、話がつながらない別作品も並ぶので、質問ごと出さない。
+ * 話数は、確かめてあるもの（期ごとの確認済み、または上の「全何話？」の答えと同じ数字）だけ書く。
+ */
 const orderFaq = (f: Franchise): Faq | null => {
+  if (ORDER_GAP.has(f.slug)) return null;
   const { main, skip } = watchOrderRows(f);
   if (main.length < 2) return null;
   const q = `『${short(f.title)}』はどの順番で見ればいい？`;
   // すすめる順番の記事がある作品は、放送順と答えが食い違わないように、記事の答えにまかせる
   const guide = guidesOf(f).find((g) => g.type === 'junban');
   if (guide) return { q, strong: 'おすすめの見る順番', after: 'を、記事でくわしく説明しています。', href: guideHref(guide), more: '見る順番の記事を読む' };
+  const nos = main.map((r) => (r.label && !/[〜～]/.test(r.label) ? seasonNo(r.label)?.n ?? null : null));
+  // 同じ期が2行（クールや編で分かれる）のはよい。番号が飛ぶ・戻る・無いものは答えない
+  const complete = nos[0] === 1 && nos.every((n, i) => n !== null && (i === 0 || n === nos[i - 1] || n === nos[i - 1]! + 1));
+  if (!complete || main.some((r) => r.work !== main[0].work && r.full !== main[0].full)) return null;
   const link = { href: '#order', more: '見る順番を見る' };
   const known = episodeAnswerOf(f)?.main;
-  // 同じ題名の作品が2つあるとき（作り直しなど）は、年をつけて見分ける
-  const twin = (r: OrderRow) => main.some((x) => x !== r && !x.label && x.full === r.full);
-  const name = (r: OrderRow) => (r.label ? `${r.full !== f.title ? `『${r.full}』` : ''}${r.label}` : `『${r.full}』${twin(r) ? `（${r.start.slice(0, 4)}年）` : ''}`);
+  const name = (r: OrderRow) => r.label!;
   const eps = (r: OrderRow) => (r.episodes && r.episodes > 1 && (r.checked || known === `全${r.episodes}話`) ? `（全${r.episodes}話）` : '');
   const kinds = [...new Set(skip.map((r) => r.skip))].join('・');
   const later = skip.length ? `${kinds}の${skip.length}作品は、見なくても話がつながります。` : '';
   const line = main.map((r) => `${name(r)}${eps(r)}`).join(' → ');
-  if (main.length <= MAX_ORDER && line.length <= MAX_LINE) return { q, before: '放送・公開された順に、', strong: line, after: `です。${later}`, ...link };
-  if (main[0].label && !main.some((r) => !r.label && r.kind === 'TVアニメ')) return { q, strong: `${name(main[0])}から、放送・公開された順`, after: `です。${later}`, ...link };
-  // 話がつながらない作品も多い長いシリーズでは、「この順で見るべき」とは書かず、最初のTVアニメだけ答える
-  const tv = main.find((r) => r.kind === 'TVアニメ') ?? main[0];
-  return { q, before: `最初の${tv.kind}は、`, strong: `${name(tv)}（${tv.start.slice(0, 4)}年）`, after: `です。全部の作品を放送・公開された順に並べた一覧があります。`, ...link };
+  if (main.length <= MAX_ORDER && line.length <= MAX_LINE && new Set(main.map(name)).size === main.length) return { q, before: '放送された順に、', strong: line, after: `です。${later}`, ...link };
+  return { q, strong: `${main[0].label}から、放送された順`, after: `です。${later}`, ...link };
 };
 
 const sequelFaq = (f: Franchise): Faq | null => {
