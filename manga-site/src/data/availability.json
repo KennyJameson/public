@@ -451,20 +451,33 @@
    ]
   },
   "Q136409695": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "services": {
     "danime": "配信（最速）",
     "unext": "配信（最速）",
-    "abema": "配信",
-    "prime": "配信"
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題"
    },
    "others": [
     "アニメ放題",
-    "TVer"
+    "ニコニコ",
+    "FOD",
+    "AnimeFesta",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ"
    ],
    "sources": [
     {
-     "name": "TVアニメ「茉莉花官吏伝」公式サイト ON AIR",
+     "name": "アニメ公式サイト 放送・配信情報",
      "url": "https://matsurika-anime.com/"
     }
    ]
@@ -1171,12 +1184,13 @@
    ]
   },
   "Q137808881": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-25",
    "services": {
     "dmmtv": "配信",
     "unext": "配信",
     "danime": "配信",
-    "prime": "配信"
+    "prime": "配信",
+    "abema": "配信"
    },
    "others": [
     "AnimeFesta",
@@ -1193,7 +1207,7 @@
    ],
    "sources": [
     {
-     "name": "TVアニメ「同居している剣聖の女師匠が可愛すぎて毎日幸せです」公式サイト",
+     "name": "アニメ公式サイト 放送・配信情報",
      "url": "https://onnashisho.deregula.com/"
     }
    ]
@@ -1213,13 +1227,34 @@
    ]
   },
   "Q132449638": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-25",
    "services": {
-    "danime": "配信（最速）"
+    "danime": "配信（最速）",
+    "unext": "見放題",
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題"
    },
+   "others": [
+    "アニメ放題",
+    "Disney+",
+    "ニコニコ",
+    "FOD",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "AnimeFesta",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ"
+   ],
    "sources": [
     {
-     "name": "TVアニメ「姫騎士様のヒモ」公式サイト ONAIR",
+     "name": "アニメ公式サイト 放送・配信情報",
      "url": "https://himehimo.jp/onair/index.html"
     }
    ]
@@ -1322,17 +1357,32 @@
    ]
   },
   "Q140677570": {
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-25",
    "services": {
     "danime": "見放題（先行）",
-    "unext": "見放題（先行）"
+    "unext": "見放題（先行）",
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題"
    },
    "others": [
-    "アニメ放題"
+    "アニメ放題",
+    "FOD",
+    "J:COM STREAM",
+    "TELASA",
+    "バンダイチャンネル",
+    "milplus",
+    "ニコニコチャンネル",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ",
+    "ムービーフル"
    ],
    "sources": [
     {
-     "name": "TVアニメ「真の聖女である私は追放されました。」公式サイト ON AIR",
+     "name": "アニメ公式サイト 放送・配信情報",
      "url": "https://www.shinnoseijo-anime.com/onair/"
     }
    ]
@@ -1787,14 +1837,33 @@
    ]
   },
   "Q139500594": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-25",
    "services": {
     "danime": "配信（最速）",
-    "abema": "配信（最速）"
+    "abema": "配信（最速）",
+    "unext": "見放題",
+    "netflix": "見放題",
+    "dmmtv": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題"
    },
+   "others": [
+    "アニメ放題",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "FOD",
+    "music.jp",
+    "カンテレドーガ"
+   ],
    "sources": [
     {
-     "name": "TVアニメ「アラフォー賢者の異世界生活日記」公式サイト ON AIR / STAFF&CAST",
+     "name": "アニメ公式サイト 放送・配信情報",
      "url": "https://arafo-kenja.com/onair/index.html"
     }
    ]
@@ -1869,15 +1938,33 @@
    ]
   },
   "Q131519224": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-25",
    "services": {
     "abema": "配信（先行）",
-    "danime": "配信（先行）"
+    "danime": "配信（先行）",
+    "prime": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "lemino": "配信",
+    "unext": "配信"
    },
+   "others": [
+    "dアニメストア for Prime Video",
+    "dアニメストア ニコニコ支店",
+    "dアニメストア LINEマンガ支店",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題",
+    "テレ朝動画",
+    "ニコニコチャンネル",
+    "バンダイチャンネル"
+   ],
    "sources": [
     {
-     "name": "TVアニメ「アルカナディア」公式サイト ON AIR / STAFF & CAST",
-     "url": "https://www.arcanadea-anime.com/#onair"
+     "name": "アニメ公式サイト 放送・配信情報",
+     "url": "https://www.arcanadea-anime.com/"
     }
    ]
   },
@@ -2228,14 +2315,33 @@
    ]
   },
   "Q140985423": {
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "services": {
-    "danime": "配信（第1話先行）"
+    "danime": "配信（最速）",
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "prime": "見放題",
+    "unext": "見放題"
    },
+   "others": [
+    "AnimeFesta",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "ふらっと動画",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "ニコニコチャンネル"
+   ],
    "sources": [
     {
-     "name": "MANTANWEB（2026年12月17日）",
-     "url": "https://mantan-web.jp/article/20261217dog00m200040000a.html"
+     "name": "アニメ公式サイト 放送・配信情報",
+     "url": "https://akazukin-anime.com/onair/"
     }
    ]
   },
@@ -2540,6 +2646,68 @@
     {
      "name": "アニメ「mofusand」公式サイト",
      "url": "https://mofusand-anime.jp/"
+    }
+   ]
+  },
+  "Q130958449": {
+   "checkedAt": "2026-12-25",
+   "services": {
+    "danime": "見放題（先行）",
+    "dmmtv": "見放題（先行）",
+    "abema": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題",
+    "unext": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "FOD",
+    "J:COM STREAM",
+    "TELASA",
+    "バンダイチャンネル",
+    "milplus",
+    "カンテレドーガ",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "ニコニコチャンネル",
+    "music.jp",
+    "ムービーフル"
+   ],
+   "sources": [
+    {
+     "name": "アニメ公式サイト 放送・配信情報",
+     "url": "https://www.isekai-munchkin.com/onair/"
+    }
+   ]
+  },
+  "Q134607217": {
+   "checkedAt": "2026-12-25",
+   "services": {
+    "danime": "配信（最速）",
+    "abema": "配信（最速）",
+    "unext": "配信（最速）",
+    "prime": "配信",
+    "lemino": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "FOD",
+    "アニメタイムズ",
+    "ニコニコチャンネル",
+    "バンダイチャンネル",
+    "J:COM STREAM",
+    "TELASA",
+    "milplus",
+    "ふらっと動画"
+   ],
+   "sources": [
+    {
+     "name": "アニメ公式サイト 放送・配信情報",
+     "url": "https://gachanime.jp/onair/"
     }
    ]
   }
