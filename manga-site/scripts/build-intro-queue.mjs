@@ -6,9 +6,10 @@
 // 閲覧数がまだ取れていない作品は、Wikidata の sitelinks（言語版の数）で並べる。
 // ただし、もうすぐ始まる・始まったばかりの季節のアニメ（例: 12月〜2月は冬アニメ）は人気に関係なく先頭に置く。
 // 新作は閲覧数がまだ無く、人気順だけだとリストに入らないため（2026-12-22）。
+// その次の季節（例: 冬の次は春）も、始まる100日前から2番目に置く（2026-12-25）。
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { loadAvailability } from './lib/availability.mjs';
-import { focusSeason, seasonAnimeIds } from './lib/season.mjs';
+import { focusSeason, nextFocusSeason, seasonAnimeIds } from './lib/season.mjs';
 
 const read = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
 const fr = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
@@ -19,11 +20,17 @@ const intros = { ...(await read('src/data/intros.json', { works: {} })).works };
 for (const f of await readdir('src/data/intros').catch(() => [])) if (f.endsWith('.json')) intros[f.slice(0, -5)] = true;
 // 紹介文を書かない作品（src/data/intro-skip/<key>.json）。新規・書き直しの両方のリストから外す。
 // reason が adult（性的な内容が中心・成人向け）はずっと、info（情報不足）は date から90日間だけ外す。
+// ただし優先する季節のアニメは放送前に情報が増えるので、info でも30日でリストに戻す。
+// 優先する季節: [冬, 春] のように近い順。どの季節にも入らない作品は -1
+const seasons = [focusSeason(), nextFocusSeason()].filter(Boolean);
+const seasonIds = await Promise.all(seasons.map((s) => seasonAnimeIds(s, [...anime.values()])));
+const focusOf = (g) => (g.mangaOnly ? -1 : seasonIds.findIndex((ids) => g.anime.some((id) => ids.has(id))));
+const seasonal = new Set(fr.filter((g) => focusOf(g) >= 0).map((g) => g.key));
 const skip = new Set();
 for (const f of await readdir('src/data/intro-skip').catch(() => [])) {
   if (!f.endsWith('.json')) continue;
   const d = await read(`src/data/intro-skip/${f}`, {});
-  if (d.reason === 'info' && (Date.now() - new Date(d.date)) / 86400000 >= 90) continue;
+  if (d.reason === 'info' && (Date.now() - new Date(d.date)) / 86400000 >= (seasonal.has(f.slice(0, -5)) ? 30 : 90)) continue;
   skip.add(f.slice(0, -5));
 }
 const writable = fr.filter((g) => !skip.has(g.key));
@@ -51,15 +58,12 @@ const score = (g) => {
   return verified + Math.round(recentViews(g.key) * k) + links;
 };
 
-const season = focusSeason();
-const seasonIds = await seasonAnimeIds(season, [...anime.values()]);
-const inFocus = (g) => !g.mangaOnly && g.anime.some((id) => seasonIds.has(id));
-
 const clean = (s) => String(s ?? '').replace(/[\t\n]/g, ' ');
+const rank = (focus) => (focus < 0 ? seasons.length : focus);
 const rows = writable
   .filter((g) => !intros[g.key])
-  .map((g) => ({ g, s: score(g), focus: inFocus(g) }))
-  .sort((a, b) => b.focus - a.focus || b.s - a.s || a.g.key.localeCompare(b.g.key))
+  .map((g) => ({ g, s: score(g), focus: focusOf(g) }))
+  .sort((a, b) => rank(a.focus) - rank(b.focus) || b.s - a.s || a.g.key.localeCompare(b.g.key))
   .slice(0, N)
   .map(({ g, s, focus }) => {
     const m = mangaWorks.get(g.key);
@@ -67,13 +71,13 @@ const rows = writable
     const info = g.mangaOnly
       ? `漫画（アニメ化なし）。作者:${m?.authors.join('、') || '不明'}`
       : `アニメ${ws.length}作品（${ws.slice(0, 3).map((w) => w.title).join('、')}）。原作:${g.originals.map((o) => o.title).join('、') || 'オリジナル'}`;
-    return [g.key, g.slug, clean(g.title), s, clean(focus ? `【${season.label}】${info}` : info)].join('\t');
+    return [g.key, g.slug, clean(g.title), s, clean(focus >= 0 ? `【${seasons[focus].label}】${info}` : info)].join('\t');
   });
 
-const head = `# 紹介文がまだ無い作品（${season.label}が先頭→人気順）。列: key\tslug\ttitle\tscore\tinfo`;
+const head = `# 紹介文がまだ無い作品（${seasons.map((s) => s.label).join('→')}→人気順）。列: key\tslug\ttitle\tscore\tinfo`;
 await mkdir('public/data', { recursive: true });
 await writeFile('public/data/intro-queue.txt', [head, ...rows].join('\n') + '\n');
-console.log(`紹介文の作業リスト ${rows.length}件（先頭に${season.label} ${rows.filter((r) => r.includes(`\t【${season.label}】`)).length}件、紹介文あり ${Object.keys(intros).length}件）`);
+console.log(`紹介文の作業リスト ${rows.length}件（先頭から ${seasons.map((s) => `${s.label} ${rows.filter((r) => r.includes(`\t【${s.label}】`)).length}件`).join('・')}、紹介文あり ${Object.keys(intros).length}件）`);
 
 // ---- 紹介文の書き直しリスト（public/data/intro-rewrite-queue.txt）----
 // 2026-12-19 紹介文を「5パート・見出しつき（sections）」に変更。古い形式（text だけ）の紹介文がある作品を人気順に並べる。

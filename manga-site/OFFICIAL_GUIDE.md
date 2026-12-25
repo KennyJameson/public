@@ -26,7 +26,7 @@ anime-net.com（アニメネット）の作品ページと「放送・公開予�
   - 続編（第2期など）は、サイトにある元の作品の key の `seasons` に期を足すのが基本。Wikidataに続編が別作品として載っている（作業リストにある）ときだけ、その key を使う。
 
 ## 2. 作業リストの作品を確認する
-- `https://anime-net.com/data/official-queue.txt` を WebFetch で読む（タブ区切り: `key slug title type start officialSite checkedAt`）。上ほど確認が必要（未確認→確認が古い順）。
+- `https://anime-net.com/data/official-queue.txt` を WebFetch で読む（タブ区切り: `key slug title type start officialSite checkedAt`）。上ほど確認が必要（もうすぐ始まる季節の未確認 → 次の季節の未確認 → ほかの未確認 → 確認が古い順。2026-12-25 変更）。続編・第2クールは元の作品の題名で載るので、来期の一覧（0章）と見比べて、どの期を確認するか決める。
 - 1と合わせて最大20作品。今日すでに確認した作品（checkedAt が今日）は飛ばす。
 - 公式サイトは officialSite 列、無ければ WebSearch で「作品名 アニメ 公式サイト」。On Air / 放送情報 / Staff・Cast のページを WebFetch で読む（「ページに書かれている通りに列挙して、推測しないで」と頼む）。
 

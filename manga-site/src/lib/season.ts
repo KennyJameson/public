@@ -105,7 +105,7 @@ const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[]; vo
 const REMAKE = /リメイク|再アニメ化/;
 const remakeTitles = new Set((remakeData as { titles: string[] }).titles);
 
-const SEQUEL = /第\s*[2-9２-９]\s*期|第\s*[一二三四五六七八九十]+\s*期|[2-9](?:nd|rd|th)\s*season|season\s*[2-9]|最終章|其の[二三四五]|第\s*\d+\s*クール/i;
+const SEQUEL = /第\s*[2-9２-９]\s*期|第\s*[一二三四五六七八九十]+\s*期|[2-9](?:nd|rd|th)\s*season|season\s*[2-9２-９]|最終章|其の[二三四五]|第\s*\d+\s*クール/i;
 
 export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): SeasonRow => {
   const title = s?.label && !w.title.includes(s.label) ? `${w.title} ${s.label}` : w.title;
@@ -278,7 +278,7 @@ export const vodAllOf = (r: SeasonRow) => {
   rows.sort((a, b) => a.order - b.order || b.reward - a.reward);
   // 「第1クールの配信先です」のように、別の期の配信先しか確認できていないとき
   const noteLabel = r.vodNote?.match(/^(.+?)の配信先です/)?.[1];
-  const scope = noteLabel && !r.title.includes(noteLabel) ? noteLabel : null;
+  const scope = noteLabel && !r.title.includes(noteLabel.replace(/[「」]/g, '')) ? noteLabel : null;
   return {
     paid: rows.filter((x) => isPaid(x.k)) as VodLink[],
     free: rows.filter((x) => !isPaid(x.k)) as VodLink[],
