@@ -4,11 +4,18 @@
 import PvThumb from './PvThumb.astro';
 import { watchOrderRows, type OrderRow } from '../lib/watch-order';
 import { watchTimeOf, hm } from '../lib/extras';
+import { guidesOf, guideTotals, guideHref } from '../lib/guides';
 import type { Franchise } from '../lib/franchise';
 interface Props { f: Franchise }
 const { f } = Astro.props;
 const { main, skip } = watchOrderRows(f);
-const wt = watchTimeOf(f);
+const guides = guidesOf(f);
+const timeGuide = guides.find((g) => g.type === 'nanjikan');
+const orderGuide = guides.find((g) => g.type === 'junban');
+const wt = timeGuide ? { total: guideTotals(timeGuide).all, complete: true } : watchTimeOf(f);
+// 記事で公式の話数を確かめた作品は、その話数を出す
+const checkedEps = new Map(guides.flatMap((g) => g.entries).filter((e) => e.id && e.episodes).map((e) => [e.id!, e.episodes!]));
+for (const r of main) if (r.id && !r.label && checkedEps.has(r.id)) r.episodes = checkedEps.get(r.id)!;
 const KIND: Record<string, string> = { TVアニメ: 'TV', アニメ映画: '映画', OVA: 'OVA', Webアニメ: '配信' };
 const meta = (r: OrderRow) => [`${r.when}${r.state === 'future' ? '（予定）' : ''}`, r.episodes && r.episodes > 1 ? `全${r.episodes}話` : null, r.state === 'onair' ? '放送中' : null].filter(Boolean).join('・');
 ---
@@ -31,6 +38,7 @@ const meta = (r: OrderRow) => [`${r.when}${r.state === 'future' ? '（予定）'
       ))}
     </ol>
     {wt.total > 0 && <p class="watch-total"><span>全部見ると{wt.complete ? '' : '（わかる分だけ）'}</span><b>約{hm(Math.round(wt.total / 60) * 60)}</b></p>}
+    {orderGuide && <a class="btn wo-guide" href={guideHref(orderGuide)}>おすすめの見る順番をくわしく見る</a>}
     {skip.length > 0 && (
       <div class="wo-skip">
         <h3>見なくても話がつながる作品</h3>

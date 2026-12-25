@@ -1,11 +1,24 @@
 ---
 // アニメ全話の視聴時間
 import { watchTimeOf, hm } from '../lib/extras';
+import { guidesOf, guideTotals, guideHref } from '../lib/guides';
 import type { Franchise } from '../lib/franchise';
 const { f } = Astro.props as { f: Franchise };
 const { rows, total, complete } = watchTimeOf(f);
+// 「全話で何時間」の記事がある作品は、公式で確かめた記事の数字を出す（2つのページで数字がずれないように）
+const guide = guidesOf(f).find((g) => g.type === 'nanjikan');
+const gt = guide && guideTotals(guide);
 ---
-{total > 0 && (
+{guide && gt ? (
+  <section class="section" id="watchtime">
+    <h2 class="section-title">『{f.title}』のアニメを全部見ると何時間？</h2>
+    <div class="card stack">
+      <p class="big-number">TVアニメ全{gt.episodes.toLocaleString()}話で 約{hm(gt.main)}</p>
+      {gt.all > gt.main && <p>映画なども全部合わせると 約{hm(gt.all)}</p>}
+      <a class="btn" href={guideHref(guide)}>1日何話で見終わる？くわしい表を見る</a>
+    </div>
+  </section>
+) : total > 0 && (
   <section class="section" id="watchtime">
     <h2 class="section-title">『{f.title}』のアニメを全部見ると何時間？</h2>
     <div class="card stack">

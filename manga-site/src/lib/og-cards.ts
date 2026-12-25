@@ -13,6 +13,8 @@ import { vodStats } from './season-vod';
 import { rankRows, rankingSeason, rankingUpdatedAt } from './ranking';
 import { createHash } from 'node:crypto';
 import type { OgCard } from './og';
+import { guides, guideTotals } from './guides';
+import { hm } from './extras';
 import christmas from '../data/christmas.json';
 import unsei from '../data/unsei-2027.json';
 import freeManga from '../data/free-manga/2027-winter.json';
@@ -82,6 +84,11 @@ const buildCards = (): { id: string; card: OgCard }[] => {
   for (const p of seasonPages()) out.push({ id: `season-${p.slug}`, card: seasonCard(p) });
   const rk = rankingCard();
   if (rk) out.push({ id: 'anime-ranking', card: rk });
+  for (const g of guides) {
+    const t = guideTotals(g);
+    const time = t.main ? [{ text: `合計 約${hm(Math.round(t.main / 60) * 60 || t.main)}`, tone: 'orange' as const }] : [];
+    out.push({ id: `guide-${g.slug}`, card: { kicker: g.type === 'nanjikan' ? '全話見ると何時間？' : 'アニメの見る順番', title: `${g.name}\n${g.type === 'nanjikan' ? '全話で何時間？' : 'どの順番で見る？'}`, chips: [...time, ...(t.episodes ? [{ text: `全${t.episodes}話` }] : [])], date: checked(g.checkedAt) } });
+  }
   out.push({ id: 'anime-christmas', card: { kicker: '今見られる配信先つき', title: `クリスマスに見たい\nアニメ映画${christmas.films.length}選`, chips: [{ text: '東京ゴッドファーザーズ', tone: 'orange' }, { text: '涼宮ハルヒの消失' }], date: checked(christmas.checkedAt) } });
   out.push({ id: 'anime-unsei-2027', card: { kicker: `5つの占いで${unsei.candidates}人を計算`, title: '2027年、一番運がいい\n“かもしれない”アニメキャラ', chips: unsei.chars.slice(0, 2).map((c) => ({ text: `${c.rank}位 ${c.name}`, tone: c.rank === 1 ? 'orange' as const : 'teal' as const })), date: checked(unsei.checkedAt) } });
   out.push({ id: `free-manga-${freeManga.season}`, card: { kicker: '公式の漫画アプリで', title: '冬アニメの原作漫画\nいま無料で読める作品', chips: [{ text: '何話まで無料？', tone: 'orange' }, { text: 'いつまで？' }], date: checked(freeManga.checkedAt) } });

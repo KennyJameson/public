@@ -1,0 +1,433 @@
+{
+ "type": "nanjikan",
+ "slug": "shingeki-nanjikan",
+ "keyword": "進撃の巨人 全話 何時間",
+ "name": "進撃の巨人",
+ "work": "attack-on-titan",
+ "title": "進撃の巨人のアニメ全話は何時間？全94話で約37時間【完結編まで】",
+ "h1": "進撃の巨人のアニメは全話で何時間？完結編まで計算",
+ "description": "進撃の巨人のアニメは全94話、第1話から完結編の最後まで全部見ると{main}。1日何話で何日かかるか、シーズンごとの時間、全94話と全87話の数え方の違い、総集編の映画だけで見る方法も表でまとめました。",
+ "answer": {
+  "big": "約37時間",
+  "lead": "第1話から完結編（後編）まで、全94話で{main}です。寝ないで見続けると、約1日半です。",
+  "points": [
+   {
+    "q": "1日3話ずつ見ると",
+    "a": "32日で最終回まで見終わります"
+   },
+   {
+    "q": "1日8時間見ると",
+    "a": "5日で見終わります"
+   },
+   {
+    "q": "番外編のOAD（全8話）も見ると",
+    "a": "約3時間増えて、約40時間です"
+   }
+  ]
+ },
+ "extraTitle": "番外編のOADと、総集編の映画",
+ "pvs": [
+  {
+   "id": "E7WytLM2KvY",
+   "title": "完結編（後編）最終PV",
+   "channel": "進撃の巨人 - Attack on Titan Official",
+   "date": "2023-10-27"
+  },
+  {
+   "id": "PuE1uRbpkTk",
+   "title": "THE LAST ATTACK 本予告",
+   "channel": "進撃の巨人 - Attack on Titan Official",
+   "date": "2024-09-13"
+  },
+  {
+   "id": "EIVVnLlhzr0",
+   "title": "The Final Season Part 2 PV第2弾",
+   "channel": "進撃の巨人 - Attack on Titan Official",
+   "date": "2021-12-21"
+  }
+ ],
+ "entries": [
+  {
+   "label": "Season 1",
+   "title": "第1〜25話",
+   "kind": "TV",
+   "year": "2013年4月〜",
+   "episodes": 25,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "pv": {
+    "id": "LHtdKWJdif4",
+    "title": "PV第2弾",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2013-03-31"
+   }
+  },
+  {
+   "label": "Season 2",
+   "title": "第26〜37話",
+   "kind": "TV",
+   "year": "2017年4月〜",
+   "episodes": 12,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "pv": {
+    "id": "zLaVP8IhIuc",
+    "title": "PV第2弾",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2017-03-24"
+   }
+  },
+  {
+   "label": "Season 3",
+   "title": "第38〜59話",
+   "kind": "TV",
+   "year": "2018年7月〜・2019年4月〜",
+   "episodes": 22,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "前半12話と後半10話に分けて放送",
+   "pv": {
+    "id": "EHzBhrncmac",
+    "title": "PV",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2018-04-27"
+   }
+  },
+  {
+   "label": "The Final Season",
+   "title": "第60〜75話（Part 1）",
+   "kind": "TV",
+   "year": "2020年12月〜",
+   "episodes": 16,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "pv": {
+    "id": "SlNpRThS9t8",
+    "title": "The Final Season PV",
+    "channel": "ぽにきゃん-Anime PONY CANYON"
+   }
+  },
+  {
+   "label": "The Final Season",
+   "title": "第76〜87話（Part 2）",
+   "kind": "TV",
+   "year": "2022年1月〜",
+   "episodes": 12,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "pv": {
+    "id": "EIVVnLlhzr0",
+    "title": "PV第2弾",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2021-12-21"
+   }
+  },
+  {
+   "label": "完結編",
+   "title": "前編（第88〜90話）",
+   "kind": "特番",
+   "year": "2023年3月",
+   "episodes": 3,
+   "minutes": 20,
+   "group": "main",
+   "note": "テレビでは1時間の特番1本。配信では3話に分かれています",
+   "pv": {
+    "id": "r7MosyoAUhQ",
+    "title": "PV第2弾",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2023-02-25"
+   }
+  },
+  {
+   "label": "完結編",
+   "title": "後編（第91〜94話）",
+   "kind": "特番",
+   "year": "2023年11月",
+   "episodes": 4,
+   "minutes": 21.25,
+   "group": "main",
+   "note": "テレビでは85分の特番1本。配信では4話に分かれています。物語はここで完結",
+   "pv": {
+    "id": "E7WytLM2KvY",
+    "title": "最終PV",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2023-10-27"
+   }
+  },
+  {
+   "title": "進撃の巨人 OAD",
+   "kind": "OVA",
+   "year": "2013年〜",
+   "episodes": 8,
+   "minutes": 24,
+   "approx": true,
+   "group": "extra",
+   "note": "『悔いなき選択』『LOST GIRLS』などの番外編",
+   "pv": {
+    "id": "TLOcU5iTlUo",
+    "title": "OAD ダイジェストPV",
+    "channel": "ぽにきゃん-Anime PONY CANYON",
+    "date": "2022-03-30"
+   }
+  },
+  {
+   "title": "前編 紅蓮の弓矢",
+   "kind": "映画",
+   "year": "2014",
+   "minutes": 119,
+   "group": "extra",
+   "note": "第1〜13話の総集編",
+   "pv": {
+    "id": "s6nrFDihaNg",
+    "title": "本予告",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2014-08-29"
+   }
+  },
+  {
+   "title": "後編 自由の翼",
+   "kind": "映画",
+   "year": "2015",
+   "minutes": 121,
+   "group": "extra",
+   "note": "第14〜25話の総集編",
+   "pv": {
+    "id": "O8-wUG7sjSk",
+    "title": "本予告",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2015-04-23"
+   }
+  },
+  {
+   "title": "Season 2 覚醒の咆哮",
+   "kind": "映画",
+   "year": "2018",
+   "minutes": 120,
+   "group": "extra",
+   "note": "第26〜37話の総集編",
+   "pv": {
+    "id": "Ht1LAooolrI",
+    "title": "予告編",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2017-10-29"
+   }
+  },
+  {
+   "title": "クロニクル",
+   "kind": "映画",
+   "year": "2020",
+   "minutes": 120,
+   "group": "extra",
+   "note": "第1〜59話の総集編",
+   "pv": {
+    "id": "7wBiYV0oy1I",
+    "title": "予告",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2020-05-29"
+   }
+  },
+  {
+   "title": "完結編 THE LAST ATTACK",
+   "kind": "映画",
+   "year": "2024",
+   "minutes": 145,
+   "group": "extra",
+   "note": "完結編の前編と後編を1本にした映画",
+   "pv": {
+    "id": "PuE1uRbpkTk",
+    "title": "本予告",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2024-09-13"
+   }
+  }
+ ],
+ "latest": {
+  "title": "進撃の巨人の最新情報（2026年12月）",
+  "text": [
+   "TVアニメは2023年11月の完結編（後編）で完結しました。12月25日の時点で、アニメの続編は発表されていません。",
+   "映画館で見られる機会はまだあります。『完結編 THE LAST ATTACK』が2027年に、SCREEN Xや4DXなどでもう一度上映されると発表されています。先にアニメを見終えておくなら、1日3話でも約1か月で間に合います。"
+  ],
+  "items": [
+   {
+    "date": "2026/9/9",
+    "text": "「進撃の巨人の日」に、劇場版の再上映や公式YouTubeの開設を発表",
+    "url": "https://anime.eiga.com/news/127411/"
+   },
+   {
+    "date": "2027年",
+    "text": "『完結編 THE LAST ATTACK』をSCREEN X・4DXなどで上映予定",
+    "url": "https://anime.eiga.com/news/127411/"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "h": "全94話？全87話？話数が違う理由",
+   "body": [
+    "進撃の巨人は、サイトによって「全94話」「全89話」など、話数の書き方が違います。まちがいではなく、完結編の数え方が違うだけです。",
+    "テレビでは、完結編は1時間と85分の特番2本でした。配信ではこれを3話と4話に分けているので、第88〜94話になります。中身と長さはほとんど同じです。"
+   ],
+   "table": {
+    "head": [
+     "数え方",
+     "完結編",
+     "合計"
+    ],
+    "rows": [
+     [
+      "配信の番号",
+      "7話（3話＋4話）",
+      "全94話"
+     ],
+     [
+      "テレビで放送した回数",
+      "2本",
+      "87話＋特番2本"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "時間が無い人は、総集編の映画でも見られる？",
+   "body": [
+    "話の流れだけ先に知りたい人は、総集編の映画を使う方法があります。時間はかなり短くなりますが、カットされた場面も多いので、できれば本編をおすすめします。"
+   ],
+   "table": {
+    "head": [
+     "見方",
+     "時間"
+    ],
+    "rows": [
+     [
+      "本編を全部",
+      "約37時間13分"
+     ],
+     [
+      "クロニクル→The Final Season→完結編",
+      "約15時間37分"
+     ],
+     [
+      "クロニクル→Final Season→THE LAST ATTACK",
+      "約15時間37分"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "どこで区切ると見やすい？",
+   "body": [
+    "一気に見るのが大変な人は、シーズンごとに区切るのがおすすめです。どこも話の大きな区切りになっています。"
+   ],
+   "table": {
+    "head": [
+     "区切り",
+     "話数",
+     "時間"
+    ],
+    "rows": [
+     [
+      "Season 1",
+      "25話",
+      "約10時間"
+     ],
+     [
+      "Season 2",
+      "12話",
+      "約4時間48分"
+     ],
+     [
+      "Season 3",
+      "22話",
+      "約8時間48分"
+     ],
+     [
+      "The Final Season",
+      "28話",
+      "約11時間12分"
+     ],
+     [
+      "完結編",
+      "7話",
+      "約2時間25分"
+     ]
+    ]
+   }
+  }
+ ],
+ "faq": [
+  {
+   "q": "進撃の巨人のアニメは全部で何話ですか？",
+   "a": "配信の番号で全94話です。テレビの放送では、87話と完結編の特番2本でした。"
+  },
+  {
+   "q": "進撃の巨人は何日で見終わりますか？",
+   "a": "1日3話で32日、1日5話で19日、1日8時間なら5日です。寝ないで見続けると約1.6日です。"
+  },
+  {
+   "q": "OADは見なくても大丈夫ですか？",
+   "a": "本編だけで物語は最後までわかります。リヴァイの過去を描く『悔いなき選択』などがあるので、本編のあとに見るのがおすすめです。"
+  },
+  {
+   "q": "映画の『THE LAST ATTACK』は新しい話ですか？",
+   "a": "新しい話ではなく、完結編の前編と後編を1本の映画にまとめ直した作品です。長さは145分です。"
+  }
+ ],
+ "notes": [
+  "TVアニメとOADは1話を約24分（オープニング・エンディング込み、CMなし）として計算した目安です。",
+  "完結編はテレビの特番の長さ（前編1時間・後編85分）で計算しています。配信では、話を分けたぶん数分違うことがあります。",
+  "総集編の映画の時間は、映画.comとFilmarksに載っている上映時間です。"
+ ],
+ "sources": [
+  {
+   "name": "ABEMA TIMES（全94話・完結編の分け方）",
+   "url": "https://times.abema.tv/articles/-/10024294"
+  },
+  {
+   "name": "ABEMA TIMES（各シーズンの話数・OAD・総集編）",
+   "url": "https://times.abema.tv/articles/-/10024303"
+  },
+  {
+   "name": "AV Watch（完結編 前編は1時間）",
+   "url": "https://av.watch.impress.co.jp/docs/news/1477260.html"
+  },
+  {
+   "name": "ファミ通.com（完結編 後編は85分）",
+   "url": "https://www.famitsu.com/news/202311/04322794.html"
+  },
+  {
+   "name": "ファミリー劇場（OADは全8話）",
+   "url": "https://www.fami-geki.com/douga/?p=405539"
+  },
+  {
+   "name": "アニメハック（進撃の巨人の日の発表）",
+   "url": "https://anime.eiga.com/news/127411/"
+  },
+  {
+   "name": "映画.com（THE LAST ATTACK）",
+   "url": "https://eiga.com/movie/102296/"
+  },
+  {
+   "name": "映画.com（クロニクル）",
+   "url": "https://eiga.com/movie/93238"
+  },
+  {
+   "name": "Filmarks（紅蓮の弓矢）",
+   "url": "https://filmarks.com/movies/58560"
+  },
+  {
+   "name": "Filmarks（自由の翼）",
+   "url": "https://filmarks.com/movies/58575"
+  },
+  {
+   "name": "Filmarks（覚醒の咆哮）",
+   "url": "https://filmarks.com/movies/77025"
+  }
+ ],
+ "checkedAt": "2026-12-25",
+ "updatedAt": "2026-12-25"
+}

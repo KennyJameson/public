@@ -1,0 +1,595 @@
+{
+ "type": "junban",
+ "slug": "ghost-in-the-shell-junban",
+ "keyword": "攻殻機動隊 見る順番",
+ "name": "攻殻機動隊",
+ "work": "ghost-in-the-shell",
+ "title": "攻殻機動隊の見る順番【2026年最新】4つの系統をわかりやすく整理",
+ "h1": "攻殻機動隊の見る順番【2026年最新】",
+ "description": "攻殻機動隊のアニメは4つの系統に分かれ、系統の中だけ順番を守れば大丈夫です。初めての人は『STAND ALONE COMPLEX』から。映画・TV・ARISE・SAC_2045・2026年版の順番と話数、時間をまとめました。",
+ "answer": {
+  "lead": "攻殻機動隊は、初めてなら『STAND ALONE COMPLEX』（S.A.C.）から見るのがおすすめです。アニメは4つの系統に分かれていて、同じ系統の中だけ順番を守れば、どの系統から見ても大丈夫です。",
+  "points": [
+   {
+    "q": "まず1本だけ見たい",
+    "a": "1995年の映画『GHOST IN THE SHELL / 攻殻機動隊』。80分で見られます。"
+   },
+   {
+    "q": "じっくり見たい",
+    "a": "『S.A.C.』→『2nd GIG』→『Solid State Society』の順に。"
+   },
+   {
+    "q": "新しい作品がいい",
+    "a": "2026年の『THE GHOST IN THE SHELL』。全10話で、ここから入れます。"
+   },
+   {
+    "q": "全部見たい",
+    "a": "下の表の上から順に。本編は{main}です。"
+   }
+  ]
+ },
+ "pvs": [
+  {
+   "id": "d2Bp5FE0DCw",
+   "title": "2026年版 PV第6弾",
+   "channel": "Ghost in the Shell Official Channel",
+   "date": "2026-07-08"
+  },
+  {
+   "id": "LDsk1GVCvDo",
+   "title": "1995年の映画 劇場予告",
+   "channel": "Ghost in the Shell Official Channel",
+   "date": "2024-11-17"
+  },
+  {
+   "id": "ASKL_xx-GTE",
+   "title": "SAC_2045 シーズン1 PV",
+   "channel": "Ghost in the Shell Official Channel",
+   "date": "2025-02-04"
+  }
+ ],
+ "entries": [
+  {
+   "label": "S.A.C. 1",
+   "title": "攻殻機動隊 STAND ALONE COMPLEX",
+   "kind": "TV",
+   "year": "2002",
+   "episodes": 26,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "初めての人はここから。笑い男事件を追う",
+   "pv": {
+    "id": "xNkmz_sF-tE",
+    "title": "S.A.C. オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
+  },
+  {
+   "label": "S.A.C. 2",
+   "title": "攻殻機動隊 S.A.C. 2nd GIG",
+   "kind": "TV",
+   "year": "2004",
+   "episodes": 26,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "前作の半年後から始まる続編",
+   "pv": {
+    "id": "WjLZvsRwqDQ",
+    "title": "2nd GIG オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
+  },
+  {
+   "label": "S.A.C. 3",
+   "title": "攻殻機動隊 S.A.C. Solid State Society",
+   "kind": "OVA",
+   "year": "2006",
+   "minutes": 109,
+   "group": "main",
+   "note": "2nd GIGの2年後を描く長編",
+   "pv": {
+    "id": "8UbgKdicYdw",
+    "title": "オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
+  },
+  {
+   "label": "S.A.C. 4",
+   "title": "攻殻機動隊 SAC_2045 シーズン1",
+   "kind": "配信",
+   "year": "2020",
+   "episodes": 12,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "3DCGの新しい物語。S.A.C.と同じ声優陣",
+   "pv": {
+    "id": "ASKL_xx-GTE",
+    "title": "PV",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
+  },
+  {
+   "label": "S.A.C. 5",
+   "title": "攻殻機動隊 SAC_2045 シーズン2",
+   "kind": "配信",
+   "year": "2022",
+   "episodes": 12,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "シーズン1の続き",
+   "pv": {
+    "id": "YGYdrTrY9n0",
+    "title": "PV",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2024-08-18"
+   }
+  },
+  {
+   "label": "映画 1",
+   "title": "GHOST IN THE SHELL / 攻殻機動隊",
+   "kind": "映画",
+   "year": "1995",
+   "minutes": 80,
+   "group": "main",
+   "note": "押井守監督。1本だけ見るならこれ",
+   "pv": {
+    "id": "LDsk1GVCvDo",
+    "title": "劇場予告",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2024-11-17"
+   }
+  },
+  {
+   "label": "映画 2",
+   "title": "イノセンス",
+   "kind": "映画",
+   "year": "2004",
+   "minutes": 99,
+   "group": "main",
+   "note": "1995年の映画の3年後。主役はバトー",
+   "pv": {
+    "id": "fEVOf0uSmAA",
+    "title": "4Kリマスター予告",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-13"
+   }
+  },
+  {
+   "label": "ARISE 1",
+   "title": "攻殻機動隊ARISE border:1 Ghost Pain",
+   "kind": "映画",
+   "year": "2013",
+   "minutes": 59,
+   "group": "main",
+   "note": "公安9課ができる前の素子",
+   "pv": {
+    "id": "KGScOhMnEyg",
+    "title": "PV",
+    "channel": "GITSchannel",
+    "date": "2013-06-22"
+   }
+  },
+  {
+   "label": "ARISE 2",
+   "title": "攻殻機動隊ARISE border:2 Ghost Whispers",
+   "kind": "映画",
+   "year": "2013",
+   "minutes": 56,
+   "group": "main",
+   "pv": {
+    "id": "XVH7EMP_mp0",
+    "title": "劇場予告編",
+    "channel": "バンダイチャンネル公式",
+    "date": "2013-10-18"
+   }
+  },
+  {
+   "label": "ARISE 3",
+   "title": "攻殻機動隊ARISE border:3 Ghost Tears",
+   "kind": "映画",
+   "year": "2014",
+   "minutes": 59,
+   "group": "main",
+   "pv": {
+    "id": "T_kuotp5WQ4",
+    "title": "劇場予告編",
+    "channel": "GITSchannel",
+    "date": "2014-05-23"
+   }
+  },
+  {
+   "label": "ARISE 4",
+   "title": "攻殻機動隊ARISE border:4 Ghost Stands Alone",
+   "kind": "映画",
+   "year": "2014",
+   "minutes": 58,
+   "group": "main",
+   "pv": {
+    "id": "-Rv6KV334vM",
+    "title": "劇場本予告",
+    "channel": "GITSchannel",
+    "date": "2014-07-31"
+   }
+  },
+  {
+   "label": "ARISE 5",
+   "title": "PYROPHORIC CULT（TV版ARISEの第9・10話）",
+   "kind": "TV",
+   "year": "2015",
+   "episodes": 2,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "TV版だけの新作。次の映画につながる",
+   "pv": {
+    "id": "BsjfzHegCQA",
+    "title": "ALTERNATIVE ARCHITECTURE CM",
+    "channel": "GITSchannel",
+    "date": "2015-03-13"
+   }
+  },
+  {
+   "label": "ARISE 6",
+   "title": "攻殻機動隊 新劇場版",
+   "kind": "映画",
+   "year": "2015",
+   "minutes": 100,
+   "group": "main",
+   "note": "ARISEの後の話を描く映画",
+   "pv": {
+    "id": "gCSQJoijLI4",
+    "title": "劇場本予告",
+    "channel": "GITSchannel",
+    "date": "2015-05-29"
+   }
+  },
+  {
+   "label": "2026年版",
+   "title": "攻殻機動隊 THE GHOST IN THE SHELL",
+   "kind": "TV",
+   "year": "2026",
+   "episodes": 10,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "サイエンスSARU制作。これだけで見始められる",
+   "pv": {
+    "id": "d2Bp5FE0DCw",
+    "title": "PV第6弾",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2026-07-08"
+   }
+  },
+  {
+   "label": "総集編",
+   "title": "S.A.C. The Laughing Man",
+   "kind": "OVA",
+   "year": "2005",
+   "minutes": 159,
+   "group": "extra",
+   "note": "S.A.C.の笑い男事件をまとめた作品",
+   "pv": {
+    "id": "xNkmz_sF-tE",
+    "title": "S.A.C. オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
+  },
+  {
+   "label": "総集編",
+   "title": "S.A.C. 2nd GIG Individual Eleven",
+   "kind": "OVA",
+   "year": "2006",
+   "minutes": 161,
+   "group": "extra",
+   "note": "2nd GIGの個別の11人事件を再構成",
+   "pv": {
+    "id": "WjLZvsRwqDQ",
+    "title": "2nd GIG オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
+  },
+  {
+   "label": "再編集",
+   "title": "ARISE ALTERNATIVE ARCHITECTURE 第1〜8話",
+   "kind": "TV",
+   "year": "2015",
+   "episodes": 8,
+   "minutes": 24,
+   "approx": true,
+   "group": "extra",
+   "note": "border:1〜4をTV用に分けて並べ替えたもの",
+   "pv": {
+    "id": "BsjfzHegCQA",
+    "title": "ALTERNATIVE ARCHITECTURE CM",
+    "channel": "GITSchannel",
+    "date": "2015-03-13"
+   }
+  },
+  {
+   "label": "再構成",
+   "title": "SAC_2045 持続可能戦争",
+   "kind": "映画",
+   "year": "2021",
+   "minutes": 118,
+   "group": "extra",
+   "note": "シーズン1に新しい場面を足した映画",
+   "pv": {
+    "id": "zONmdEOxSNQ",
+    "title": "劇場本予告",
+    "channel": "バンダイナムコフィルムワークス チャンネル",
+    "date": "2021-10-20"
+   }
+  },
+  {
+   "label": "再構成",
+   "title": "SAC_2045 最後の人間",
+   "kind": "映画",
+   "year": "2023",
+   "minutes": 126,
+   "group": "extra",
+   "note": "シーズン2に新しい場面を足した映画",
+   "pv": {
+    "id": "vvqkFmecQJs",
+    "title": "劇場予告編",
+    "channel": "バンダイナムコフィルムワークス チャンネル",
+    "date": "2023-10-22"
+   }
+  }
+ ],
+ "latest": {
+  "title": "攻殻機動隊の最新情報",
+  "text": [
+   "2026年7月から9月に『攻殻機動隊 THE GHOST IN THE SHELL』が放送されました。10月には、同じサイエンスSARUによる新作アニメの制作も発表されています。時期や、TVか映画かは、まだ発表されていません（2026年12月25日時点）。"
+  ],
+  "items": [
+   {
+    "date": "2026/7/7",
+    "text": "TVアニメ『攻殻機動隊 THE GHOST IN THE SHELL』が放送開始。全10話",
+    "url": "https://www.theghostintheshell-anime.jp/story/"
+   },
+   {
+    "date": "2026/10/23",
+    "text": "新作アニメーション『攻殻機動隊（仮）』の制作始動を発表。制作はサイエンスSARU",
+    "url": "https://theghostintheshell.jp/news/the-ghost-in-the-shell-new-anime"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "h": "4つの系統はどう違う？",
+   "body": [
+    "攻殻機動隊は、士郎正宗さんの同じ漫画をもとに、作り手ごとに描き直されてきました。主人公の草薙素子も、系統が変わると見た目や性格が変わります。続きだと思って別の系統を見ると混乱するので、まずこの表で分けてください。"
+   ],
+   "table": {
+    "head": [
+     "系統",
+     "作り手",
+     "こんな人に",
+     "物語の年"
+    ],
+    "rows": [
+     [
+      "S.A.C.",
+      "神山健治監督",
+      "事件ものが好き。じっくり見たい",
+      "2030年〜"
+     ],
+     [
+      "映画",
+      "押井守監督",
+      "短い時間で名作を見たい",
+      "2029年〜"
+     ],
+     [
+      "ARISE",
+      "黄瀬和哉総監督",
+      "9課ができるまでを知りたい",
+      "2027年〜"
+     ],
+     [
+      "2026年版",
+      "サイエンスSARU",
+      "新しい絵で見たい",
+      "2029年〜"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "年表の順に見ないほうがいい理由",
+   "body": [
+    "物語の年だけで並べると、2027年の『ARISE』が最初になります。でも系統ごとに別の物語なので、年の順に並べても1本の話にはなりません。",
+    "『ARISE』は「おなじみの仲間がどう集まったか」を楽しむ作品です。S.A.C.か1995年の映画で9課の顔ぶれを知ってから見ると、うれしい場面が増えます。"
+   ]
+  },
+  {
+   "h": "ARISEは映画版とTV版で順番が違う",
+   "body": [
+    "『ARISE』には、劇場で上映された4本と、それをTV用に作り直した『ALTERNATIVE ARCHITECTURE』があります。TV版は4本目の話から始まるので、続けて見ると戸惑いやすい所です。",
+    "おすすめは、border:1から4を見て、TV版の第9・10話だけを足し、最後に『新劇場版』を見る順番です。"
+   ],
+   "table": {
+    "head": [
+     "TV版の話数",
+     "中身",
+     "劇場版では"
+    ],
+    "rows": [
+     [
+      "第1・2話",
+      "Ghost Stands Alone",
+      "4本目"
+     ],
+     [
+      "第3・4話",
+      "Ghost Pain",
+      "1本目"
+     ],
+     [
+      "第5・6話",
+      "Ghost Whispers",
+      "2本目"
+     ],
+     [
+      "第7・8話",
+      "Ghost Tears",
+      "3本目"
+     ],
+     [
+      "第9・10話",
+      "PYROPHORIC CULT",
+      "なし（TV版だけの新作）"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "飛ばしても大丈夫な作品",
+   "body": [
+    "『The Laughing Man』『Individual Eleven』は、TVシリーズの大きな事件をまとめ直した作品です。TVを全部見た人は飛ばせます。見直したい時に便利です。",
+    "『SAC_2045』の映画2本も、配信シリーズをもとに作り直したものです。新しい場面が入っているので、シリーズが気に入った人は後から見てみてください。"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "攻殻機動隊は、どれから見ればいいですか？",
+   "a": "時間があるなら『STAND ALONE COMPLEX』、1本だけなら1995年の映画がおすすめです。"
+  },
+  {
+   "q": "1995年の映画と『S.A.C.』は、話がつながっていますか？",
+   "a": "つながっていません。同じ漫画をもとにした別の物語です。"
+  },
+  {
+   "q": "『SAC_2045』は『S.A.C.』の続きですか？",
+   "a": "公式サイトは「全く新しい物語」と紹介しています。監督の神山健治さんと主な声優は『S.A.C.』と同じなので、先に『S.A.C.』を見ておくと入りやすくなります。"
+  },
+  {
+   "q": "2026年版だけ見ても大丈夫ですか？",
+   "a": "大丈夫です。原作の漫画をもとに新しく作られた、全10話のアニメです。"
+  },
+  {
+   "q": "原作の漫画は、どの順番で読みますか？",
+   "a": "『攻殻機動隊』→『攻殻機動隊1.5』→『攻殻機動隊2』の順です。1.5は、1巻と2巻の間を埋める話です。"
+  }
+ ],
+ "notes": [
+  "TV・配信シリーズは1話約24分で計算し、オープニングとエンディングも含めています。映画とOVAは、発表されている長さです。",
+  "見る順番は公式の指定ではありません。「S.A.C.から」というすすめ方は、アニメ！アニメ！やシネマトゥデイの記事でも同じでした。ほかは作品のつながりをもとに、編集部がすすめる形です。",
+  "アニメだけを並べました。2017年の実写映画、短い映像作品、過去作の3D版やリニューアル版は入れていません。"
+ ],
+ "sources": [
+  {
+   "name": "攻殻機動隊 公式グローバルサイト（系統の分け方）",
+   "url": "https://theghostintheshell.jp/"
+  },
+  {
+   "name": "公式 S.A.C.シリーズの紹介",
+   "url": "https://theghostintheshell.jp/series/stand_alone_complex"
+  },
+  {
+   "name": "公式 映画2作の紹介",
+   "url": "https://theghostintheshell.jp/series/ghostintheshell-innocence"
+  },
+  {
+   "name": "公式 ARISEの紹介",
+   "url": "https://theghostintheshell.jp/series/arise"
+  },
+  {
+   "name": "公式 原作漫画の紹介",
+   "url": "https://theghostintheshell.jp/series/original_comic"
+  },
+  {
+   "name": "公式 新作アニメ制作始動",
+   "url": "https://theghostintheshell.jp/news/the-ghost-in-the-shell-new-anime"
+  },
+  {
+   "name": "2026年版 公式 各話一覧",
+   "url": "https://www.theghostintheshell-anime.jp/story/"
+  },
+  {
+   "name": "Production I.G S.A.C.（全26話）",
+   "url": "https://www.production-ig.co.jp/works/ghost-in-the-shell-sac/index.html"
+  },
+  {
+   "name": "Production I.G 2nd GIG（全26話）",
+   "url": "https://www.production-ig.co.jp/works/ghost-in-the-shell-sac-2nd-gig/index.html"
+  },
+  {
+   "name": "Production I.G 1995年の映画（80分）",
+   "url": "https://www.production-ig.co.jp/works/ghost-in-the-shell/"
+  },
+  {
+   "name": "映画.com イノセンス",
+   "url": "https://eiga.com/movie/1091/"
+  },
+  {
+   "name": "AV Watch（S.A.C.のOVA3作の長さと中身）",
+   "url": "https://av.watch.impress.co.jp/docs/news/390766.html"
+  },
+  {
+   "name": "SAC_2045 公式サイト",
+   "url": "https://ghostintheshell-sac2045.jp/"
+  },
+  {
+   "name": "映画.com 持続可能戦争（シーズン1は全12話）",
+   "url": "https://eiga.com/movie/95359/"
+  },
+  {
+   "name": "映画.com 最後の人間",
+   "url": "https://eiga.com/movie/99160/"
+  },
+  {
+   "name": "映画.com ARISE border:1",
+   "url": "https://eiga.com/movie/78201"
+  },
+  {
+   "name": "映画.com ARISE border:2",
+   "url": "https://eiga.com/movie/78900/"
+  },
+  {
+   "name": "映画.com ARISE border:3",
+   "url": "https://eiga.com/movie/79612/"
+  },
+  {
+   "name": "映画.com ARISE border:4",
+   "url": "https://eiga.com/movie/80596/"
+  },
+  {
+   "name": "WEBザテレビジョン TV版ARISEの各話",
+   "url": "https://thetv.jp/program/0000851836/plot/"
+  },
+  {
+   "name": "コミックナタリー TV版ARISE",
+   "url": "https://natalie.mu/comic/news/138710"
+  },
+  {
+   "name": "映画.com 新劇場版",
+   "url": "https://eiga.com/movie/81018/"
+  },
+  {
+   "name": "アニメ！アニメ！（見る順番）",
+   "url": "https://animeanime.jp/article/2026/04/22/98245.html"
+  },
+  {
+   "name": "シネマトゥデイ（見る順番）",
+   "url": "https://www.cinematoday.jp/ent/koukakukidoutai-miruzyunban/"
+  },
+  {
+   "name": "Wikipedia英語版（SAC_2045の話数の確認）",
+   "url": "https://en.wikipedia.org/wiki/List_of_Ghost_in_the_Shell:_SAC_2045_episodes"
+  }
+ ],
+ "checkedAt": "2026-12-25",
+ "updatedAt": "2026-12-25"
+}

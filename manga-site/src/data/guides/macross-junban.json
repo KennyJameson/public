@@ -1,0 +1,642 @@
+{
+ "type": "junban",
+ "slug": "macross-junban",
+ "keyword": "マクロス 見る順番",
+ "name": "マクロス",
+ "works": [
+  "super-dimension-fortress-macross",
+  "macross-7",
+  "macross-frontier",
+  "macross-delta"
+ ],
+ "title": "マクロスの見る順番【2026年最新】全19作品の時系列とおすすめ",
+ "h1": "マクロスの見る順番【2026年最新】全19作品の時系列とおすすめ",
+ "description": "マクロスの見る順番は、公開順がおすすめ。時間がない人は『マクロスF』1本からでも大丈夫です。TV・OVA・劇場版の全19作品を、時系列の年表と、飛ばしていい作品つきでネタバレなしでまとめました。",
+ "answer": {
+  "lead": "マクロスは、公開された順番に見るのがおすすめです。全部は長いという人は、『マクロスF』の1本から始めても大丈夫です。",
+  "points": [
+   {
+    "q": "どれか1本だけなら？",
+    "a": "『マクロスF』（全25話）です。主人公も時代も新しくなるので、前の作品を見ていなくても話に入れます。"
+   },
+   {
+    "q": "短い時間で試すなら？",
+    "a": "映画『愛・おぼえていますか』（115分）か、『マクロスプラス MOVIE EDITION』（115分）です。どちらも1本で話が完結します。"
+   },
+   {
+    "q": "時系列順に見てもいい？",
+    "a": "初めての人にはすすめません。いちばん昔の話『マクロスゼロ』は、初代の前日譚として後から作られた作品です。"
+   },
+   {
+    "q": "公式が決めた順番はある？",
+    "a": "公式サイトの作品一覧は公開年で並んでいて、見る順番の案内は見つかりませんでした。この記事の順番は、作品どうしのつながりから考えた私たちのおすすめです。"
+   }
+  ]
+ },
+ "pvs": [
+  {
+   "id": "5p9Ni10HqXU",
+   "title": "マクロスF プロモーション映像1",
+   "channel": "マクロス MACROSS ch",
+   "date": "2020-08-25"
+  },
+  {
+   "id": "Tt4vjKw2KNk",
+   "title": "絶対LIVE!!!!!! 本予告",
+   "channel": "マクロス MACROSS ch",
+   "date": "2021-09-18"
+  },
+  {
+   "id": "_4Hngnqylo8",
+   "title": "愛・おぼえていますか 4Kリマスター PV",
+   "channel": "マクロス MACROSS ch",
+   "date": "2024-08-21"
+  }
+ ],
+ "entries": [
+  {
+   "title": "超時空要塞マクロス",
+   "kind": "TV",
+   "year": "1982",
+   "episodes": 36,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "シリーズの原点。全部見るならここから",
+   "pv": {
+    "id": "FnjuDdaJNik",
+    "title": "第1話",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-07-09"
+   }
+  },
+  {
+   "title": "超時空要塞マクロス 愛・おぼえていますか",
+   "kind": "映画",
+   "year": "1984",
+   "minutes": 115,
+   "group": "main",
+   "note": "初代を新しい解釈で作り直した映画。続編ではない",
+   "pv": {
+    "id": "_4Hngnqylo8",
+    "title": "愛・おぼえていますか 4Kリマスター PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2024-08-21"
+   }
+  },
+  {
+   "title": "マクロスプラス",
+   "kind": "OVA",
+   "year": "1994",
+   "episodes": 4,
+   "minutes": 39,
+   "approx": true,
+   "group": "main",
+   "note": "新型機のテストパイロット2人の話。これだけでも見られる",
+   "pv": {
+    "id": "9O1fdRM6yJM",
+    "title": "MOVIE EDITION 4Kリマスター PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2025-11-27"
+   }
+  },
+  {
+   "title": "マクロス7",
+   "kind": "TV",
+   "year": "1994",
+   "episodes": 49,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "戦場で歌うロックバンドの話",
+   "pv": {
+    "id": "rNfCn2a4HGA",
+    "title": "マクロス7 4K BD-BOX PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2026-05-27"
+   }
+  },
+  {
+   "title": "マクロスゼロ",
+   "kind": "OVA",
+   "year": "2002",
+   "episodes": 5,
+   "minutes": 32,
+   "approx": true,
+   "group": "main",
+   "note": "初代の前日譚。初代のあとに見る",
+   "pv": {
+    "id": "f8f2bYkcvC4",
+    "title": "Blu-ray Box PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2023-10-21"
+   }
+  },
+  {
+   "title": "マクロスF",
+   "kind": "TV",
+   "year": "2008",
+   "episodes": 25,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "2人の歌姫が登場。はじめての1本におすすめ",
+   "pv": {
+    "id": "5p9Ni10HqXU",
+    "title": "プロモーション映像1",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-25"
+   }
+  },
+  {
+   "title": "マクロスΔ",
+   "kind": "TV",
+   "year": "2016",
+   "episodes": 26,
+   "minutes": 24,
+   "approx": true,
+   "group": "main",
+   "note": "5人組の音楽ユニット「ワルキューレ」の話",
+   "pv": {
+    "id": "tzSChl5Han4",
+    "title": "PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-25"
+   }
+  },
+  {
+   "title": "劇場版マクロスΔ 激情のワルキューレ",
+   "kind": "映画",
+   "year": "2018",
+   "minutes": 120,
+   "group": "main",
+   "note": "TV版を作り直した映画。『絶対LIVE!!!!!!』の前編にあたる",
+   "pv": {
+    "id": "hDa9YDSomgE",
+    "title": "本予告",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-25"
+   }
+  },
+  {
+   "title": "劇場版マクロスΔ 絶対LIVE!!!!!!",
+   "kind": "映画",
+   "year": "2021",
+   "minutes": 110,
+   "group": "main",
+   "note": "『激情のワルキューレ』の続き。最後に見る",
+   "pv": {
+    "id": "Tt4vjKw2KNk",
+    "title": "本予告",
+    "channel": "マクロス MACROSS ch",
+    "date": "2021-09-18"
+   }
+  },
+  {
+   "title": "超時空要塞マクロス Flash Back 2012",
+   "kind": "OVA",
+   "year": "1987",
+   "episodes": 1,
+   "group": "extra",
+   "note": "名場面を再編集した音楽映像。初代と『愛・おぼえていますか』のあとに",
+   "pv": {
+    "id": "_4Hngnqylo8",
+    "title": "愛・おぼえていますか 4Kリマスター PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2024-08-21"
+   }
+  },
+  {
+   "title": "超時空要塞マクロスII -LOVERS AGAIN-",
+   "kind": "OVA",
+   "year": "1992",
+   "episodes": 6,
+   "group": "extra",
+   "note": "初代から80年後の話。これだけでも見られる"
+  },
+  {
+   "title": "マクロスプラス MOVIE EDITION",
+   "kind": "映画",
+   "year": "1995",
+   "minutes": 115,
+   "group": "extra",
+   "note": "OVA全4話の再編集に新しい映像を加え、ラストが違う",
+   "pv": {
+    "id": "9O1fdRM6yJM",
+    "title": "MOVIE EDITION 4Kリマスター PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2025-11-27"
+   }
+  },
+  {
+   "title": "マクロス7 銀河がオレを呼んでいる!",
+   "kind": "映画",
+   "year": "1995",
+   "minutes": 30,
+   "group": "extra",
+   "note": "『マクロス7』の特別編",
+   "pv": {
+    "id": "fzSqmmOwNL0",
+    "title": "マクロス7 第1話",
+    "channel": "マクロス MACROSS ch"
+   }
+  },
+  {
+   "title": "マクロス7 TV未放映話",
+   "kind": "OVA",
+   "year": "1995",
+   "episodes": 3,
+   "minutes": 24,
+   "approx": true,
+   "group": "extra",
+   "note": "TVで流れなかった3話。『マクロス7』のあとに",
+   "pv": {
+    "id": "rNfCn2a4HGA",
+    "title": "マクロス7 4K BD-BOX PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2026-05-27"
+   }
+  },
+  {
+   "title": "マクロス ダイナマイト7",
+   "kind": "OVA",
+   "year": "1997",
+   "episodes": 4,
+   "group": "extra",
+   "note": "『マクロス7』の1年後の話",
+   "pv": {
+    "id": "fzSqmmOwNL0",
+    "title": "マクロス7 第1話",
+    "channel": "マクロス MACROSS ch"
+   }
+  },
+  {
+   "title": "劇場版マクロスF 〜イツワリノウタヒメ〜",
+   "kind": "映画",
+   "year": "2009",
+   "minutes": 120,
+   "group": "extra",
+   "note": "『マクロスF』を作り直した2部作の前編",
+   "pv": {
+    "id": "uJ8bVju1udU",
+    "title": "予告",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-26"
+   }
+  },
+  {
+   "title": "劇場版マクロスF 〜サヨナラノツバサ〜",
+   "kind": "映画",
+   "year": "2011",
+   "minutes": 115,
+   "group": "extra",
+   "note": "2部作の後編。前編とセットで見る",
+   "pv": {
+    "id": "nYWeaB82ayQ",
+    "title": "予告編",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-25"
+   }
+  },
+  {
+   "title": "マクロスFB7 オレノウタヲキケ!",
+   "kind": "映画",
+   "year": "2012",
+   "minutes": 90,
+   "group": "extra",
+   "note": "『7』の再編集と『F』の新作を合わせた作品。両方見てから",
+   "pv": {
+    "id": "rNfCn2a4HGA",
+    "title": "マクロス7 4K BD-BOX PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2026-05-27"
+   }
+  },
+  {
+   "title": "劇場短編マクロスF 〜時の迷宮〜",
+   "kind": "映画",
+   "year": "2021",
+   "minutes": 13,
+   "group": "extra",
+   "note": "完全新作の短編。『F』のあとに",
+   "pv": {
+    "id": "ok845OkqyVM",
+    "title": "本予告",
+    "channel": "マクロス MACROSS ch",
+    "date": "2021-09-18"
+   }
+  }
+ ],
+ "latest": {
+  "title": "マクロスの最新情報",
+  "text": [
+   "サンライズが作る新しいマクロスのアニメが、製作中です。2025年3月には、歌姫役を選ぶオーディションの開催も発表されました。",
+   "新作の題名と放送日は、12月25日に確かめた時点で、公式の発表を見つけられませんでした。"
+  ],
+  "items": [
+   {
+    "date": "2026/12/24",
+    "text": "『マクロスF』と『マクロスΔ』のイベント「まくろすえくすぷれす 超時空京洛絵巻」の開催が発表されました。",
+    "url": "https://macross.jp/contents/1141394"
+   },
+   {
+    "date": "2026/3/20",
+    "text": "『マクロスプラス MOVIE EDITION』の4K版が劇場で公開されました。",
+    "url": "https://eiga.com/movie/40903/"
+   },
+   {
+    "date": "2025/3/2",
+    "text": "サンライズが作る「新マクロス」の歌姫オーディションの開催が発表されました。",
+    "url": "https://v-storage.jp/anime/macross/247236/"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "h": "マクロスの時系列（物語の年）",
+   "body": [
+    "マクロスは、作品ごとに時代も主人公も変わります。物語の中の年で並べると、こうなります。公開順とは『マクロスゼロ』の位置が大きく違います。"
+   ],
+   "table": {
+    "head": [
+     "物語の年",
+     "作品",
+     "公開"
+    ],
+    "rows": [
+     [
+      "2008年",
+      "マクロスゼロ",
+      "2002"
+     ],
+     [
+      "2009年〜",
+      "超時空要塞マクロス",
+      "1982"
+     ],
+     [
+      "2012年",
+      "Flash Back 2012",
+      "1987"
+     ],
+     [
+      "2040年",
+      "マクロスプラス",
+      "1994"
+     ],
+     [
+      "2045年〜",
+      "マクロス7",
+      "1994"
+     ],
+     [
+      "『7』の1年後",
+      "マクロス ダイナマイト7",
+      "1997"
+     ],
+     [
+      "2059年",
+      "マクロスF",
+      "2008"
+     ],
+     [
+      "2067年",
+      "マクロスΔ",
+      "2016"
+     ],
+     [
+      "2068年",
+      "劇場版マクロスΔ 絶対LIVE!!!!!!",
+      "2021"
+     ],
+     [
+      "初代の80年後",
+      "マクロスII",
+      "1992"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "時間で選ぶ、3つの見方",
+   "body": [
+    "全部を一気に見る必要はありません。使える時間で選べます。"
+   ],
+   "table": {
+    "head": [
+     "見る作品",
+     "こんな人に"
+    ],
+    "rows": [
+     [
+      "マクロスF",
+      "人気の歌とロボットの戦いを楽しみたい"
+     ],
+     [
+      "愛・おぼえていますか → マクロスプラス → マクロスF",
+      "長いTVシリーズは少なくしたい"
+     ],
+     [
+      "初代から公開順に9作品",
+      "作品どうしのつながりも楽しみたい"
+     ]
+    ]
+   }
+  },
+  {
+   "h": "TV版と劇場版は、どちらを見る？",
+   "body": [
+    "マクロスの劇場版は、TV版を短くまとめただけの映画ではありません。『愛・おぼえていますか』も『劇場版マクロスF』も、公式が「再構築」と紹介していて、物語や設定が変わっています。",
+    "そのため、TV版の代わりにはなりません。TV版を見てから、違いを楽しむのがおすすめです。",
+    "注意したいのは『マクロスΔ』です。『絶対LIVE!!!!!!』は、TV版ではなく、映画『激情のワルキューレ』の続きにあたります。"
+   ]
+  },
+  {
+   "h": "順番を守りたい組み合わせ",
+   "body": [
+    "マクロスはどこから見ても楽しめますが、次の5つは順番があります。"
+   ],
+   "list": [
+    "『超時空要塞マクロス』→『マクロスゼロ』（前日譚なので、初代を知ってからのほうが楽しめる）",
+    "『マクロス7』→『マクロス ダイナマイト7』（1年後の話）",
+    "『イツワリノウタヒメ』→『サヨナラノツバサ』（前編と後編）",
+    "『マクロス7』と『マクロスF』→『マクロスFB7』（2つの作品を合わせた映画）",
+    "『激情のワルキューレ』→『絶対LIVE!!!!!!』（前編と、その続き）"
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "マクロスは全部で何作品ありますか？",
+   "a": "公式サイトの作品一覧には、TV・OVA・映画を合わせて19作品が載っています（2026年12月時点）。"
+  },
+  {
+   "q": "マクロスFから見ても大丈夫ですか？",
+   "a": "大丈夫です。主人公も舞台も新しくなるので、前の作品を知らなくても話に入れます。"
+  },
+  {
+   "q": "マクロスIIは見なくてもいいですか？",
+   "a": "後回しで大丈夫です。初代から80年後の話で、『マクロス7』や『マクロスF』を見るのに必要な作品ではありません。"
+  },
+  {
+   "q": "マクロスの新作はいつですか？",
+   "a": "サンライズが作る新作アニメが発表されています。題名と放送日の発表は、2026年12月25日の時点では見つかっていません。"
+  }
+ ],
+ "notes": [
+  "『マクロスプラス』と『マクロスゼロ』の1話の長さは、Blu-ray BOXの本編時間から計算した平均です。",
+  "『Flash Back 2012』『マクロスII』『マクロス ダイナマイト7』は、1話の長さを確認できなかったため、合計時間に入れていません。"
+ ],
+ "sources": [
+  {
+   "name": "マクロス公式サイト 作品一覧",
+   "url": "https://macross.jp/contents/series"
+  },
+  {
+   "name": "公式 超時空要塞マクロス（全36話）",
+   "url": "https://macross.jp/pages/series?title=macross"
+  },
+  {
+   "name": "公式 愛・おぼえていますか",
+   "url": "https://macross.jp/pages/series?title=macross-movie"
+  },
+  {
+   "name": "公式 Flash Back 2012",
+   "url": "https://macross.jp/pages/series?title=flashback"
+  },
+  {
+   "name": "公式 マクロスII",
+   "url": "https://macross.jp/pages/series?title=macross2"
+  },
+  {
+   "name": "公式 マクロスプラス",
+   "url": "https://macross.jp/pages/series?title=macrossplus"
+  },
+  {
+   "name": "公式 マクロスプラス MOVIE EDITION",
+   "url": "https://macross.jp/pages/series?title=macrossplus-movie"
+  },
+  {
+   "name": "公式 マクロス7（全49話）",
+   "url": "https://macross.jp/pages/series?title=macross7"
+  },
+  {
+   "name": "公式 マクロス7 TV未放映話",
+   "url": "https://macross.jp/pages/series?title=macross7-non_aired"
+  },
+  {
+   "name": "公式 マクロス7 劇場版",
+   "url": "https://macross.jp/pages/series?title=macross7-movie"
+  },
+  {
+   "name": "公式 マクロス ダイナマイト7",
+   "url": "https://macross.jp/pages/series?title=dynamite7"
+  },
+  {
+   "name": "公式 マクロスゼロ",
+   "url": "https://macross.jp/pages/series?title=macrosszero"
+  },
+  {
+   "name": "公式 マクロスF（全25話）",
+   "url": "https://macross.jp/pages/series?title=macrossf"
+  },
+  {
+   "name": "公式 イツワリノウタヒメ",
+   "url": "https://macross.jp/pages/series?title=macrossf-movie"
+  },
+  {
+   "name": "公式 サヨナラノツバサ",
+   "url": "https://macross.jp/pages/series?title=macrossf-movie2"
+  },
+  {
+   "name": "公式 マクロスFB7",
+   "url": "https://macross.jp/pages/series?title=macrossfb7"
+  },
+  {
+   "name": "公式 時の迷宮",
+   "url": "https://macross.jp/pages/series?title=macrossf-movie3"
+  },
+  {
+   "name": "公式 マクロスΔ（全26話）",
+   "url": "https://macross.jp/pages/series?title=macrossdelta"
+  },
+  {
+   "name": "公式 激情のワルキューレ",
+   "url": "https://macross.jp/pages/series?title=macrossdelta-movie"
+  },
+  {
+   "name": "公式 絶対LIVE!!!!!!",
+   "url": "https://macross.jp/pages/series?title=macrossdelta-movie2"
+  },
+  {
+   "name": "映画.com 愛・おぼえていますか",
+   "url": "https://eiga.com/movie/40893/"
+  },
+  {
+   "name": "映画.com マクロスプラス MOVIE EDITION",
+   "url": "https://eiga.com/movie/40903/"
+  },
+  {
+   "name": "映画.com イツワリノウタヒメ",
+   "url": "https://eiga.com/movie/54712/"
+  },
+  {
+   "name": "映画.com サヨナラノツバサ",
+   "url": "https://eiga.com/movie/55144/"
+  },
+  {
+   "name": "映画.com マクロスFB7",
+   "url": "https://eiga.com/movie/77368/"
+  },
+  {
+   "name": "映画.com 時の迷宮",
+   "url": "https://eiga.com/movie/94556/"
+  },
+  {
+   "name": "映画.com 激情のワルキューレ",
+   "url": "https://eiga.com/movie/87573/"
+  },
+  {
+   "name": "映画.com 絶対LIVE!!!!!!",
+   "url": "https://eiga.com/movie/89835/"
+  },
+  {
+   "name": "allcinema マクロス7 銀河がオレを呼んでいる!",
+   "url": "https://www.allcinema.net/cinema/89788"
+  },
+  {
+   "name": "allcinema マクロスゼロ（2008年）",
+   "url": "https://www.allcinema.net/cinema/pdf/239548"
+  },
+  {
+   "name": "アニメハック 超時空要塞マクロス（2009年）",
+   "url": "https://anime.eiga.com/program/102522/"
+  },
+  {
+   "name": "バンダイチャンネル マクロス7（2045年）",
+   "url": "https://www.b-ch.com/titles/1151/"
+  },
+  {
+   "name": "バンダイチャンネル イツワリノウタヒメ（2059年）",
+   "url": "https://www.b-ch.com/titles/2804/"
+  },
+  {
+   "name": "バンダイチャンネル マクロスΔ（2067年）",
+   "url": "https://www.b-ch.com/ttl/index.php?ttl_c=4962"
+  },
+  {
+   "name": "AV Watch マクロスゼロ BD-BOX（本編158分）",
+   "url": "https://av.watch.impress.co.jp/docs/news/1541140.html"
+  },
+  {
+   "name": "AV Watch マクロスプラス BD-BOX（本編約270分）",
+   "url": "https://av.watch.impress.co.jp/docs/news/579808.html"
+  },
+  {
+   "name": "V-STORAGE 新マクロスの発表",
+   "url": "https://v-storage.jp/anime/macross/247236/"
+  }
+ ],
+ "checkedAt": "2026-12-25",
+ "updatedAt": "2026-12-25"
+}
