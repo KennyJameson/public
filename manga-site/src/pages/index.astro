@@ -9,6 +9,7 @@ import { dateLabel } from '../lib/offers';
 import { campaignsCheckedAt } from '../lib/anime';
 import { featuredFranchises } from '../lib/featured';
 import { rankRows, rankingSeason } from '../lib/ranking';
+import { menuSeasons } from '../lib/season';
 import MioCard from '../components/MioCard.astro';
 import HeroPv from '../components/HeroPv.astro';
 import { pvOf, pvOfWork, pvOfFranchise, ctaOfFranchise } from '../lib/pv';
@@ -167,6 +168,7 @@ const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : le
             );
           })}
         </ul>
+        {menuSeasons().slice(0, 1).map((s) => <p class="hu-note hu-seasons"><a href={s.href}>{s.label}（{s.count}作品）</a></p>)}
       </section>
     )}
 

@@ -208,6 +208,22 @@ export const seasonPages = () => {
   return out;
 };
 
+/**
+ * メニューとトップページに出す季節の一覧。ふだんは今の季節だけ、その季節の最後の月（12・3・6・9月）は次の季節を先頭に足す
+ * （/anime/ranking/ と同じ切り替え）。全ページのメニューで使うので、計算は1回だけ
+ */
+let menuCache: { href: string; label: string; count: number }[] | null = null;
+export const menuSeasons = () => {
+  if (menuCache) return menuCache;
+  const c = currentQuarter();
+  const lastMonth = Number(jstToday().slice(5, 7)) % 3 === 0;
+  const now = c.y * 4 + c.q;
+  return (menuCache = seasonPages()
+    .filter((p) => { const n = p.y * 4 + p.q; return n === now || (lastMonth && n === now + 1); })
+    .reverse()
+    .map((p) => ({ href: `/anime/${p.slug}/`, label: `${seasonLabel(p.y, p.q)}アニメ一覧`, count: p.rows.length })));
+};
+
 /** 2つ先の季節までは大きいボタン、それより先は小さいリンクで出す */
 export const isFarSeason = (p: { y: number; q: number }) => { const c = currentQuarter(); return p.y * 4 + p.q > c.y * 4 + c.q + 2; };
 
