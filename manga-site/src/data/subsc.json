@@ -1,0 +1,33 @@
+{
+ "_how": "「アニメが多いサブスク」（/anime/subsc/）と、季節の配信サービス別ページで使う数字。月額そのものは vod.json（vod.json に無い Netflix だけ、ここの price）。月額や作品数を公式で確かめ直したら checkedAt も直す",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "danime": {
+   "app": "アプリ760円",
+   "official": { "text": "7,400作品以上", "note": "「月額660円（税込）で7,400作品以上が見放題」と案内。いつの数かは書かれていない", "url": "https://animestore.docomo.ne.jp/animestore/tp_pc" },
+   "price": null,
+   "source": "https://www.docomo.ne.jp/service/anime_store/",
+   "checkedAt": "2026-12-25"
+  },
+  "dmmtv": {
+   "app": "アプリ650円",
+   "official": { "text": "約6,800作品", "note": "2026年10月時点。一部にレンタル・購入の作品を含む", "url": "https://premium.dmm.com/welcome/" },
+   "price": null,
+   "source": "https://prtimes.jp/main/html/rd/p/000000429.000122725.html",
+   "checkedAt": "2026-12-25"
+  },
+  "unext": { "app": null, "official": null, "price": null, "source": "https://www.video.unext.jp/lp/welcome", "checkedAt": "2026-12-25" },
+  "hulu": { "app": "アプリ1,450円", "official": null, "price": null, "source": "https://help.hulu.jp/hc/ja/articles/59524415235865", "checkedAt": "2026-12-25" },
+  "abema": { "app": null, "official": null, "price": null, "source": "https://help.abema.tv/hc/ja/articles/55297041707545", "checkedAt": "2026-12-25" },
+  "netflix": { "app": null, "official": null, "price": "月額990円（広告つき）", "source": "https://help.netflix.com/ja/node/24926/jp", "checkedAt": "2026-12-25" },
+  "lemino": { "app": "アプリ1,650円", "official": null, "price": null, "source": "https://www.docomo.ne.jp/service/lemino/index.html", "checkedAt": "2026-12-23" },
+  "prime": { "app": null, "official": null, "price": null, "source": null, "checkedAt": null }
+ },
+ "survey": {
+  "name": "GETUUG（ゲッツーグ）",
+  "url": "https://getuug.net/video-on-demand-anime/",
+  "month": "2026年4月",
+  "how": "シリーズ全体を1本として、同じ数え方で比べた調査",
+  "counts": { "unext": 5930, "danime": 4910, "dmmtv": 4590, "hulu": 2470 }
+ }
+}

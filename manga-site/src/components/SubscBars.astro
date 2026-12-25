@@ -1,0 +1,25 @@
+---
+// サービスごとの数を横棒で比べるグラフ。いちばん多い棒だけオレンジ
+interface Props { items: { name: string; value: number | null; text: string; sub?: string }[] }
+const { items } = Astro.props;
+const max = Math.max(...items.map((i) => i.value ?? 0));
+---
+<ul class="sb">
+  {items.map((i) => (
+    <li>
+      <p><b>{i.name}{i.sub && <small>{i.sub}</small>}</b><span class:list={[i.value === null && 'none']}>{i.text}</span></p>
+      <span class="sb-bar" aria-hidden="true">{i.value !== null && <i class:list={[i.value === max && 'top']} style={`width:${((i.value / max) * 100).toFixed(1)}%`}></i>}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  .sb { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; }
+  .sb li { margin: 0; }
+  .sb p { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 14px; line-height: 1.5; }
+  .sb small { font-size: 12px; font-weight: 400; color: var(--sub); }
+  .sb p > span { flex: none; font-weight: 700; }
+  .sb p > .none { font-weight: 400; color: var(--sub); }
+  .sb-bar { display: block; height: 20px; background: var(--warm); border-radius: 2px; overflow: hidden; }
+  .sb-bar i { display: block; height: 100%; background: var(--teal); }
+  .sb-bar i.top { background: var(--accent); }
+</style>

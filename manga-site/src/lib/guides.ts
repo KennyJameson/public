@@ -25,7 +25,11 @@ export type GuideEntry = {
   /** これから放送・公開。合計時間には入れない */
   future?: boolean;
 };
-export type GuideTable = { head: string[]; rows: string[][] };
+export type GuideTable = { head: string[]; rows: string[][]; /** 1列目（人物の名前など短い言葉）を途中で折り返さない */ keepFirst?: boolean };
+/** 横の棒グラフ。棒の長さは value から計算し、右の数字は value＋unit（text を書けばその文字） */
+export type GuideChart = { title: string; unit?: string; rows: { label: string; value: number; text?: string; /** 目立たせる1本 */ hl?: boolean }[]; cap?: string };
+/** 1日1本の予定表。start の日を1本目として count 本を並べ、goal の日に印をつける */
+export type GuideCalendar = { title: string; start: string; count: number; goal: { date: string; text: string }; cap?: string };
 export type Guide = {
   type: 'nanjikan' | 'junban';
   slug: string;
@@ -38,6 +42,10 @@ export type Guide = {
   title: string;
   h1: string;
   description: string;
+  /** 一覧の見出し・答えの見出し・パンくずの名前。無ければ type に合わせた決まりの言葉 */
+  listTitle?: string;
+  answerTitle?: string;
+  crumb?: string;
   answer: { big?: string; lead: string; points: { q: string; a: string }[] };
   /** シリーズ全体の公式PV。先頭の3本が記事のいちばん上に並び、PVの無い行のサムネイルにも順番に使う */
   pvs: Pv[];
@@ -49,7 +57,8 @@ export type Guide = {
   watch?: { title: string; text: string[]; items: { name: string; url: string; /** 配信サービスのキー。書くと、報酬の出るリンクがある間はそのリンクになる（公式で配信を確かめた作品だけ） */ service?: string }[] };
   /** 原作の漫画がある作品だけ。続きや1巻を読む人向けの箱（vol は公式で確かめた巻。わからなければ1） */
   manga?: { title: string; slug?: string; vol: number; h: string; text: string };
-  sections: { h: string; body: string[]; table?: GuideTable; list?: string[] }[];
+  /** 記事には、画像（公式PV）のほかにグラフか図を1つ以上入れる（2026-12-25 ケニーさんの決まり） */
+  sections: { h: string; body: string[]; chart?: GuideChart; calendar?: GuideCalendar; table?: GuideTable; list?: string[]; after?: string[] }[];
   faq: { q: string; a: string }[];
   /** 計算の仮定や、数え方の注意 */
   notes: string[];

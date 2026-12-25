@@ -4,9 +4,15 @@
 import Base from '../../../layouts/Base.astro';
 import FaqList from '../../../components/FaqList.astro';
 import type { Faq } from '../../../lib/work-faq';
+import SubscHero from '../../../components/SubscHero.astro';
+import SubscWorks from '../../../components/SubscWorks.astro';
+import PvThumb from '../../../components/PvThumb.astro';
+import { pvOf } from '../../../lib/pv';
+import SubscCost from '../../../components/SubscCost.astro';
 import { ctaLabel } from '../../../lib/anime';
+import { costRows, subscLink } from '../../../lib/subsc';
 import { seasonLabel, seasonMonths, currentQuarter, type SeasonRow } from '../../../lib/season';
-import { seasonVodPages, type vodStats } from '../../../lib/season-vod';
+import { seasonVodPages, PAID, type vodStats } from '../../../lib/season-vod';
 import { dateText } from '../../../lib/official';
 import { ogPath } from '../../../lib/og-cards';
 
@@ -28,7 +34,7 @@ const maxEarly = early[0]?.early ?? 1;
 const bestPairs = pairs.filter((p) => p.n === pairs[0].n);
 const pairText = bestPairs.slice(0, 2).map((p) => `「${p.a.name}＋${p.b.name}」`).join('か');
 const md = (s?: string | null) => (s ? dateText(s).replace(/^\d+年/, '').replace(/（.）/, '') : '');
-const whereOf = (r: SeasonRow) => [...r.services.map((s) => s.name), ...r.others.map((o) => o.replace(/（.*?）/g, ''))].slice(0, 4).join('・');
+const whereOf = (r: SeasonRow) => [...r.services.map((s) => (PAID.test(s.status) ? `${s.name}（別料金）` : s.name)), ...r.others.map((o) => o.replace(/（.*?）/g, ''))].slice(0, 4).join('・');
 const unannounced = waiting.filter((r) => r.confirmed);
 const unchecked = waiting.filter((r) => !r.confirmed);
 const title = `${label}アニメはどのサブスクで見る？配信サービス別の作品数を比較【${total}作品】`;
@@ -44,12 +50,13 @@ const faq: Faq[] = [{
   after: `です。${cheap && !tops.includes(cheap) ? `安さで選ぶなら${cheap.name}（${cheap.price}・${cheap.works.length}作品）、` : ''}${early[0] ? `早く見たいなら最速・先行配信が多い${early.filter((s) => s.early === maxEarly).map((s) => s.name).join('・')}（${maxEarly}作品）` : ''}${(cheap && !tops.includes(cheap)) || early[0] ? 'が向いています。' : ''}見たい作品が決まっているときは、その作品があるかを先に確かめてください。`.replace('、が向いて', 'が向いて'),
   href: '#works', more: 'サービスごとの作品を見る',
 }];
+const costs = costRows(stats);
 const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
 ---
 <Base title={title} ogImage={ogPath(`season-${slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ`, href: `/anime/${slug}/` }, { name: '配信サービス別の作品数' }]}>
+  <SubscHero kicker={`${label}アニメ`} lines={['どのサブスクで', '見る？']} sub="配信サービス別の作品数・毎日更新" />
   <div class="container">
-    <h1>{label}アニメはどのサブスクで見る？配信サービス別の作品数</h1>
-    <p class="muted">{y}年{seasonMonths(q)}に始まるアニメのうち、公式サイトで配信先を確認できた{total}作品を数えました。毎日更新{checkedAt ? `・最終確認 ${md(checkedAt)}` : ''}。</p>
+    <p class="muted sv-lead">{y}年{seasonMonths(q)}に始まるアニメのうち、公式サイトで配信先を確認できた{total}作品を数えました。毎日更新{checkedAt ? `・最終確認 ${md(checkedAt)}` : ''}。</p>
 
     <section class="section">
       <h2 class="section-title">{isNow ? '今期' : label}いちばん多いのは{topNames}</h2>
@@ -59,6 +66,7 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
           <li>1つだけ入るなら、{topNames}が{Math.round((max / total) * 100)}%の作品をカバーします。</li>
           {pairs[0].n > max && <li>2つ入るなら、{pairText}で{pairs[0].n}作品まで増えます。</li>}
           {early[0] && <li>最速・先行配信がいちばん多いのは、{early.filter((s) => s.early === maxEarly).map((s) => s.name).join('・')}（{maxEarly}作品）です。</li>}
+          {costs[0] && <li>月額を作品数で割ると、いちばん割安なのは{costs[0].name}（月額{costs[0].yen.toLocaleString('ja-JP')}円で{costs[0].works}作品、1作品あたり約{Math.round(costs[0].per)}円）です。</li>}
         </ul>
       </div>
     </section>
@@ -75,6 +83,23 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
         ))}
       </ol>
       <p class="note">棒の長さは、{total}作品のうち何作品が見られるかの割合です。</p>
+    </section>
+
+    {costs.length > 1 && (
+      <section class="section" id="cost">
+        <h2 class="section-title">月額と作品数で比べる</h2>
+        <SubscCost rows={costs} label="作品数" />
+        <div class="sv-btns">
+          {costs.slice(0, 2).map((c) => <a class="btn" {...subscLink(c.k)} target="_blank">{ctaLabel(c.k, `${c.name}を見てみる`)}</a>)}
+        </div>
+        <p class="sv-more"><a href="/anime/subsc/">過去の作品も含めて、アニメが多いサブスクを比べる ›</a></p>
+      </section>
+    )}
+
+    <section class="section" id="popular">
+      <h2 class="section-title">人気の作品は、どこで見られる？</h2>
+      <SubscWorks rows={known} />
+      <p class="note sv-pv">画像を押すと、公式PVが見られます。順番は<a href="/anime/ranking/">今期アニメランキング</a>と同じ決め方です。</p>
     </section>
 
     {early.length > 0 && (
@@ -103,9 +128,9 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
     {notOnTop.length > 0 && (
       <section class="section" id="not-on-top">
         <h2 class="section-title">{top.name}に名前がない作品</h2>
-        <div class="card">
-          {notOnTop.map((r) => <p class="sv-work">{r.href ? <a href={r.href}>{r.title}</a> : r.title}<span class="muted">配信：{whereOf(r)}</span></p>)}
-        </div>
+        <ul class="pvl">
+          {notOnTop.map((r) => <li><PvThumb pv={pvOf(r.work)?.[0]} work={r.title} href={r.href} fallback="PV準備中" /><p>{r.href ? <a href={r.href}>{r.title}</a> : r.title}<span class="muted sv-on">配信：{whereOf(r)}</span></p></li>)}
+        </ul>
         <p class="note">{md(checkedAt)}までの公式発表をもとにしています。あとから配信先が増えることがあります。</p>
       </section>
     )}
@@ -113,9 +138,9 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
     {exclusive.length > 0 && (
       <section class="section" id="exclusive">
         <h2 class="section-title">独占配信の作品</h2>
-        <div class="card">
-          {exclusive.map((x) => <p class="sv-work">{x.row.href ? <a href={x.row.href}>{x.row.title}</a> : x.row.title}<span class="muted">{x.on.join('・')}{x.on.length > 1 && 'だけで配信'}</span></p>)}
-        </div>
+        <ul class="pvl">
+          {exclusive.map((x) => <li><PvThumb pv={pvOf(x.row.work)?.[0]} work={x.row.title} href={x.row.href} fallback="PV準備中" /><p>{x.row.href ? <a href={x.row.href}>{x.row.title}</a> : x.row.title}<span class="muted sv-on">{x.on.join('・')}{x.row.services.length > x.on.length ? 'だけで見放題（ほかは別料金）' : x.on.length > 1 && 'だけで配信'}</span></p></li>)}
+        </ul>
       </section>
     )}
 
@@ -127,7 +152,7 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
           <ul>
             {s.works.map(({ row, early: e }) => <li>{row.href ? <a href={row.href}>{row.title}</a> : row.title}{e && <span class="sv-tag">{e}</span>}</li>)}
           </ul>
-          <a class="btn btn-free" href={s.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(s.k, `${s.name}を見てみる${s.trial ? `（${s.trial}）` : ''}`)}</a>
+          <a class="btn btn-free" {...subscLink(s.k)} target="_blank">{ctaLabel(s.k, `${s.name}を見てみる${s.trial ? `（${s.trial}）` : ''}`)}</a>
         </details>
       ))}
       {others.length > 0 && <p class="note">このほか、{others.filter((o) => o.name !== 'TVer').slice(0, 6).map((o) => `${o.name}（${o.n}作品）`).join('、')}などでも配信されます。{others.some((o) => o.name === 'TVer') && `無料で見られるTVerは${others.find((o) => o.name === 'TVer')!.n}作品です。`}</p>}
@@ -177,10 +202,11 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
   .sv-sub { font-size: 14px; color: var(--sub); margin: 8px 0 0; }
   .sv-row { display: flex; justify-content: space-between; gap: 8px; margin: 0; padding: 8px 0; }
   .sv-row b { flex: none; }
-  .sv-row + .sv-row, .sv-work + .sv-work { border-top: 1px solid var(--line); }
-  .sv-work { margin: 0; padding: 8px 0; }
-  .sv-work .muted { display: block; }
-  .card + .note { margin-top: 16px; }
+  .sv-row + .sv-row { border-top: 1px solid var(--line); }
+  .sv-lead { margin-top: 24px; }
+  .sv-on { display: block; font-size: 14px; }
+  .sv-pv { margin-top: 16px; }
+  .pvl + .note, .card + .note { margin-top: 16px; }
   .sv-det { border: 1px solid var(--line); border-radius: 8px; padding: 0 16px; margin-bottom: 8px; }
   .sv-det summary { min-height: 48px; display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; list-style: none; }
   .sv-det summary::-webkit-details-marker { display: none; }
@@ -191,6 +217,10 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
   .sv-det li { padding: 4px 0; }
   .sv-det .btn, .sv-wide { width: 100%; height: auto; min-height: 48px; white-space: normal; text-align: center; line-height: 1.4; padding: 8px 16px; }
   .sv-det .btn { margin-bottom: 16px; }
+  .sv-btns { display: grid; gap: 8px; margin-top: 16px; }
+  .sv-btns .btn { width: 100%; height: auto; min-height: 48px; padding: 8px 16px; white-space: normal; text-align: center; line-height: 1.4; }
+  @media (min-width: 720px) { .sv-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sv-more { margin: 16px 0 0; }
   .sv-tag { display: inline-block; margin-left: 8px; padding: 4px 6px; font-size: 12px; line-height: 1; border-radius: 2px; background: #fff1ec; color: var(--accent-text); }
   .sv-cite { font-size: 14px; background: var(--warm); padding: 8px 12px; overflow-wrap: anywhere; margin-bottom: 0; }
 </style>
