@@ -16,6 +16,8 @@ import { parentLastmod, latestLastmod, siteLastmod } from '../lib/lastmod';
 import { guides, guideHref } from '../lib/guides';
 import christmas from '../data/christmas.json';
 import nakeru from '../data/nakeru.json';
+import hajimete from '../data/hajimete.json';
+import kanketsu from '../data/kanketsu.json';
 import unsei from '../data/unsei-2027.json';
 import freeManga from '../data/free-manga/2027-winter.json';
 import { franchises, workHref, indexableParent, indexableAnime, indexableManga, hasMangaPage, richData, indexableYearList } from '../lib/franchise';
@@ -37,6 +39,8 @@ export const GET: APIRoute = ({ site }) => {
   add('/douga/', siteLastmod);
   add('/anime/christmas/', christmas.checkedAt);
   add('/anime/nakeru/', nakeru.countedAt);
+  add('/anime/hajimete/', hajimete.countedAt);
+  add('/anime/kanketsu/', kanketsu.countedAt);
   for (const g of guides) add(guideHref(g), g.updatedAt);
   add('/anime/unsei-2027/', unsei.checkedAt);
   add('/anime/title-length/');

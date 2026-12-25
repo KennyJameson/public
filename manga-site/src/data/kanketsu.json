@@ -1,0 +1,272 @@
+{
+ "_note": "「1クールで完結する名作」（/anime/kanketsu/）。文化庁メディア芸術祭アニメーション部門（第1〜25回）で大賞・優秀賞・新人賞をとったTVアニメのうち、全10〜13話・1話20分以上・TVの物語がその1クールで終わる作品だけ。noは第何回か",
+ "countedAt": "2026-12-25",
+ "works": [
+  {
+   "key": "eizouken",
+   "title": "映像研には手を出すな！",
+   "slug": "keep-your-hands-off-eizouken",
+   "work": "Q120359398",
+   "year": "2020年",
+   "episodes": 12,
+   "no": 24,
+   "prize": "大賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/24th/animation/index.html",
+   "catch": "女子高生3人、アニメづくりに夢中",
+   "text": "設定を考える浅草、動きにこだわる水崎、お金と締め切りを守る金森。3人の空想が、そのまま画面の中で動きだします。見終わると、何か作りたくなる12話です。",
+   "care": "恋愛や大きな事件はありません。原作の漫画は、アニメのあとも続きます。",
+   "pv": {
+    "id": "x00KnUevfdU",
+    "title": "PV 第2弾",
+    "channel": "Warner Bros. Japan Anime"
+   }
+  },
+  {
+   "key": "madomagi",
+   "title": "魔法少女まどか☆マギカ",
+   "slug": "puella-magi-madoka-magica",
+   "work": "Q53353",
+   "year": "2011年",
+   "episodes": 12,
+   "no": 15,
+   "prize": "大賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/15th/animation/index.html",
+   "catch": "かわいい絵にだまされてはいけない",
+   "text": "「願いをひとつ叶える代わりに、魔法少女になってほしい」。ふしぎな生き物に、そう誘われた中学生の話です。見る前に調べず、そのまま12話まで進んでください。",
+   "care": "つらい展開があります。テレビの12話で物語は終わりますが、続きを描く映画もあります。",
+   "pv": {
+    "id": "ilbHF18kVY0",
+    "title": "TV Edition 番宣CM",
+    "channel": "アニプレックス チャンネル"
+   }
+  },
+  {
+   "key": "yojohan",
+   "title": "四畳半神話大系",
+   "slug": "the-tatami-galaxy",
+   "work": "Q123151099",
+   "year": "2010年",
+   "episodes": 11,
+   "no": 14,
+   "prize": "大賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/14th/animation/index.html",
+   "catch": "もし、別のサークルを選んでいたら",
+   "text": "さえない大学生の「私」が、1回生の春を何度もやり直します。同じような毎日が少しずつずれていき、最後の2話でひとつにつながる。11話だからこそできた物語です。",
+   "care": "主人公がとても早口です。はじめの1、2話は、言葉の多さに驚くかもしれません。",
+   "pv": {
+    "id": "cp93O7ZdRB8",
+    "title": "Blu-ray BOX CM",
+    "channel": "【フジテレビ】アニメ公式チャンネル"
+   }
+  },
+  {
+   "key": "sonny",
+   "title": "Sonny Boy",
+   "slug": "sonny-boy",
+   "work": "Q106837406",
+   "year": "2021年",
+   "episodes": 12,
+   "no": 25,
+   "prize": "優秀賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/25th/animation/index.html",
+   "catch": "学校ごと、知らない世界へ流された",
+   "text": "夏休みのある日、中学生たちが校舎ごと異次元に流されます。みんなに不思議な力が目覚め、毎話ちがう世界のルールに出会います。原作のないオリジナル作品です。",
+   "care": "説明がとても少なく、1回では全部わかりません。考えながら見るのが好きな人向けです。",
+   "pv": {
+    "id": "9xeVIMD3OUs",
+    "title": "ロングPV",
+    "channel": "松竹チャンネル"
+   }
+  },
+  {
+   "key": "oddtaxi",
+   "title": "オッドタクシー",
+   "slug": "odd-taxi",
+   "work": "Q105965081",
+   "year": "2021年",
+   "episodes": 13,
+   "no": 25,
+   "prize": "新人賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/25th/animation/index.html",
+   "catch": "タクシーの会話が、事件につながる",
+   "text": "無口な運転手の小戸川と、くせのある客たち。何気ない会話が、女子高生の行方不明事件につながっていきます。見終わったら、もう一度1話を見たくなります。",
+   "care": "会話が中心で、はじめはゆっくりです。同じ物語を別の形で見せる映画もあります。"
+  },
+  {
+   "key": "hisomaso",
+   "title": "ひそねとまそたん",
+   "slug": "dragon-pilot-hisone-and-masotan",
+   "work": "Q45034714",
+   "year": "2018年",
+   "episodes": 12,
+   "no": 22,
+   "prize": "優秀賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/22nd/animation/index.html",
+   "catch": "自衛隊員、ドラゴンに乗る",
+   "text": "思ったことを全部口に出してしまう新人の自衛官ひそねが、戦闘機に姿を変えたドラゴンのパイロットに選ばれます。丸くてやわらかい絵なのに、仕事の悩みは本格的です。",
+   "care": "前半は明るく、後半は雰囲気が変わります。"
+  },
+  {
+   "key": "fune",
+   "title": "舟を編む",
+   "slug": "the-great-passage",
+   "work": "Q28154189",
+   "year": "2016年",
+   "episodes": 11,
+   "no": 21,
+   "prize": "新人賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/21st/animation/index.html",
+   "catch": "辞書を1冊つくるのに、何年かかる？",
+   "text": "口下手な馬締が、辞書をつくる部署に引き抜かれます。言葉の意味を1つずつ考える、地味で長い仕事。それがこんなにまぶしく見えるのかと驚きます。",
+   "care": "大きな声や派手な場面はほとんどありません。静かな夜に向いています。",
+   "pv": {
+    "id": "fR-a1M21FKM",
+    "title": "第2弾PV",
+    "channel": "【フジテレビ】アニメ公式チャンネル"
+   }
+  },
+  {
+   "key": "fujiko",
+   "title": "LUPIN the Third -峰不二子という女-",
+   "slug": "lupin-iii",
+   "work": "Q3820520",
+   "year": "2012年",
+   "episodes": 13,
+   "no": 16,
+   "prize": "新人賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/16th/animation/index.html",
+   "catch": "峰不二子が主役の、大人のルパン",
+   "text": "ルパンや次元が、まだ仲間になる前。謎の女・峰不二子と出会うところから始まります。鉛筆で描いたような濃い影の絵が、ほかのルパンとはまるで違います。",
+   "care": "はだかの場面があり、大人向けです。いつもの明るいルパンを期待すると驚きます。",
+   "pv": {
+    "id": "Om_UdToxqqE",
+    "title": "PV",
+    "channel": "TMSアニメ公式チャンネル"
+   }
+  },
+  {
+   "key": "tokyo8",
+   "title": "東京マグニチュード8.0",
+   "slug": "tokyo-magnitude-8-0",
+   "work": "Q714520",
+   "year": "2009年",
+   "episodes": 11,
+   "no": 13,
+   "prize": "優秀賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/13th/animation/index.html",
+   "catch": "大地震のあと、姉と弟は家をめざす",
+   "text": "お台場にいた中学生の未来と弟の悠貴が、大きな地震にあいます。出会った女性の真理と3人で、家まで歩いて帰る物語です。",
+   "care": "大地震と、その被害を描いています。つらい記憶がある人は、無理に見ないでください。"
+  },
+  {
+   "key": "kaiba",
+   "title": "カイバ",
+   "slug": "kaiba",
+   "work": "Q1721391",
+   "year": "2008年",
+   "episodes": 12,
+   "no": 12,
+   "prize": "優秀賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/12th/animation/index.html",
+   "catch": "記憶をお金で売り買いできる世界",
+   "text": "記憶をなくした主人公が、胸に穴のあいた体で目を覚まします。持っているのは、知らない女の子の写真だけ。絵本のような絵で、記憶と体の話を描きます。",
+   "care": "絵はかわいいですが、話は重く、少し難しめです。"
+  },
+  {
+   "key": "abenobashi",
+   "title": "アベノ橋魔法☆商店街",
+   "slug": "magical-shopping-arcade-abenobashi",
+   "work": "Q2465820",
+   "year": "2002年",
+   "episodes": 13,
+   "no": 6,
+   "prize": "優秀賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/6th/animation/index.html",
+   "catch": "なくなる商店街と、2人の異世界めぐり",
+   "text": "大阪の古い商店街で育ったサッシとあるみが、おかしな異世界に次々と飛ばされます。毎回ふざけているのに、ふとした場面でさびしさが顔を出します。",
+   "care": "2002年ごろのパロディが多く、わからないネタもあります。"
+  },
+  {
+   "key": "lain",
+   "title": "serial experiments lain",
+   "slug": "serial-experiments-lain",
+   "work": "Q858387",
+   "year": "1998年",
+   "episodes": 13,
+   "no": 2,
+   "prize": "優秀賞",
+   "url": "https://www.bunka.go.jp/j-mediaarts-festival/award/previous/2nd/animation/index.html",
+   "catch": "1998年に、いまのネット社会を描いた",
+   "text": "亡くなった同級生から、玲音のもとにメールが届きます。ネットワークの世界に入っていくうちに、本当の自分がどこにいるのか、わからなくなっていきます。",
+   "care": "説明が少なく、不安になる場面もあります。明るい気分になりたい日には向きません。"
+  }
+ ],
+ "more": [
+  [
+   "宇宙よりも遠い場所",
+   "a-place-further-than-the-universe",
+   13,
+   22
+  ],
+  [
+   "僕だけがいない街",
+   "erased",
+   12,
+   20
+  ],
+  [
+   "ピンポン THE ANIMATION",
+   "ping-pong",
+   11,
+   18
+  ],
+  [
+   "残響のテロル",
+   "terror-in-resonance",
+   11,
+   18
+  ],
+  [
+   "坂道のアポロン",
+   "kids-on-the-slope",
+   12,
+   16
+  ],
+  [
+   "つり球",
+   "tsuritama",
+   12,
+   16
+  ],
+  [
+   "あの日見た花の名前を僕達はまだ知らない。",
+   "anohana",
+   11,
+   15
+  ],
+  [
+   "Angel Beats!",
+   "angel-beats",
+   13,
+   14
+  ]
+ ],
+ "out": [
+  [
+   "有頂天家族",
+   "第2期があるため"
+  ],
+  [
+   "かみちゅ！",
+   "テレビで放送していない4話を入れて全16話のため"
+  ],
+  [
+   "PUI PUI モルカー",
+   "1話が3分ほどの短い作品のため"
+  ],
+  [
+   "ガラクタ通りのステイン",
+   "1話が短い作品のため"
+  ]
+ ]
+}

@@ -17,6 +17,8 @@ import { guides, guideTotals } from './guides';
 import { hm } from './extras';
 import christmas from '../data/christmas.json';
 import nakeru from '../data/nakeru.json';
+import hajimete from '../data/hajimete.json';
+import kanketsu from '../data/kanketsu.json';
 import unsei from '../data/unsei-2027.json';
 import titleLength from '../data/title-length.json';
 import freeManga from '../data/free-manga/2027-winter.json';
@@ -93,6 +95,8 @@ const buildCards = (): { id: string; card: OgCard }[] => {
   }
   out.push({ id: 'anime-christmas', card: { kicker: '今見られる配信先つき', title: `クリスマスに見たい\nアニメ映画${christmas.films.length}選`, chips: [{ text: '東京ゴッドファーザーズ', tone: 'orange' }, { text: '涼宮ハルヒの消失' }], date: checked(christmas.checkedAt) } });
   out.push({ id: 'anime-nakeru', card: { kicker: `アンケート${nakeru.surveys.length}回を数えた`, title: `泣けるアニメ\nおすすめ${nakeru.works.length}選`, chips: nakeru.works.slice(0, 2).map((w, i) => ({ text: clip(w.title, 16), tone: i ? 'teal' as const : 'orange' as const })), date: checked(nakeru.countedAt) } });
+  out.push({ id: 'anime-hajimete', card: { kicker: '好みのジャンルで選べる', title: `まず見るべき\nアニメ${hajimete.works.length}選`, chips: hajimete.works.slice(0, 2).map((w, i) => ({ text: clip(w.title, 16), tone: i ? 'teal' as const : 'orange' as const })), date: checked(hajimete.countedAt) } });
+  out.push({ id: 'anime-kanketsu', card: { kicker: '賞をとった作品だけ', title: `1クールで完結する\n名作アニメ${kanketsu.works.length}選`, chips: kanketsu.works.slice(0, 2).map((w, i) => ({ text: clip(w.title, 16), tone: i ? 'teal' as const : 'orange' as const })), date: checked(kanketsu.countedAt) } });
   out.push({ id: 'anime-unsei-2027', card: { kicker: `5つの占いで${unsei.candidates}人を計算`, title: '2027年、一番運がいい\n“かもしれない”アニメキャラ', chips: unsei.chars.slice(0, 2).map((c) => ({ text: `${c.rank}位 ${c.name}`, tone: c.rank === 1 ? 'orange' as const : 'teal' as const })), date: checked(unsei.checkedAt) } });
   const tl = titleLength.periods;
   const [tl0, tl1] = [tl[0].mean, tl[tl.length - 1].mean];

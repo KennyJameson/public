@@ -1,0 +1,92 @@
+---
+// まず見るべきアニメ（初心者向け）。みんなのランキングのジャンル別投票で1位の作品だけを載せる（src/data/hajimete.json）。
+// 編集部の好みで足したり外したりしない。弱い所（長い・こわい・古い）も「気をつけて」に書く。
+import '../../styles/picks.css';
+import Base from '../../layouts/Base.astro';
+import PickCard from '../../components/PickCard.astro';
+import data from '../../data/hajimete.json';
+import { availability } from '../../lib/catalog';
+import { pickLook, type PickItem } from '../../lib/picks';
+import { dateLabel } from '../../lib/offers';
+import { ogPath } from '../../lib/og-cards';
+
+const works = data.works.map((w) => ({ ...w, ...pickLook(w as PickItem) }));
+const of = (key: string) => works.find((w) => w.key === key)!;
+const top = works[0];
+const num = (n: number) => n.toLocaleString('ja-JP');
+const hours = (ep: number) => Math.round((ep * 24) / 60);
+const tv = works.filter((w) => w.episodes);
+const byLength = [...tv].sort((a, b) => a.episodes! - b.episodes!);
+const people = works.map((w) => w.voters);
+
+const pick = [
+  { q: 'とにかく1本だけ選ぶなら', w: top },
+  { q: '血が出る場面は苦手', w: of('haikyu') },
+  { q: '短く終わる物がいい（全13話）', w: of('violet') },
+  { q: '2時間だけ試したい', w: of('sen') },
+];
+
+const title = `まず見るべきアニメ${works.length}選【${data.countedAt.slice(0, 4)}年】初心者が好みで選べるジャンル別1位`;
+const description = `アニメ初心者は何から見ればいい？ ${num(top.voters)}人が投票したランキングの1位は『${top.title}』。恋愛・スポーツ・ファンタジー・ホラーなど、好み別に投票1位の作品を${works.length}本紹介します。全何話か、苦手な人が気をつけたい所、見られる配信サービスつき。`;
+---
+<Base title={title} description={description} ogImage={ogPath('anime-hajimete')} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: 'まず見るべきアニメ' }]}>
+  <div class="container">
+    <h1>まず見るべきアニメ{works.length}選<span class="nk-sub">初心者は、好みで選べば大丈夫</span></h1>
+    <p class="nk-lead">1本だけ選ぶなら<b>『{top.title}』</b>です。{num(top.voters)}人が投票した「{top.vote}ランキング」で1位、別の{data.cross.n}人のアンケート（{data.cross.year}年・{data.cross.by}）でも1位でした。</p>
+    <p>ただ、人が襲われる場面が苦手な人には向きません。下の{works.length}本から、好きなジャンルで選んでください。どれも、そのジャンルの投票で1位の作品です。</p>
+    <p class="muted">結末のネタバレはありません。順位の確認は{dateLabel(data.countedAt)}。</p>
+
+    <section class="section" id="answer">
+      <h2 class="section-title">迷ったら、この4本</h2>
+      <dl class="card nk-pick">
+        {pick.map((p) => <div><dt>{p.q}</dt><dd><a href={`#${p.w.key}`}>{p.w.title}</a></dd></div>)}
+      </dl>
+    </section>
+
+    <section class="section" id="list">
+      <h2 class="section-title">どんな話が好き？ 好み別の1本目</h2>
+      <div class="nk-list">
+        {works.map((w) => (
+          <PickCard w={w} kicker={w.genre} meta={`${w.year}・${w.length}`} why={{ text: `「${w.vote}ランキング」1位（${num(w.voters)}人が投票）`, url: w.url }} />
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="time">
+      <h2 class="section-title">見るのに何時間かかる？</h2>
+      <p>1話を約24分として計算しました。続きがある作品は、第1期だけの時間です。</p>
+      <ul class="nk-more">
+        {byLength.map((w) => <li><a href={`#${w.key}`}>{w.title}</a><span>{w.episodes}話・約{hours(w.episodes!)}時間</span></li>)}
+      </ul>
+      <p class="nk-after">最初の1本は、短い物のほうが最後まで見やすいです。合わないと思ったら、途中でやめて別のジャンルへ移ってください。</p>
+    </section>
+
+    <section class="section" id="next">
+      <h2 class="section-title">次の1本を探すなら</h2>
+      <ul class="nk-more">
+        <li><a href="/anime/kanketsu/">1クールで完結する名作アニメ</a><span>全10〜13話だけ</span></li>
+        <li><a href="/anime/nakeru/">泣けるアニメおすすめ</a><span>アンケートで集計</span></li>
+        <li><a href="/anime/ranking/">今期アニメランキング</a><span>いま放送中の作品</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="how">
+      <h2 class="section-title">どうやって選んだ？</h2>
+      <p>投票サイト「みんなのランキング」のジャンル別ランキングから、1位の作品だけを選びました。編集部の好みで、足したり外したりはしていません。</p>
+      <ul class="note nk-notes">
+        <li>「アニメ初心者が選んだ」という調査は見つかりませんでした。初心者だけの投票ではなく、アニメが好きな人たちの投票です。</li>
+        <li>投票した人数は、ジャンルによって{num(Math.min(...people))}人から{num(Math.max(...people))}人まで差があります。</li>
+        <li>投票はいまも続いているので、順位は変わることがあります。</li>
+        <li>配信先は、公式ページで確認できたサービスだけを書いています。登録する前に、見たい作品のページを開いて確かめてください。</li>
+      </ul>
+    </section>
+  </div>
+  <Fragment slot="sources">
+    <ul>
+      {works.map((w) => <li><a href={w.url} target="_blank" rel="noopener">みんなのランキング「{w.vote}ランキング」</a>（{dateLabel(w.votedAt)}更新分）</li>)}
+      <li><a href={data.cross.url} target="_blank" rel="noopener">{data.cross.by}「おもしろい神アニメ」アンケート（{data.cross.year}年）</a></li>
+      {works.filter((w) => availability[w.work]?.sources?.length).map((w) => <li>{w.title}：{availability[w.work].sources!.map((s, i) => <>{i > 0 && '、'}<a href={s.url} target="_blank" rel="nofollow noopener">{s.name}</a></>)}（{dateLabel(w.checkedAt!)}確認）</li>)}
+    </ul>
+    <p>動画は、アニメの製作会社・配給会社・配信サービスの公式YouTubeチャンネルのものです。</p>
+  </Fragment>
+</Base>

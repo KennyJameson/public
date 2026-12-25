@@ -1,0 +1,7 @@
+---
+// 「見られる所」の1行。見た目は styles/picks.css
+import { serviceName, type PickService } from '../lib/picks';
+interface Props { services: PickService[] }
+const { services } = Astro.props;
+---
+<dd class="nk-vod">{services.map((s) => <span><a class={s.paid ? 'paid' : undefined} href={s.url} rel={s.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{serviceName(s.k)}</a><small>（{s.status}）</small></span>)}</dd>
