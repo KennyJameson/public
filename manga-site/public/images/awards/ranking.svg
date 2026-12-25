@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" xmlns:c2pa="http://c2pa.org/manifest">
-  <g fill="#303841">
+  <g fill="#000a17">
     <path d="M10 15Q10 5 20 4Q20 14 10 15ZM4 13C8 14 8 19 8 25C4 24 4 19 4 13ZM10 26Q10 17 18 17Q18 25 10 26ZM5 27Q15 27 16 37Q6 37 5 27ZM10 39Q21 39 23 44Q12 44 10 39Z"/>
     <path transform="translate(48 0) scale(-1 1)" d="M10 15Q10 5 20 4Q20 14 10 15ZM4 13C8 14 8 19 8 25C4 24 4 19 4 13ZM10 26Q10 17 18 17Q18 25 10 26ZM5 27Q15 27 16 37Q6 37 5 27ZM10 39Q21 39 23 44Q12 44 10 39Z"/>
   </g>
