@@ -12,6 +12,7 @@ import { whereAnswerOf } from './where';
 import { rentalsOf, discas } from './rental';
 import { episodeAnswerOf } from './episode-count';
 import { guidesOf, guideHref } from './guides';
+import { deepOf } from './deep';
 
 export type Faq = { q: string; /** 答え。strong は太字にする所（本文の前後は before・after） */ before?: string; strong: string; after?: string; href: string; more: string };
 
@@ -131,6 +132,6 @@ const similarFaq = (f: Franchise): Faq | null => {
 };
 
 export const workFaqOf = (f: Franchise): Faq[] => {
-  const list = [whereFaq(f), rentalFaq(f), orderFaq(f), sequelFaq(f), rangeFaq(f), similarFaq(f)].filter((x): x is Faq => !!x);
+  const list = [whereFaq(f), rentalFaq(f), ...(deepOf(f)?.faq ?? []), orderFaq(f), sequelFaq(f), rangeFaq(f), similarFaq(f)].filter((x): x is Faq => !!x);
   return list.length >= MIN ? list : [];
 };

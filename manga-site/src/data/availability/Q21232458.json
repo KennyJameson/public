@@ -1,0 +1,45 @@
+{
+ "title": "HUNTER×HUNTER",
+ "checkedAt": "2026-12-25",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "dアニメストア",
+  "Hulu",
+  "ABEMA",
+  "バンダイチャンネル"
+ ],
+ "rental": {
+  "label": "1999年版のアニメ",
+  "discs": "DVD全13巻"
+ },
+ "note": "見つかったのは2011年版と劇場版だけでした。Prime Videoは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「HUNTER×HUNTER」の検索結果",
+   "url": "https://video.unext.jp/freeword?query=HUNTER%C3%97HUNTER"
+  },
+  {
+   "name": "DMM TV「HUNTER×HUNTER」の検索結果",
+   "url": "https://tv.dmm.com/vod/list/?keyword=HUNTER%C3%97HUNTER"
+  },
+  {
+   "name": "Hulu「HUNTER×HUNTER」の検索結果",
+   "url": "https://www.hulu.jp/search?q=HUNTER%C3%97HUNTER"
+  },
+  {
+   "name": "ABEMA「HUNTER×HUNTER」の検索結果",
+   "url": "https://abema.tv/search?q=HUNTER%C3%97HUNTER"
+  },
+  {
+   "name": "バンダイチャンネル「HUNTER×HUNTER」の検索結果",
+   "url": "https://www.b-ch.com/search/text/?search_txt=HUNTER%C3%97HUNTER"
+  },
+  {
+   "name": "TSUTAYA DISCAS（DVDの取り扱い）",
+   "url": "https://www.discas.net/netdvd/"
+  }
+ ]
+}

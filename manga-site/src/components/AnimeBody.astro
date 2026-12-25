@@ -25,6 +25,8 @@ import ShortToc from './ShortToc.astro';
 import OfficialInfo from './OfficialInfo.astro';
 import AtxBox from './AtxBox.astro';
 import { atxOf } from '../lib/atx';
+import DeepSections from './DeepSections.astro';
+import { deepOf } from '../lib/deep';
 import Awards from './Awards.astro';
 import ThemeSongs from './ThemeSongs.astro';
 import NextOnAir from './NextOnAir.astro';
@@ -167,6 +169,7 @@ import WorkTabs from './WorkTabs.astro';
       { ids: ['studio'], label: '制作会社' },
       { ids: ['order'], label: '見る順番' },
       { ids: ['where'], label: '配信先' },
+      { ids: ['deep'], label: 'くわしく' },
       { ids: ['songs'], label: '主題歌' },
       { ids: ['episodes'], label: '各話' },
       { ids: ['map', 'amazon'], label: '原作' },
@@ -239,6 +242,8 @@ import WorkTabs from './WorkTabs.astro';
       </details>
     </div>
 
+    <DeepSections f={f} />
+
     <NextOnAir f={f} />
 
     <ThemeSongs f={f} />
@@ -304,6 +309,7 @@ import WorkTabs from './WorkTabs.astro';
         <p class="note">作品情報：{works.filter((w) => !w.manual).map((w, i) => (<>{i > 0 && '／'}<a href={`https://www.wikidata.org/wiki/${w.id}`} target="_blank" rel="noopener">Wikidata（{w.title}）</a></>))}（CC0）
           {richF && richF.factSources.map((s: any) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
           {intro && intro.sources.map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
+          {(deepOf(f)?.sources ?? []).filter((s) => !intro?.sources.some((x) => x.url === s.url)).map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
           {orderSources.map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}
           {officials.flatMap((o) => o!.sources).map((s) => (<>／<a href={s.url} target="_blank" rel="noopener">{s.name}</a></>))}</p>
         {!rich && works.map((w) => availability[w.id]).filter(Boolean).map((av) => (
