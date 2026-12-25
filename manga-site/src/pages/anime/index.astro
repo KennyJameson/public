@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { catalog, listedYears as years, yearOf, isIndexable, exclusiveService } from '../../lib/catalog';
 import { vodInfo, vodUrl } from '../../lib/anime';
 import { franchiseOfAnime } from '../../lib/franchise';
-import { seasonPages, seasonLabel } from '../../lib/season';
+import { seasonPages, seasonLabel, isFarSeason } from '../../lib/season';
+import FarSeasons from '../../components/FarSeasons.astro';
 import PvThumb from '../../components/PvThumb.astro';
 import { pvOfWork } from '../../lib/pv';
 import KaigaiLine from '../../components/KaigaiLine.astro';
@@ -16,7 +17,8 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
   <div class="container">
     <h1>アニメ作品一覧</h1>
     <p><a class="btn" href="/anime/upcoming/">放送・公開予定のアニメを見る</a></p>
-    <p class="season-links">{seasonPages().map((p) => <a class="btn btn-outline" href={`/anime/${p.slug}/`}>{seasonLabel(p.y, p.q)}アニメ一覧</a>)}<a class="btn btn-outline" href="/anime/schedule/">今日のアニメ・曜日別</a><a class="btn btn-outline" href="/anime/ranking/">今期アニメランキング</a></p>
+    <p class="season-links">{seasonPages().filter((p) => !isFarSeason(p)).map((p) => <a class="btn btn-outline" href={`/anime/${p.slug}/`}>{seasonLabel(p.y, p.q)}アニメ一覧</a>)}<a class="btn btn-outline" href="/anime/schedule/">今日のアニメ・曜日別</a><a class="btn btn-outline" href="/anime/ranking/">今期アニメランキング</a></p>
+    <FarSeasons />
 
     {exclusives.length > 0 && (
       <section class="section">

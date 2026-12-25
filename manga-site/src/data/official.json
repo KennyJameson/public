@@ -1300,7 +1300,8 @@
    "seasons": [
     {
      "start": "2027",
-     "broadcast": "テレビ朝日系全国ネット（2027年夏放送）"
+     "broadcast": "テレビ朝日系全国ネット（2027年夏放送）",
+     "quarter": "2027-summer"
     }
    ],
    "cast": [
@@ -1349,7 +1350,7 @@
      "text": "2027年夏にテレビ朝日系で放送"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「鵺の陰陽師」公式サイト",
@@ -3740,7 +3741,30 @@
     {
      "start": "2027-01-11",
      "broadcast": "TOKYO MX・BS日テレ 毎週月曜23時、読売テレビ 毎週月曜26時29分",
-     "streamStart": "dアニメストアで第1話を2027年1月3日（日）23時から先行配信。1月11日（月）24時から各サービスで順次配信"
+     "streamStart": "dアニメストアで第1話を2027年1月3日（日）23時から先行配信、第2話からは1月13日（水）から毎週水曜23時。ほかのサービスは1月11日（月）24時から順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "23:00",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "月",
+       "time": "24:00"
+      },
+      {
+       "service": "abema",
+       "day": "月",
+       "time": "24:00"
+      },
+      {
+       "service": "dmmtv",
+       "day": "月",
+       "time": "24:00"
+      }
+     ]
     }
    ],
    "cast": [
@@ -3801,6 +3825,10 @@
    ],
    "updates": [
     {
+     "date": "2026-12-25",
+     "text": "配信サービスを追加"
+    },
+    {
      "date": "2026-12-20",
      "text": "放送日が1月11日に決定"
     },
@@ -3809,7 +3837,7 @@
      "text": "第1話がdアニメストアで1月3日に先行配信"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "電撃オンライン（2026年12月）",
@@ -3822,6 +3850,10 @@
     {
      "name": "MANTANWEB（2026年12月17日）",
      "url": "https://mantan-web.jp/article/20261217dog00m200040000a.html"
+    },
+    {
+     "name": "アニメ公式サイト 放送・配信情報",
+     "url": "https://akazukin-anime.com/onair/"
     }
    ]
   },
@@ -4786,7 +4818,32 @@
    "seasons": [
     {
      "start": "2027-01-07",
-     "broadcast": "TOKYO MX 毎週木曜24時30分、BS11 毎週木曜24時30分、群馬テレビ 毎週木曜25時、メ～テレ 毎週木曜26時30分、MBS 毎週土曜27時38分（1月9日から）"
+     "broadcast": "TOKYO MX 毎週木曜24時30分、BS11 毎週木曜24時30分、群馬テレビ 毎週木曜25時、メ～テレ 毎週木曜26時30分、MBS 毎週土曜27時38分（1月9日から）",
+     "streamStart": "dアニメストア・DMM TVで1月7日（木）25時から見放題先行配信。ほかのサービスは1月10日（日）25時から順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "25:00",
+       "tag": "先行"
+      },
+      {
+       "service": "dmmtv",
+       "day": "木",
+       "time": "25:00",
+       "tag": "先行"
+      },
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "25:00"
+      },
+      {
+       "service": "abema",
+       "day": "日",
+       "time": "25:00"
+      }
+     ]
     }
    ],
    "cast": [
@@ -4851,11 +4908,15 @@
    ],
    "updates": [
     {
+     "date": "2026-12-25",
+     "text": "配信サービスが決定"
+    },
+    {
      "date": "2026-12-20",
      "text": "放送日・放送局が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「異世界マンチキン」公式サイト ON AIR",
@@ -5403,7 +5464,8 @@
    "seasons": [
     {
      "start": "2027",
-     "broadcast": "NHK（2027年秋放送）"
+     "broadcast": "NHK（2027年秋放送）",
+     "quarter": "2027-autumn"
     }
    ],
    "staff": [
@@ -8479,7 +8541,8 @@
     {
      "label": "刺客篇",
      "start": "2027",
-     "broadcast": "2027年夏放送"
+     "broadcast": "2027年夏放送",
+     "quarter": "2027-summer"
     }
    ],
    "cast": [
@@ -9225,7 +9288,34 @@
    "seasons": [
     {
      "start": "2027-01-07",
-     "broadcast": "TOKYO MX 毎週木曜21時25分、北海道放送 1月7日24時56分から、BS11 1月7日25時から、AT-X 1月11日20時30分から、RKB毎日放送 1月12日26時30分から"
+     "broadcast": "TOKYO MX 毎週木曜21時25分、北海道放送 1月7日24時56分から、BS11 1月7日25時から、AT-X 1月11日20時30分から、RKB毎日放送 1月12日26時30分から",
+     "streamStart": "dアニメストア・ABEMA・U-NEXT・アニメ放題で1月7日（木）21時25分から地上波同時・最速配信。ほかのサービスは1月10日（日）から順次配信",
+     "stream": [
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "21:25",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "木",
+       "time": "21:25",
+       "tag": "最速"
+      },
+      {
+       "service": "unext",
+       "day": "木",
+       "time": "21:25",
+       "tag": "最速"
+      },
+      {
+       "service": "アニメ放題",
+       "day": "木",
+       "time": "21:25",
+       "tag": "最速"
+      }
+     ]
     }
    ],
    "cast": [
@@ -9290,11 +9380,15 @@
    ],
    "updates": [
     {
+     "date": "2026-12-25",
+     "text": "配信サービスが決定"
+    },
+    {
      "date": "2026-12-22",
      "text": "1月7日からの放送局と時刻が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "ラノベニュースオンライン（放送情報）",
@@ -9303,6 +9397,10 @@
     {
      "name": "電撃オンライン（キャスト・スタッフ）",
      "url": "https://dengekionline.com/article/202611/93361"
+    },
+    {
+     "name": "アニメ公式サイト 放送・配信情報",
+     "url": "https://gachanime.jp/onair/"
     }
    ]
   },
@@ -13450,6 +13548,196 @@
     {
      "name": "アニメハック 作品情報",
      "url": "https://anime.eiga.com/program/112498/"
+    }
+   ]
+  },
+  "Q115792176": {
+   "officialSite": "https://frieren-anime.jp/",
+   "seasons": [
+    {
+     "label": "第3期「黄金郷編」",
+     "start": "2027-10",
+     "broadcast": "日本テレビ系"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「葬送のフリーレン」公式サイト",
+     "url": "https://frieren-anime.jp/"
+    }
+   ]
+  },
+  "Q118692115": {
+   "officialSite": "https://delicious-in-dungeon.com/",
+   "seasons": [
+    {
+     "label": "Season2",
+     "start": "2027-10"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ライオス",
+     "name": "熊谷健太郎"
+    },
+    {
+     "role": "マルシル",
+     "name": "千本木彩花"
+    },
+    {
+     "role": "チルチャック",
+     "name": "泊明日菜"
+    },
+    {
+     "role": "センシ",
+     "name": "中博史"
+    },
+    {
+     "role": "イヅツミ",
+     "name": "神戸光歩"
+    },
+    {
+     "role": "ファリン",
+     "name": "早見沙織"
+    },
+    {
+     "role": "カブルー",
+     "name": "加藤渉"
+    },
+    {
+     "role": "シスル",
+     "name": "小林ゆう"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "九井諒子"
+    },
+    {
+     "role": "監督",
+     "name": "宮島善博"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "うえのきみこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "竹田直樹"
+    },
+    {
+     "role": "音楽",
+     "name": "光田康典、土屋俊輔"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "TRIGGER"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "アニメ「ダンジョン飯」公式サイト",
+     "url": "https://delicious-in-dungeon.com/"
+    },
+    {
+     "name": "ファミ通.com（Season2の発表記事）",
+     "url": "https://www.famitsu.com/article/202610/91902"
+    }
+   ]
+  },
+  "Q141958552": {
+   "officialSite": "https://shibatsukibukken.com",
+   "seasons": [
+    {
+     "start": "2027",
+     "quarter": "2027-summer",
+     "broadcast": "2027年夏放送"
+    }
+   ],
+   "cast": [
+    {
+     "role": "百瀬 氷",
+     "name": "中林新夏"
+    },
+    {
+     "role": "むう",
+     "name": "田村睦心"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "大森えす"
+    },
+    {
+     "role": "監督",
+     "name": "ヤマサキオサム"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "りお"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "トムス・エンタテインメント"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「シバつき物件」公式サイト",
+     "url": "https://shibatsukibukken.com"
+    }
+   ]
+  },
+  "Q115733264": {
+   "officialSite": "https://www.tv-tokyo.co.jp/anime/pocketmonster2023/",
+   "seasons": [
+    {
+     "label": "新シーズン",
+     "start": "2027-10",
+     "broadcast": "テレ東系"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "テレ東（新シーズンの発表）",
+     "url": "https://www.tv-tokyo.co.jp/plus/anime/entry/202611/20590.html"
+    }
+   ]
+  },
+  "Q131722401": {
+   "seasons": [
+    {
+     "start": "2027-07"
+    }
+   ],
+   "cast": [
+    {
+     "role": "アリア",
+     "name": "和泉風花"
+    }
+   ],
+   "staff": [
+    {
+     "role": "アニメーション制作",
+     "name": "STUDIO CLUTCH、アニメーションスタジオ・セブン"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "公募ガイド（放送時期の発表）",
+     "url": "https://koubo.jp/article/128372"
     }
    ]
   }
