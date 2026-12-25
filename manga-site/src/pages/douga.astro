@@ -1,0 +1,106 @@
+---
+// 動画に出てきた作品（/douga/）。YouTubeなどのプロフィールのリンクから来る人のページ。
+// 中身は data/douga.json。投稿日（日本時間）が来た動画だけ、毎朝のビルドで自動で出る。書き方は DOUGA_GUIDE.md
+import Base from '../layouts/Base.astro';
+import douga from '../data/douga.json';
+import { animeFranchises } from '../lib/franchise';
+import { rankingSeason } from '../lib/ranking';
+import { seasonLabel } from '../lib/season';
+
+type Work = { name: string; slug?: string; href?: string; note?: string };
+type Video = { at: string; title: string; img: string; works: Work[] };
+const SHOW = 3;
+const slugs = new Set(animeFranchises.map((f) => f.slug));
+// 作品ページが無い（なくなった）作品は、リンクなしで名前だけ出す
+const hrefOf = (w: Work) => w.href ?? (w.slug && slugs.has(w.slug) ? `/${w.slug}/anime/` : null);
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const videos = (douga.videos as Video[]).filter((v) => v.at.slice(0, 10) <= today).sort((a, b) => (a.at < b.at ? 1 : -1));
+const md = (at: string) => `${Number(at.slice(5, 7))}月${Number(at.slice(8, 10))}日`;
+const s = rankingSeason();
+const rank = s ? `${seasonLabel(s.y, s.q)}アニメのランキングを見る` : '今期アニメのランキングを見る';
+---
+<Base title="動画に出てきた作品" description="アニメネットのショート動画に出てきたアニメの一覧です。作品の名前を押すと、あらすじ・放送日・見られるサービスがわかります。" bodyClass="dg">
+  <header class="dg-hero">
+    <picture>
+      <source media="(min-width: 760px)" srcset="/images/mio/douga-pc.webp" width="2560" height="1040" />
+      <img src="/images/mio/douga-sp.webp" width="1170" height="1380" alt="部屋で動画の画面を両手に持つ、3Dのみお" fetchpriority="high" />
+    </picture>
+    <div class="dg-t"><div class="container"><h1>動画に出てきた作品</h1><p>気になった作品の名前を押してね。</p></div></div>
+  </header>
+  <div class="dg-wrap">
+    <div class="container dg-list">
+      {videos.map((v, i) => {
+        const cut = v.works.length > SHOW + 1 ? SHOW : v.works.length;
+        const parts = [v.works.slice(0, cut), v.works.slice(cut)].map((ws) => ws.map((w) => {
+          const href = hrefOf(w);
+          const label = <span>{w.name}{w.note && <small>{w.note}</small>}</span>;
+          return <li>{href ? <a href={href}>{label}<i aria-hidden="true"></i></a> : <div>{label}</div>}</li>;
+        }));
+        return (
+          <article class="dg-card">
+            <img src={`/images/douga/${v.img}.webp`} width="112" height="199" alt="" loading={i < 2 ? 'eager' : 'lazy'} decoding="async" />
+            <div class="dg-body">
+              <p class="dg-d">{i === 0 && <b>最新</b>}{md(v.at)}の動画</p>
+              <h2>{v.title}</h2>
+              <ul>{parts[0]}</ul>
+              {parts[1].length > 0 && <details><summary>ほかの{parts[1].length}作品も見る</summary><ul>{parts[1]}</ul></details>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+  <section class="dg-end">
+    <div class="container">
+      <p>ほかのアニメも、見てって。</p>
+      <img src="/images/mio/douga-end.webp" width="459" height="640" alt="" loading="lazy" decoding="async" />
+      <a class="btn" href="/anime/ranking/">{rank}</a>
+    </div>
+  </section>
+</Base>
+<style is:global>
+.dg main { padding: 0; }
+.dg-hero { position: relative; background: #1b0b3d; overflow: hidden; }
+.dg-hero img { display: block; width: 100%; height: auto; }
+.dg-t { position: absolute; inset: 0 0 auto; padding-top: 24px; }
+.dg-t h1 { margin: 0; font-size: min(33px, 8.5vw); line-height: 1.4; color: #fff; }
+.dg-t p { margin: 8px 0 0; font-size: 16px; line-height: 1.7; color: #fff; }
+.dg-wrap { background: var(--warm); padding: 24px 0 32px; }
+.dg-list { display: grid; gap: 16px; }
+.dg-card { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; padding: 16px; background: #fff; border-radius: 8px; }
+.dg-card > img { width: 112px; height: 199px; object-fit: cover; border-radius: 4px; }
+.dg-d { margin: 0; font-size: 14px; line-height: 24px; color: var(--sub); }
+.dg-d b { display: inline-block; margin-right: 8px; padding: 0 8px; background: #5b2bb5; color: #fff; border-radius: 4px; }
+.dg-card h2 { margin: 4px 0 0; padding: 0; border: 0; font-size: 18px; line-height: 1.5; word-break: auto-phrase; }
+.dg-card ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.dg-card li { margin: 0; }
+.dg-card li > * { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.4; text-decoration: none; }
+.dg-card li small { display: block; font-size: 14px; color: var(--sub); }
+.dg-card li i { flex: none; width: 8px; height: 8px; margin-right: 4px; border: solid var(--sub); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+.dg-card summary { display: flex; align-items: center; min-height: 48px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+.dg-card summary::-webkit-details-marker { display: none; }
+.dg-card details[open] summary { display: none; }
+.dg-card details ul { margin: 0; }
+.dg-end { background: #ece5f8; }
+.dg-end .container { display: grid; grid-template-columns: minmax(0, 1fr) 128px; column-gap: 8px; align-items: center; padding-top: 24px; padding-bottom: 24px; }
+.dg-end p { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.5; word-break: auto-phrase; }
+.dg-end img { display: block; width: 128px; height: auto; }
+.dg-end .btn { grid-column: 1 / -1; width: 100%; margin-top: 16px; }
+@media (min-width: 760px) {
+  .dg-hero img { height: 480px; object-fit: cover; object-position: 57% 50%; }
+  .dg-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #1b0b3d 0, #1b0b3d 9%, rgba(27, 11, 61, .72) 30%, rgba(27, 11, 61, 0) 46%); }
+  .dg-t { z-index: 1; inset: 0; padding: 0; display: flex; align-items: center; }
+  .dg-t p { margin-top: 16px; }
+  .dg-wrap { padding: 40px 0 48px; }
+  .dg-list { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .dg-card { padding: 24px; }
+  .dg-end .container { grid-template-columns: minmax(0, 1fr) auto 176px; column-gap: 32px; }
+  .dg-end p { font-size: 26px; }
+  .dg-end img { width: 176px; grid-area: 1 / 3; }
+  .dg-end .btn { grid-area: 1 / 2; width: auto; margin: 0; }
+}
+@media (min-width: 1000px) {
+  .dg-hero img { object-position: 62% 50%; }
+  .dg-t h1 { font-size: 40px; }
+}
+</style>
