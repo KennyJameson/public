@@ -7,6 +7,7 @@ import { catalog, availability, manga, type CatalogWork, type MangaInfo } from '
 import { vodInfo } from './anime';
 import { officialOf } from './official';
 import indexFreeze from '../data/index-freeze.json';
+import indexRules from '../data/index-rules.json';
 import jk from '../data/jujutsu-kaisen.json';
 import jkOffers from '../data/jujutsu-kaisen.offers.json';
 import jkVols from '../data/jujutsu-kaisen.volumes.json';
@@ -132,17 +133,28 @@ export const indexableParent = (f: Franchise) => mayIndex(f) && (
   (!!introOf(f) && !isLowDemand(f)) || (!!f.mangaOnly && !!mangaOf(f)));
 // 12/19 作品ページの中身（紹介文・人気の推移・受賞歴・感想など）をアニメページへ集めたので、
 // 紹介文がある作品もアニメページを検索エンジンに出す（親ページと同じく、需要がとても低い作品は除く）
-export const indexableAnime = (f: Franchise) => mayIndex(f) && (
+/** 情報がある程度そろった作品か。サイトの中の並び順や一覧だけに使う（検索に出すかは indexableAnime） */
+export const readyAnime = (f: Franchise) => mayIndex(f) && (
   (!f.mangaOnly && !!latestWorks[f.key]) || !!richOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
   (!!introOf(f) && !isLowDemand(f)));
+// 2026-12-26〜 検索エンジンに出すのは中身が厚い作品だけ（ケニーさん決定。条件と戻し方は src/data/index-rules.json）
+const deepSlugs = new Set(Object.keys(import.meta.glob('../data/deep/*.json')).map((p) => p.split('/').pop()!.replace(/\.json$/, '')));
+const isFresh = (f: Franchise) => animeOf(f).some((w) =>
+  [w.start, ...(officialOf(w)?.seasons ?? []).map((s: { start?: string }) => s.start)].some((s) => (s ?? '') >= indexRules.freshFrom));
+const isThick = (f: Franchise) =>
+  !!richOf(f) || !!latestWorks[f.key] || deepSlugs.has(f.slug) || f.key in indexRules.keep ||
+  (!!introOf(f)?.sections && verifiedAnime(f).length > 0) || (!!introOf(f) && isFresh(f));
+/** 作品のアニメページを検索エンジンに出すか */
+export const indexableAnime = (f: Franchise) => readyAnime(f) && (!indexRules.on || isThick(f));
 export const indexableManga = (f: Franchise) => !!richOf(f);
 
 export const franchiseOfAnime = new Map<string, Franchise>();
 for (const f of franchises) for (const id of f.anime) franchiseOfAnime.set(id, f);
 
-/** 年別アニメ一覧を検索エンジンに出すか：確認済みの作品があるか、紹介文のある作品が10作品以上 */
-export const indexableYearList = (list: CatalogWork[]) =>
-  list.some((w) => availability[w.id]) ||
+/** 年別アニメ一覧を検索エンジンに出すか：検索に出している作品が yearMin 以上（index-rules.json を切った時は前の決まり） */
+export const indexableYearList = (list: CatalogWork[]) => indexRules.on
+  ? new Set(list.map((w) => franchiseOfAnime.get(w.id)).filter((f) => f && indexableAnime(f))).size >= indexRules.yearMin
+  :   list.some((w) => availability[w.id]) ||
   new Set(list.map((w) => franchiseOfAnime.get(w.id)).filter((f) => f && introOf(f))).size >= 10;
 
 export const ym = (d: Date = new Date()) => {

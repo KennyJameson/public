@@ -1,7 +1,7 @@
 // アニメのキャスト（声優・役名）と声優ページ（/seiyu/<slug>/）。
 // データ：Wikidata（scripts/fetch-cast.mjs → catalog/cast.json）。公式サイトで確認したキャスト（official.json）があればそちらを優先。
 import castData from '../data/catalog/cast.json';
-import { animeFranchises, animeOf, indexableAnime, type Franchise } from './franchise';
+import { animeFranchises, animeOf, readyAnime, type Franchise } from './franchise';
 import { officialOf } from './official';
 import indexFreeze from '../data/index-freeze.json';
 import type { CatalogWork } from './catalog';
@@ -102,8 +102,8 @@ export const coStarsOf = (s: Seiyu, max = 6) => {
   return [...count.entries()].sort((a, b) => b[1] - a[1]).slice(0, max).map(([id, n]) => ({ s: seiyuById.get(id)!, n }));
 };
 
-/** 声優一覧（/seiyu/）に載せるか：検索に出している作品に2作品以上出演 */
-export const listedSeiyu = (s: Seiyu) => s.works.filter((x) => indexableAnime(x.f)).length >= 2;
+/** 声優一覧（/seiyu/）に載せるか：情報のそろった作品に2作品以上出演 */
+export const listedSeiyu = (s: Seiyu) => s.works.filter((x) => readyAnime(x.f)).length >= 2;
 
 /** 声優ページを検索エンジンに出す最低出演作品数。これより少ないページは作品名の一覧だけに近く薄いので、サイト内だけで見せる */
 export const SEIYU_INDEX_MIN_WORKS = 11;
