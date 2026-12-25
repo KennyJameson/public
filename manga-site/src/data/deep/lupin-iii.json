@@ -1,0 +1,121 @@
+{
+ "where": {
+  "h": "『ルパン三世』は3社で見放題。DMM TVだけの作品もある",
+  "body": [
+   "テレビシリーズのPART1・2・4・5・6は、DMM TV・U-NEXT・Huluで見放題です。少年時代を描いた『LUPIN ZERO』だけは、DMM TVの独占です。"
+  ],
+  "rows": [
+   {
+    "name": "PART1・2・4・5・6",
+    "sub": "1971〜2022年のテレビシリーズ",
+    "flat": [
+     "DMM TV",
+     "U-NEXT",
+     "Hulu"
+    ]
+   },
+   {
+    "name": "LUPIN ZERO",
+    "sub": "2022年・全6話・中学生のルパン",
+    "flat": [
+     "DMM TV"
+    ],
+    "only": true,
+    "free": "第1話（DMM TV）"
+   }
+  ],
+  "prime": "Prime Videoの『ルパン三世』は、今回は確かめていません。見つけた時は、下の3つのどれに当たるかを、再生する前に見てください。",
+  "btns": [
+   {
+    "k": "dmmtv",
+    "label": "シリーズを"
+   },
+   {
+    "k": "hulu",
+    "label": "テレビシリーズを"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "h": "はじめて見るなら、どのシリーズ？",
+   "body": [
+    "1話ごとに終わる話が多いので、どこからでも入れます。迷ったら、見たい雰囲気で選んでください。"
+   ],
+   "table": {
+    "head": [
+     "見たいもの",
+     "おすすめ",
+     "始まった年"
+    ],
+    "rows": [
+     [
+      "原点を知りたい",
+      "PART1（全23話）",
+      "1971年"
+     ],
+     [
+      "たくさん見たい",
+      "PART2（全155話）",
+      "1977年"
+     ],
+     [
+      "新しい絵で見たい",
+      "PART6（全24話）",
+      "2021年"
+     ],
+     [
+      "短く見たい",
+      "LUPIN ZERO（全6話）",
+      "2022年"
+     ],
+     [
+      "映画1本で楽しみたい",
+      "カリオストロの城",
+      "1979年"
+     ]
+    ],
+    "keepFirst": true
+   }
+  }
+ ],
+ "picks": {
+  "h": "DMM TVだけで見られるルパン",
+  "lead": "テレビシリーズを見終わった人にも、はじめての人にもすすめやすい1本です。",
+  "items": [
+   {
+    "slug": "lupin-zero",
+    "id": "Q115534096",
+    "why": "中学生のルパンが次元と出会う、始まりの6話。第1話は無料"
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "『ルパン三世』のテレビシリーズはどこで見れる？",
+   "strong": "DMM TV・U-NEXT・Hulu",
+   "after": "で、PART1・2・4・5・6が見放題です。",
+   "href": "#where-season",
+   "more": "シリーズごとの配信先を見る"
+  }
+ ],
+ "sources": [
+  {
+   "name": "DMM TV「ルパン三世 PART」の見放題の検索結果",
+   "url": "https://tv.dmm.com/vod/list/?viewing_types=PREMIUM&keyword=%E3%83%AB%E3%83%91%E3%83%B3%E4%B8%89%E4%B8%96+PART"
+  },
+  {
+   "name": "Hulu「ルパン三世」の検索結果",
+   "url": "https://www.hulu.jp/search?q=%E3%83%AB%E3%83%91%E3%83%B3%E4%B8%89%E4%B8%96"
+  },
+  {
+   "name": "U-NEXT「ルパン三世」の検索結果",
+   "url": "https://video.unext.jp/freeword?query=%E3%83%AB%E3%83%91%E3%83%B3%E4%B8%89%E4%B8%96"
+  },
+  {
+   "name": "DMM TV「LUPIN ZERO」",
+   "url": "https://tv.dmm.com/vod/detail/?season=gvav10uijm328z2z8t2bjd1y1"
+  }
+ ],
+ "checkedAt": "2026-12-26"
+}

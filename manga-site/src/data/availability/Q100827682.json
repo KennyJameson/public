@@ -1,0 +1,21 @@
+{
+ "title": "ふしぎ遊戯",
+ "checkedAt": "2026-12-26",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "アニメタイムズ"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「ふしぎ遊戯」",
+   "url": "https://video.unext.jp/title/SID0002833"
+  },
+  {
+   "name": "Filmarks「ふしぎ遊戯」（2026年11月時点）",
+   "url": "https://filmarks.com/animes/2667/3395/vod"
+  }
+ ],
+ "note": "テレビアニメ全52話の配信先です。"
+}

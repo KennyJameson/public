@@ -4,10 +4,18 @@
  "services": {
   "unext": "見放題"
  },
+ "others": [
+  "東映アニメチャンネル"
+ ],
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "U-NEXT「出ましたっ！ パワパフガールズＺ」",
    "url": "https://video.unext.jp/title/SID0085324"
+  },
+  {
+   "name": "YouTube「東映アニメーションミュージアムチャンネル」",
+   "url": "https://www.youtube.com/@toeianime_MC"
   }
- ]
+ ],
+ "note": "公式YouTubeでも、毎週1話ずつ期間限定で公開中です。"
 }

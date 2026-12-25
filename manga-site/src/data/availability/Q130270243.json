@@ -1,0 +1,22 @@
+{
+ "title": "ロメリア戦記",
+ "checkedAt": "2026-12-26",
+ "services": {
+  "unext": "独占配信",
+  "netflix": "独占配信"
+ },
+ "others": [
+  "アニメタイムズ"
+ ],
+ "sources": [
+  {
+   "name": "アニメ「ロメリア戦記」公式サイト 放送・配信情報",
+   "url": "https://romelia-senki.com/onair/"
+  },
+  {
+   "name": "U-NEXT「ロメリア戦記」",
+   "url": "https://video.unext.jp/title/SID0316384"
+  }
+ ],
+ "note": "第1クールの配信先です。"
+}
