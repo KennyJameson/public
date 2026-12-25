@@ -72,7 +72,7 @@
    "title": "Extra Episode",
    "kind": "OVA",
    "year": "2018",
-   "minutes": 30,
+   "minutes": 34,
    "approx": true,
    "group": "main",
    "note": "4話と5話の間の話。歌手の依頼で、歌の言葉になる手紙を書く"
@@ -134,7 +134,7 @@
      [
       "1日目",
       "1〜7話とExtra Episode",
-      "約3時間18分"
+      "約3時間22分"
      ],
      [
       "2日目",
@@ -169,8 +169,8 @@
      },
      {
       "label": "Extra Episode",
-      "value": 30,
-      "text": "約30分"
+      "value": 34,
+      "text": "約34分"
      },
      {
       "label": "外伝",
@@ -241,6 +241,10 @@
   {
    "name": "シネマトゥデイ（見る順番と長さ）",
    "url": "https://www.cinematoday.jp/ent/?p=81413"
+  },
+  {
+   "name": "MyAnimeList（Extra Episodeの長さ）",
+   "url": "https://myanimelist.net/anime/37095"
   },
   {
    "name": "公式サイト（お知らせ）",
