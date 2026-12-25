@@ -1,13 +1,25 @@
 {
  "title": "HUNTER×HUNTER",
- "checkedAt": "2026-12-22",
+ "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "hulu": "見放題",
+  "dmmtv": "レンタル"
  },
+ "others": [
+  "バンダイチャンネル（レンタル）"
+ ],
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
-   "url": "https://video.unext.jp/title/SID0011645"
+   "name": "Hulu 作品ページ（全148話が見放題）",
+   "url": "https://www.hulu.jp/hunter-x-hunter"
+  },
+  {
+   "name": "DMM TV 作品ページ（第1話は無料、第2話からレンタル・購入）",
+   "url": "https://tv.dmm.com/vod/detail/?season=osgrazhpworinu41o9vm6j938"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ（第1話は無料、第2話からレンタル）",
+   "url": "https://www.b-ch.com/titles/3154/"
   }
  ]
 }

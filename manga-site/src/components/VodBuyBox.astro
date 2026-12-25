@@ -4,6 +4,7 @@
 // 見放題が無くても、公式で配信（最速・先行・レンタルなど）を確認できたサービスがあればそれを並べる。どちらも無い作品は「公式で探す」形。ボタンは vodInfo の url（承認済みアフィリエイトがあればそのリンク）
 import { vodInfo, vodOrder, ctaLabel, vodUrl, confirmedOnly, isPaid } from '../lib/anime';
 import { vodGroupsOf, noVodCheckedAt, type Franchise } from '../lib/franchise';
+import { rentalsOf, discas } from '../lib/rental';
 interface Props { f: Franchise; title: string; all: string[]; some: string[]; multi: boolean }
 const { f, title, all, some, multi } = Astro.props;
 const groups = vodGroupsOf(f);
@@ -19,16 +20,21 @@ const rows = [...all.map((k) => ({ k, full: true })), ...some.map((k) => ({ k, f
 // 見放題の確認が無い作品：アフィリエイト承認済みのサービスを「公式で探す」形で出す（配信していると言い切らない）。広告のルールで「配信中の作品だけ紹介できる」サービスは出さない
 const unknown = rows.length === 0;
 const noneAt = noVodCheckedAt(f);
-const lead = hasUnlimited ? '公式ページで見放題を確認できたサービスです。'
+// 配信が見つからず、DVDの宅配レンタルを確認できた作品
+const rentals = rentalsOf(f);
+const dvdOnly = unknown && !!noneAt && rentals.length > 0;
+const jp = (d: string) => `${Number(d.slice(0, 4))}年${Number(d.slice(5, 7))}月${Number(d.slice(8, 10))}日`;
+const lead = dvdOnly ? '主な配信サービスでは見つかりませんでした。DVDの宅配レンタルなら見られます。'
+  : hasUnlimited ? '公式ページで見放題を確認できたサービスです。'
   : !unknown ? '公式の情報で配信先を確認できたサービスです。'
   : noneAt ? `${Number(noneAt.slice(5, 7))}月${Number(noneAt.slice(8, 10))}日時点で、主な配信サービスでは配信を確認できませんでした。最新の状況は各サービスの公式ページで作品名を検索してください。`
   : groups.length ? '下のサービスでの配信は確認できていません。最新の状況は公式ページで作品名を検索してください。'
   : 'この作品の配信状況は確認中です。各サービスの公式ページで作品名を検索してください。';
-const list = unknown
+const list = dvdOnly ? [] : unknown
   ? Object.keys(vodInfo).filter((k) => vodInfo[k].affiliate && !confirmedOnly(k)).slice(0, 3).map((k) => ({ k, full: false }))
   : rows;
 ---
-{list.length > 0 && (
+{(list.length > 0 || rentals.length > 0) && (
   <section class="section" id="buy-anime">
     <div class="buy-box">
       <h2>『{title}』を見るなら</h2>
@@ -44,7 +50,15 @@ const list = unknown
           </div>
         );
       })}
-      <p class="buy-note">{list.some(({ k }) => isPaid(k)) && (list.length > 1 ? '広告リンクを含み、広告リンクのあるサービスを先に並べています。' : '広告リンクを含みます。')}配信状況・料金・無料体験の条件は変わることがあるので、リンク先でご確認ください。</p>
+      {rentals.length > 0 && (
+        <div class="buy-row">
+          <span class="buy-kind">DVDの宅配レンタル</span>
+          <h3>{discas.name}</h3>
+          <p>{rentals.map((r) => <>{r.label && `${r.label}：`}{r.discs}<br /></>)}{discas.how}{discas.price}</p>
+          <a class:list={['btn', list.length > 0 && 'btn-outline']} href={discas.url} target="_blank" rel={discas.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'}>{discas.name}で探す</a>
+        </div>
+      )}
+      <p class="buy-note">{rentals.length > 0 && `DVDの取り扱いは${jp(rentals[0].checkedAt)}時点の情報です。最新の情報は${discas.name}の本体サイトでご確認ください。`}{list.length === 0 && discas.paid && '広告リンクを含みます。'}{list.some(({ k }) => isPaid(k)) && (list.length > 1 ? '広告リンクを含み、広告リンクのあるサービスを先に並べています。' : '広告リンクを含みます。')}配信状況・料金・無料体験の条件は変わることがあるので、リンク先でご確認ください。</p>
     </div>
   </section>
 )}

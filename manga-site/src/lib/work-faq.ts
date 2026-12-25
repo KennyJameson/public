@@ -9,6 +9,7 @@ import { rangeOf, lastRangeOf, nextReadOf, volumeText } from './source-range';
 import { nextPicksOf } from './similar';
 import { watchOrderRows, seasonNo, type OrderRow } from './watch-order';
 import { whereAnswerOf } from './where';
+import { rentalsOf, discas } from './rental';
 import { episodeAnswerOf } from './episode-count';
 import { guidesOf, guideHref } from './guides';
 
@@ -31,6 +32,8 @@ const whereFaq = (f: Franchise): Faq | null => {
   const a = whereAnswerOf(f);
   if (!a) {
     const at = noVodCheckedAt(f);
+    const r = at ? rentalsOf(f)[0] : undefined;
+    if (r) return { q: `『${T}』はどこで見れる？配信はある？`, before: '主な配信サービスでは見つかっていません。', strong: `${discas.name}の宅配レンタル`, after: `なら、DVDで見られます（${md(r.checkedAt)}時点）。`, href: '#where', more: '確認したサービスを見る' };
     return at ? { q: `『${T}』はどこで見れる？`, before: '主な配信サービスでは', strong: '見つかっていません', after: `（${md(at)}時点）。`, href: '#where', more: '確認した配信先を見る' } : null;
   }
   const total = a.services.length + a.more;
@@ -56,6 +59,12 @@ const ORDER_GAP = new Set(['to-love-ru']);
  * 劇場版や題名だけの作品がまざるときは、一覧に抜けがあっても気づけず、話がつながらない別作品も並ぶので、質問ごと出さない。
  * 話数は、確かめてあるもの（期ごとの確認済み、または上の「全何話？」の答えと同じ数字）だけ書く。
  */
+/** 配信がある作品と無い作品がまざるシリーズで、配信が無いほう（『HUNTER×HUNTER』の1999年版など）の答え */
+const rentalFaq = (f: Franchise): Faq | null => {
+  const r = whereAnswerOf(f) ? rentalsOf(f).find((x) => x.label) : undefined;
+  return r ? { q: `『${short(f.title)}』の${r.label}はどこで見れる？`, before: '主な配信サービスでは見つかっていません。', strong: `${discas.name}の宅配レンタル`, after: `なら、DVDで見られます（${md(r.checkedAt)}時点）。`, href: '#where', more: '確認したサービスを見る' } : null;
+};
+
 const orderFaq = (f: Franchise): Faq | null => {
   if (ORDER_GAP.has(f.slug)) return null;
   const { main, skip } = watchOrderRows(f);
@@ -122,6 +131,6 @@ const similarFaq = (f: Franchise): Faq | null => {
 };
 
 export const workFaqOf = (f: Franchise): Faq[] => {
-  const list = [whereFaq(f), orderFaq(f), sequelFaq(f), rangeFaq(f), similarFaq(f)].filter((x): x is Faq => !!x);
+  const list = [whereFaq(f), rentalFaq(f), orderFaq(f), sequelFaq(f), rangeFaq(f), similarFaq(f)].filter((x): x is Faq => !!x);
   return list.length >= MIN ? list : [];
 };

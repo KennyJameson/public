@@ -1,0 +1,44 @@
+{
+ "title": "キテレツ大百科",
+ "checkedAt": "2026-12-25",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "dアニメストア",
+  "Hulu",
+  "ABEMA",
+  "バンダイチャンネル"
+ ],
+ "rental": {
+  "discs": "DVD全42巻"
+ },
+ "note": "Prime Videoは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「キテレツ大百科」の検索結果",
+   "url": "https://video.unext.jp/freeword?query=%E3%82%AD%E3%83%86%E3%83%AC%E3%83%84%E5%A4%A7%E7%99%BE%E7%A7%91"
+  },
+  {
+   "name": "DMM TV「キテレツ大百科」の検索結果",
+   "url": "https://tv.dmm.com/vod/list/?keyword=%E3%82%AD%E3%83%86%E3%83%AC%E3%83%84%E5%A4%A7%E7%99%BE%E7%A7%91"
+  },
+  {
+   "name": "Hulu「キテレツ大百科」の検索結果",
+   "url": "https://www.hulu.jp/search?q=%E3%82%AD%E3%83%86%E3%83%AC%E3%83%84%E5%A4%A7%E7%99%BE%E7%A7%91"
+  },
+  {
+   "name": "ABEMA「キテレツ大百科」の検索結果",
+   "url": "https://abema.tv/search?q=%E3%82%AD%E3%83%86%E3%83%AC%E3%83%84%E5%A4%A7%E7%99%BE%E7%A7%91"
+  },
+  {
+   "name": "バンダイチャンネル「キテレツ大百科」の検索結果",
+   "url": "https://www.b-ch.com/search/text/?search_txt=%E3%82%AD%E3%83%86%E3%83%AC%E3%83%84%E5%A4%A7%E7%99%BE%E7%A7%91"
+  },
+  {
+   "name": "TSUTAYA DISCAS（DVDの取り扱い）",
+   "url": "https://www.discas.net/netdvd/"
+  }
+ ]
+}

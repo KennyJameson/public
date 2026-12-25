@@ -1,0 +1,44 @@
+{
+ "title": "楽しいムーミン一家",
+ "checkedAt": "2026-12-25",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "dアニメストア",
+  "Hulu",
+  "ABEMA",
+  "バンダイチャンネル"
+ ],
+ "rental": {
+  "discs": "DVD全27巻（続編『冒険日記』を含む）"
+ },
+ "note": "Prime Videoは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「楽しいムーミン一家」の検索結果",
+   "url": "https://video.unext.jp/freeword?query=%E6%A5%BD%E3%81%97%E3%81%84%E3%83%A0%E3%83%BC%E3%83%9F%E3%83%B3%E4%B8%80%E5%AE%B6"
+  },
+  {
+   "name": "DMM TV「楽しいムーミン一家」の検索結果",
+   "url": "https://tv.dmm.com/vod/list/?keyword=%E6%A5%BD%E3%81%97%E3%81%84%E3%83%A0%E3%83%BC%E3%83%9F%E3%83%B3%E4%B8%80%E5%AE%B6"
+  },
+  {
+   "name": "Hulu「楽しいムーミン一家」の検索結果",
+   "url": "https://www.hulu.jp/search?q=%E6%A5%BD%E3%81%97%E3%81%84%E3%83%A0%E3%83%BC%E3%83%9F%E3%83%B3%E4%B8%80%E5%AE%B6"
+  },
+  {
+   "name": "ABEMA「ムーミン」の検索結果",
+   "url": "https://abema.tv/search?q=%E3%83%A0%E3%83%BC%E3%83%9F%E3%83%B3"
+  },
+  {
+   "name": "バンダイチャンネル「ムーミン」の検索結果",
+   "url": "https://www.b-ch.com/search/text/?search_txt=%E3%83%A0%E3%83%BC%E3%83%9F%E3%83%B3"
+  },
+  {
+   "name": "TSUTAYA DISCAS（DVDの取り扱い）",
+   "url": "https://www.discas.net/netdvd/"
+  }
+ ]
+}
