@@ -3,3 +3,4 @@ dist/
 .astro/
 review-queue.csv
 public/data/
+src/data/catalog/news-pv.json
