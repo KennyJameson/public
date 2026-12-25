@@ -1,12 +1,16 @@
 ---
 // 2027年、一番運がいい“かもしれない”アニメキャラランキング。点と順位は src/data/unsei-2027.json（計算ずみ。手で直さない）。
 // キャラの画像は使わない。画像は公式YouTubeのサムネイル（PvThumb）だけ。
+import '../../styles/picks.css';
 import Base from '../../layouts/Base.astro';
+import PickVod from '../../components/PickVod.astro';
 import PvThumb from '../../components/PvThumb.astro';
 import ShareButtons from '../../components/ShareButtons.astro';
 import Mark from '../../components/UnseiMark.astro';
 import data from '../../data/unsei-2027.json';
 import { franchises, workHref } from '../../lib/franchise';
+import { pickLook, type PickService } from '../../lib/picks';
+import { vodUrl } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
 import { ogPath } from '../../lib/og-cards';
 
@@ -19,12 +23,19 @@ const hrefOf = (slug: string) => {
   return f ? workHref(f) : null;
 };
 
-const fortunes: { key: Key; name: string; max: number }[] = [
-  { key: 'name', name: '姓名判断', max: 40 },
-  { key: 'star', name: '星座占い', max: 20 },
-  { key: 'branch', name: '十二支', max: 10 },
-  { key: 'number', name: '数秘術', max: 15 },
-  { key: 'rokuyo', name: '六曜', max: 15 },
+/** 配信先は作品ページと同じ確認ずみのデータから。作品ページが無い作品だけ、サービス名を直接書いている */
+const watchOf = (c: Char): PickService[] =>
+  c.watch === 'netflix' ? [{ k: 'netflix', status: '配信中', paid: false, url: vodUrl('netflix', c.work) }] : pickLook({ title: c.work, slug: c.slug, work: c.watch }).services;
+const others = data.others.map((o) => ({ ...o, href: hrefOf(o.slug), pv: o.pv ?? pickLook({ title: o.work, slug: o.slug, work: '' }).pv }));
+/** 「菊丸英二とヤン・ウェンリー」のように、同点の人をまとめて書く */
+const second = chars.filter((c) => c.rank === chars[1].rank);
+
+const fortunes: { key: Key; name: string; short: string; max: number; by: string }[] = [
+  { key: 'name', name: '姓名判断', short: '姓名', by: '名前の画数', max: 40 },
+  { key: 'star', name: '星座占い', short: '星座', by: '木星との角度', max: 20 },
+  { key: 'branch', name: '十二支', short: '十二支', by: '未年との相性', max: 10 },
+  { key: 'number', name: '数秘術', short: '数秘', by: '誕生日の数字', max: 15 },
+  { key: 'rokuyo', name: '六曜', short: '六曜', by: '誕生日が大安か', max: 15 },
 ];
 const markOf = (p: number, max: number) => (p >= max * 0.8 ? '◎' : p >= max * 0.5 ? '○' : '△');
 
@@ -34,6 +45,7 @@ const starWhy: Record<string, string> = {
   乙女: '幸運の星・木星が7月26日から入る星座',
   牡羊: '木星と7月26日まで120度（とても良い角度）',
   射手: '木星と7月26日まで120度（とても良い角度）',
+  牡牛: '木星と7月26日から120度（とても良い角度）',
   双子: '木星と7月26日まで60度（良い角度）',
   蟹: '木星と7月26日から60度（良い角度）',
 };
@@ -52,7 +64,7 @@ const numberSum = (c: Char) => {
   return s;
 };
 const why: Record<Key, (c: Char) => string> = {
-  name: (c) => `画数 ${c.strokes.map((x) => x.join('・')).join('＋')}。${c.kaku.map((k) => `${k.name}${k.n}（${k.luck}）`).join('、')}`,
+  name: (c) => `画数は姓が${c.strokes[0].join('・')}、名が${c.strokes[1].join('・')}。${c.kaku.map((k) => `${k.name}${k.n}（${k.luck}）`).join('、')}`,
   star: (c) => `${c.sign}座。${starWhy[c.sign]}`,
   branch: (c) => `生まれ月は${c.branch}。${branchWhy[c.branch] ?? '未との相性はふつう'}`,
   number: (c) => `${numberSum(c)}。${numberWhy[c.number]}`,
@@ -60,9 +72,9 @@ const why: Record<Key, (c: Char) => string> = {
 };
 
 const title = '2027年、一番運がいい“かもしれない”アニメキャラランキングTOP10';
-const description = `姓名判断・星座・十二支・数秘術・六曜の5つの占いで、有名アニメキャラ${data.candidates}人の2027年の運を計算しました。1位は『${chars[0].work}』の${chars[0].name}、2位は『${chars[1].work}』の${chars[1].name}。10位までの点数と、何をどう計算したかも全部載せています。`;
+const description = `姓名判断・星座・十二支・数秘術・六曜の5つの占いで、アニメキャラ${data.candidates}人の2027年の運を計算しました。1位は『${chars[0].work}』の${chars[0].name}、2位は${second.map((c) => `『${c.work}』の${c.name}`).join('と')}。10位までの点数と、何をどう計算したかも全部載せています。`;
 const methods = [
-  { name: '姓名判断', max: 40, text: '今の漢字の画数から五格を出します。名前全体の「総格」は、大吉16点・吉11点・半吉6点・凶0点。「人格」「地格」「外格」は、それぞれ大吉8点・吉5.5点・半吉3点・凶0点です。「天格」は家の運とされるので数えません。' },
+  { name: '姓名判断', max: 40, text: '今の字を書くときの画数から五格を出します。漢字もかなも同じ数え方で、濁点は2画、「ー」は1画、「・」は数えません。姓と名の2つで計算し、ミドルネームは入れません（モンキー・D・ルフィなら、姓がモンキー、名がルフィ）。名前全体の「総格」は、大吉16点・吉11点・半吉6点・凶0点。「人格」「地格」「外格」は、それぞれ大吉8点・吉5.5点・半吉3点・凶0点です。「天格」は家の運とされるので数えません。' },
   { name: '星座占い', max: 20, text: '幸運の星とされる木星は、2027年7月26日まで獅子座、そのあと乙女座にいます。木星と同じ星座か、良い角度にいる日数が長いほど高い点です。獅子座20点、乙女座15点、牡羊座・射手座13点、牡牛座・山羊座10点、双子座・天秤座7点、蟹座・蠍座5点、水瓶座・魚座0点になります。' },
   { name: '十二支', max: 10, text: '2027年は未年です。生まれた月にあてはまる十二支と、未の相性を見ます。亥・卯・午は10点、反対の位置の丑は0点、そのほかは5点です。' },
   { name: '数秘術', max: 15, text: '誕生日の月と日に2027を足し、1桁になるまで足していきます。8は15点、1と5は12点、3・4・6は7点、2・7・9は2点です。' },
@@ -70,6 +82,7 @@ const methods = [
 ];
 const methodSources = [
   { name: '姓名判断の計算と吉凶', url: 'https://jobcannon.io/ja/seimei-handan' },
+  { name: 'かなの画数の数え方', url: 'https://www.luft.co.jp/cgi/stroke-fortune-telling.php' },
   { name: '2027年の木星の動き', url: 'https://bestcalendar.jp/2027/horoscope' },
   { name: '木星は幸運の星（HugKum）', url: 'https://hugkum.sho.jp/795710' },
   { name: '星の角度の意味（Astrosofa）', url: 'https://www.astrosofa.com/astrology/Basic-astrology-knowledge/Aspects-in-Astrology' },
@@ -81,20 +94,32 @@ const methodSources = [
 ---
 <Base title={title} description={description} ogImage={ogPath('anime-unsei-2027')} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '2027年 運がいいアニメキャラ' }]}>
   <div class="container">
-    <h1>2027年、一番運がいい<br class="un-br" />“かもしれない”<br class="un-br" />アニメキャラランキング<span class="un-sub">5つの占いで164人を計算したTOP10</span></h1>
-    <p>名前の画数と誕生日から、2027年の運を100点満点で計算しました。占いの結果を楽しむ遊びの企画で、作品や公式の設定とは関係ありません。</p>
+    <h1>2027年、一番運がいい<br class="un-br" />“かもしれない”<br class="un-br" />アニメキャラランキング<span class="un-sub">選んだ{data.candidates}人の中で計算したTOP10</span></h1>
+    <p>名前の画数と誕生日から、アニメキャラ{data.candidates}人の2027年の運を、100点満点で計算しました。同じ点の人は、同じ順位です。占いの結果を楽しむ遊びの企画で、作品や公式の設定とは関係ありません。</p>
+
+    <section class="un-five" aria-labelledby="five">
+      <h2 id="five">使った占いは、この5つ</h2>
+      <ul>
+        {fortunes.map((f) => <li><b>{f.name}</b><span>{f.by}</span><em>{f.max}点</em></li>)}
+      </ul>
+      <p>合わせて100点満点です。<a href="#how">くわしい計算のしかた</a></p>
+    </section>
 
     <section class="section" id="top10">
       <h2 class="section-title">1位から10位まで</h2>
+      <p class="un-legend"><span><Mark m="◎" />満点の80%以上</span><span><Mark m="○" />50%以上</span><span><Mark m="△" />50%未満</span></p>
       <ol class="card un-top">
         {chars.map((c) => (
           <li>
             <span class:list={['un-no', c.rank <= 3 && 'top']}>{c.rank}</span>
             <PvThumb pv={c.pv} work={c.work} href={hrefOf(c.slug)} fallback="PV準備中" />
-            <a href={`#rank${c.rank}`}>
+            <a href={`#${c.id}`}>
               <span class="un-who"><b>{c.name}</b><small>{c.work}</small></span>
               <span class="un-pt"><b>{c.total}</b>点</span>
             </a>
+            <ul class="un-marks" aria-label={`${c.name}の5つの占いの結果`}>
+              {fortunes.map((f) => <li><span>{f.short}</span><Mark m={markOf(c.points[f.key], f.max)} /></li>)}
+            </ul>
           </li>
         ))}
       </ol>
@@ -107,12 +132,12 @@ const methodSources = [
         {chars.map((c) => {
           const href = hrefOf(c.slug);
           return (
-            <article class="card un-char" id={`rank${c.rank}`}>
+            <article class="card un-char" id={c.id}>
               <div class="un-head">
                 <p class:list={['un-rank', c.rank <= 3 && 'top']}><b>{c.rank}</b>位</p>
                 <div>
                   <p class="un-work">『{c.work}』</p>
-                  <h3>{c.name}<small>{c.kana}</small></h3>
+                  <h3>{c.name}{c.kana && <small>{c.kana}</small>}</h3>
                 </div>
                 <p class="un-total"><b>{c.total}</b>点</p>
               </div>
@@ -136,11 +161,29 @@ const methodSources = [
                   })}
                 </ul>
               </div>
+              {watchOf(c).length > 0 && <dl class="un-vod"><dt>見られる所</dt><PickVod services={watchOf(c)} /></dl>}
               {href && <p class="un-link"><a href={href}>『{c.work}』はどこで見られる？</a></p>}
             </article>
           );
         })}
       </div>
+    </section>
+
+    <section class="section" id="others">
+      <h2 class="section-title">あの人は何位？</h2>
+      <p>10位に入らなかった、有名なキャラの順位です。</p>
+      <ol class="card un-top un-others">
+        {others.map((o) => (
+          <li>
+            <span class="un-no">{o.rank}</span>
+            <PvThumb pv={o.pv} work={o.work} href={o.href} fallback="PV準備中" />
+            <div class="un-row">
+              <span class="un-who"><b>{o.name}</b><small>{o.work}</small></span>
+              <span class="un-pt"><b>{o.total}</b>点</span>
+            </div>
+          </li>
+        ))}
+      </ol>
     </section>
 
     <section class="section" id="how">
@@ -152,10 +195,12 @@ const methodSources = [
       <h3 class="un-h3">知っておいてほしいこと</h3>
       <ul class="un-notes">
         <li>それぞれの占いを何点にするかは、アニメネットが決めました。点を出す前に決めて、結果を見てからは変えていません。</li>
-        <li>対象は、姓と名がそろった日本名の有名キャラ{data.candidates}人です。アニメネットが選んだ人たちで、すべてのアニメのキャラを調べた順位ではありません。</li>
-        <li>姓名判断は流派によって画数の数え方が違います。旧字体で数えると結果が変わります。</li>
-        <li>生まれ年は公式にわからないキャラが多いため、使っていません。十二支は生まれた月で見ています。</li>
-        <li>誕生日を公式の発表で確かめたのは、この10人です。点数では10位以内だった渚カヲルと真島太一は、公式の発表で誕生日を確かめられなかったため、順位から外しました。</li>
+        <li>「選んだ{data.candidates}人の中で」の順位です。国内でよく知られた作品のキャラと、海外のアニメサイトAniListで人気の高いキャラから、点を計算する前に{data.candidates}人を決めました（2026年12月25日時点）。</li>
+        <li>この{data.candidates}人のほかには、もっと点の高いキャラもいます。たとえば『進撃の巨人』のキース・シャーディスは、同じ計算で92点になります（誕生日は公式の発表で確かめていません）。</li>
+        <li>姓と名の両方がわからない人は、五格が出せないので入っていません。ドラえもん、ナミ、フリーレンなどです。使った名簿に誕生日が載っていなかった人も入っていません。</li>
+        <li>姓名判断は流派によって画数の数え方が違います。旧字体で数えたり、かなを別の数え方にしたりすると、結果が変わります。</li>
+        <li>生まれ年は公式にわからないキャラが多いため、使っていません。十二支は生まれた月で見ています。星座と十二支の月は、2027年に太陽が移る日で区切りました。</li>
+        <li>誕生日を公式の発表で確かめたのは、10位までの人です。11位から下は、AniListとWikidataに載っている誕生日で計算しました。4位と同じ点だった鶫誠士郎は、公式の発表で誕生日を確かめられなかったため、順位から外しました。</li>
       </ul>
     </section>
 
@@ -172,13 +217,24 @@ const methodSources = [
 
 <style>
   .un-sub { display: block; margin: 8px 0; font-size: 16px; line-height: 1.5; }
+  .un-five { margin: 24px 0; }
+  .un-five h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.4; }
+  .un-five ul { display: grid; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .un-five li { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+  .un-five span { font-size: 14px; color: var(--sub); }
+  .un-five em { font-style: normal; font-weight: 700; }
+  .un-five p { margin: 8px 0 0; font-size: 14px; }
+  .un-marks { grid-column: 1 / -1; display: flex; justify-content: space-between; list-style: none; margin: 0; padding: 0; }
+  .un-marks :global(svg) { flex: none; width: 18px; height: 18px; }
+  .un-top .un-marks li { display: flex; align-items: center; gap: 4px; padding: 0; border: 0; font-size: 14px; line-height: 1.4; white-space: nowrap; }
   .un-top { list-style: none; margin: 16px 0 0; padding-block: 0; }
-  .un-top li { display: grid; grid-template-columns: 32px 80px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .un-top li:last-child { border-bottom: 0; }
-  .un-top a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; color: inherit; text-decoration: none; }
+  .un-top > li { display: grid; grid-template-columns: 32px 80px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .un-top > li:last-child { border-bottom: 0; }
+  .un-top a, .un-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; color: inherit; text-decoration: none; }
   .un-no { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius); background: var(--warm); font-weight: 700; line-height: 1; }
   .un-no.top { background: var(--ink); color: #fff; }
   .un-who b, .un-who small { display: block; line-height: 1.5; }
+  .un-who b { word-break: keep-all; overflow-wrap: anywhere; }
   .un-who small { font-size: 14px; color: var(--sub); }
   .un-pt { font-size: 14px; }
   .un-pt b { margin-right: 2px; font-size: 20px; }
@@ -195,7 +251,7 @@ const methodSources = [
   .un-total { font-size: 14px; }
   .un-total b { margin-right: 2px; font-size: 26px; }
   .un-char > p { margin: 0; }
-  .un-catch { font-weight: 700; line-height: 1.6; text-wrap: balance; }
+  .un-catch { font-weight: 700; line-height: 1.6; text-wrap: balance; word-break: auto-phrase; }
   .un-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 14px; }
   .un-legend span { display: inline-flex; align-items: center; gap: 6px; }
   .un-calc h4 { margin: 0 0 8px; font-size: 14px; line-height: 1.6; }
@@ -205,6 +261,9 @@ const methodSources = [
   .un-p { text-align: right; white-space: nowrap; color: var(--sub); }
   .un-p b { color: var(--ink); }
   .un-link { font-size: 14px; }
+  .un-vod { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; margin: 0; font-size: 14px; line-height: 1.6; }
+  .un-vod dt { color: var(--sub); }
+  .un-vod :global(dd) { margin: 0; }
   .un-how { margin: 16px 0 0; padding-block: 0; }
   .un-how > div { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .un-how > div:last-child { border-bottom: 0; }
@@ -215,19 +274,25 @@ const methodSources = [
   .un-notes { margin: 0; padding-left: 1.4em; }
   .un-notes li + li { margin-top: 8px; }
   @media (max-width: 359px) {
-    .un-top li { grid-template-columns: 24px 64px minmax(0, 1fr); gap: 8px; }
+    .un-top > li { grid-template-columns: 24px 64px minmax(0, 1fr); gap: 8px; }
     .un-no { width: 24px; }
     .un-pt b { font-size: 16px; }
+    .un-top .un-marks li { font-size: 12px; gap: 2px; }
   }
   @media (min-width: 768px) {
     .un-br { display: none; }
+    .un-five ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; border-top: 0; }
+    .un-five li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .un-five span { grid-column: 1 / -1; grid-row: 2; }
     .un-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 32px; }
-    .un-top li:nth-child(5) { border-bottom: 0; }
+    .un-top > li:nth-child(5) { border-bottom: 0; }
+    .un-others { grid-template-rows: repeat(2, auto); }
+    .un-others > li:nth-child(2) { border-bottom: 0; }
     .un-char { grid-template-columns: 320px minmax(0, 1fr); column-gap: 24px; }
     .un-calc li { grid-template-columns: 64px 20px minmax(0, 1fr) 64px; }
     .un-why { grid-column: auto; grid-row: auto; }
     .un-head h3 small { display: inline; margin-left: 8px; }
-    .un-head, .un-calc, .un-link { grid-column: 1 / -1; }
+    .un-head, .un-calc, .un-vod, .un-link { grid-column: 1 / -1; }
     .un-char > :global(.pvt) { grid-row: 2 / span 2; align-self: start; }
     .un-catch { align-self: end; }
   }

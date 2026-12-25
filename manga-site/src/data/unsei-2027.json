@@ -1,10 +1,11 @@
 {
-  "_note": "2027年 運がいい“かもしれない”アニメキャラランキング（/anime/unsei-2027/）。順位と点は project-files unsei-2027/v2 の計算（rank2.py、検算 kensan.py）から写したもの。手で点を直さない。誕生日は birthday のURL、人物の紹介は sources のURL（公式）で checkedAt の日に確認。pv は公式チャンネルの動画だけ",
+  "_note": "2027年 運がいい“かもしれない”アニメキャラランキング（/anime/unsei-2027/）。順位と点は project-files unsei-2027/v3 の計算（計算結果_v3_鶫を外した順位.json、検算 kensan3.py）から写したもの。手で点を直さない。同点は同じ順位。strokes は［姓］［名］の順。誕生日は birthday のURL、人物の紹介は sources のURL（birthday と同じ時は空）で checkedAt の日に確認。pv は公式チャンネルの動画だけ。watch は配信先（src/data/availability のID。netflix は作品ページが無い作品）",
   "checkedAt": "2026-12-25",
-  "candidates": 164,
+  "candidates": 1000,
   "chars": [
     {
       "rank": 1,
+      "id": "no1",
       "name": "死柄木弔",
       "kana": "しがらき とむら",
       "work": "僕のヒーローアカデミア",
@@ -12,7 +13,7 @@
       "month": 4,
       "day": 4,
       "catch": "まさかの1位は、敵のリーダーでした。",
-      "text": "ヒーローを目指す生徒たちの前に立ちはだかる「敵連合」のリーダー。“個性”は、触れたものを崩す「崩壊」です。世の中を壊そうとしている人の2027年が、164人の中でいちばん晴れやかという結果になりました。誕生日は大安、総格は大吉。星座以外の4つに◎がついています。",
+      "text": "ヒーローを目指す生徒たちの前に立ちはだかる「敵連合」のリーダー。“個性”は、触れたものを崩す「崩壊」です。世の中を壊そうとしている人の2027年が、1000人の中でいちばん晴れやかという結果になりました。誕生日は大安、総格は大吉。星座以外の4つに◎がついています。",
       "strokes": [
         [
           6,
@@ -62,6 +63,7 @@
         "title": "死柄木弔 キャラクターPV（FINAL SEASON）",
         "channel": "TOHO animation チャンネル"
       },
+      "watch": "Q63686324",
       "birthday": {
         "name": "アニメ公式サイト",
         "url": "https://heroaca.com/character/chara_group06/06-01/"
@@ -70,6 +72,7 @@
     },
     {
       "rank": 2,
+      "id": "no2",
       "name": "菊丸英二",
       "kana": "きくまる えいじ",
       "work": "テニスの王子様",
@@ -127,6 +130,7 @@
         "title": "20周年記念PV",
         "channel": "アニメ 新テニスの王子様 オフィシャルチャンネル"
       },
+      "watch": "Q11319338",
       "birthday": {
         "name": "アニメ公式X",
         "url": "https://x.com/tenipuri_staff/status/1994059907503366550"
@@ -139,7 +143,374 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 2,
+      "id": "no3",
+      "name": "ヤン・ウェンリー",
+      "kana": "",
+      "work": "銀河英雄伝説",
+      "slug": "legend-of-the-galactic-heroes",
+      "month": 4,
+      "day": 4,
+      "catch": "「不敗の魔術師」の誕生日は、大安でした。",
+      "text": "自由惑星同盟軍の大将で、イゼルローン要塞の司令官。すぐれた作戦を立てる力から「不敗の魔術師」と呼ばれています。誕生日は1位の死柄木弔と同じ4月4日。星座・十二支・数秘術・六曜はまったく同じ50点で、差がついたのは名前だけでした。外格の凶がなければ、もっと上に行けた計算です。",
+      "strokes": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3,
+          2,
+          2,
+          1
+        ]
+      ],
+      "kaku": [
+        {
+          "name": "総格",
+          "n": 15,
+          "luck": "大吉"
+        },
+        {
+          "name": "人格",
+          "n": 5,
+          "luck": "大吉"
+        },
+        {
+          "name": "地格",
+          "n": 11,
+          "luck": "大吉"
+        },
+        {
+          "name": "外格",
+          "n": 10,
+          "luck": "凶"
+        }
+      ],
+      "sign": "牡羊",
+      "branch": "卯",
+      "number": 1,
+      "rokuyo": "大安",
+      "points": {
+        "name": 32,
+        "star": 13,
+        "branch": 10,
+        "number": 12,
+        "rokuyo": 15
+      },
+      "total": 82,
+      "pv": {
+        "id": "A6u-e9PA2zI",
+        "title": "『銀河英雄伝説 Die Neue These』2024年テレビ放送PV（ヤンVer.）",
+        "channel": "SHOCHIKU anime チャンネル【公式】"
+      },
+      "watch": "Q113531598",
+      "birthday": {
+        "name": "アニメ公式サイト",
+        "url": "https://gineiden-anime.com/character-fpdf.html"
+      },
+      "sources": []
+    },
+    {
+      "rank": 4,
+      "id": "no4",
+      "name": "タリア・ヤン",
+      "kana": "",
+      "work": "サイバーパンク: エッジランナーズ2",
+      "slug": "cyberpunk-edgerunners-2",
+      "month": 4,
+      "day": 2,
+      "catch": "4月2日が大安だったら、1位でした。",
+      "text": "大企業の高層ビルで育ち、いまは過激なギャング「メイルストローム」のなかで生きる、自立心の強い人物。数秘術は「収穫と成功の年」とされる8で満点、総格・人格・外格は大吉です。大きく点を落としたのは六曜でした。2027年4月2日は先負で、15点中6点です。大安なら90.5点で、死柄木弔を抜いていました。",
+      "strokes": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          2,
+          2
+        ]
+      ],
+      "kaku": [
+        {
+          "name": "総格",
+          "n": 11,
+          "luck": "大吉"
+        },
+        {
+          "name": "人格",
+          "n": 5,
+          "luck": "大吉"
+        },
+        {
+          "name": "地格",
+          "n": 7,
+          "luck": "吉"
+        },
+        {
+          "name": "外格",
+          "n": 6,
+          "luck": "大吉"
+        }
+      ],
+      "sign": "牡羊",
+      "branch": "卯",
+      "number": 8,
+      "rokuyo": "先負",
+      "points": {
+        "name": 37.5,
+        "star": 13,
+        "branch": 10,
+        "number": 15,
+        "rokuyo": 6
+      },
+      "total": 81.5,
+      "pv": {
+        "id": "CJe_5vWHtNg",
+        "title": "予告編",
+        "channel": "Netflix Japan"
+      },
+      "watch": "netflix",
+      "birthday": {
+        "name": "公式サイト",
+        "url": "https://www.cyberpunk.net/en/edgerunners2"
+      },
+      "sources": [
+        {
+          "name": "CD PROJEKT RED Japan 公式X",
+          "url": "https://x.com/CDPRJP/status/2071911625729118635"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "no5",
+      "name": "南ことり",
+      "kana": "みなみ ことり",
+      "work": "ラブライブ！",
+      "slug": "love-live-school-idol-project",
+      "month": 9,
+      "day": 12,
+      "catch": "姓名判断が、40点満点。",
+      "text": "スクールアイドルグループ「μ's（ミューズ）」のメンバー。総格・人格・地格・外格の4つがすべて大吉で、姓名判断は40点満点でした。1000人のうち、満点は10人だけです。星座は水野亜美と同じ乙女座。2人とも、木星が入ってくる7月26日からが楽しみです。",
+      "strokes": [
+        [
+          9
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "kaku": [
+        {
+          "name": "総格",
+          "n": 15,
+          "luck": "大吉"
+        },
+        {
+          "name": "人格",
+          "n": 11,
+          "luck": "大吉"
+        },
+        {
+          "name": "地格",
+          "n": 6,
+          "luck": "大吉"
+        },
+        {
+          "name": "外格",
+          "n": 5,
+          "luck": "大吉"
+        }
+      ],
+      "sign": "乙女",
+      "branch": "酉",
+      "number": 5,
+      "rokuyo": "先勝",
+      "points": {
+        "name": 40,
+        "star": 15,
+        "branch": 5,
+        "number": 12,
+        "rokuyo": 9
+      },
+      "total": 81,
+      "pv": {
+        "id": "xOR3GvjFuzM",
+        "title": "TVアニメ1期 アニメーションPV集 前編",
+        "channel": "(Love Live! series)ラブライブ！シリーズ公式チャンネル"
+      },
+      "watch": "Q120334047",
+      "birthday": {
+        "name": "公式の発表（PR TIMES）",
+        "url": "https://prtimes.jp/main/html/rd/p/000002094.000014827.html"
+      },
+      "sources": [
+        {
+          "name": "公式グッズの発表（@Press）",
+          "url": "https://www.atpress.ne.jp/news/56845"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "no6",
+      "name": "花輪和彦",
+      "kana": "はなわ かずひこ",
+      "work": "ちびまる子ちゃん",
+      "slug": "chibi-maruko-chan",
+      "month": 8,
+      "day": 7,
+      "catch": "お金持ちの「花輪クン」は、星も名前も強い。",
+      "text": "「ヘ〜イ、ベイビー」でおなじみ、まる子のクラスメイトの花輪クン。ベテランの世話係「ヒデじい」がいる、お金持ちの家の子です。星座と数秘術はどちらも満点で、総格39も大吉。ただ、2027年の誕生日は赤口で、六曜は3点しか取れませんでした。同じ8月7日生まれの野比のび太は13位です。",
+      "strokes": [
+        [
+          7,
+          15
+        ],
+        [
+          8,
+          9
+        ]
+      ],
+      "kaku": [
+        {
+          "name": "総格",
+          "n": 39,
+          "luck": "大吉"
+        },
+        {
+          "name": "人格",
+          "n": 23,
+          "luck": "大吉"
+        },
+        {
+          "name": "地格",
+          "n": 17,
+          "luck": "吉"
+        },
+        {
+          "name": "外格",
+          "n": 16,
+          "luck": "大吉"
+        }
+      ],
+      "sign": "獅子",
+      "branch": "未",
+      "number": 8,
+      "rokuyo": "赤口",
+      "points": {
+        "name": 37.5,
+        "star": 20,
+        "branch": 5,
+        "number": 15,
+        "rokuyo": 3
+      },
+      "total": 80.5,
+      "pv": {
+        "id": "dxEOOyFOwFI",
+        "title": "第1481話「花輪邸ついに公開」ほか 予告",
+        "channel": "【公式】ちびまる子ちゃんねる"
+      },
+      "watch": "Q106561023",
+      "birthday": {
+        "name": "公式X",
+        "url": "https://x.com/tweet_maruko/status/1953259819844194490"
+      },
+      "sources": [
+        {
+          "name": "GetNavi web",
+          "url": "https://getnavi.jp/book/70024"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "no7",
+      "name": "ジョナサン・ジョースター",
+      "kana": "",
+      "work": "ジョジョの奇妙な冒険",
+      "slug": "jojos-bizarre-adventure",
+      "month": 4,
+      "day": 4,
+      "catch": "4月4日生まれが、10位までに3人。",
+      "text": "第1部の主人公で、イギリスの名門貴族・ジョースター家の長男。あだ名は「ジョジョ」。誇り高い紳士です。死柄木弔、ヤン・ウェンリーと同じ4月4日生まれで、名前以外の4つは3人とも同じ50点。名前の画数の差で、1位・2位・7位に分かれました。",
+      "strokes": [
+        [
+          5,
+          3,
+          1,
+          2,
+          3,
+          1
+        ],
+        [
+          5,
+          3,
+          2,
+          3,
+          2
+        ]
+      ],
+      "kaku": [
+        {
+          "name": "総格",
+          "n": 30,
+          "luck": "半吉"
+        },
+        {
+          "name": "人格",
+          "n": 6,
+          "luck": "大吉"
+        },
+        {
+          "name": "地格",
+          "n": 15,
+          "luck": "大吉"
+        },
+        {
+          "name": "外格",
+          "n": 24,
+          "luck": "大吉"
+        }
+      ],
+      "sign": "牡羊",
+      "branch": "卯",
+      "number": 1,
+      "rokuyo": "大安",
+      "points": {
+        "name": 30,
+        "star": 13,
+        "branch": 10,
+        "number": 12,
+        "rokuyo": 15
+      },
+      "total": 80,
+      "pv": {
+        "id": "XQ4NQRZ4e0g",
+        "title": "アニメーションシリーズ 15周年ティザーPV",
+        "channel": "Warner Bros. Japan Anime"
+      },
+      "watch": "Q28930028",
+      "birthday": {
+        "name": "公式X",
+        "url": "https://x.com/araki_jojo/status/1378531069281017861"
+      },
+      "sources": [
+        {
+          "name": "公式サイト キャラクター",
+          "url": "https://jojo-portal.com/en/anime/pb-bt/character/pb/01/"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "no8",
       "name": "水野亜美",
       "kana": "みずの あみ",
       "work": "美少女戦士セーラームーン",
@@ -197,6 +568,7 @@
         "title": "30周年記念映像",
         "channel": "Pretty Guardian Sailor Moon Official"
       },
+      "watch": "Q704353",
       "birthday": {
         "name": "公式サイト",
         "url": "https://sailormoon-official.com/store/240828_birthday.php"
@@ -209,105 +581,35 @@
       ]
     },
     {
-      "rank": 4,
-      "name": "野比のび太",
-      "kana": "のび のびた",
-      "work": "ドラえもん",
-      "slug": "doraemon",
-      "month": 8,
-      "day": 7,
-      "catch": "あののび太くんが、164人中4位です。",
-      "text": "頼りないけれど、正義感があって心のやさしい小学生。いつも運が悪そうに見えて、星座占いと数秘術はどちらも満点でした。名前には「すこやかに大きく、どこまでも、のびてほしい」という願いが込められていて、姓名判断もしっかり◎です。惜しかったのは誕生日が赤口だったこと。大安なら1位でした。",
+      "rank": 8,
+      "id": "no9",
+      "name": "平子真子",
+      "kana": "ひらこ しんじ",
+      "work": "BLEACH",
+      "slug": "bleach",
+      "month": 5,
+      "day": 10,
+      "catch": "隊長の名前は、総格も人格も地格も大吉。",
+      "text": "護廷十三隊、五番隊の隊長。姓名判断は総格21、人格13、地格13がそろって大吉です。数秘術は「収穫と成功の年」とされる8で満点。誕生日の5月10日は、大安の次に縁起がよいとされる友引でした。星座と十二支はちょうど半分の点で、8位に入りました。",
       "strokes": [
         [
-          11,
-          4
+          5,
+          3
         ],
         [
-          1,
-          3,
-          4
+          10,
+          3
         ]
       ],
       "kaku": [
         {
           "name": "総格",
-          "n": 23,
+          "n": 21,
           "luck": "大吉"
         },
         {
           "name": "人格",
-          "n": 5,
-          "luck": "大吉"
-        },
-        {
-          "name": "地格",
-          "n": 8,
-          "luck": "吉"
-        },
-        {
-          "name": "外格",
-          "n": 18,
-          "luck": "吉"
-        }
-      ],
-      "sign": "獅子",
-      "branch": "未",
-      "number": 8,
-      "rokuyo": "赤口",
-      "points": {
-        "name": 35.0,
-        "star": 20,
-        "branch": 5,
-        "number": 15,
-        "rokuyo": 3
-      },
-      "total": 78.0,
-      "pv": {
-        "id": "FFWudhbUccc",
-        "title": "『映画ドラえもん のび太の蒸気時間車』特報",
-        "channel": "【公式】ドラえもん / 藤子・F・不二雄チャンネル"
-      },
-      "birthday": {
-        "name": "公式サイト",
-        "url": "https://dora-world.com/contents/2007"
-      },
-      "sources": [
-        {
-          "name": "公式サイト 名前の由来",
-          "url": "https://dora-world.com/sp/tencomi_detective/nobita/nobita_vol001.html"
-        }
-      ]
-    },
-    {
-      "rank": 5,
-      "name": "御影玲王",
-      "kana": "みかげ れお",
-      "work": "ブルーロック",
-      "slug": "blue-lock",
-      "month": 8,
-      "day": 12,
-      "catch": "何もかも持っている御曹司は、運も持っていた。",
-      "text": "御影コーポレーションの御曹司。ワールドカップ優勝を目指し、凪誠士郎を誘ってサッカーを始めました。何でもこなす器用さが武器です。星座は2027年にいちばん強い獅子座で満点、誕生日は大安。お金も才能も運もあるという、少しずるい結果になりました。",
-      "strokes": [
-        [
-          12,
-          15
-        ],
-        [
-          9,
-          4
-        ]
-      ],
-      "kaku": [
-        {
-          "name": "総格",
-          "n": 40,
-          "luck": "半吉"
-        },
-        {
-          "name": "人格",
-          "n": 24,
+          "n": 13,
           "luck": "大吉"
         },
         {
@@ -317,7 +619,79 @@
         },
         {
           "name": "外格",
-          "n": 16,
+          "n": 8,
+          "luck": "吉"
+        }
+      ],
+      "sign": "牡牛",
+      "branch": "巳",
+      "number": 8,
+      "rokuyo": "友引",
+      "points": {
+        "name": 37.5,
+        "star": 10,
+        "branch": 5,
+        "number": 15,
+        "rokuyo": 12
+      },
+      "total": 79.5,
+      "pv": {
+        "id": "g2iWIWqJ39s",
+        "title": "千年血戦篇-禍進譚- メインPV",
+        "channel": "『BLEACH』アニメ公式チャンネル"
+      },
+      "watch": "Q5362638",
+      "birthday": {
+        "name": "集英社 JUMP j BOOKS公式X",
+        "url": "https://x.com/JUMP_j_BOOKS/status/2053305272706420883"
+      },
+      "sources": [
+        {
+          "name": "公式ゲーム 人物紹介",
+          "url": "https://www.bleach-bravesouls.com/character/novel_hirako.html"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "no10",
+      "name": "海崎新太",
+      "kana": "かいざき あらた",
+      "work": "ReLIFE",
+      "slug": "relife",
+      "month": 8,
+      "day": 12,
+      "catch": "人生をやり直す27歳に、幸運の星。",
+      "text": "仕事を辞めて落ち込んでいた27歳。「リライフ」という実験の対象に選ばれ、もう一度、高校3年生として学校に通います。星座は、幸運の星・木星が7月26日までいる獅子座で満点。2027年の誕生日は大安です。やり直しの物語の主人公らしい、明るい結果になりました。",
+      "strokes": [
+        [
+          9,
+          11
+        ],
+        [
+          13,
+          4
+        ]
+      ],
+      "kaku": [
+        {
+          "name": "総格",
+          "n": 37,
+          "luck": "吉"
+        },
+        {
+          "name": "人格",
+          "n": 24,
+          "luck": "大吉"
+        },
+        {
+          "name": "地格",
+          "n": 17,
+          "luck": "吉"
+        },
+        {
+          "name": "外格",
+          "n": 13,
           "luck": "大吉"
         }
       ],
@@ -326,379 +700,70 @@
       "number": 4,
       "rokuyo": "大安",
       "points": {
-        "name": 30,
+        "name": 32.5,
         "star": 20,
         "branch": 5,
         "number": 7,
         "rokuyo": 15
       },
-      "total": 77,
+      "total": 79.5,
       "pv": {
-        "id": "scNHgkRlJn4",
-        "title": "第1弾PV",
-        "channel": "バンダイナムコフィルムワークス チャンネル"
+        "id": "1ER57qPmG5g",
+        "title": "アニメPV",
+        "channel": "comico"
       },
+      "watch": "Q112619049",
       "birthday": {
-        "name": "公式ゲームX",
-        "url": "https://x.com/BLUELOCK_WM/status/1954936035030499735"
+        "name": "アニメ公式サイト",
+        "url": "https://relife-anime.com/character/"
       },
-      "sources": [
-        {
-          "name": "アニメ公式サイト キャラクター",
-          "url": "https://tv.bluelock-pr.com/tv1st/character/"
-        }
-      ]
+      "sources": []
+    }
+  ],
+  "others": [
+    {
+      "rank": 13,
+      "name": "野比のび太",
+      "work": "ドラえもん",
+      "slug": "doraemon",
+      "total": 78.0,
+      "pv": {
+        "id": "FFWudhbUccc",
+        "title": "『映画ドラえもん のび太の蒸気時間車』特報",
+        "channel": "【公式】ドラえもん / 藤子・F・不二雄チャンネル"
+      }
     },
     {
-      "rank": 6,
+      "rank": 22,
       "name": "うちはサスケ",
-      "kana": "うちは さすけ",
       "work": "NARUTO -ナルト-",
       "slug": "naruto",
-      "month": 7,
-      "day": 23,
-      "catch": "クールな優等生は、獅子座のいちばん端。",
-      "text": "忍者学校を首席で卒業し、ナルト、サクラと同じ第七班に入った忍。好きな食べ物はおかかのおむすびとトマトです。7月23日生まれは獅子座が始まる日。1日早ければ蟹座で、星座占いは20点から5点に下がるところでした。",
-      "strokes": [
-        [
-          2,
-          2,
-          3
-        ],
-        [
-          3,
-          2,
-          3
-        ]
-      ],
-      "kaku": [
-        {
-          "name": "総格",
-          "n": 15,
-          "luck": "大吉"
-        },
-        {
-          "name": "人格",
-          "n": 6,
-          "luck": "大吉"
-        },
-        {
-          "name": "地格",
-          "n": 8,
-          "luck": "吉"
-        },
-        {
-          "name": "外格",
-          "n": 9,
-          "luck": "凶"
-        }
-      ],
-      "sign": "獅子",
-      "branch": "未",
-      "number": 5,
-      "rokuyo": "先勝",
-      "points": {
-        "name": 29.5,
-        "star": 20,
-        "branch": 5,
-        "number": 12,
-        "rokuyo": 9
-      },
       "total": 75.5,
       "pv": {
         "id": "msjHeUBGItM",
         "title": "『NARUTO-ナルト- SHADOW RISING』最新映像",
         "channel": "NARUTO / BORUTO Official Channel"
-      },
-      "birthday": {
-        "name": "公式サイト",
-        "url": "https://naruto-official.com/news/01_1858"
-      },
-      "sources": [
-        {
-          "name": "公式サイト 人物紹介",
-          "url": "https://naruto-official.com/news/01_1856"
-        }
-      ]
+      }
     },
     {
-      "rank": 7,
+      "rank": 27,
       "name": "五条悟",
-      "kana": "ごじょう さとる",
       "work": "呪術廻戦",
       "slug": "jujutsu-kaisen",
-      "month": 12,
-      "day": 7,
-      "catch": "最強の呪術師も、運では7位。",
-      "text": "呪術高専で教える特級呪術師。軽い調子でマイペースですが、自他ともに認める最強です。苦手なものはお酒。総格21は大吉、2027年の誕生日は大安の次に縁起がよいとされる友引で、姓名判断と六曜に◎がつきました。点が伸びなかったのは数秘術です。",
-      "strokes": [
-        [
-          4,
-          7
-        ],
-        [
-          10
-        ]
-      ],
-      "kaku": [
-        {
-          "name": "総格",
-          "n": 21,
-          "luck": "大吉"
-        },
-        {
-          "name": "人格",
-          "n": 17,
-          "luck": "吉"
-        },
-        {
-          "name": "地格",
-          "n": 11,
-          "luck": "大吉"
-        },
-        {
-          "name": "外格",
-          "n": 5,
-          "luck": "大吉"
-        }
-      ],
-      "sign": "射手",
-      "branch": "子",
-      "number": 3,
-      "rokuyo": "友引",
-      "points": {
-        "name": 37.5,
-        "star": 13,
-        "branch": 5,
-        "number": 7,
-        "rokuyo": 12
-      },
       "total": 74.5,
       "pv": {
         "id": "aybr_9MzKXI",
         "title": "第2期「懐玉・玉折」PV第1弾",
         "channel": "TOHO animation チャンネル"
-      },
-      "birthday": {
-        "name": "公式X",
-        "url": "https://x.com/jujutsu_pr/status/1422781843833704448"
-      },
-      "sources": [
-        {
-          "name": "アニメ公式サイト キャラクター",
-          "url": "https://jujutsukaisen.jp/character/index_1st.php"
-        }
-      ]
+      }
     },
     {
-      "rank": 8,
-      "name": "馬狼照英",
-      "kana": "ばろう しょうえい",
-      "work": "ブルーロック",
-      "slug": "blue-lock",
-      "month": 6,
-      "day": 27,
-      "catch": "王様は、◎が3つに△が2つ。",
-      "text": "みずからを「王様（キング）」と呼ぶストライカー。強い体と正確なシュートで点を取りにいきます。姓名判断、十二支、数秘術は◎、星座と六曜は△。ほどほどの○がひとつもない、いちばん極端な結果でした。王様らしい一年になりそうです。",
-      "strokes": [
-        [
-          10,
-          10
-        ],
-        [
-          13,
-          8
-        ]
-      ],
-      "kaku": [
-        {
-          "name": "総格",
-          "n": 41,
-          "luck": "大吉"
-        },
-        {
-          "name": "人格",
-          "n": 23,
-          "luck": "大吉"
-        },
-        {
-          "name": "地格",
-          "n": 21,
-          "luck": "大吉"
-        },
-        {
-          "name": "外格",
-          "n": 18,
-          "luck": "吉"
-        }
-      ],
-      "sign": "蟹",
-      "branch": "午",
-      "number": 8,
-      "rokuyo": "先負",
-      "points": {
-        "name": 37.5,
-        "star": 5,
-        "branch": 10,
-        "number": 15,
-        "rokuyo": 6
-      },
-      "total": 73.5,
-      "pv": {
-        "id": "g8iNMKef5MQ",
-        "title": "第2弾PV",
-        "channel": "バンダイナムコフィルムワークス チャンネル"
-      },
-      "birthday": {
-        "name": "公式グッズの発表",
-        "url": "https://prtimes.com/main/html/rd/p/000000908.000012048.html"
-      },
-      "sources": [
-        {
-          "name": "アニメ公式サイト キャラクター",
-          "url": "https://tv.bluelock-pr.com/tv1st/character/"
-        }
-      ]
-    },
-    {
-      "rank": 9,
-      "name": "菅原孝支",
-      "kana": "すがわら こうし",
-      "work": "ハイキュー!!",
-      "slug": "haikyu",
-      "month": 6,
-      "day": 13,
-      "catch": "チームを支える副キャプテン、名前が強い。",
-      "text": "烏野高校バレーボール部の3年生で、副キャプテン。ポジションはセッターです。温和な性格でチームをまとめ、狙った場所へのサーブも得意。姓名判断は37.5点で、1位の死柄木弔と同じ点数です。星座と数秘術の△を、名前の強さで支えました。",
-      "strokes": [
-        [
-          11,
-          10
-        ],
-        [
-          7,
-          4
-        ]
-      ],
-      "kaku": [
-        {
-          "name": "総格",
-          "n": 32,
-          "luck": "大吉"
-        },
-        {
-          "name": "人格",
-          "n": 17,
-          "luck": "吉"
-        },
-        {
-          "name": "地格",
-          "n": 11,
-          "luck": "大吉"
-        },
-        {
-          "name": "外格",
-          "n": 15,
-          "luck": "大吉"
-        }
-      ],
-      "sign": "双子",
-      "branch": "午",
-      "number": 3,
-      "rokuyo": "先勝",
-      "points": {
-        "name": 37.5,
-        "star": 7,
-        "branch": 10,
-        "number": 7,
-        "rokuyo": 9
-      },
-      "total": 70.5,
-      "pv": {
-        "id": "GJe4Ro6UQX8",
-        "title": "『ハイキュー!!FLY HIGH』菅原孝支（放課後）キャラクターPV",
-        "channel": "ハイキュー!!FLY HIGH"
-      },
-      "birthday": {
-        "name": "集英社ジャンプの公式ストアX",
-        "url": "https://x.com/Jumpcs_Shueisha/status/1933367668922593744"
-      },
-      "sources": [
-        {
-          "name": "アニメ公式サイト",
-          "url": "https://haikyu.jp/news/1647/"
-        }
-      ]
-    },
-    {
-      "rank": 10,
-      "name": "黄瀬涼太",
-      "kana": "きせ りょうた",
-      "work": "黒子のバスケ",
-      "slug": "kurokos-basketball",
-      "month": 6,
-      "day": 18,
-      "catch": "満点が2つ。それでも10位なのは、赤口だから。",
-      "text": "「キセキの世代」と呼ばれるひとりで、高校は海常。バスケを始めたのは中学2年からですが、一度見たプレーをすぐ自分のものにしてしまいます。十二支と数秘術はどちらも満点で、総格45も大吉。誕生日が大安だったら、82点で2位に並んでいました。",
-      "strokes": [
-        [
-          11,
-          19
-        ],
-        [
-          11,
-          4
-        ]
-      ],
-      "kaku": [
-        {
-          "name": "総格",
-          "n": 45,
-          "luck": "大吉"
-        },
-        {
-          "name": "人格",
-          "n": 30,
-          "luck": "半吉"
-        },
-        {
-          "name": "地格",
-          "n": 15,
-          "luck": "大吉"
-        },
-        {
-          "name": "外格",
-          "n": 15,
-          "luck": "大吉"
-        }
-      ],
-      "sign": "双子",
-      "branch": "午",
-      "number": 8,
-      "rokuyo": "赤口",
-      "points": {
-        "name": 35,
-        "star": 7,
-        "branch": 10,
-        "number": 15,
-        "rokuyo": 3
-      },
-      "total": 70,
-      "pv": {
-        "id": "BPB8AgQjCYA",
-        "title": "『劇場版 黒子のバスケ LAST GAME』本予告",
-        "channel": "アニメ「黒子のバスケ」公式YouTubeチャンネル"
-      },
-      "birthday": {
-        "name": "アニメ公式X",
-        "url": "https://x.com/kurobasanime/status/1934990867070431606"
-      },
-      "sources": [
-        {
-          "name": "公式ゲームX",
-          "url": "https://x.com/KRBS_SR/status/1935170605286048085"
-        }
-      ]
+      "rank": 386,
+      "name": "モンキー・D・ルフィ",
+      "work": "ONE PIECE",
+      "slug": "one-piece",
+      "total": 55,
+      "pv": null
     }
   ]
 }
