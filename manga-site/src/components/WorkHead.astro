@@ -11,6 +11,7 @@ import { animeOf, kanaOf, richOf, introOf, latestVolumeNo, startLabel, type Fran
 import { seasonHeadOf } from '../lib/season-head';
 import { whereAnswerOf } from '../lib/where';
 import WhereLine from './WhereLine.astro';
+import EpisodeLine from './EpisodeLine.astro';
 interface Props {
   f: Franchise;
   h1: string;
@@ -66,6 +67,7 @@ const where = whereLine ? whereAnswerOf(f) : null;
     </div>
   )}
   {whereLine && <WhereLine f={f} answer={where} />}
+  {whereLine && <EpisodeLine f={f} />}
   {pvList.length > 0 && <PvBlock videos={pvList} title={T} />}
   {barStudios.length > 0 && (
     <div class="studio-bar">

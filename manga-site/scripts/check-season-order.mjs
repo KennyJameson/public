@@ -18,7 +18,7 @@ for (const name of names) {
   if (!Array.isArray(d.seasons) || !d.seasons.length) err('seasons が無い');
   let prev = '';
   for (const s of d.seasons ?? []) {
-    for (const k of Object.keys(s)) if (!['label', 'name', 'start', 'episodes', 'note'].includes(k)) err(`seasons の知らない項目: ${k}`);
+    for (const k of Object.keys(s)) if (!['label', 'name', 'start', 'episodes', 'note', 'cours'].includes(k)) err(`seasons の知らない項目: ${k}`);
     if (!s.label) err('label が無い');
     if (!DATE.test(s.start ?? '')) err(`start は YYYY-MM か YYYY-MM-DD: ${s.start}`);
     else if (s.start > today) err(`これから放送する期は書かない: ${s.label}`);

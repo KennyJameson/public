@@ -1,0 +1,38 @@
+{
+ "title": "ハイキュー!!",
+ "seasons": [
+  {
+   "label": "第1期",
+   "start": "2014-04-06",
+   "episodes": 25,
+   "cours": 2
+  },
+  {
+   "label": "第2期",
+   "name": "セカンドシーズン",
+   "start": "2015-10-04",
+   "episodes": 25,
+   "cours": 2
+  },
+  {
+   "label": "第3期",
+   "name": "烏野高校 VS 白鳥沢学園高校",
+   "start": "2016-10-08",
+   "episodes": 10,
+   "cours": 1
+  },
+  {
+   "label": "第4期",
+   "name": "TO THE TOP",
+   "start": "2020-01-11",
+   "episodes": 25
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia「ハイキュー!!」（話数・放送期間）",
+   "url": "https://ja.wikipedia.org/wiki/ハイキュー!!"
+  }
+ ],
+ "checkedAt": "2026-12-25"
+}

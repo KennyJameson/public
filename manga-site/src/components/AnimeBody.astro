@@ -36,6 +36,7 @@ import { studioHref, sameStudioOf, mainStudioNamesOf, findStudio } from '../lib/
 import { titleKanaOf } from '../lib/title-kana';
 import { timelineOf, pageviewsOf, watchTimeOf } from '../lib/extras';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../lib/sequels';
+import { episodeAnswerOf } from '../lib/episode-count';
 import { watchOrderRows } from '../lib/watch-order';
 import { availability } from '../lib/catalog';
 import { dateLabel } from '../lib/offers';
@@ -88,7 +89,10 @@ const descParts = [
   '見た人の感想',
   vodChecked ? 'どこで見れるか（配信サービスの比較）' : null,
 ].filter(Boolean) as string[];
-const description = `${sh ? `${sh.name}は${sh.when}。` : ''}アニメ『${T}』${kana ? `（${kana}）` : ''}${works.length > 1 ? `全${works.length}作品` : ''}の${descParts.join('、')}をまとめました。`;
+// 確かめた話数があれば説明文にも入れる（「◯◯ 全何話」で探す人のため）
+const ep = episodeAnswerOf(f);
+const epText = ep ? `${ep.lead}${ep.main}${ep.cours ? `（${ep.cours}）` : ''}。` : '';
+const description = `${sh ? `${sh.name}は${sh.when}。` : ''}アニメ『${T}』${kana ? `（${kana}）` : ''}${works.length > 1 ? `全${works.length}作品` : ''}の${descParts.join('、')}をまとめました。${epText}`;
 
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
 const groups = vodGroupsOf(f);

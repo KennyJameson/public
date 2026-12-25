@@ -1,0 +1,24 @@
+{
+ "title": "コードギアス 反逆のルルーシュ",
+ "seasons": [
+  {
+   "label": "第1期",
+   "start": "2006-10-06",
+   "episodes": 25
+  },
+  {
+   "label": "第2期",
+   "name": "反逆のルルーシュR2",
+   "start": "2008-04-06",
+   "episodes": 25,
+   "cours": 2
+  }
+ ],
+ "sources": [
+  {
+   "name": "Wikipedia「コードギアス_反逆のルルーシュ」（話数・放送期間）",
+   "url": "https://ja.wikipedia.org/wiki/コードギアス_反逆のルルーシュ"
+  }
+ ],
+ "checkedAt": "2026-12-25"
+}

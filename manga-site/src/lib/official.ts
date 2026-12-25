@@ -14,6 +14,9 @@ export type Season = {
   end?: string;
   /** 初回だけ一挙放送などで曜日が違うとき、毎週の放送が始まる日 */
   weeklyFrom?: string;
+  /** 全何話か・連続で何クールか（公式や信頼できる記事で確かめたときだけ） */
+  episodes?: number;
+  cours?: number;
   broadcast?: string;
   streamStart?: string;
   /** 最新話の期間限定無料配信（ABEMA・TVerなど） */
