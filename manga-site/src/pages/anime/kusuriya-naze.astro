@@ -35,7 +35,6 @@ const near = [
 const yen = (n: number) => `${n.toLocaleString('ja-JP')}円`;
 const [s1, , s3] = d.fans;
 const self = d.spend.find((x) => x.self)!;
-const gundam = d.spend[0];
 const [card, game, anime] = d.otaku;
 const setYen = d.set.reduce((s, x) => s + x.yen, 0);
 const top = (l: { yen?: number; v?: number }[]) => Math.max(...l.map((x) => x.yen ?? x.v ?? 0));
@@ -194,7 +193,9 @@ const ld = JSON.stringify({
         <h3>女の子が主役の作品は、低めに出ている</h3>
         <p>6作品のうち、金額が低い2つは『葬送のフリーレン』と薬屋で、どちらも主人公が女性です。女性ファンが多い作品では、男性キャラの多さがグッズの売れ方に関わるのかもしれません。ただ、比べたのは6作品だけで、低い2つはアニメが始まったばかりでした。主役の性別が理由とは言い切れません。</p>
         <h3>これから変わるかもしれない</h3>
-        <p>今の薬屋のファンがいくら使っているかは、公開されている数字では見つかりませんでした。カードとゲームがそろうこれからは、{yen(gundam.yen)}との差が縮まるかもしれません（ここは編集部の見方です）。</p>
+        <p>今の薬屋のファンがいくら使っているかは、公開されている数字では見つかりませんでした。</p>
+        <p>ただ、ゲームが出ても、ガンダムのように大きく増えるとは限りません。SBペイメントサービスの2025年の調査で、スマホゲームに多く課金する人の割合が高かったのは、20代の女性と30代の男性でした。40代以上の女性が多い薬屋のファンとは、少し違う層です。</p>
+        <p>一方で、『まおまじ』はパズルゲームです。同じ調査で、女性がよく遊ぶゲームの1位は、どの年代でもパズルでした。大きな課金よりも、毎日少しずつ長く遊ばれるゲームになるかもしれません（ここは編集部の見方です）。</p>
       </div>
     </section>
 
@@ -254,6 +255,7 @@ const ld = JSON.stringify({
       <li>映画の興行収入：<a href="https://collabo-cafe.com/events/collabo/kusuriya-movie-hiho-boxoffice-214oku-2026/" target="_blank" rel="noopener">コラボカフェ</a></li>
       <li>カードゲーム：<a href="https://www.gamer.ne.jp/news/202506190038/" target="_blank" rel="noopener">Gamer</a>／ゲームアプリ：<a href="https://www.famitsu.com/article/202612/96710" target="_blank" rel="noopener">ファミ通.com</a></li>
       <li>ガンダムの商品：<a href="https://gamebiz.jp/news/425805" target="_blank" rel="noopener">gamebiz</a>／ハイキュー!!の映画：<a href="https://press.moviewalker.jp/news/article/1182797/" target="_blank" rel="noopener">MOVIE WALKER PRESS</a></li>
+      <li>スマホゲームの課金と、よく遊ぶジャンル：<a href="https://www.zaikei.co.jp/releases/2925337/" target="_blank" rel="noopener">SBペイメントサービスの調査（財経新聞の掲載）</a></li>
       <li>韓国・アジアのドラマを見る年代：<a href="https://markezine.jp/news/detail/49115" target="_blank" rel="noopener">MarkeZine（LINEリサーチの調査）</a></li>
       <li>1月のアニメ：<a href="https://matsurika-anime.com/" target="_blank" rel="noopener">『茉莉花官吏伝』公式サイト</a>／<a href="https://futsutsuka.net/" target="_blank" rel="noopener">『ふつつかな悪女ではございますが』公式サイト</a></li>
       <li>本の値段：<a href="https://store.tsite.jp/item-detail/humanities/32912.html" target="_blank" rel="noopener">蔦屋書店</a>／<a href="https://www.mangazenkan.com/items/12828669/" target="_blank" rel="noopener">漫画全巻ドットコム</a>／<a href="https://collabo-cafe.com/events/collabo/sundaygx-kusuriya-no-hitorigoto-comics23-release/" target="_blank" rel="noopener">コラボカフェ</a></li>
