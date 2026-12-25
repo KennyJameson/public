@@ -11,6 +11,8 @@ export type NewsItem = {
   tag: string;
   franchise?: string;
   title: string;
+  /** 検索結果に出す題名。title が長くて切れるときだけ書く（ページの見出しは title のまま） */
+  searchTitle?: string;
   headline: string;
   /** 何の作品の話か（「劇場版 僕のヒーローアカデミア」） */
   subject: string;

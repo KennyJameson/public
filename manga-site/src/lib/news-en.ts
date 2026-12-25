@@ -8,6 +8,8 @@ import { enBySlug } from './en';
 export type NewsEnFile = {
   slug: string;
   title: string;
+  /** 検索結果に出す題名。title が長くて切れるときだけ書く（ページの見出しは title のまま） */
+  searchTitle?: string;
   headline: string;
   description: string;
   tag: string;

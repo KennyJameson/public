@@ -1,5 +1,6 @@
 ---
 // 作品のアニメページ：配信サービス・見る順番・（わかる作品は）原作の何巻まで
+import searchHeads from '../data/search-heads.json';
 import { enPathOf } from '../lib/en';
 import Base from '../layouts/Base.astro';
 import XPosts from './XPosts.astro';
@@ -75,11 +76,13 @@ const TK = kana ? `${T}（${kana}）` : `${T} `;
 // 放送開始の前後だけ：「SAKAMOTO DAYS 第2期｜いつから？1月18日放送開始・配信先・声優・あらすじ」（12/22）
 const sh = seasonHeadOf(f);
 const seasonParts = sh ? [sh.services.length ? '配信先' : null, castOf(f).length > 0 ? '声優' : null, titleParts.includes('あらすじ') ? 'あらすじ' : '作品情報'].filter(Boolean) : [];
-const title = sh?.derived
+// 手で書いた題名と説明（search-heads.json）。放送開始の前後は自動の「いつから？」を優先
+const head = sh ? undefined : (searchHeads.works as Record<string, { title: string; description: string }>)[f.slug];
+const title = head?.title ?? (sh?.derived
   ? `${TK}アニメ｜『${sh.name}』${sh.short}${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}・${titleParts.slice(0, 3).join('・')}`
   : sh
   ? `${sh.name}${sh.label ? '' : ' アニメ'}｜いつから？${[`${sh.short}${sh.verb === '開始' ? 'スタート' : sh.verb === '公開' ? '公開' : `${sh.verb}開始`}`, ...seasonParts].join('・')}`
-  : `${TK}アニメ｜${titleParts.join('・')}`;
+  : `${TK}アニメ｜${titleParts.join('・')}`);
 const descParts = [
   titleParts.includes('あらすじ') ? 'あらすじ' : null,
   titleParts.includes('声優') ? '声優' : null,
@@ -92,7 +95,7 @@ const descParts = [
 // 確かめた話数があれば説明文にも入れる（「◯◯ 全何話」で探す人のため）
 const ep = episodeAnswerOf(f);
 const epText = ep ? `${ep.lead}${ep.main}${ep.cours ? `（${ep.cours}）` : ''}。` : '';
-const description = `${sh ? `${sh.name}は${sh.when}。` : ''}アニメ『${T}』${kana ? `（${kana}）` : ''}${works.length > 1 ? `全${works.length}作品` : ''}の${descParts.join('、')}をまとめました。${epText}`;
+const description = head?.description ?? `${sh ? `${sh.name}は${sh.when}。` : ''}アニメ『${T}』${kana ? `（${kana}）` : ''}${works.length > 1 ? `全${works.length}作品` : ''}の${descParts.join('、')}をまとめました。${epText}`;
 
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
 const groups = vodGroupsOf(f);

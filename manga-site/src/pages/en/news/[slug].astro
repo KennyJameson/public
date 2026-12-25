@@ -37,7 +37,7 @@ const videoLd = n.video?.date ? JSON.stringify({
 }) : null;
 const tweet = (u: string) => `<blockquote class="twitter-tweet" data-dnt="true" data-lang="en"><a href="${u}">Loading the post on X…</a></blockquote>`;
 ---
-<BaseEn title={e.title} description={e.description} jaPath={newsHref(n)} noindex={false} breadcrumbs={[{ name: 'News', href: '/en/news/' }, { name: e.work }]}>
+<BaseEn title={e.searchTitle ?? e.title} description={e.description} jaPath={newsHref(n)} noindex={false} breadcrumbs={[{ name: 'News', href: '/en/news/' }, { name: e.work }]}>
   <script type="application/ld+json" set:html={ld} />
   {videoLd && <script type="application/ld+json" set:html={videoLd} />}
   <article class="container article news-article en-news">
