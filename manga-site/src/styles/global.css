@@ -637,6 +637,8 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
 .hero-pv-act { display: flex; gap: 8px; margin-top: 16px; }
 /* 文字が長いボタンは縮めず、となりの「音を出す」を縮めて画面に収める（/anime/ikkimi/） */
 .hero-pv-go { flex: 1 0 auto; border-color: #fff; }
+/* 紺がかった黒の地の上では、主ボタンの面だけ少し明るくしてボタンだとわかるようにする */
+.hero-pv .btn.hero-pv-go { background: #303841; }
 @media (max-width: 389px) { .hero-pv-go { padding: 0 8px; } }
 @media (max-width: 339px) { .hero-pv-go { font-size: 14px; } }
 .hero-pv-sound { flex: 0 1 112px; padding: 0; white-space: nowrap; height: 48px; border: 1px solid var(--hero-line); border-radius: var(--radius); background: none; color: var(--hero-sub); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
@@ -685,8 +687,6 @@ td.cta .btn { width: 112px; height: 40px; padding: 0; font-size: 14px; }
   .hero-pv-sub { font-size: 14px; }
   .hero-pv-act { margin-top: 24px; }
   .hero-pv-go { flex: 0 0 184px; }
-/* 紺がかった黒の地の上では、主ボタンの面だけ少し明るくしてボタンだとわかるようにする */
-.hero-pv .btn.hero-pv-go { background: #303841; }
   .hero-pv-next { padding: 16px var(--hp-in) 32px; }
   .hero-pv-next-head, .hero-pv-rail { padding-left: 0; padding-right: 0; }
   .hero-pv-rail button { flex-basis: max(232px, calc((100% - 32px) / 5)); }
