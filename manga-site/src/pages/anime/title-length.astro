@@ -47,7 +47,7 @@ const words = [
 const longest = '追放されたチート付与魔術師は気ままなセカンドライフを謳歌する。～俺は武器だけじゃなく、あらゆるものに『強化ポイント』を付与できるし、俺の意思でいつでも効果を解除できるけど、残った人たち大丈夫？～';
 const toc = [
   { id: 'length', label: '題名の長さは60年でこう変わった' },
-  { id: 'why', label: '「なろう」とラノベだけのせいじゃない' },
+  { id: 'why', label: '長くなった一番の理由は「なろう」とラノベ' },
   { id: 'narou', label: '「なろう」発のアニメは、13年で1本から44本に' },
   { id: 'marks', label: '増えた記号は「、」と「。」' },
   { id: 'words', label: 'よく使われた言葉は「冒険」から「異世界」へ' },
@@ -77,8 +77,8 @@ const articleLd = JSON.stringify({
       <p class="q">わかったこと</p>
       <ul class="tl-points">
         <li>題名の平均は、1960年代の{first.mean}文字から、2025〜26年は<strong>{last.mean}文字</strong>に。</li>
-        <li>2000年代から伸びた{Math.round(g.gain)}文字のうち、約{Math.round(g.gainNl)}文字は<strong>「なろう」とラノベ</strong>の分。</li>
-        <li>残りの約{Math.round(g.gainOther)}文字は、<strong>漫画など</strong>の題名も長くなった分。</li>
+        <li>長くなった一番の理由は、<strong>「なろう」とラノベ</strong>。平均{f1(g.nl.old.mean)}文字が、{f1(g.nl.now.mean)}文字に。</li>
+        <li>漫画などの題名も、{f1(g.other.old.mean)}文字から{f1(g.other.now.mean)}文字へ、少し長くなった。</li>
         <li>1980年代まで1本も見つからなかった「、」入りの題名が、今は<strong>約10本に1本</strong>。</li>
       </ul>
     </div>
@@ -106,20 +106,9 @@ const articleLd = JSON.stringify({
     </section>
 
     <section class="section" id="why">
-      <h2 class="section-title">「なろう」とラノベだけのせいじゃない。漫画なども長くなった</h2>
+      <h2 class="section-title">長くなった一番の理由は「なろう」とラノベ</h2>
       <div class="stack">
-        <p>題名の平均は、2000年代の{base.mean}文字から、2025〜26年は{last.mean}文字へ。{Math.round(g.gain)}文字伸びました。</p>
-        <figure class="tl-fig">
-          <figcaption>伸びた{Math.round(g.gain)}文字は、だれの分？</figcaption>
-          <div class="tl-five" aria-hidden="true">
-            {Array.from({ length: Math.round(g.gain) }, (_, i) => <i class={i < Math.round(g.gainNl) ? 'k-acc' : 'k-ink'}></i>)}
-          </div>
-          <ul class="tl-sl">
-            <li><i class="k-acc"></i><span>「なろう」とラノベの分</span><b>約{Math.round(g.gainNl)}文字</b></li>
-            <li><i class="k-ink"></i><span>漫画などの分</span><b>約{Math.round(g.gainOther)}文字</b></li>
-          </ul>
-        </figure>
-        <p>一番の理由は「なろう」とラノベです。でも、それだけではありません。昔と今の平均を、2つに分けて比べてみます。</p>
+        <p>アニメを「なろうとラノベ」と「漫画など」の2つに分けて、昔と今の題名の長さを比べました。</p>
         <figure class="tl-fig">
           <figcaption>題名の平均文字数、昔と今</figcaption>
           <div class="tl-two">
@@ -137,9 +126,9 @@ const articleLd = JSON.stringify({
             ))}
           </div>
         </figure>
-        <p>「なろう」とラノベの題名は、2倍以上の長さになりました。</p>
-        <p>本数も増えています。2000年代は{g.nl.old.all.toLocaleString('ja-JP')}本のうち{g.nl.old.n}本でしたが、2025〜26年は{g.nl.now.all}本のうち<strong>{g.nl.now.n}本</strong>。今は4本に1本以上です。</p>
-        <p>漫画などの題名も、約{Math.round(g.gainOther)}文字長くなりました。こちらがなぜ長くなったのかは、この数字だけではわかりません。</p>
+        <p>「なろう」とラノベの題名は、<strong>2倍以上の長さ</strong>になりました。</p>
+        <p>しかも、本数も増えています。2000年代は{g.nl.old.all.toLocaleString('ja-JP')}本のうち{g.nl.old.n}本でしたが、2025〜26年は{g.nl.now.all}本のうち<strong>{g.nl.now.n}本</strong>。今は4本に1本以上です。長い題名のアニメが増えたので、全体の平均も上がりました。</p>
+        <p>漫画などの題名も、{f1(g.other.old.mean)}文字から{f1(g.other.now.mean)}文字へ、少し長くなりました。こちらがなぜ長くなったのかは、この数字だけではわかりません。</p>
       </div>
     </section>
 
@@ -230,7 +219,7 @@ const articleLd = JSON.stringify({
           <li>ラノベ原作は、Wikidataの分類か、Wikipedia「ライトノベルのアニメ化作品一覧」にある作品です。漫画原作などはWikidataとWikipediaの分類を使いました。</li>
           <li>{total}本のうち{unk.total}本は、原作の種類がわかりませんでした（2025〜26年は{now(unk).n}本）。</li>
           <li>「漫画など」には、漫画、オリジナル、ゲームや小説など、原作の種類がわからない作品をまとめて入れています。</li>
-          <li>「なろうとラノベの分」は、それを全部抜いて数え直した平均との差です。抜いても平均は{f1(g.other.old.mean)}文字から{f1(g.other.now.mean)}文字へ約{Math.round(g.gainOther)}文字伸びたので、残りの約{Math.round(g.gainNl)}文字を「なろうとラノベの分」としました。割合では約{g.pNl}%ですが、作品の選ばれ方による幅を見ると{g.nlLo}〜{g.nlHi}%の間になる目安です。</li>
+          <li>「一番の理由」は、原作の種類を1つずつ抜いて、数え直して決めました。2000年代から2025〜26年への伸びは{f1(g.gain)}文字ですが、なろうとラノベを抜くと{f1(g.gainOther)}文字に減ります。ほかの種類は、どれを抜いても伸びは減りませんでした。</li>
           <li>英字の題名をカタカナで登録している作品が残っているため、英字の割合は実際より少なめに出ている可能性があります。</li>
           <li>1960年代は{first.n}本と少ないので、1本の影響が大きめです。</li>
         </ul>
@@ -298,8 +287,6 @@ const articleLd = JSON.stringify({
   .k-ink { background: var(--ink); }
   .k-acc { background: var(--accent); }
   .k-gray { background: #a39d92; }
-  .tl-five { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-top: 16px; }
-  .tl-five i { height: 48px; border-radius: var(--radius); }
   .tl-two { display: grid; gap: 32px; margin-top: 16px; }
   .tl-ph strong { display: block; font-size: 20px; line-height: 1.6; }
   .tl-ph span { display: block; font-size: 14px; line-height: 24px; color: var(--sub); }
@@ -307,11 +294,6 @@ const articleLd = JSON.stringify({
   .tl-ex > p:first-child { font-size: 14px; line-height: 24px; }
   .tl-pr { display: grid; grid-template-columns: 1fr 80px; gap: 8px; align-items: center; height: 24px; }
   .tl-pr > b { text-align: right; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; }
-  .tl-sl { margin: 8px 0 0; padding: 0; list-style: none; }
-  .tl-sl li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 14px; line-height: 32px; }
-  .tl-sl li + li { margin-top: 0 !important; }
-  .tl-sl i { height: 12px; }
-  .tl-sl b { font-size: 16px; }
   .tl-legend { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 8px; font-size: 14px; }
   .tl-legend span { display: flex; align-items: center; gap: 8px; }
   .tl-legend i { width: 12px; height: 12px; }
