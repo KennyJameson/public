@@ -1,0 +1,28 @@
+{
+ "title": "デート・ア・ライブ",
+ "status": "known",
+ "book": "小説",
+ "aired": [
+  {
+   "label": "第4期",
+   "volume": 16
+  },
+  {
+   "label": "第5期",
+   "volume": 19,
+   "partial": true
+  }
+ ],
+ "basis": "media",
+ "checkedAt": "2026-12-25",
+ "sources": [
+  {
+   "name": "ABEMA TIMES「アニメ『デート・ア・ライブ』6期はいつから放送？原作のどこからどこまで？」",
+   "url": "https://times.abema.tv/articles/-/10064282"
+  },
+  {
+   "name": "英語版Wikipedia「Date A Live season 5」（第5期は17〜19巻）",
+   "url": "https://en.wikipedia.org/wiki/Date_A_Live_season_5"
+  }
+ ]
+}
