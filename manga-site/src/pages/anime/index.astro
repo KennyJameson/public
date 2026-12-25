@@ -17,7 +17,7 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
   <div class="container">
     <h1>アニメ作品一覧</h1>
     <p><a class="btn" href="/anime/upcoming/">放送・公開予定のアニメを見る</a></p>
-    <p class="season-links">{seasonPages().filter((p) => !isFarSeason(p)).map((p) => <a class="btn btn-outline" href={`/anime/${p.slug}/`}>{seasonLabel(p.y, p.q)}アニメ一覧</a>)}<a class="btn btn-outline" href="/anime/schedule/">今日のアニメ・曜日別</a><a class="btn btn-outline" href="/anime/ranking/">今期アニメランキング</a></p>
+    <p class="season-links">{seasonPages().filter((p) => !isFarSeason(p)).map((p) => <a class="btn btn-outline" href={`/anime/${p.slug}/`}>{seasonLabel(p.y, p.q)}アニメ一覧</a>)}<a class="btn btn-outline" href="/anime/schedule/">今日のアニメ・曜日別</a><a class="btn btn-outline" href="/anime/ranking/">今期アニメランキング</a><a class="btn btn-outline" href="/anime/unsei-2027/">2027年 運がいいアニメキャラ</a></p>
     <FarSeasons />
 
     {exclusives.length > 0 && (

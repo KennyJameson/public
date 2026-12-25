@@ -1,13 +1,16 @@
 {
  "title": "名探偵コナン 絶海の探偵",
- "checkedAt": "2026-12-20",
- "services": {
-  "hulu": "見放題"
- },
+ "checkedAt": "2026-12-25",
+ "services": {},
+ "none": true,
  "sources": [
   {
-   "name": "Hulu 公式ニュース（劇場版『名探偵コナン』全過去作28作品 見放題配信）",
-   "url": "https://news.hulu.jp/conan-movie2026_6/"
+   "name": "Hulu「劇場版 名探偵コナン」の検索結果（映画は出ない）",
+   "url": "https://www.hulu.jp/search?q=%E5%8A%87%E5%A0%B4%E7%89%88%20%E5%90%8D%E6%8E%A2%E5%81%B5%E3%82%B3%E3%83%8A%E3%83%B3"
+  },
+  {
+   "name": "アニメ！アニメ！（2026年の見放題は8月末に終了）",
+   "url": "https://animeanime.jp/article/2026/01/13/95103.html"
   }
  ]
 }

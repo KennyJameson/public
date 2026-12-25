@@ -1229,8 +1229,8 @@
    "seasons": [
     {
      "label": "シーズン1",
-     "start": "2027-02",
-     "streamStart": "2027年2月からNetflixで全7話一挙配信",
+     "start": "2027-02-04",
+     "streamStart": "2027年2月4日（木）からNetflixで全7話一挙配信",
      "stream": [
       {
        "service": "netflix",
@@ -1246,11 +1246,19 @@
      "text": "Netflixで2月に独占配信"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "Netflix 公式ニュース",
      "url": "https://about.netflix.com/ja/news/the-one-piece-coming-february-2027"
+    },
+    {
+     "name": "Netflix Media Center（配信日）",
+     "url": "https://media.netflix.com/en/only-on-netflix/81594316"
+    },
+    {
+     "name": "WIT STUDIO 公式サイト",
+     "url": "https://www.witstudio.co.jp/works/the-one-piece"
     }
    ]
   },
@@ -5974,6 +5982,11 @@
      "start": "2026-10-03",
      "broadcast": "TOKYO MX 毎週火曜23時30分（第1話は10月3日（土）20時・60分拡大）、関西テレビ 毎週火曜25時19分、BS朝日 毎週金曜23時30分ほか全国32局",
      "streamStart": "2026年10月3日（土）20時から各配信サービスで順次配信"
+    },
+    {
+     "label": "第2クール",
+     "start": "2027-01-05",
+     "broadcast": "TOKYO MX 毎週火曜23時30分、BS朝日 毎週金曜23時30分（1月8日から）ほか全国32局"
     }
    ],
    "cast": [
@@ -6044,9 +6057,13 @@
     {
      "name": "TVアニメ「幻想水滸伝」公式サイト STAFF&CAST",
      "url": "https://suikoden-anime.com/en/#staffcast"
+    },
+    {
+     "name": "ファミ通（第2クールの放送情報）",
+     "url": "https://www.famitsu.com/article/202612/98286"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2026-12-25"
   },
   "Q136332630": {
    "officialSite": "https://zommasu.com/",
@@ -14915,8 +14932,9 @@
    "type": "Webアニメ",
    "basedOn": [
     {
-     "id": "Q696918",
-     "title": "ジョジョの奇妙な冒険"
+     "id": "Q2738699",
+     "title": "スティール・ボール・ラン",
+     "en": "Steel Ball Run"
     }
    ],
    "officialSite": "https://jojo-portal.com/anime/sbr/",
@@ -15017,6 +15035,180 @@
     {
      "name": "ファミ通（4th〜6th STAGEの配信日）",
      "url": "https://www.famitsu.com/article/202612/96192"
+    }
+   ]
+  },
+  "Q24868373": {
+   "officialSite": "https://meisakukun.com/",
+   "seasons": [
+    {
+     "label": "2027年新作",
+     "start": "2027-01-08",
+     "broadcast": "テレビ東京 毎週金曜深夜1時53分"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-25",
+     "text": "新作が1月8日からテレビ東京で放送"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "テレビ東京 番組公式ページ",
+     "url": "https://www.tv-tokyo.co.jp/anime/meisakukun/"
+    }
+   ]
+  },
+  "Q142308988": {
+   "officialSite": "https://latair.jp/",
+   "seasons": [
+    {
+     "label": "第2シーズン",
+     "start": "2027-03",
+     "broadcast": "NHK Eテレ（各話約10分）",
+     "episodes": 5
+    }
+   ],
+   "cast": [
+    {
+     "role": "地球のラテール",
+     "name": "田村ゆかり"
+    },
+    {
+     "role": "カナデ",
+     "name": "谷江玲音"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作スーパーバイザー",
+     "name": "河森正治"
+    },
+    {
+     "role": "監督",
+     "name": "なべしげ"
+    },
+    {
+     "role": "シリーズ構成・脚本",
+     "name": "赤尾でこ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "第2シーズンが2027年3月にNHK Eテレで放送予定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "PR TIMES（CLASS EARTH・ミキサーの発表）",
+     "url": "https://prtimes.com/main/html/rd/p/000000090.000121038.html"
+    }
+   ]
+  },
+  "Q142293470": {
+   "officialSite": "https://www.toei-anim.co.jp/tv/funtasic_precure/",
+   "seasons": [
+    {
+     "start": "2027",
+     "quarter": "2027-winter",
+     "notes": [
+      "放送開始日は公式からまだ発表されていません（1〜2月ごろの見込み）。"
+     ]
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "ファミ通（東映アニメーションの発表・放送時期の見込み）",
+     "url": "https://www.famitsu.com/article/202611/95123"
+    },
+    {
+     "name": "KAI-YOU（放送開始日は未発表）",
+     "url": "https://kai-you.net/article/97256"
+    }
+   ]
+  },
+  "Q130755995": {
+   "officialSite": "https://gundam-official.com/seed/freedom/",
+   "seasons": [
+    {
+     "start": "2027-01-15",
+     "broadcast": "全国の劇場で公開（IMAX同時公開）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "シン・アスカ",
+     "name": "鈴村健一"
+    },
+    {
+     "role": "ルナマリア・ホーク",
+     "name": "坂本真綾"
+    },
+    {
+     "role": "アグネス・ギーベンラート",
+     "name": "桑島法子"
+    },
+    {
+     "role": "レオナード・バルウェイ",
+     "name": "小野大輔"
+    },
+    {
+     "role": "キラ・ヤマト",
+     "name": "保志総一朗"
+    },
+    {
+     "role": "ラクス・クライン",
+     "name": "田中理恵"
+    },
+    {
+     "role": "アスラン・ザラ",
+     "name": "石田彰"
+    },
+    {
+     "role": "カガリ・ユラ・アスハ",
+     "name": "森なな子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "矢立肇、富野由悠季"
+    },
+    {
+     "role": "監督",
+     "name": "福田己津央"
+    },
+    {
+     "role": "脚本",
+     "name": "森田繁、両澤千晶、福田己津央"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "平井久司"
+    },
+    {
+     "role": "音楽",
+     "name": "佐橋俊彦"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "サンライズ"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "「機動戦士ガンダムSEED FREEDOM」公式サイト",
+     "url": "https://gundam-official.com/seed/freedom/"
+    },
+    {
+     "name": "ファミ通（キャスト・スタッフ）",
+     "url": "https://www.famitsu.com/article/202610/90497"
     }
    ]
   }
