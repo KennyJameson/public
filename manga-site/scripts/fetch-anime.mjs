@@ -49,7 +49,12 @@ const day = (v) => (v ? v.slice(0, 10) : null);
 
 // 公式の表記と違う作品名は title-overrides.json で直す（前回のデータを使うときも）
 const titleOverrides = JSON.parse(await readFile('src/data/title-overrides.json', 'utf8')).titles;
-const fixTitle = (w) => (titleOverrides[w.id] ? { ...w, title: titleOverrides[w.id] } : w);
+const fixTitle = (w) => ({
+  ...w,
+  title: titleOverrides[w.id] ?? w.title,
+  // 原作の名前も同じ一覧で直す（作品ページの「原作」の欄と年表に出る）
+  basedOn: (w.basedOn ?? []).map((b) => (titleOverrides[b.id] ? { ...b, title: titleOverrides[b.id] } : b)),
+});
 
 const prev = await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] });
 const prevById = new Map(prev.works.map((w) => [w.id, w]));
