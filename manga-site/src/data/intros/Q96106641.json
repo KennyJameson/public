@@ -45,7 +45,7 @@
   {
    "type": "breakout",
    "heading": "BBBBダンスで世界に拡散",
-   "text": "「神覚者候補選抜試験編」のオープニング、Creepy Nutsの「Bling-Bang-Bang-Born」は、映像に合わせて踊る「BBBBダンス」がSNSで大流行。YouTubeの週間チャートで7週連続1位を記録しました。第1期のオープニングは岡崎体育さんの「Knock Out」です。",
+   "text": "「神覚者候補選抜試験編」のオープニング、Creepy Nutsの「Bling-Bang-Bang-Born」は、映像に合わせて踊る「BBBBダンス」がSNSで大流行。YouTubeの週間チャートで7週連続1位を記録し、2024年3月には米ビルボードの世界ランキング「Global 200」で8位まで上がりました。第1期のオープニングは岡崎体育さんの「Knock Out」です。",
    "visuals": [
     {
      "kind": "numbers",
@@ -54,6 +54,11 @@
        "value": "7",
        "unit": "週連続",
        "label": "YouTubeチャート1位"
+      },
+      {
+       "value": "8",
+       "unit": "位",
+       "label": "Billboard Global 200 最高位（2024年）"
       }
      ]
     }
@@ -91,8 +96,8 @@
    "url": "https://www.oricon.co.jp/news/2321936/full/"
   },
   {
-   "name": "アニメ公式サイト",
-   "url": "https://mashle.pw/onair/"
+   "name": "Billboard Global 200（2024年3月23日付）",
+   "url": "https://ca.billboard.com/charts/billboard-global-200/2024-03-23"
   }
  ],
  "xPosts": [],
