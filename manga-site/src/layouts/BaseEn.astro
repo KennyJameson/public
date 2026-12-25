@@ -1,4 +1,5 @@
 ---
+import GaOff from '../components/GaOff.astro';
 // 英語版（/en/）の共通レイアウト。色・ボタンのルールは日本語版と同じ（内部リンク=黒、外部・アフィリエイト=オレンジ）
 import '../styles/global.css';
 interface Props {
@@ -43,6 +44,7 @@ const crumbs = [{ name: 'Home', href: '/en/' }, ...breadcrumbs];
     <meta name="twitter:card" content="summary_large_image" />
     {gaId && (
       <>
+        <GaOff gaId={gaId} />
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
         <script is:inline define:vars={{ gaId }}>
           window.dataLayer = window.dataLayer || [];
