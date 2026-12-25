@@ -15,7 +15,21 @@ export type DeepSection = {
   table?: GuideTable;
   after?: string[];
 };
+/** 期ごとの配信先（SeasonWhere.astro）。公式ページで確かめたサービスだけを書く */
+export type SeasonWhere = {
+  h: string;
+  body: string[];
+  /** flat=見放題 / only=見放題がそこだけ / pay=1話ごとの課金 / free=無料で見られる所と期限 */
+  rows: { name: string; sub: string; flat: string[]; only?: boolean; pay?: string[]; free?: string }[];
+  /** Prime Video での出方の説明。primeKind は確かめられた時だけ書く（3つの箱のうち、その箱に枠が付く） */
+  prime: string;
+  primeKind?: '会員だけで見られる' | '追加チャンネル' | '1話ごとの課金';
+  /** ボタン。k は vod.json のキー、label は「第1期を」のように、サービス名の前に付ける言葉 */
+  btns: { k: string; label: string }[];
+  note?: string;
+};
 export type Deep = {
+  where?: SeasonWhere;
   sections: DeepSection[];
   /** 配信ですぐ見られる近い作品。id はアニメのQ数字（配信を公式で確かめてある作品だけが表示される） */
   picks?: { h: string; lead: string; items: { slug: string; id: string; why: string }[] };

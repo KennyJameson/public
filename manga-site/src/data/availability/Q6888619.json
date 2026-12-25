@@ -1,0 +1,23 @@
+{
+ "title": "映画けいおん！",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題"
+ },
+ "sources": [
+  {
+   "name": "DMM TV「映画けいおん!」",
+   "url": "https://tv.dmm.com/vod/detail/?season=9sx4x51btx9f01k8ug8airn9d"
+  },
+  {
+   "name": "U-NEXT「映画けいおん！」",
+   "url": "https://video.unext.jp/title/SID0011112"
+  },
+  {
+   "name": "dアニメストア「けいおん」の検索結果",
+   "url": "https://animestore.docomo.ne.jp/animestore/sch_pc?vodTypeList=svod_tvod&searchKey=%E3%81%91%E3%81%84%E3%81%8A%E3%82%93"
+  }
+ ]
+}

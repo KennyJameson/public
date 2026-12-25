@@ -14,7 +14,7 @@ const picks = d ? deepPicksOf(d) : [];
 const isCount = (c: string) => /^[\d〜]+話$/.test(c);
 const paid = picks.some((p) => vodInfo[p.services[0]].affiliate);
 ---
-{d && (
+{d && (d.sections.length > 0 || picks.length > 0) && (
   <div id="deep">
     {d.sections.map((s, i) => (
       <section class="section" id={`deep-${i + 1}`}>

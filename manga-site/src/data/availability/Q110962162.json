@@ -1,20 +1,36 @@
 {
  "title": "転生したら剣でした",
- "checkedAt": "2026-12-24",
+ "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "hulu": "見放題"
  },
  "others": [
   "バンダイチャンネル"
  ],
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "DMM TV「第1期」",
+   "url": "https://tv.dmm.com/vod/detail/?season=i1h9watkcdwr6bnksszwgept1"
+  },
+  {
+   "name": "U-NEXT「第1期」",
    "url": "https://video.unext.jp/title/SID0073132"
+  },
+  {
+   "name": "Hulu「第1期」",
+   "url": "https://www.hulu.jp/reincarnated-as-a-sword"
+  },
+  {
+   "name": "dアニメストア「転生したら剣でした」の検索結果",
+   "url": "https://animestore.docomo.ne.jp/animestore/sch_pc?vodTypeList=svod_tvod&searchKey=%E8%BB%A2%E7%94%9F%E3%81%97%E3%81%9F%E3%82%89%E5%89%A3%E3%81%A7%E3%81%97%E3%81%9F"
   },
   {
    "name": "バンダイチャンネル 作品ページ",
    "url": "https://www.b-ch.com/titles/7870/"
   }
- ]
+ ],
+ "note": "第1期（2022年）の配信先です。第2期は下の表を見てください。"
 }

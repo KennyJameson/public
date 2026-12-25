@@ -1,13 +1,28 @@
 {
  "title": "サマータイムレンダ",
- "checkedAt": "2026-12-24",
+ "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "hulu": "見放題"
  },
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "DMM TV「サマータイムレンダ」",
+   "url": "https://tv.dmm.com/vod/detail/?season=bh87uis4b25se4z4z2453qk8d"
+  },
+  {
+   "name": "U-NEXT「サマータイムレンダ」",
    "url": "https://video.unext.jp/title/SID0075204"
+  },
+  {
+   "name": "Hulu「サマータイムレンダ」",
+   "url": "https://www.hulu.jp/summer-time-rendering"
+  },
+  {
+   "name": "dアニメストア「サマータイムレンダ」の検索結果",
+   "url": "https://animestore.docomo.ne.jp/animestore/sch_pc?vodTypeList=svod_tvod&searchKey=%E3%82%B5%E3%83%9E%E3%83%BC%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%AC%E3%83%B3%E3%83%80"
   }
  ]
 }
