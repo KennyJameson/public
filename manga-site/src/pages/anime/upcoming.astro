@@ -7,7 +7,8 @@ import { franchiseOfAnime, workHref } from '../../lib/franchise';
 import { schedule, news, seasonKey, dateText, type ScheduleRow } from '../../lib/official';
 import { vodInfo, vodOrder, vodUrl } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
-import { seasonPages, seasonLabel } from '../../lib/season';
+import { seasonPages, seasonLabel, isFarSeason } from '../../lib/season';
+import FarSeasons from '../../components/FarSeasons.astro';
 import { lastListedYear } from '../../lib/catalog';
 import { newsItems, newsHref } from '../../lib/news';
 const seasonLinks = seasonPages();
@@ -42,7 +43,8 @@ const ctaOfKeys = (keys: string[], title?: string) => { const k = keys.find((x) 
   <div class="container">
     <h1>放送・公開予定のアニメ</h1>
     <p class="muted">{upcoming.length}作品。公式サイトとニュースを毎日確認して更新しています。</p>
-    <p class="season-links">{seasonLinks.map((p) => <a class="btn btn-outline" href={`/anime/${p.slug}/`}>{seasonLabel(p.y, p.q)}アニメ一覧</a>)}<a class="btn btn-outline" href="/anime/schedule/">今日のアニメ・曜日別</a></p>
+    <p class="season-links">{seasonLinks.filter((p) => !isFarSeason(p)).map((p) => <a class="btn btn-outline" href={`/anime/${p.slug}/`}>{seasonLabel(p.y, p.q)}アニメ一覧</a>)}<a class="btn btn-outline" href="/anime/schedule/">今日のアニメ・曜日別</a></p>
+    <FarSeasons />
 
     {latest.length > 0 && (
       <section class="section">

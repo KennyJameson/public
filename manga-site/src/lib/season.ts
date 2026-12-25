@@ -150,6 +150,7 @@ export const seasonRows = (y: number, q: number): SeasonRow[] => {
     const o = officialOf(w);
     const ss = (o?.seasons ?? []).filter((s) => {
       // 公式で確認した「1月1日」は年だけの意味ではなく、本当に1月1日開始
+      if (s.quarter && s.start?.length === 4) return s.quarter === seasonSlug(y, q);
       const x = s.start?.endsWith('-01-01') ? { y: Number(s.start.slice(0, 4)), q: 0 } : quarterOf(s.start);
       return x && x.y === y && x.q === q;
     });
@@ -189,11 +190,11 @@ export const seasonRows = (y: number, q: number): SeasonRow[] => {
 };
 const catalogById = new Map(catalog.map((w) => [w.id, w]));
 
-/** ページを作る季節：前の季節〜2つ先まで、確認済みの作品が3つ以上ある季節 */
+/** ページを作る季節：前の季節〜3年先まで、確認済みの作品が3つ以上ある季節（発表が3作品そろった季節から自動で増える。中身の無いページは作らない） */
 export const seasonPages = () => {
   const c = currentQuarter();
   const out: { y: number; q: number; slug: string; rows: SeasonRow[] }[] = [];
-  for (let d = -1; d <= 2; d++) {
+  for (let d = -1; d <= 12; d++) {
     const n = c.y * 4 + c.q + d;
     const y = Math.floor(n / 4), q = n % 4;
     const rows = seasonRows(y, q);
@@ -201,6 +202,9 @@ export const seasonPages = () => {
   }
   return out;
 };
+
+/** 2つ先の季節までは大きいボタン、それより先は小さいリンクで出す */
+export const isFarSeason = (p: { y: number; q: number }) => { const c = currentQuarter(); return p.y * 4 + p.q > c.y * 4 + c.q + 2; };
 
 /** いま放送中・これから2週間以内に始まる作品（今日のアニメ・曜日別スケジュール用） */
 export const weekRows = () => {

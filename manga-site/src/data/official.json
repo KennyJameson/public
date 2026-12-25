@@ -1300,7 +1300,8 @@
    "seasons": [
     {
      "start": "2027",
-     "broadcast": "テレビ朝日系全国ネット（2027年夏放送）"
+     "broadcast": "テレビ朝日系全国ネット（2027年夏放送）",
+     "quarter": "2027-summer"
     }
    ],
    "cast": [
@@ -1349,7 +1350,7 @@
      "text": "2027年夏にテレビ朝日系で放送"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「鵺の陰陽師」公式サイト",
@@ -5403,7 +5404,8 @@
    "seasons": [
     {
      "start": "2027",
-     "broadcast": "NHK（2027年秋放送）"
+     "broadcast": "NHK（2027年秋放送）",
+     "quarter": "2027-autumn"
     }
    ],
    "staff": [
@@ -8479,7 +8481,8 @@
     {
      "label": "刺客篇",
      "start": "2027",
-     "broadcast": "2027年夏放送"
+     "broadcast": "2027年夏放送",
+     "quarter": "2027-summer"
     }
    ],
    "cast": [
@@ -13450,6 +13453,196 @@
     {
      "name": "アニメハック 作品情報",
      "url": "https://anime.eiga.com/program/112498/"
+    }
+   ]
+  },
+  "Q115792176": {
+   "officialSite": "https://frieren-anime.jp/",
+   "seasons": [
+    {
+     "label": "第3期「黄金郷編」",
+     "start": "2027-10",
+     "broadcast": "日本テレビ系"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「葬送のフリーレン」公式サイト",
+     "url": "https://frieren-anime.jp/"
+    }
+   ]
+  },
+  "Q118692115": {
+   "officialSite": "https://delicious-in-dungeon.com/",
+   "seasons": [
+    {
+     "label": "Season2",
+     "start": "2027-10"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ライオス",
+     "name": "熊谷健太郎"
+    },
+    {
+     "role": "マルシル",
+     "name": "千本木彩花"
+    },
+    {
+     "role": "チルチャック",
+     "name": "泊明日菜"
+    },
+    {
+     "role": "センシ",
+     "name": "中博史"
+    },
+    {
+     "role": "イヅツミ",
+     "name": "神戸光歩"
+    },
+    {
+     "role": "ファリン",
+     "name": "早見沙織"
+    },
+    {
+     "role": "カブルー",
+     "name": "加藤渉"
+    },
+    {
+     "role": "シスル",
+     "name": "小林ゆう"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "九井諒子"
+    },
+    {
+     "role": "監督",
+     "name": "宮島善博"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "うえのきみこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "竹田直樹"
+    },
+    {
+     "role": "音楽",
+     "name": "光田康典、土屋俊輔"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "TRIGGER"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "アニメ「ダンジョン飯」公式サイト",
+     "url": "https://delicious-in-dungeon.com/"
+    },
+    {
+     "name": "ファミ通.com（Season2の発表記事）",
+     "url": "https://www.famitsu.com/article/202610/91902"
+    }
+   ]
+  },
+  "Q141958552": {
+   "officialSite": "https://shibatsukibukken.com",
+   "seasons": [
+    {
+     "start": "2027",
+     "quarter": "2027-summer",
+     "broadcast": "2027年夏放送"
+    }
+   ],
+   "cast": [
+    {
+     "role": "百瀬 氷",
+     "name": "中林新夏"
+    },
+    {
+     "role": "むう",
+     "name": "田村睦心"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "大森えす"
+    },
+    {
+     "role": "監督",
+     "name": "ヤマサキオサム"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "りお"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "トムス・エンタテインメント"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「シバつき物件」公式サイト",
+     "url": "https://shibatsukibukken.com"
+    }
+   ]
+  },
+  "Q115733264": {
+   "officialSite": "https://www.tv-tokyo.co.jp/anime/pocketmonster2023/",
+   "seasons": [
+    {
+     "label": "新シーズン",
+     "start": "2027-10",
+     "broadcast": "テレ東系"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "テレ東（新シーズンの発表）",
+     "url": "https://www.tv-tokyo.co.jp/plus/anime/entry/202611/20590.html"
+    }
+   ]
+  },
+  "Q131722401": {
+   "seasons": [
+    {
+     "start": "2027-07"
+    }
+   ],
+   "cast": [
+    {
+     "role": "アリア",
+     "name": "和泉風花"
+    }
+   ],
+   "staff": [
+    {
+     "role": "アニメーション制作",
+     "name": "STUDIO CLUTCH、アニメーションスタジオ・セブン"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "公募ガイド（放送時期の発表）",
+     "url": "https://koubo.jp/article/128372"
     }
    ]
   }

@@ -58,7 +58,7 @@ anime-net.com（アニメネット）の作品ページと「放送・公開予�
 ```json
 "Q116787865": { "checkedAt": "2026-12-17", "services": { "unext": "見放題", "dmmtv": "見放題" }, "others": ["Disney+", "FOD"], "sources": [{ "name": "…公式サイト On Air", "url": "https://..." }], "note": "第3期の配信先です。" }
 ```
-- services のキーは vod.json のもの: `dmmtv` `unext` `danime` `prime` `lemino` `netflix` `hulu` `abema`（ABEMAプレミアム）。値は「見放題」「独占見放題」「レンタル」など公式の区分。それ以外のサービス名は `others`。期間限定の無料配信（ABEMA無料・TVer など）は official.json の `free` に書く。
+- services のキーは vod.json のもの: `dmmtv` `unext` `danime` `prime` `lemino` `netflix` `hulu` `abema`（ABEMAプレミアム）。値は「見放題」「独占見放題」「レンタル」など公式の区分。それ以外のサービス名は `others`。期間限定の無料配信（ABEMA無料・TVer など）は official.json の `free` に書く。 「dアニメストア for Prime Video」などの支店は本家の `danime` でも `prime` でもないので、`others` に書く。
 - 公式に「配信」とだけあり見放題かレンタルかわからないものは、値を **「配信」** にして書く（2026-12-18 変更。何も書かないと「今期アニメ一覧」で配信先が空になるため）。「レンタル」「都度課金」とあるものはそのとおり書く。
 - 期ごとに配信先が違うときは、最新の期の配信先を書き、note を「第N期の配信先です。」にする。
 
@@ -178,3 +178,8 @@ anime-net.com（アニメネット）の作品ページと「放送・公開予�
 - `works`: 劇場版・OVAなど。`skip`（総集編／先行上映／番外編／OVA）を書くと「見なくても話がつながる作品」に分かれる。**内容が本編の再編集・先行上映だと記事で確かめたときだけ**書く。`start` は Wikidata の公開日が年だけ・誤りのときの正しい日付。
 - 話数の合計が、公式や記事の全話数と合うか確かめる。出典（`sources`）を必ず書く。
 - 書いたら `node scripts/check-season-order.mjs` を実行し、OK になってから出す。
+
+## 10. もっと先の季節（2027夏・2027秋・2028年〜、2026-12-25 追加）
+- 季節ページは3年先まで自動で作られる。**公式で確認した作品が3つそろった季節だけ**出る（中身の無いページは作らない）。リンクも自動で小さく付く。
+- 発表を探す時は、次の季節だけでなく「2027年7月 放送」「2027年秋 放送」「2028年 放送」も見る。一覧は `https://anime.eiga.com/program/season/2027-summer/` の年・季節を変えて探し、時期は公式で確かめる。
+- 「2027年夏」とだけ発表されて月が分からない作品は `"start": "2027", "quarter": "2027-summer"` と書く（winter / spring / summer / autumn）。月が発表されたら `start` を "2027-07" などに直し、`quarter` を消す。
