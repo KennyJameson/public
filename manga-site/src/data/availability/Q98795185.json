@@ -2,12 +2,17 @@
  "title": "ひぐらしのなく頃に業",
  "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0047355"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=mj9xfvvx1o5hmzxx74hgugy1d"
   }
  ]
 }

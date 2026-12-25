@@ -2,12 +2,17 @@
  "title": "フルーツバスケット",
  "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0040355"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=j8akk1af3x08aq49a38y6pw9v"
   }
  ]
 }

@@ -41,6 +41,7 @@ export const GET: APIRoute = ({ site }) => {
   add('/anime/nakeru/', nakeru.countedAt);
   add('/anime/hajimete/', hajimete.countedAt);
   add('/anime/kanketsu/', kanketsu.countedAt);
+  if (guides.length) add('/guide/', guides.map((g) => g.updatedAt).sort().pop());
   for (const g of guides) add(guideHref(g), g.updatedAt);
   add('/anime/unsei-2027/', unsei.checkedAt);
   add('/anime/title-length/');

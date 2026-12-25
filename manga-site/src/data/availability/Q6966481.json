@@ -2,12 +2,17 @@
  "title": "THE LAST -NARUTO THE MOVIE-",
  "checkedAt": "2026-12-24",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://www.video.unext.jp/title/SID0017780"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=j47gsxg164mkzqoyj3w8dtvs1"
   }
  ]
 }

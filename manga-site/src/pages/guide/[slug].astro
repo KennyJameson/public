@@ -2,10 +2,11 @@
 // 「◯◯ 全話 何時間」「◯◯ 見る順番」の記事。データは src/data/guides/<slug>.json（1記事1ファイル）、合計時間は表から自動計算
 import Base from '../../layouts/Base.astro';
 import VodBuyBox from '../../components/VodBuyBox.astro';
+import GuideManga from '../../components/GuideManga.astro';
 import PvThumb from '../../components/PvThumb.astro';
 import { guides, guideHref, guideTotals, guideWorks, fillGuide, minutesOf, type Guide } from '../../lib/guides';
 import { franchises, vodGroupsOf, workHref } from '../../lib/franchise';
-import { vodOrder } from '../../lib/anime';
+import { vodOrder, vodUrl, isPaid } from '../../lib/anime';
 import { hm } from '../../lib/extras';
 import { dateLabel } from '../../lib/offers';
 import { ogPath } from '../../lib/og-cards';
@@ -47,6 +48,7 @@ const speeds = isTime ? [1.25, 1.5, 2].map((x) => ({ x, m: Math.round(total.main
 const groups = f ? vodGroupsOf(f) : [];
 const svcAll = vodOrder.filter((k) => groups.length > 0 && groups.every((x) => x[k]?.includes('見放題')));
 const svcSome = vodOrder.filter((k) => !svcAll.includes(k) && groups.some((x) => x[k]?.includes('見放題')));
+const watchItems = (g.watch?.items ?? []).map((x) => (x.service && isPaid(x.service) ? { ...x, url: vodUrl(x.service, x.name), paid: true } : { ...x, paid: false }));
 const others = guides.filter((x) => x !== g).sort((a, b) => Number(b.type === g.type) - Number(a.type === g.type)).slice(0, 5);
 
 const site = Astro.site!;
@@ -171,11 +173,13 @@ const ld = JSON.stringify({
         <h2 class="section-title">{t(g.watch.title)}</h2>
         <div class="stack">
           {g.watch.text.map((p) => <p>{t(p)}</p>)}
-          <ul class="gd-more">{g.watch.items.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.name}</a></li>)}</ul>
+          <ul class="gd-more">{watchItems.map((x) => <li><a href={x.url} target="_blank" rel={x.paid ? 'sponsored nofollow noopener' : 'noopener'}>{x.name}</a></li>)}</ul>
+          {watchItems.some((x) => x.paid) && <p class="buy-note">広告リンクを含みます。配信状況と料金はリンク先でご確認ください。</p>}
         </div>
       </section>
     )}
     {f && !g.watch && <VodBuyBox f={f} title={f.title} all={svcAll} some={svcSome} multi={groups.length > 1} />}
+    {g.manga && <GuideManga manga={g.manga} />}
 
     <section class="section" id="faq">
       <h2 class="section-title">よくある質問</h2>
@@ -193,6 +197,7 @@ const ld = JSON.stringify({
       <ul class="gd-others">
         {others.map((o) => <li><PvThumb pv={o.pvs[0]} work={o.name} href={guideHref(o)} /><a href={guideHref(o)}>{fillGuide(o)(o.h1)}</a></li>)}
       </ul>
+      <a class="btn btn-outline gd-all" href="/guide/">ほかの作品の記事を見る</a>
     </section>
   </div>
   <Fragment slot="sources">
@@ -241,11 +246,15 @@ const ld = JSON.stringify({
   .gd-others { list-style: none; margin: 0; padding: 0; }
   .gd-others li { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
   .gd-others :global(.pvt) { flex: 0 0 96px; width: 96px; }
+  .gd-all { width: 100%; margin-top: 16px; }
   .gd-news { grid-template-columns: 112px minmax(0, 1fr); }
   .gd-faq { display: grid; gap: 16px; margin-top: 16px; }
   .gd-faq p { margin-top: 8px; }
   .gd-more { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
   .gd-more a { display: flex; align-items: center; min-height: 48px; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.5; }
+  @media (max-width: 359px) {
+    .guide .gd-table th, .guide .gd-table td { padding-inline: 4px; }
+  }
   @media (max-width: 599px) {
     /* サムネイルがある表は、時間を題名の下に置く */
     .gd-list li { flex-wrap: wrap; }

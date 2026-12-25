@@ -81,6 +81,7 @@ const mangaCount = mangaFranchises.length;
 const recentYears = years.slice(0, 8);
 const kanaCount = (k: string) => mangaFranchises.filter((f) => rowOf(f) === k).length;
 const kanaLinks = kanaRows.filter((r) => r.chars && kanaCount(r.key));
+import { guides, guideHref } from '../lib/guides';
 import { homeNewsOf } from '../lib/lead-news';
 import { studios as allStudios, indexableStudio, studioScore } from '../lib/studios';
 const topStudios = allStudios.filter(indexableStudio).sort((a, b) => studioScore(b) - studioScore(a)).slice(0, 8);
@@ -210,6 +211,18 @@ const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : le
         </div>
       </section>
     )}
+
+    <section class="hu-row" id="guide">
+      <div class="hu-head"><h2><a href="/guide/">見る順番・全話で何時間？<small>{guides.length}作品</small><i aria-hidden="true"></i></a></h2></div>
+      <ul class="hu-rail">
+        {guides.map((g) => (
+          <li>
+            <PvThumb pv={g.pvs[0]} work={g.name} href={guideHref(g)} />
+            <div class="b"><a class="t" href={guideHref(g)}>{g.name}{g.type === 'nanjikan' ? 'は全話で何時間？' : 'の見る順番'}</a></div>
+          </li>
+        ))}
+      </ul>
+    </section>
 
     <section class="hu-row" id="trial">
       <div class="hu-head"><h2>無料で始められる配信サービス</h2></div>

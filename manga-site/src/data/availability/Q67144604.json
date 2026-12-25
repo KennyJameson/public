@@ -3,7 +3,8 @@
  "checkedAt": "2026-12-20",
  "services": {
   "unext": "見放題",
-  "netflix": "見放題"
+  "netflix": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
@@ -13,6 +14,10 @@
   {
    "name": "Netflix 作品ページ",
    "url": "https://www.netflix.com/jp/title/80090673"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=mrd4hr4j764zcimnuim8v3hr"
   }
  ]
 }

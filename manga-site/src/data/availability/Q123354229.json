@@ -2,12 +2,17 @@
  "title": "劇場版ハイキュー!! ゴミ捨て場の決戦",
  "checkedAt": "2026-12-20",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0159138"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=ohrkjnnses5wim8o3f4jcbk73"
   }
  ]
 }

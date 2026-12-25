@@ -2,12 +2,17 @@
  "title": "けいおん！",
  "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0003205"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=4fgtsq5h7b1t692dc8pusa0dh"
   }
  ],
  "note": "第1期（2009年）の配信先です。"
