@@ -105,11 +105,13 @@ const servicesOf = (w: CatalogWork): { services: SvcLink[]; others: string[]; vo
 const REMAKE = /リメイク|再アニメ化/;
 const remakeTitles = new Set((remakeData as { titles: string[] }).titles);
 
-const SEQUEL = /第\s*[2-9２-９]\s*期|第\s*[一二三四五六七八九十]+\s*期|[2-9](?:nd|rd|th)\s*season|season\s*[2-9２-９]|最終章|其の[二三四五]|第\s*\d+\s*クール/i;
+const SEQUEL = /第\s*[2-9２-９]\s*期|第\s*[一二三四五六七八九十]+\s*期|[2-9](?:nd|rd|th)\s*(?:season|stage)|season\s*[2-9２-９]|最終章|其の[二三四五]|第\s*\d+\s*クール/i;
 
 export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): SeasonRow => {
   const title = s?.label && !w.title.includes(s.label) ? `${w.title} ${s.label}` : w.title;
   const { services, others, vodCheckedAt, vodNote } = servicesOf(w);
+  // 「刺客篇」のように期の番号が無くても、前の年までに始まっている作品の新しい期なら続編（作り直しの「1st SEASON」は除く）
+  const later = confirmed && !!s?.label && !!s.start && !!w.start && w.start.slice(0, 4) < s.start.slice(0, 4) && !/1st|第1期/i.test(s.label);
   const streams: Stream[] = s?.stream ?? [];
   const slots: Slot[] = streams
     .map((x) => {
@@ -131,7 +133,7 @@ export const makeRow = (w: CatalogWork, s: Season | null, confirmed: boolean): S
     episodes: s?.episodes,
     cours: s?.cours,
     confirmed,
-    sequel: !!s?.label && SEQUEL.test(s.label) || SEQUEL.test(w.title),
+    sequel: later || (!!s?.label && SEQUEL.test(s.label)) || SEQUEL.test(w.title),
     remake: remakeTitles.has(w.title) || (!!s?.label && REMAKE.test(s.label)),
     exclusive: streams.some((x) => x.tag === '独占'),
     services,

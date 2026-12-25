@@ -9,7 +9,7 @@
 // その次の季節（例: 冬の次は春）も、始まる100日前から2番目に置く（2026-12-25）。
 import { readFile, writeFile, mkdir, readdir } from 'node:fs/promises';
 import { loadAvailability } from './lib/availability.mjs';
-import { focusSeason, nextFocusSeason, seasonAnimeIds } from './lib/season.mjs';
+import { focusSeasons, seasonAnimeIds } from './lib/season.mjs';
 
 const read = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
 const fr = (await read('src/data/catalog/franchises.json', { groups: [] })).groups;
@@ -21,8 +21,8 @@ for (const f of await readdir('src/data/intros').catch(() => [])) if (f.endsWith
 // 紹介文を書かない作品（src/data/intro-skip/<key>.json）。新規・書き直しの両方のリストから外す。
 // reason が adult（性的な内容が中心・成人向け）はずっと、info（情報不足）は date から90日間だけ外す。
 // ただし優先する季節のアニメは放送前に情報が増えるので、info でも30日でリストに戻す。
-// 優先する季節: [冬, 春] のように近い順。どの季節にも入らない作品は -1
-const seasons = [focusSeason(), nextFocusSeason()].filter(Boolean);
+// 優先する季節: [冬, 春, 夏, 秋, 年だけ発表] のように近い順。どの季節にも入らない作品は -1
+const seasons = focusSeasons();
 const seasonIds = await Promise.all(seasons.map((s) => seasonAnimeIds(s, [...anime.values()])));
 const focusOf = (g) => (g.mangaOnly ? -1 : seasonIds.findIndex((ids) => g.anime.some((id) => ids.has(id))));
 const seasonal = new Set(fr.filter((g) => focusOf(g) >= 0).map((g) => g.key));

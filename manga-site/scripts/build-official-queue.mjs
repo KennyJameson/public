@@ -4,7 +4,7 @@
 //   → まだ一度も確認していない作品 → 確認が古い作品。同じなら放送が近い順。
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { loadAvailability } from './lib/availability.mjs';
-import { focusSeason, nextFocusSeason, seasonAnimeIds, inSeasonOf } from './lib/season.mjs';
+import { focusSeasons, seasonAnimeIds, seasonHas } from './lib/season.mjs';
 
 const read = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
 const anime = (await read('src/data/catalog/anime.json', { works: [] })).works;
@@ -19,12 +19,12 @@ const today = jst.toISOString().slice(0, 10);
 const from = new Date(jst.getTime() - 120 * 86400 * 1000).toISOString().slice(0, 10);
 
 const keyOf = (w) => (official[w.id] ? w.id : w.officialKey && official[w.officialKey] ? w.officialKey : w.id);
-const seasons = [focusSeason(), nextFocusSeason()].filter(Boolean);
+const seasons = focusSeasons();
 const seasonIds = await Promise.all(seasons.map((s) => seasonAnimeIds(s, anime)));
 const week = new Date(jst.getTime() - 7 * 86400 * 1000).toISOString().slice(0, 10);
 /** その季節の放送がまだ official.json に無い作品なら、季節の順番（0が先）。それ以外は最後 */
 const tierOf = (w, o) => {
-  const i = seasons.findIndex((s, n) => seasonIds[n].has(w.id) && !(o?.seasons ?? []).some((x) => inSeasonOf(s, x.start)));
+  const i = seasons.findIndex((s, n) => seasonIds[n].has(w.id) && !(o?.seasons ?? []).some((x) => seasonHas(s, x)));
   return i < 0 || (o?.checkedAt ?? '') > week ? seasons.length : i;
 };
 const rows = [];
