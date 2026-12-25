@@ -1,4 +1,5 @@
 ---
+import GaOff from '../components/GaOff.astro';
 import '../styles/global.css';
 import { mioTiktok, mioInstagram, mioYoutube, siteX } from '../lib/social';
 
@@ -88,6 +89,7 @@ import PvModal from '../components/PvModal.astro';
     {breadcrumbLd && <script type="application/ld+json" set:html={breadcrumbLd} />}
     {gaId && (
       <>
+        <GaOff gaId={gaId} />
         <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
         <script is:inline define:vars={{ gaId }}>
           window.dataLayer = window.dataLayer || [];

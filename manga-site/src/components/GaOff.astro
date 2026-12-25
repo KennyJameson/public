@@ -1,0 +1,9 @@
+---
+// 運営者の端末（/nocount/ を開いたブラウザ）と、自動操作のブラウザ（点検用）を Googleアナリティクスに数えない。
+// gtag('config') より前に置く。ga-disable-<測定ID> は Google 公式の計測停止スイッチ
+interface Props { gaId: string }
+const { gaId } = Astro.props;
+---
+<script is:inline define:vars={{ gaId }}>
+  if (/(?:^|; )an_nocount=1(?:;|$)/.test(document.cookie) || navigator.webdriver) window['ga-disable-' + gaId] = true;
+</script>
