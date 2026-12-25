@@ -10,7 +10,7 @@ import PvThumb from '../../../components/PvThumb.astro';
 import { pvOf } from '../../../lib/pv';
 import SubscCost from '../../../components/SubscCost.astro';
 import { ctaLabel } from '../../../lib/anime';
-import { costRows, subscLink } from '../../../lib/subsc';
+import { costRows, priceOf, subscLink } from '../../../lib/subsc';
 import { seasonLabel, seasonMonths, currentQuarter, type SeasonRow } from '../../../lib/season';
 import { seasonVodPages, PAID, type vodStats } from '../../../lib/season-vod';
 import { dateText } from '../../../lib/official';
@@ -42,12 +42,12 @@ const description = `${label}アニメ${total}作品の配信先を公式サイ�
 // 「どのサブスクがいちばんいい？」の答え。作品数・安さ・早さで分けて、上の集計から自動で作る
 const yen = (p: string | null) => Number(p?.match(/月額([\d,]+)円/)?.[1].replace(/,/g, '') ?? Infinity);
 // 安いサービスは、半分以上の作品が見られるものだけから選ぶ
-const cheap = stats.filter((s) => s.works.length * 2 >= total && Number.isFinite(yen(s.price))).sort((a, b) => yen(a.price) - yen(b.price))[0];
+const cheap = stats.filter((s) => s.works.length * 2 >= total && Number.isFinite(yen(priceOf(s.k)))).sort((a, b) => yen(priceOf(a.k)) - yen(priceOf(b.k)))[0];
 const faq: Faq[] = [{
   q: `${label}アニメを見るなら、どのサブスクがいちばんいい？`,
   before: '作品の多さで選ぶなら、',
   strong: `${topNames}（${total}作品中${max}作品）`,
-  after: `です。${cheap && !tops.includes(cheap) ? `安さで選ぶなら${cheap.name}（${cheap.price}・${cheap.works.length}作品）、` : ''}${early[0] ? `早く見たいなら最速・先行配信が多い${early.filter((s) => s.early === maxEarly).map((s) => s.name).join('・')}（${maxEarly}作品）` : ''}${(cheap && !tops.includes(cheap)) || early[0] ? 'が向いています。' : ''}見たい作品が決まっているときは、その作品があるかを先に確かめてください。`.replace('、が向いて', 'が向いて'),
+  after: `です。${cheap && !tops.includes(cheap) ? `安さで選ぶなら${cheap.name}（${priceOf(cheap.k)}・${cheap.works.length}作品）、` : ''}${early[0] ? `早く見たいなら最速・先行配信が多い${early.filter((s) => s.early === maxEarly).map((s) => s.name).join('・')}（${maxEarly}作品）` : ''}${(cheap && !tops.includes(cheap)) || early[0] ? 'が向いています。' : ''}見たい作品が決まっているときは、その作品があるかを先に確かめてください。`.replace('、が向いて', 'が向いて'),
   href: '#works', more: 'サービスごとの作品を見る',
 }];
 const costs = costRows(stats);
@@ -78,7 +78,7 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
           <li>
             <p class="sv-head"><b>{stats.filter((x) => x.works.length > s.works.length).length + 1}位　{s.name}</b><span class="sv-n">{s.works.length}作品</span></p>
             <span class="sv-bar"><span style={`width:${(s.works.length / total) * 100}%`}></span></span>
-            <p class="sv-sub">{s.price ?? '料金はプランによる'}・{s.trial ?? s.trialNote ?? '無料体験なし'}{s.paid > 0 && `・ほかに別料金（レンタルなど）${s.paid}作品`}</p>
+            <p class="sv-sub">{priceOf(s.k) ?? '料金はプランによる'}・{s.trial ?? s.trialNote ?? '無料体験なし'}{s.paid > 0 && `・ほかに別料金（レンタルなど）${s.paid}作品`}</p>
           </li>
         ))}
       </ol>
