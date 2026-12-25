@@ -56,13 +56,33 @@ const fixTitle = (w) => ({
   basedOn: (w.basedOn ?? []).map((b) => (titleOverrides[b.id] ? { ...b, title: titleOverrides[b.id] } : b)),
 });
 
+// Wikidataで同じ作品が2つ登録されているものは、same-works.json で決めた方だけを残す（外す方の原作・人気の目安などは残す方に足す）
+const sameWorks = JSON.parse(await readFile('src/data/same-works.json', 'utf8')).works;
+const foldSame = (list) => {
+  const byId = new Map(list.map((w) => [w.id, w]));
+  const drop = new Set();
+  for (const [from, to] of Object.entries(sameWorks)) {
+    const d = byId.get(from);
+    const k = byId.get(to);
+    if (!d || !k) continue; // 残す方が取れなかった日は、作品が消えないようにそのまま出す
+    k.links = Math.max(k.links ?? 0, d.links ?? 0);
+    k.en ??= d.en;
+    k.kana ??= d.kana;
+    k.officialSite ??= d.officialSite;
+    // 作品のまとまりは原作の先頭で決まる。外す方の原作を先に置いて、まとまりとURLを変えない
+    k.basedOn = [...d.basedOn, ...k.basedOn.filter((b) => !d.basedOn.some((x) => x.id === b.id))];
+    drop.add(from);
+  }
+  return list.filter((w) => !drop.has(w.id));
+};
+
 const prev = await loadState('anime.json', { fetchedAt: null, source: 'Wikidata (CC0)', works: [] });
 const prevById = new Map(prev.works.map((w) => [w.id, w]));
 
 /** 前回公開したデータのまま終わる */
 const usePrev = async (reason) => {
   console.warn(`${reason}。前回のデータを使います`);
-  await saveState('anime.json', { ...prev, works: prev.works.map(fixTitle) });
+  await saveState('anime.json', { ...prev, works: foldSame(prev.works.map(fixTitle)) });
   process.exit(0);
 };
 
@@ -137,9 +157,7 @@ for (const w of prev.works) {
 }
 
 // ラベルがQIDのまま（日本語名なし）のものは除外
-const list = Object.values(works)
-  .filter((w) => !/^Q\d+$/.test(w.title))
-  .map(fixTitle)
+const list = foldSame(Object.values(works).filter((w) => !/^Q\d+$/.test(w.title)).map(fixTitle))
   .sort((a, b) => (b.start ?? '').localeCompare(a.start ?? '') || a.id.localeCompare(b.id));
 
 // /data/anime.json としても公開する（次回ビルドの予備、Xの感想を探す定期タスクの作品リスト）
