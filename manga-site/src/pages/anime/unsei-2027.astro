@@ -30,12 +30,12 @@ const others = data.others.map((o) => ({ ...o, href: hrefOf(o.slug), pv: o.pv ??
 /** 「菊丸英二とヤン・ウェンリー」のように、同点の人をまとめて書く */
 const second = chars.filter((c) => c.rank === chars[1].rank);
 
-const fortunes: { key: Key; name: string; max: number }[] = [
-  { key: 'name', name: '姓名判断', max: 40 },
-  { key: 'star', name: '星座占い', max: 20 },
-  { key: 'branch', name: '十二支', max: 10 },
-  { key: 'number', name: '数秘術', max: 15 },
-  { key: 'rokuyo', name: '六曜', max: 15 },
+const fortunes: { key: Key; name: string; short: string; max: number; by: string }[] = [
+  { key: 'name', name: '姓名判断', short: '姓名', by: '名前の画数', max: 40 },
+  { key: 'star', name: '星座占い', short: '星座', by: '木星との角度', max: 20 },
+  { key: 'branch', name: '十二支', short: '十二支', by: '未年との相性', max: 10 },
+  { key: 'number', name: '数秘術', short: '数秘', by: '誕生日の数字', max: 15 },
+  { key: 'rokuyo', name: '六曜', short: '六曜', by: '誕生日が大安か', max: 15 },
 ];
 const markOf = (p: number, max: number) => (p >= max * 0.8 ? '◎' : p >= max * 0.5 ? '○' : '△');
 
@@ -97,8 +97,17 @@ const methodSources = [
     <h1>2027年、一番運がいい<br class="un-br" />“かもしれない”<br class="un-br" />アニメキャラランキング<span class="un-sub">選んだ{data.candidates}人の中で計算したTOP10</span></h1>
     <p>名前の画数と誕生日から、アニメキャラ{data.candidates}人の2027年の運を、100点満点で計算しました。同じ点の人は、同じ順位です。占いの結果を楽しむ遊びの企画で、作品や公式の設定とは関係ありません。</p>
 
+    <section class="un-five" aria-labelledby="five">
+      <h2 id="five">使った占いは、この5つ</h2>
+      <ul>
+        {fortunes.map((f) => <li><b>{f.name}</b><span>{f.by}</span><em>{f.max}点</em></li>)}
+      </ul>
+      <p>合わせて100点満点です。<a href="#how">くわしい計算のしかた</a></p>
+    </section>
+
     <section class="section" id="top10">
       <h2 class="section-title">1位から10位まで</h2>
+      <p class="un-legend"><span><Mark m="◎" />満点の80%以上</span><span><Mark m="○" />50%以上</span><span><Mark m="△" />50%未満</span></p>
       <ol class="card un-top">
         {chars.map((c) => (
           <li>
@@ -108,6 +117,9 @@ const methodSources = [
               <span class="un-who"><b>{c.name}</b><small>{c.work}</small></span>
               <span class="un-pt"><b>{c.total}</b>点</span>
             </a>
+            <ul class="un-marks" aria-label={`${c.name}の5つの占いの結果`}>
+              {fortunes.map((f) => <li><span>{f.short}</span><Mark m={markOf(c.points[f.key], f.max)} /></li>)}
+            </ul>
           </li>
         ))}
       </ol>
@@ -205,9 +217,19 @@ const methodSources = [
 
 <style>
   .un-sub { display: block; margin: 8px 0; font-size: 16px; line-height: 1.5; }
+  .un-five { margin: 24px 0; }
+  .un-five h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.4; }
+  .un-five ul { display: grid; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .un-five li { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); line-height: 1.6; }
+  .un-five span { font-size: 14px; color: var(--sub); }
+  .un-five em { font-style: normal; font-weight: 700; }
+  .un-five p { margin: 8px 0 0; font-size: 14px; }
+  .un-marks { grid-column: 1 / -1; display: flex; justify-content: space-between; list-style: none; margin: 0; padding: 0; }
+  .un-marks :global(svg) { flex: none; width: 18px; height: 18px; }
+  .un-top .un-marks li { display: flex; align-items: center; gap: 4px; padding: 0; border: 0; font-size: 14px; line-height: 1.4; white-space: nowrap; }
   .un-top { list-style: none; margin: 16px 0 0; padding-block: 0; }
-  .un-top li { display: grid; grid-template-columns: 32px 80px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .un-top li:last-child { border-bottom: 0; }
+  .un-top > li { display: grid; grid-template-columns: 32px 80px minmax(0, 1fr); gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .un-top > li:last-child { border-bottom: 0; }
   .un-top a, .un-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; min-height: 48px; color: inherit; text-decoration: none; }
   .un-no { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--radius); background: var(--warm); font-weight: 700; line-height: 1; }
   .un-no.top { background: var(--ink); color: #fff; }
@@ -252,16 +274,20 @@ const methodSources = [
   .un-notes { margin: 0; padding-left: 1.4em; }
   .un-notes li + li { margin-top: 8px; }
   @media (max-width: 359px) {
-    .un-top li { grid-template-columns: 24px 64px minmax(0, 1fr); gap: 8px; }
+    .un-top > li { grid-template-columns: 24px 64px minmax(0, 1fr); gap: 8px; }
     .un-no { width: 24px; }
     .un-pt b { font-size: 16px; }
+    .un-top .un-marks li { font-size: 12px; gap: 2px; }
   }
   @media (min-width: 768px) {
     .un-br { display: none; }
+    .un-five ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; border-top: 0; }
+    .un-five li { grid-template-columns: minmax(0, 1fr) auto; gap: 0 8px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .un-five span { grid-column: 1 / -1; grid-row: 2; }
     .un-top { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; column-gap: 32px; }
-    .un-top li:nth-child(5) { border-bottom: 0; }
+    .un-top > li:nth-child(5) { border-bottom: 0; }
     .un-others { grid-template-rows: repeat(2, auto); }
-    .un-others li:nth-child(2) { border-bottom: 0; }
+    .un-others > li:nth-child(2) { border-bottom: 0; }
     .un-char { grid-template-columns: 320px minmax(0, 1fr); column-gap: 24px; }
     .un-calc li { grid-template-columns: 64px 20px minmax(0, 1fr) 64px; }
     .un-why { grid-column: auto; grid-row: auto; }
