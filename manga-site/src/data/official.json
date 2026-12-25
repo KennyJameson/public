@@ -369,7 +369,7 @@
      "text": "第2期がディズニープラスで独占配信決定"
     }
    ],
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "アニメ「ザ・ファブル」公式サイト",
@@ -2168,7 +2168,7 @@
      "text": "放送日・放送局が決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する」公式サイト ON AIR",
@@ -2284,11 +2284,75 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「欠けた月のメルセデス」公式サイト ON AIR",
      "url": "https://mercedes-anime.com/onair/"
+    },
+    {
+     "name": "TVアニメ「欠けた月のメルセデス」公式サイト STAFF&CAST",
+     "url": "https://mercedes-anime.com/staffcast/"
+    }
+   ],
+   "cast": [
+    {
+     "role": "メルセデス・グリューネヴァルト",
+     "name": "永瀬アンナ"
+    },
+    {
+     "role": "ベンケイ",
+     "name": "三宅健太"
+    },
+    {
+     "role": "クロ",
+     "name": "綿貫竜之介"
+    },
+    {
+     "role": "フロリアン",
+     "name": "諏訪部順一"
+    },
+    {
+     "role": "リューディア・グリューネヴァルト",
+     "name": "茅野愛衣"
+    },
+    {
+     "role": "マルギット・グリューネヴァルト",
+     "name": "大森日雅"
+    },
+    {
+     "role": "モニカ・グリューネヴァルト",
+     "name": "富田美憂"
+    },
+    {
+     "role": "ベルンハルト・グリューネヴァルト",
+     "name": "速水奨"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "炎頭"
+    },
+    {
+     "role": "監督",
+     "name": "杉島邦久"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "熊谷純"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "承山菜美"
+    },
+    {
+     "role": "音楽",
+     "name": "R・O・N、睦月周平"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "テディー"
     }
    ]
   },
@@ -2377,7 +2441,7 @@
     {
      "start": "2027-01-09",
      "broadcast": "TOKYO MX・BS11 毎週土曜22時30分、関西テレビ 1月10日から毎週日曜26時52分",
-     "streamStart": "1月9日（土）からNetflix・Prime Video・U-NEXTなど見放題サービスで配信",
+     "streamStart": "1月9日（土）23時からNetflix・Prime Video・U-NEXTなど見放題サービスで順次配信",
      "free": [
       "TVer"
      ]
@@ -2437,11 +2501,15 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "TVアニメ「MURCIÉLAGO -ムルシエラゴ-」公式サイト ON AIR",
      "url": "https://murcielago-anime.com/onair/index.html"
+    },
+    {
+     "name": "TVアニメ「MURCIÉLAGO -ムルシエラゴ-」公式サイト ニュース（2026年12月18日）",
+     "url": "https://www.murcielago-anime.com/news/index00170000.html"
     }
    ]
   },
@@ -4091,7 +4159,7 @@
      "text": "TBS系28局での放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「カリスマ」公式サイト ON AIR & STREAMING",
@@ -4161,7 +4229,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「異世界道楽に飽きたら」公式サイト",
@@ -4705,7 +4773,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「モブ顔令嬢」公式サイト",
@@ -4787,7 +4855,7 @@
      "text": "放送日・放送局が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「異世界マンチキン」公式サイト ON AIR",
@@ -5273,7 +5341,8 @@
    "officialSite": "https://koidomo-anime.com/",
    "seasons": [
     {
-     "start": "2027"
+     "start": "2027-04",
+     "broadcast": "TOKYO MX、とちぎテレビ、群馬テレビ、MBS、中京テレビ、テレビ北海道、RKB毎日放送、BS11（放送日時は後日発表）"
     }
    ],
    "cast": [
@@ -5312,11 +5381,21 @@
      "name": "MAPPA"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "TVアニメ「恋せよまやかし天使ども」公式サイト",
      "url": "https://koidomo-anime.com/"
+    },
+    {
+     "name": "超!アニメディア（2026年12月24日・放送時期と放送局）",
+     "url": "https://cho-animedia.jp/article/2026/12/24/65605.html"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "2027年4月からの放送と放送局が決定"
     }
    ]
   },
@@ -5372,7 +5451,7 @@
      "url": "https://onepunchman-anime.net/onair/"
     }
    ],
-   "checkedAt": "2026-12-19"
+   "checkedAt": "2026-12-24"
   },
   "Q136407355": {
    "officialSite": "https://www.marriagetoxin-anime.com/",
@@ -5563,7 +5642,7 @@
      "url": "https://yaiba-pr.com/onair/index.html"
     }
    ],
-   "checkedAt": "2026-12-19"
+   "checkedAt": "2026-12-25"
   },
   "Q140041688": {
    "officialSite": "https://tempal-anime.net/",
@@ -7640,7 +7719,7 @@
      "text": "十八期が1月10日から放送"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-24",
    "sources": [
     {
      "name": "テレビ東京 アニメ「闇芝居 十八期」ON AIR / STAFF",
@@ -11661,6 +11740,1716 @@
     {
      "name": "クランクイン！（スタッフ・キャスト）",
      "url": "https://www.crank-in.net/animation/winter2027/2357"
+    }
+   ]
+  },
+  "Q133502846": {
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "憐罠卿",
+     "name": "諏訪部順一"
+    },
+    {
+     "role": "レツェ",
+     "name": "倉持若菜"
+    },
+    {
+     "role": "メリシャ",
+     "name": "白石晴香"
+    },
+    {
+     "role": "ヒュプノアイ",
+     "name": "吉野裕行"
+    },
+    {
+     "role": "メタモワーム",
+     "name": "梅田修一朗"
+    },
+    {
+     "role": "シャリー",
+     "name": "遠野ひかる"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "加藤拓弐（作画：ガしガし）"
+    },
+    {
+     "role": "監督",
+     "name": "朝岡卓矢"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "筆安一幸"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "金子ひらく"
+    },
+    {
+     "role": "音楽",
+     "name": "佐々木裕、星野孝文"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ティー・エヌ・ケー"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "2027年4月の放送と追加キャストが決定"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "PASH! PLUS（放送時期・追加キャスト）",
+     "url": "https://www.pashplus.jp/anime/508768/"
+    },
+    {
+     "name": "KADOKAWA（アニメ化の発表・スタッフ）",
+     "url": "https://www.kadokawa.co.jp/topics/13587/"
+    }
+   ]
+  },
+  "Q138023781": {
+   "officialSite": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/",
+   "seasons": [
+    {
+     "start": "2026-10-06",
+     "end": "2026-12-22",
+     "broadcast": "テレ東系列 毎週火曜深夜24時、AT-X 10月8日から毎週木曜23時30分",
+     "streamStart": "2026年10月6日（火）24時30分からABEMA・dアニメストア、10月9日（金）24時30分からほかのサービスで順次配信",
+     "free": [
+      "TVer"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "レイン・ガーランド",
+     "name": "山下大輝"
+    },
+    {
+     "role": "リリィ・フラムベル",
+     "name": "Lynn"
+    },
+    {
+     "role": "マーガレット・エルス",
+     "name": "青山吉能"
+    },
+    {
+     "role": "ミラベル",
+     "name": "富田美憂"
+    },
+    {
+     "role": "エルシー・ゾラ",
+     "name": "潘めぐみ"
+    },
+    {
+     "role": "ニーナ",
+     "name": "小原好美"
+    },
+    {
+     "role": "バリオス",
+     "name": "楠大典"
+    },
+    {
+     "role": "半分",
+     "name": "岡本信彦"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "六志麻あさ（漫画：業務用餅、キャラクター原案：kisui）"
+    },
+    {
+     "role": "監督",
+     "name": "本間修"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "米内山陽子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "清澤唯人"
+    },
+    {
+     "role": "音楽",
+     "name": "桶狭間ありさ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "P.A.WORKS"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "続きの「半グレ編」の製作が決定"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「チー付与」公式サイト",
+     "url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/"
+    },
+    {
+     "name": "TVアニメ「チー付与」公式サイト ON AIR",
+     "url": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/onair/"
+    }
+   ]
+  },
+  "Q142366038": {
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "2027年春に放送開始予定"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "竹本泉"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "TVアニメ化が発表、2027年春に放送予定"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "株式会社秋水社 プレスリリース（2026年12月23日）",
+     "url": "https://koubo.jp/press-release/prtimes/c196844_r3"
+    }
+   ]
+  },
+  "Q112299509": {
+   "officialSite": "https://aoashi-pr.com/",
+   "seasons": [
+    {
+     "label": "第2期 第1クール",
+     "start": "2026-10-04",
+     "broadcast": "NHK Eテレ 毎週日曜17時（全24話のうち第1〜12話）",
+     "streamStart": "毎週日曜23時からHulu・Netflix・U-NEXT・アニメタイムズ、10月8日から毎週木曜19時30分以降にほかのサービスで順次配信",
+     "stream": [
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "23:00"
+      },
+      {
+       "service": "netflix",
+       "day": "日",
+       "time": "23:00"
+      },
+      {
+       "service": "hulu",
+       "day": "日",
+       "time": "23:00"
+      },
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "19:30"
+      }
+     ]
+    },
+    {
+     "label": "第2期 第2クール",
+     "start": "2027-04",
+     "broadcast": "NHK Eテレ（第13〜24話。放送日時は後日発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "青井葦人",
+     "name": "大鈴功起"
+    },
+    {
+     "role": "大友栄作",
+     "name": "橘 龍丸"
+    },
+    {
+     "role": "橘総一朗",
+     "name": "山下誠一郎"
+    },
+    {
+     "role": "冨樫慶司",
+     "name": "八代 拓"
+    },
+    {
+     "role": "黒田勘平",
+     "name": "堀江 瞬"
+    },
+    {
+     "role": "一条 花",
+     "name": "河瀬茉希"
+    },
+    {
+     "role": "福田達也",
+     "name": "小林親弘"
+    },
+    {
+     "role": "栗林晴久",
+     "name": "梅原裕一郎"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "小林有吾（小学館）"
+    },
+    {
+     "role": "監督",
+     "name": "横山和基"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "横谷昌宏"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中武学・田口麻美・山中純子"
+    },
+    {
+     "role": "音楽",
+     "name": "横山克"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "トムス・エンタテインメント"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "第2期の第2クールが2027年4月に決定"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「アオアシ」公式サイト",
+     "url": "https://aoashi-pr.com/"
+    },
+    {
+     "name": "TVアニメ「アオアシ」公式サイト ON AIR",
+     "url": "https://aoashi-pr.com/onair/"
+    },
+    {
+     "name": "アニメハック（再放送の日時）",
+     "url": "https://anime.eiga.com/news/128167/"
+    }
+   ]
+  },
+  "Q139500584": {
+   "officialSite": "https://biblia-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "篠川栞子",
+     "name": "明智璃子"
+    },
+    {
+     "role": "五浦大輔",
+     "name": "武内駿輔"
+    },
+    {
+     "role": "篠川文香",
+     "name": "小山内怜央"
+    },
+    {
+     "role": "志田",
+     "name": "高木渉"
+    },
+    {
+     "role": "笠井菊哉",
+     "name": "阿座上洋平"
+    },
+    {
+     "role": "小菅奈緒",
+     "name": "上條沙恵子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "三上延（イラスト：越島はぐ）"
+    },
+    {
+     "role": "監督",
+     "name": "神戸守"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大野敏哉"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中井準"
+    },
+    {
+     "role": "音楽",
+     "name": "小畑貴裕"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "CloverWorks"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「ビブリア古書堂の事件手帖」公式サイト",
+     "url": "https://biblia-anime.com/"
+    }
+   ]
+  },
+  "Q140372230": {
+   "officialSite": "https://lona-animation.com/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "MBS/TBS系28局「スーパーアニメイズムTURBO」枠 毎週木曜深夜0時26分"
+    }
+   ],
+   "cast": [
+    {
+     "role": "青",
+     "name": "寿美菜子"
+    },
+    {
+     "role": "珊瑚",
+     "name": "永瀬アンナ"
+    },
+    {
+     "role": "山吹",
+     "name": "野島裕史"
+    },
+    {
+     "role": "来夢",
+     "name": "千葉翔也"
+    },
+    {
+     "role": "根岸",
+     "name": "チョー"
+    },
+    {
+     "role": "無限",
+     "name": "和泉風花"
+    },
+    {
+     "role": "銀鼠",
+     "name": "諏訪部順一"
+    },
+    {
+     "role": "紅藤",
+     "name": "結川あさき"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原案・脚本",
+     "name": "野木亜紀子"
+    },
+    {
+     "role": "監督",
+     "name": "片桐崇"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "飯野雄大（原案：出水ぽすか）"
+    },
+    {
+     "role": "音楽",
+     "name": "世武裕子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "WIT STUDIO"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "ファミ通.com（放送枠・キャスト・スタッフ）",
+     "url": "https://www.famitsu.com/article/202611/95405"
+    }
+   ]
+  },
+  "Q140069292": {
+   "officialSite": "https://juheiso.jp/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "壱",
+     "name": "水瀬いのり"
+    },
+    {
+     "role": "弐",
+     "name": "藤代侑李"
+    },
+    {
+     "role": "参",
+     "name": "遠野ひかる"
+    },
+    {
+     "role": "肆",
+     "name": "伊瀬茉莉也"
+    },
+    {
+     "role": "伍",
+     "name": "潘めぐみ"
+    },
+    {
+     "role": "陸",
+     "name": "森風子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原案・キャラクター原案",
+     "name": "neco"
+    },
+    {
+     "role": "監督",
+     "name": "橘正紀"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "高橋ナツコ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "福士亮平"
+    },
+    {
+     "role": "音楽",
+     "name": "桶狭間ありさ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ポリゴン・ピクチュアズ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-15",
+     "text": "2027年4月の放送とキャストが決定"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「重兵装型女子高生」公式サイト",
+     "url": "https://juheiso.jp/"
+    },
+    {
+     "name": "アニメ！アニメ！（キャスト・スタッフ）",
+     "url": "https://animeanime.jp/article/2026/12/15/105657.html"
+    }
+   ]
+  },
+  "Q141750530": {
+   "officialSite": "https://happy-kanako-anime.jp/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "西野カナコ",
+     "name": "集貝はな"
+    },
+    {
+     "role": "桜井",
+     "name": "鈴木崚汰"
+    },
+    {
+     "role": "社長",
+     "name": "諏訪部順一"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "若林稔弥"
+    },
+    {
+     "role": "監督・脚本",
+     "name": "高松信司"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "大久保義之"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ドライブ"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「幸せカナコの殺し屋生活」公式サイト",
+     "url": "https://happy-kanako-anime.jp/"
+    }
+   ]
+  },
+  "Q138711763": {
+   "officialSite": "https://www.fujitv.co.jp/shozen/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "フジテレビ「B8station」ほか（放送日時は後日発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "尚善",
+     "name": "川口莉奈"
+    },
+    {
+     "role": "道然",
+     "name": "神谷浩史"
+    },
+    {
+     "role": "顧九歌",
+     "name": "花澤香菜"
+    },
+    {
+     "role": "呂仁",
+     "name": "佐久間大介"
+    },
+    {
+     "role": "黔清",
+     "name": "悠木碧"
+    },
+    {
+     "role": "遅路",
+     "name": "村瀬歩"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "蒋家梅子"
+    },
+    {
+     "role": "監督",
+     "name": "川崎逸朗"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "長田絵里"
+    },
+    {
+     "role": "音楽",
+     "name": "伊賀拓郎"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ダンガン・ピクチャーズ×カノンコード"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "マイクロマガジン社 プレスリリース（2026年8月5日）",
+     "url": "https://www.inside-games.jp/release/prtimes/20260805/300377.html"
+    },
+    {
+     "name": "アニメハック（追加キャスト）",
+     "url": "https://anime.eiga.com/news/127914/"
+    }
+   ]
+  },
+  "Q133563067": {
+   "officialSite": "https://hokabiyo.com",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "日本テレビ、読売テレビ（放送日時は後日発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "佐藤直希",
+     "name": "小原好美"
+    },
+    {
+     "role": "佐藤 瞬",
+     "name": "榎木淳弥"
+    }
+   ],
+   "staff": [
+    {
+     "role": "総監督",
+     "name": "紅 優"
+    },
+    {
+     "role": "監督",
+     "name": "鵜飼ゆうき"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "窪山阿佐子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "野間みち恵"
+    },
+    {
+     "role": "音楽",
+     "name": "高橋 諒"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ゼロジー"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-14",
+     "text": "メインキャストとスタッフが決定"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「放課後帰宅びより」公式サイト",
+     "url": "https://hokabiyo.com"
+    },
+    {
+     "name": "プレスリリース（2026年12月14日・Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261214/335787.html"
+    }
+   ]
+  },
+  "Q141585105": {
+   "officialSite": "https://idol-afterschool.com",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "昼野ひざし",
+     "name": "川島零士"
+    },
+    {
+     "role": "黒宮玲",
+     "name": "遠野ひかる"
+    },
+    {
+     "role": "赤井さくら",
+     "name": "野口衣織"
+    },
+    {
+     "role": "紺野そら",
+     "name": "前島亜美"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "あまねかしこ（白泉社「ヤングアニマルWeb」連載）"
+    },
+    {
+     "role": "監督",
+     "name": "佐藤光"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "志茂文彦"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "吉備団子14号"
+    },
+    {
+     "role": "音楽",
+     "name": "神前暁＆MONACA"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "月虹"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "電撃オンライン（放送時期・キャスト・スタッフ）",
+     "url": "https://dengekionline.com/article/202609/89328"
+    }
+   ]
+  },
+  "Q140529820": {
+   "officialSite": "https://noasenpai-anime.com/",
+   "seasons": [
+    {
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "cast": [
+    {
+     "role": "早乙女望愛",
+     "name": "川口莉奈"
+    },
+    {
+     "role": "大塚理人",
+     "name": "井藤智哉"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "あきやまえんま（集英社「週刊ヤングジャンプ」連載）"
+    },
+    {
+     "role": "監督",
+     "name": "柳 伸亮"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大知慶一郎"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "山本由美子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "feel."
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「のあ先輩はともだち。」公式サイト",
+     "url": "https://noasenpai-anime.com/"
+    }
+   ]
+  },
+  "Q141645884": {
+   "officialSite": "https://vampirex-anime.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ローズレッド・ストラウス",
+     "name": "内田雄馬"
+    },
+    {
+     "role": "ブリジット・アーヴィング・フロストハート",
+     "name": "島田愛野"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "まんきゅう"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "まんきゅう"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "jimao"
+    },
+    {
+     "role": "音楽",
+     "name": "Evan Call"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ゼロジー×リーベル"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "電撃オンライン（放送時期・キャスト・スタッフ）",
+     "url": "https://dengekionline.com/article/202610/90064"
+    }
+   ]
+  },
+  "Q141763191": {
+   "officialSite": "https://nlmt-anime.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "こかむも"
+    },
+    {
+     "role": "監督",
+     "name": "五十嵐海"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "髙橋龍也"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "小笠原真"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ソワネ"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "アニメ「ぬるめた」公式サイト",
+     "url": "https://nlmt-anime.com/"
+    }
+   ]
+  },
+  "Q140384583": {
+   "officialSite": "https://thebuglecall-anime.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "空もずく（作画：十森ひごろ／集英社「ジャンプSQ.」連載）"
+    },
+    {
+     "role": "監督",
+     "name": "綿田慎也"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "土屋理敬"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "千葉道徳"
+    },
+    {
+     "role": "音楽",
+     "name": "湖東ひとみ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "CA Soa"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「戦奏教室」公式サイト",
+     "url": "https://thebuglecall-anime.com/"
+    }
+   ]
+  },
+  "Q141705578": {
+   "officialSite": "https://date-a-livef-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-03-26"
+    }
+   ],
+   "cast": [
+    {
+     "role": "五河士道",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "夜刀神十香",
+     "name": "井上麻里奈"
+    },
+    {
+     "role": "鳶一折紙",
+     "name": "富樫美鈴"
+    },
+    {
+     "role": "五河琴里",
+     "name": "竹達彩奈"
+    },
+    {
+     "role": "四糸乃",
+     "name": "野水伊織"
+    },
+    {
+     "role": "時崎狂三",
+     "name": "真田アサミ"
+    },
+    {
+     "role": "誘宵美九",
+     "name": "茅原実里"
+    },
+    {
+     "role": "崇宮澪",
+     "name": "遠藤綾"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "橘公司（イラスト：つなこ）"
+    },
+    {
+     "role": "監督",
+     "name": "西村純二"
+    },
+    {
+     "role": "脚本",
+     "name": "志茂文彦"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中村直人"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "冨嶽"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "「デート・ア・ライブF Last Date」公式サイト",
+     "url": "https://date-a-livef-anime.com/"
+    }
+   ]
+  },
+  "Q140678462": {
+   "officialSite": "https://gundam-official.com/titles/rg-project/xarx-zero/news/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "アズミ・レイ",
+     "name": "大塚剛央"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "富野由悠季、矢立 肇"
+    },
+    {
+     "role": "監督",
+     "name": "神山健治"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "神山健治"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "高須美野子（原案：STATO）"
+    },
+    {
+     "role": "音楽",
+     "name": "椎名 豪"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "SOLA ANIMATION"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "ガンダム公式サイト「XARX-ZERO」ニュース",
+     "url": "https://gundam-official.com/titles/rg-project/xarx-zero/news/"
+    },
+    {
+     "name": "電撃オンライン（キャスト・スタッフ）",
+     "url": "https://dengekionline.com/article/202609/87872"
+    }
+   ]
+  },
+  "Q138501824": {
+   "officialSite": "https://zeikinhon-anime.com/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "テレビ東京系列、BS日テレ（放送日時は後日発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "石平紀一",
+     "name": "KENN"
+    },
+    {
+     "role": "早瀬丸小夜香",
+     "name": "茅野愛衣"
+    },
+    {
+     "role": "白井里雪",
+     "name": "小西克幸"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ずいの・系山冏（講談社「ヤングマガジン」連載）"
+    },
+    {
+     "role": "監督",
+     "name": "米田和博"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "赤尾でこ"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "松苗はる香"
+    },
+    {
+     "role": "音楽",
+     "name": "佐高陵平"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "亜細亜堂"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-14",
+     "text": "2027年4月の放送とキャストが決定"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "アニメ！アニメ！（2026年12月14日・放送時期とキャスト）",
+     "url": "https://animeanime.jp/article/2026/12/14/105633.html"
+    }
+   ]
+  },
+  "new-mofusand": {
+   "title": "mofusand",
+   "en": "mofusand",
+   "type": "TVアニメ",
+   "officialSite": "https://mofusand-anime.jp/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "テレ東系6局ネット「アニもり！」内 毎週日曜7時",
+     "free": [
+      "YouTube"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "サメにゃん",
+     "name": "久保ユリカ"
+    },
+    {
+     "role": "シャチにゃん",
+     "name": "明坂聡美"
+    },
+    {
+     "role": "ちびにゃん",
+     "name": "指出毬亜"
+    },
+    {
+     "role": "いちごにゃん",
+     "name": "前田佳織里"
+    },
+    {
+     "role": "うさにゃん",
+     "name": "後藤邑子"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ぢゅの"
+    },
+    {
+     "role": "監督",
+     "name": "作田ハズム"
+    },
+    {
+     "role": "脚本",
+     "name": "吉月生"
+    },
+    {
+     "role": "音楽",
+     "name": "小鷲翔太"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "モンスターズエッグ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "1月10日からテレ東系での放送が決定"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "アニメ「mofusand」公式サイト",
+     "url": "https://mofusand-anime.jp/"
+    },
+    {
+     "name": "超!アニメディア（2026年12月24日・テレビ放送の発表）",
+     "url": "https://cho-animedia.jp/article/2026/12/24/65606.html"
+    }
+   ]
+  },
+  "Q142934506": {
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "カンテレ（放送日時は未発表）"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "栗みや"
+    },
+    {
+     "role": "監督",
+     "name": "畳谷哲也"
+    },
+    {
+     "role": "音楽",
+     "name": "bermei.inazawa"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Imagica Infos / Imageworks Studio"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "2027年4月からカンテレで放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "Animation ID 公式サイト（2026年12月24日）",
+     "url": "https://animationid.com/post-4300/"
+    }
+   ]
+  },
+  "Q141559799": {
+   "officialSite": "https://www.ten-sura.com/anime/clayman-revenge",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "クレイマン",
+     "name": "子安武人"
+    },
+    {
+     "role": "ラプラス",
+     "name": "中井和哉"
+    },
+    {
+     "role": "エヴァ",
+     "name": "豊崎愛生"
+    },
+    {
+     "role": "ティア",
+     "name": "本渡楓"
+    },
+    {
+     "role": "フットマン",
+     "name": "川田紳司"
+    },
+    {
+     "role": "アルヴァロ",
+     "name": "新垣樽助"
+    },
+    {
+     "role": "アダルマン",
+     "name": "杉田智和"
+    },
+    {
+     "role": "ミリム",
+     "name": "日高里菜"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "カジカ航・伏瀬・みっつばー"
+    },
+    {
+     "role": "監督",
+     "name": "杉本研太郎"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "生原雄次"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "橋本明日美、酒井秀基"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "エイトビット"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-23",
+     "text": "2027年4月の放送とメインキャストが発表"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "「転スラ」ポータルサイト ニュース（2026年12月23日）",
+     "url": "https://www.ten-sura.com/news/anime/clayman-anime/news/post/12173"
+    }
+   ]
+  },
+  "Q141143628": {
+   "officialSite": "https://maiden-blood.com/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "broadcast": "「アニメイズム」枠（放送日時は未発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "エヴァ",
+     "name": "佐伯伊織"
+    },
+    {
+     "role": "エピカ",
+     "name": "安齋由香里"
+    },
+    {
+     "role": "ターヤ",
+     "name": "木野日菜"
+    },
+    {
+     "role": "ザビーネ",
+     "name": "小清水亜美"
+    },
+    {
+     "role": "デーヴィッド",
+     "name": "三宅健太"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "岸誠二、上江洲誠、ポニーキャニオン"
+    },
+    {
+     "role": "監督",
+     "name": "岸誠二"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "上江洲誠"
+    },
+    {
+     "role": "音楽",
+     "name": "岡部啓一、高橋邦幸、常楽太一"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ポリゴン・ピクチュアズ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-08",
+     "text": "2027年4月からアニメイズム枠で放送決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "リスアニ！（2026年12月8日）",
+     "url": "https://www.lisani.jp/0000323837/"
+    }
+   ]
+  },
+  "Q109651922": {
+   "officialSite": "https://skip-and-loafer.com/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "岩倉美津未",
+     "name": "黒沢ともよ"
+    },
+    {
+     "role": "志摩聡介",
+     "name": "江越彬紀"
+    },
+    {
+     "role": "江頭ミカ",
+     "name": "寺崎裕香"
+    },
+    {
+     "role": "村重結月",
+     "name": "内田真礼"
+    },
+    {
+     "role": "久留米誠",
+     "name": "潘めぐみ"
+    },
+    {
+     "role": "迎井司",
+     "name": "田中光"
+    },
+    {
+     "role": "八坂千笑璃",
+     "name": "上田麗奈"
+    },
+    {
+     "role": "氏家清彦",
+     "name": "竹中悠斗"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "高松美咲"
+    },
+    {
+     "role": "監督",
+     "name": "出合小都美"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "出合小都美、米内山陽子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "梅下麻奈未"
+    },
+    {
+     "role": "音楽",
+     "name": "未知瑠、若林タカツグ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "P.A.WORKS"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-11-16",
+     "text": "第2期の新キャストに上田麗奈と竹中悠斗"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「スキップとローファー」公式サイト",
+     "url": "https://skip-and-loafer.com/"
+    },
+    {
+     "name": "電撃オンライン（2026年11月16日）",
+     "url": "https://dengekionline.com/article/202611/94165"
+    }
+   ]
+  },
+  "Q142084502": {
+   "officialSite": "https://minami-ke-5.com/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "南春香",
+     "name": "佐藤利奈"
+    },
+    {
+     "role": "南夏奈",
+     "name": "井上麻里奈"
+    },
+    {
+     "role": "南千秋",
+     "name": "茅原実里"
+    },
+    {
+     "role": "南冬馬",
+     "name": "水樹奈々"
+    },
+    {
+     "role": "マコト",
+     "name": "森永理科"
+    },
+    {
+     "role": "藤岡",
+     "name": "柿原徹也"
+    },
+    {
+     "role": "保坂",
+     "name": "小野大輔"
+    },
+    {
+     "role": "吉野",
+     "name": "豊崎愛生"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "桜場コハル"
+    },
+    {
+     "role": "監督",
+     "name": "北村淳一"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "鴻野貴光"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "安藤暢啓"
+    },
+    {
+     "role": "音楽",
+     "name": "三澤康広"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ライデンフィルム"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-11-08",
+     "text": "2027年4月の放送とキャストが発表"
+    }
+   ],
+   "checkedAt": "2026-12-24",
+   "sources": [
+    {
+     "name": "TVアニメ「みなみけ これから」公式サイト",
+     "url": "https://minami-ke-5.com/"
+    },
+    {
+     "name": "ファミ通.com（2026年11月8日）",
+     "url": "https://www.famitsu.com/article/202611/93405"
+    }
+   ]
+  },
+  "Q140715148": {
+   "officialSite": "https://senren.deregula.com/",
+   "seasons": [
+    {
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "朝武芳乃",
+     "name": "遥そら"
+    },
+    {
+     "role": "常陸茉子",
+     "name": "小鳥居夕花"
+    },
+    {
+     "role": "ムラサメ",
+     "name": "佐藤みかん"
+    },
+    {
+     "role": "レナ・リヒテナウアー",
+     "name": "沢澤砂羽"
+    },
+    {
+     "role": "有地将臣",
+     "name": "多田野拓"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ゆずソフト"
+    },
+    {
+     "role": "監督",
+     "name": "つくも匠"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "中條元史"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "渡辺義弘"
+    },
+    {
+     "role": "音楽",
+     "name": "えんどうちひろ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ゼロジー×ZG-R"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-04",
+     "text": "2027年4月の放送開始が決定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「千恋＊万花」公式サイト",
+     "url": "https://senren.deregula.com/"
+    }
+   ]
+  },
+  "Q121095332": {
+   "officialSite": "https://boukyaku-battery.com/",
+   "seasons": [
+    {
+     "label": "第2期",
+     "start": "2027-04",
+     "broadcast": "テレ東系ほか（放送日時は未発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "清峰葉流火",
+     "name": "増田俊樹"
+    },
+    {
+     "role": "要圭",
+     "name": "宮野真守"
+    },
+    {
+     "role": "藤堂葵",
+     "name": "阿座上洋平"
+    },
+    {
+     "role": "千早瞬平",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "山田太郎",
+     "name": "梶裕貴"
+    },
+    {
+     "role": "飛高翔太",
+     "name": "松岡禎丞"
+    },
+    {
+     "role": "陽ノ本当",
+     "name": "榎木淳弥"
+    },
+    {
+     "role": "小里偲歩",
+     "name": "八代拓"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "みかわ絵子"
+    },
+    {
+     "role": "監督",
+     "name": "中園真登"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "横手美智子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "長谷川ひとみ"
+    },
+    {
+     "role": "音楽",
+     "name": "菊谷知樹、山崎寛子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "MAPPA"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "第2期の追加キャスト4人を発表"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「忘却バッテリー」公式サイト",
+     "url": "https://boukyaku-battery.com/"
+    },
+    {
+     "name": "電撃オンライン（2026年12月19日）",
+     "url": "https://dengekionline.com/article/202612/97891"
+    },
+    {
+     "name": "アニメハック 作品情報",
+     "url": "https://anime.eiga.com/program/112498/"
     }
    ]
   }

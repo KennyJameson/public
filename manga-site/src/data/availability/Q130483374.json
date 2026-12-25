@@ -1,0 +1,24 @@
+{
+ "title": "九龍ジェネリックロマンス",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "danime": "見放題",
+  "netflix": "見放題",
+  "prime": "レンタル"
+ },
+ "others": [
+  "アニメ放題",
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0181003"
+  },
+  {
+   "name": "アニメ公式サイト 配信情報",
+   "url": "https://www.kowloongr.jp/anime/onair/index.html"
+  }
+ ]
+}

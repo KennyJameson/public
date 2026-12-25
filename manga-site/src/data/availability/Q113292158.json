@@ -1,0 +1,26 @@
+{
+ "title": "ダークギャザリング",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "lemino": "見放題",
+  "netflix": "見放題",
+  "prime": "レンタル"
+ },
+ "others": [
+  "FOD",
+  "アニメタイムズ"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0087607"
+  },
+  {
+   "name": "アニメ公式サイト 配信情報",
+   "url": "https://darkgathering.jp/onair/"
+  }
+ ]
+}

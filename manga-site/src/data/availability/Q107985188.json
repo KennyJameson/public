@@ -1,0 +1,24 @@
+{
+ "title": "古見さんは、コミュ症です。",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "netflix": "配信中"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/81228573"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/8037/001"
+  },
+  {
+   "name": "アニメ公式サイト 配信情報",
+   "url": "https://komisan-official.com/onair/"
+  }
+ ]
+}

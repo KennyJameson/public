@@ -1,0 +1,25 @@
+{
+ "title": "犬夜叉",
+ "checkedAt": "2026-12-25",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ（第1期）",
+   "url": "https://video.unext.jp/title/SID0013916"
+  },
+  {
+   "name": "U-NEXT 作品ページ（第2期）",
+   "url": "https://video.unext.jp/title/SID0017810"
+  },
+  {
+   "name": "U-NEXT 作品ページ（第3期）",
+   "url": "https://video.unext.jp/title/SID0017814"
+  },
+  {
+   "name": "U-NEXT 作品ページ（第4期）",
+   "url": "https://video.unext.jp/title/SID0017815"
+  }
+ ]
+}
