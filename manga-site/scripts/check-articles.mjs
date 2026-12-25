@@ -1,4 +1,4 @@
-// 記事の点検：①報酬の出るリンクがあるか ②ほかのページから行ける入口があるか。
+// 記事の点検：①報酬の出るリンクがあるか ②ほかのページから行ける入口があるか ③画像かグラフ・図があるか。
 // astro build のあとに dist/ のHTMLを読んで数える（npm run build:cf の最後に毎回動く。外部には接続しない）。
 //   本番のビルド   … 見つけても止めない（サイト全体の更新が止まるため）。結果を dist/data/article-check.json と data-check.json に書き、毎朝の点検が読む
 //   main 以外のビルド（公開前の確認用）と --strict … 足りない記事があれば失敗にする
@@ -39,6 +39,12 @@ async function* htmlFiles(dir) {
   }
 }
 
+/** 本文にある画像・図の数。計測用の1px画像と、幅120px未満のマークやアイコンは数えない。HTMLで描いたグラフは <figure> に入れると数える */
+const visuals = (document) => {
+  const imgs = [...document.querySelectorAll('main img')].filter((i) => !i.closest('figure') && !(i.hasAttribute('width') && Number(i.getAttribute('width')) < 120));
+  return imgs.length + document.querySelectorAll('main figure, main svg[role="img"]').length;
+};
+
 /** 全ページの共通メニューは入口に数えない（<main> の中のリンクだけ） */
 const mainOf = (html) => { const a = html.indexOf('<main'); const b = html.lastIndexOf('</main>'); return a < 0 ? '' : html.slice(a, b < 0 ? undefined : b); };
 
@@ -63,7 +69,9 @@ async function main() {
     const lack = [];
     if (!paid && !ok[path]?.paid) lack.push('報酬の出るリンクが0本');
     if (!entrances.length && !ok[path]?.entrance) lack.push('ほかのページからの入口が0（共通メニューと、記事どうしのリンクは数えない）');
-    rows.push({ path, paid, entrances: entrances.length, lack });
+    const images = visuals(document);
+    if (!images && !ok[path]?.image) lack.push('画像も図も0');
+    rows.push({ path, paid, entrances: entrances.length, images, lack });
   }
   return rows;
 }
@@ -81,8 +89,8 @@ try {
     data.warnings += bad.length;
     await writeFile(file, JSON.stringify(data, null, 1) + '\n');
   }
-  console.log('報酬リンク 入口  記事');
-  for (const r of rows) console.log(`${pad(r.paid)}本 ${pad(r.entrances)}ページ ${r.lack.length ? 'NG' : 'OK'} ${r.path}${r.lack.length ? ` … ${r.lack.join('・')}` : ''}`);
+  console.log('報酬リンク 入口  画像・図  記事');
+  for (const r of rows) console.log(`${pad(r.paid)}本 ${pad(r.entrances)}ページ ${pad(r.images)}点 ${r.lack.length ? 'NG' : 'OK'} ${r.path}${r.lack.length ? ` … ${r.lack.join('・')}` : ''}`);
   console.log(`記事の点検: ${rows.length}本中、足りない記事 ${bad.length}本`);
   if (bad.length && strict) process.exitCode = 1;
 } catch (e) {
