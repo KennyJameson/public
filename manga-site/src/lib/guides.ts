@@ -43,6 +43,8 @@ export type Guide = {
   /** extra の表の見出し。無ければ「見なくても本編の話はつながる作品」 */
   extraTitle?: string;
   latest?: { title: string; text: string[]; items?: { date: string; text: string; url: string }[] };
+  /** 作品ページの配信情報が、記事で扱うシリーズと合わない時だけ書く（「見るなら」の箱の代わりに出す） */
+  watch?: { title: string; text: string[]; items: { name: string; url: string }[] };
   sections: { h: string; body: string[]; table?: GuideTable; list?: string[] }[];
   faq: { q: string; a: string }[];
   /** 計算の仮定や、数え方の注意 */

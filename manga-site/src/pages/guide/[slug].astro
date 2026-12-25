@@ -40,7 +40,7 @@ const span = (d: number) => {
   if (m < 12) return `約${m}か月`;
   return `約${Math.floor(m / 12)}年${m % 12 ? `${m % 12}か月` : ''}`;
 };
-const isNum = (c: string) => c.length <= 10 && /^約?[\d,]+(話|本|分|時間|日|巻)/.test(c);
+const isNum = (c: string) => c.length <= 10 && /^約?[\d,]+(話|本|分|時間|日|巻|〜\d)/.test(c);
 const paces = isTime && eps > 0 ? [1, 3, 5, 10, 20].map((n) => ({ n, days: Math.ceil(eps / n) })).filter((x) => x.days >= 2) : [];
 const nonstop = total.main / 60 / 24;
 const speeds = isTime ? [1.25, 1.5, 2].map((x) => ({ x, m: Math.round(total.main / x) })) : [];
@@ -164,7 +164,16 @@ const ld = JSON.stringify({
       </section>
     ))}
 
-    {f && <VodBuyBox f={f} title={f.title} all={svcAll} some={svcSome} multi={groups.length > 1} />}
+    {g.watch && (
+      <section class="section" id="watch">
+        <h2 class="section-title">{t(g.watch.title)}</h2>
+        <div class="stack">
+          {g.watch.text.map((p) => <p>{t(p)}</p>)}
+          <ul class="gd-more">{g.watch.items.map((x) => <li><a href={x.url} target="_blank" rel="noopener">{x.name}</a></li>)}</ul>
+        </div>
+      </section>
+    )}
+    {f && !g.watch && <VodBuyBox f={f} title={f.title} all={svcAll} some={svcSome} multi={groups.length > 1} />}
 
     <section class="section" id="faq">
       <h2 class="section-title">よくある質問</h2>
