@@ -14,7 +14,7 @@
   {
    "type": "history",
    "heading": "少年誌から青年誌へ移った7部",
-   "text": "荒木飛呂彦さんの『ジョジョの奇妙な冒険』第7部です。2004年に「週刊少年ジャンプ」で始まり、2005年からは月刊の青年誌「ウルトラジャンプ」に舞台を移して、2011年に全24巻で完結しました。アニメは2026年3月にNetflixで1st STAGEが、9月に2nd STAGEが配信されています。",
+   "text": "荒木飛呂彦さんの『ジョジョの奇妙な冒険』第7部です。2004年に「週刊少年ジャンプ」で始まり、2005年からは月刊の青年誌「ウルトラジャンプ」に舞台を移して、2011年に全24巻で完結しました。アニメはNetflixで、2026年3月に1st STAGE、2026年9月に2nd・3rd STAGEの配信が始まりました。続く4th〜6th STAGEは全12話で、2027年6月25日スタートです。",
    "visuals": [
     {
      "kind": "numbers",
@@ -85,8 +85,12 @@
   {
    "name": "Wikipedia「Steel Ball Run」",
    "url": "https://en.wikipedia.org/wiki/Steel_Ball_Run"
+  },
+  {
+   "name": "ファミ通（4th〜6th STAGEの配信日）",
+   "url": "https://www.famitsu.com/article/202612/96192"
   }
  ],
  "xPosts": [],
- "updatedAt": "2026-12-22"
+ "updatedAt": "2026-12-26"
 }
