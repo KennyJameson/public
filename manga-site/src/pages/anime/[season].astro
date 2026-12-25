@@ -6,7 +6,7 @@ import { seasonCountText } from '../../lib/episode-count';
 import freeManga from '../../data/free-manga/2027-winter.json';
 import Base from '../../layouts/Base.astro';
 import { ctaLabel } from '../../lib/anime';
-import { seasonPages, seasonLabel, seasonMonths, currentQuarter, wdNames, buttonsOf, jstToday, isFarSeason, type SeasonRow } from '../../lib/season';
+import { seasonPages, seasonLabel, seasonMonths, currentQuarter, wdNames, buttonsOf, vodAllOf, jstToday, isFarSeason, type SeasonRow } from '../../lib/season';
 import { vodStats, seasonVodPages } from '../../lib/season-vod';
 import { dateText, news, officialOf } from '../../lib/official';
 import { seasonCastPages } from '../../lib/season-cast';
@@ -64,6 +64,8 @@ import { atxOfRows } from '../../lib/atx';
 import { pvOfWork } from '../../lib/pv';
 import KaigaiLine from '../../components/KaigaiLine.astro';
 const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[] }) => { const s = r.services.find((x) => x.trial); return s ? { name: s.name, url: s.url } : null; };
+/** 配信先が別の期のものなら、その期の名前（「第1期」「これまでの期」）。期の名前がない行はその作品自身の配信先なので出さない */
+const scopeOf = (r: SeasonRow) => (r.title !== r.work.title ? vodAllOf(r).scope : null);
 ---
 <Base title={title} ogImage={ogPath(`season-${Astro.props.slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ` }]}>
   <div class="container">
@@ -143,14 +145,14 @@ const ctaOfRow = (r: { services: { name: string; url: string; trial: boolean }[]
             </p>
             <h3 class="ss-title">{r.href ? <a href={r.href}>{r.title}</a> : r.title}</h3>
             <p class="ss-facts">
-              {r.start && r.start.length >= 10 ? `${md(r.start)}${r.streamFirst ? '配信開始' : r.work.type === 'アニメ映画' ? '公開' : '放送開始'}` : r.start && r.start <= thisMonth ? `${label}アニメ（開始日は公式サイトで確認中）` : r.start ? `${r.start.length === 4 ? `${y}年${label.slice(4)}` : dateText(r.start)}放送予定（日付は未発表）` : '放送日は未発表'}
+              {r.start && r.start.length >= 10 ? `${md(r.start)}${r.streamFirst ? '配信開始' : r.work.type === 'アニメ映画' ? '公開' : '放送開始'}` : r.start && r.start <= thisMonth ? `${label}アニメ（開始日は公式サイトで確認中）` : r.start ? `${r.start.length === 4 ? `${y}年${label.slice(4)}` : dateText(r.start)}${r.work.type === 'Webアニメ' ? '配信' : '放送'}予定（日付は未発表）` : '放送日は未発表'}
               {seasonCountText(r) && <><br /><b>{seasonCountText(r)}</b></>}
               {r.broadcast && !/^\d{4}年[春夏秋冬]放送$/.test(r.broadcast) && <><br /><span class="muted">{r.broadcast}</span></>}
               {r.slots[0] && <><br />{r.slots[0].tag ?? '配信'}：毎週{wdNames[r.slots[0].day]}曜{r.slots[0].time ? ` ${r.slots[0].time}〜` : ''} <b>{r.slots[0].service}</b></>}
             </p>
             </div>
             <KaigaiLine id={r.work.id} />
-            {far && r.services.length > 0 && <p class="ss-wait pvt-full">{label}の配信サービスは未発表です。下はこれまでのシリーズの配信先です。</p>}
+            {r.services.length > 0 && (far || scopeOf(r)) && <p class="ss-wait pvt-full">{far ? `${label}の配信サービスは未発表です。下はこれまでのシリーズの配信先です。` : `今回の配信サービスは未確認です。下は${scopeOf(r)}の配信先です。`}</p>}
             {r.services.length > 0 ? (
               <div class="ss-svc pvt-full">
                 {buttonsOf(r).map((b) => <a class={`btn ${b.free ? 'btn-free' : 'btn-outline'}`} href={b.url} rel="sponsored nofollow noopener" target="_blank">{b.name}で見る{b.label && <small>（{b.label}）</small>}</a>)}

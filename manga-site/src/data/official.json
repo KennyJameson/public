@@ -19,7 +19,7 @@
     },
     {
      "label": "第3期 第2クール",
-     "start": "2027-04"
+     "start": "2027-04-02"
     }
    ],
    "cast": [
@@ -76,11 +76,15 @@
    ],
    "updates": [
     {
+     "date": "2026-12-25",
+     "text": "第3期 第2クールの放送開始日が4月2日に決定"
+    },
+    {
      "date": "2026-12-17",
      "text": "第3期の放送・配信情報とキャスト・スタッフを公式サイトで確認"
     }
    ],
-   "checkedAt": "2026-12-17",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "アニメ「薬屋のひとりごと」公式サイト On Air",
@@ -89,6 +93,10 @@
     {
      "name": "アニメ「薬屋のひとりごと」公式サイト Staff/Cast",
      "url": "https://kusuriyanohitorigoto.jp/season3/staffcast/"
+    },
+    {
+     "name": "アニメ「薬屋のひとりごと」公式サイト",
+     "url": "https://kusuriyanohitorigoto.jp/"
     }
    ]
   },
@@ -2720,17 +2728,31 @@
    "officialSite": "https://romelia-senki.com/",
    "seasons": [
     {
+     "label": "第1クール",
      "start": "2026-10-05",
-     "broadcast": "TOKYO MX・BS11・サンテレビ 毎週月曜23時30分ほか（2クール）",
-     "streamStart": "2026年10月3日（土）21時から国内独占・地上波先行配信",
-     "cours": 2
+     "broadcast": "TOKYO MX・BS11・サンテレビ 毎週月曜23時30分ほか",
+     "streamStart": "2026年10月3日（土）21時から国内独占・地上波先行配信"
+    },
+    {
+     "label": "第2クール",
+     "start": "2027-04"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-25",
    "sources": [
     {
      "name": "アニメ「ロメリア戦記」公式サイト 放送・配信情報",
      "url": "https://romelia-senki.com/onair/"
+    },
+    {
+     "name": "アニメハック「ロメリア戦記 第2クール」",
+     "url": "https://anime.eiga.com/program/113406/"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-25",
+     "text": "第2クールは2027年4月から"
     }
    ]
   },
@@ -13754,6 +13776,270 @@
     {
      "name": "公募ガイド（放送時期の発表）",
      "url": "https://koubo.jp/article/128372"
+    }
+   ]
+  },
+  "Q64029196": {
+   "officialSite": "https://yurucamp.jp/",
+   "seasons": [
+    {
+     "label": "SEASON４",
+     "start": "2027-04"
+    }
+   ],
+   "cast": [
+    {
+     "role": "各務原なでしこ",
+     "name": "花守ゆみり"
+    },
+    {
+     "role": "志摩リン",
+     "name": "東山奈央"
+    },
+    {
+     "role": "大垣千明",
+     "name": "原紗友里"
+    },
+    {
+     "role": "犬山あおい",
+     "name": "豊崎愛生"
+    },
+    {
+     "role": "斉藤恵那",
+     "name": "高橋李依"
+    },
+    {
+     "role": "土岐綾乃",
+     "name": "黒沢ともよ"
+    },
+    {
+     "role": "瑞浪絵真",
+     "name": "指出毬亜"
+    },
+    {
+     "role": "中津川メイ",
+     "name": "天野心愛"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "あfろ"
+    },
+    {
+     "role": "監督",
+     "name": "登坂晋"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "ピエール杉浦"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "宇良隆太"
+    },
+    {
+     "role": "音楽",
+     "name": "立山秋航"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "フリュー・ピクチャーズ"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "『ゆるキャン△ SEASON４』予告編（FURYU Pictures Channel）",
+     "url": "https://www.youtube.com/watch?v=KIqV8aUPnr8"
+    },
+    {
+     "name": "電撃オンライン（放送時期・キャスト・スタッフの発表）",
+     "url": "https://dengekionline.com/article/202611/93291"
+    }
+   ]
+  },
+  "Q115620642": {
+   "officialSite": "https://bokuyaba-anime.com/",
+   "seasons": [
+    {
+     "label": "第3期",
+     "start": "2027-04"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「僕の心のヤバイやつ」公式サイト",
+     "url": "https://bokuyaba-anime.com/"
+    }
+   ]
+  },
+  "Q125825227": {
+   "officialSite": "https://tougenanki-anime.com/",
+   "seasons": [
+    {
+     "label": "日光・華厳の滝編 第1クール",
+     "start": "2026-10-02",
+     "broadcast": "日本テレビ系「フラアニ」枠"
+    },
+    {
+     "label": "日光・華厳の滝編 第2クール",
+     "start": "2027-04",
+     "broadcast": "日本テレビ系「フラアニ」枠（放送日時は後日発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "一ノ瀬四季",
+     "name": "浦 和希"
+    },
+    {
+     "role": "無陀野無人",
+     "name": "神谷浩史"
+    },
+    {
+     "role": "皇后崎 迅",
+     "name": "西山宏太朗"
+    },
+    {
+     "role": "屏風ヶ浦帆稀",
+     "name": "石見舞菜香"
+    },
+    {
+     "role": "矢颪 碇",
+     "name": "坂田将吾"
+    },
+    {
+     "role": "遊摺部従児",
+     "name": "花江夏樹"
+    },
+    {
+     "role": "手術岾ロクロ",
+     "name": "三浦 魁"
+    },
+    {
+     "role": "漣 水鶏",
+     "name": "愛美"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "漆原侑来"
+    },
+    {
+     "role": "監督",
+     "name": "野中阿斗"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "菅原雪絵"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "網サキ涼子"
+    },
+    {
+     "role": "音楽",
+     "name": "KOHTA YAMAMOTO"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオ雲雀"
+    }
+   ],
+   "updates": [],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "TVアニメ「桃源暗鬼」公式サイト",
+     "url": "https://tougenanki-anime.com/"
+    }
+   ]
+  },
+  "new-aria-the-scarlet-ammo-corto": {
+   "title": "緋弾のアリア Corto",
+   "en": "Aria the Scarlet Ammo Corto",
+   "type": "Webアニメ",
+   "basedOn": [
+    {
+     "id": "Q483568",
+     "title": "緋弾のアリア"
+    }
+   ],
+   "officialSite": "https://kadokawa-animation.jp/lineup/aria_corto",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "streamStart": "2027年4月から各配信サービスで配信予定"
+    }
+   ],
+   "cast": [
+    {
+     "role": "遠山キンジ",
+     "name": "間島淳司"
+    },
+    {
+     "role": "神崎・H・アリア",
+     "name": "釘宮理恵"
+    },
+    {
+     "role": "リサ・アヴェ・デュ・アンク",
+     "name": "岩井映美里"
+    },
+    {
+     "role": "メヌエット・ホームズ",
+     "name": "根本京里"
+    },
+    {
+     "role": "ネモ・リンカルン",
+     "name": "春野 杏"
+    },
+    {
+     "role": "星伽白雪",
+     "name": "高橋美佳子"
+    },
+    {
+     "role": "峰 理子",
+     "name": "伊瀬茉莉也"
+    },
+    {
+     "role": "レキ",
+     "name": "石原夏織"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "赤松中学"
+    },
+    {
+     "role": "監督",
+     "name": "笹原嘉文"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "サイトウケンジ、赤松中学"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ベルノックスフィルムズ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-25",
+     "text": "2027年4月から配信予定"
+    }
+   ],
+   "checkedAt": "2026-12-25",
+   "sources": [
+    {
+     "name": "KADOKAWAアニメ 公式「緋弾のアリア Corto」",
+     "url": "https://kadokawa-animation.jp/lineup/aria_corto"
     }
    ]
   }
