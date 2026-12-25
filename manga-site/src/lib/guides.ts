@@ -39,6 +39,8 @@ export type Guide = {
   h1: string;
   description: string;
   answer: { big?: string; lead: string; points: { q: string; a: string }[] };
+  /** シリーズ全体の公式PV。先頭の3本が記事のいちばん上に並び、PVの無い行のサムネイルにも順番に使う */
+  pvs: Pv[];
   entries: GuideEntry[];
   /** extra の表の見出し。無ければ「見なくても本編の話はつながる作品」 */
   extraTitle?: string;

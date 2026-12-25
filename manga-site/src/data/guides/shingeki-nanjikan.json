@@ -26,6 +26,26 @@
   ]
  },
  "extraTitle": "番外編のOADと、総集編の映画",
+ "pvs": [
+  {
+   "id": "E7WytLM2KvY",
+   "title": "完結編（後編）最終PV",
+   "channel": "進撃の巨人 - Attack on Titan Official",
+   "date": "2023-10-27"
+  },
+  {
+   "id": "PuE1uRbpkTk",
+   "title": "THE LAST ATTACK 本予告",
+   "channel": "進撃の巨人 - Attack on Titan Official",
+   "date": "2024-09-13"
+  },
+  {
+   "id": "EIVVnLlhzr0",
+   "title": "The Final Season Part 2 PV第2弾",
+   "channel": "進撃の巨人 - Attack on Titan Official",
+   "date": "2021-12-21"
+  }
+ ],
  "entries": [
   {
    "label": "Season 1",
@@ -35,7 +55,13 @@
    "episodes": 25,
    "minutes": 24,
    "approx": true,
-   "group": "main"
+   "group": "main",
+   "pv": {
+    "id": "LHtdKWJdif4",
+    "title": "PV第2弾",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2013-03-31"
+   }
   },
   {
    "label": "Season 2",
@@ -45,7 +71,13 @@
    "episodes": 12,
    "minutes": 24,
    "approx": true,
-   "group": "main"
+   "group": "main",
+   "pv": {
+    "id": "zLaVP8IhIuc",
+    "title": "PV第2弾",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2017-03-24"
+   }
   },
   {
    "label": "Season 3",
@@ -56,7 +88,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "前半12話と後半10話に分けて放送"
+   "note": "前半12話と後半10話に分けて放送",
+   "pv": {
+    "id": "EHzBhrncmac",
+    "title": "PV",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2018-04-27"
+   }
   },
   {
    "label": "The Final Season",
@@ -66,7 +104,12 @@
    "episodes": 16,
    "minutes": 24,
    "approx": true,
-   "group": "main"
+   "group": "main",
+   "pv": {
+    "id": "SlNpRThS9t8",
+    "title": "The Final Season PV",
+    "channel": "ぽにきゃん-Anime PONY CANYON"
+   }
   },
   {
    "label": "The Final Season",
@@ -76,7 +119,13 @@
    "episodes": 12,
    "minutes": 24,
    "approx": true,
-   "group": "main"
+   "group": "main",
+   "pv": {
+    "id": "EIVVnLlhzr0",
+    "title": "PV第2弾",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2021-12-21"
+   }
   },
   {
    "label": "完結編",
@@ -86,7 +135,13 @@
    "episodes": 3,
    "minutes": 20,
    "group": "main",
-   "note": "テレビでは1時間の特番1本。配信では3話に分かれています"
+   "note": "テレビでは1時間の特番1本。配信では3話に分かれています",
+   "pv": {
+    "id": "r7MosyoAUhQ",
+    "title": "PV第2弾",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2023-02-25"
+   }
   },
   {
    "label": "完結編",
@@ -96,7 +151,13 @@
    "episodes": 4,
    "minutes": 21.25,
    "group": "main",
-   "note": "テレビでは85分の特番1本。配信では4話に分かれています。物語はここで完結"
+   "note": "テレビでは85分の特番1本。配信では4話に分かれています。物語はここで完結",
+   "pv": {
+    "id": "E7WytLM2KvY",
+    "title": "最終PV",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2023-10-27"
+   }
   },
   {
    "title": "進撃の巨人 OAD",
@@ -106,7 +167,13 @@
    "minutes": 24,
    "approx": true,
    "group": "extra",
-   "note": "『悔いなき選択』『LOST GIRLS』などの番外編"
+   "note": "『悔いなき選択』『LOST GIRLS』などの番外編",
+   "pv": {
+    "id": "TLOcU5iTlUo",
+    "title": "OAD ダイジェストPV",
+    "channel": "ぽにきゃん-Anime PONY CANYON",
+    "date": "2022-03-30"
+   }
   },
   {
    "title": "前編 紅蓮の弓矢",
@@ -114,7 +181,13 @@
    "year": "2014",
    "minutes": 119,
    "group": "extra",
-   "note": "第1〜13話の総集編"
+   "note": "第1〜13話の総集編",
+   "pv": {
+    "id": "s6nrFDihaNg",
+    "title": "本予告",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2014-08-29"
+   }
   },
   {
    "title": "後編 自由の翼",
@@ -122,7 +195,13 @@
    "year": "2015",
    "minutes": 121,
    "group": "extra",
-   "note": "第14〜25話の総集編"
+   "note": "第14〜25話の総集編",
+   "pv": {
+    "id": "O8-wUG7sjSk",
+    "title": "本予告",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2015-04-23"
+   }
   },
   {
    "title": "Season 2 覚醒の咆哮",
@@ -130,7 +209,13 @@
    "year": "2018",
    "minutes": 120,
    "group": "extra",
-   "note": "第26〜37話の総集編"
+   "note": "第26〜37話の総集編",
+   "pv": {
+    "id": "Ht1LAooolrI",
+    "title": "予告編",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2017-10-29"
+   }
   },
   {
    "title": "クロニクル",
@@ -138,7 +223,13 @@
    "year": "2020",
    "minutes": 120,
    "group": "extra",
-   "note": "第1〜59話の総集編"
+   "note": "第1〜59話の総集編",
+   "pv": {
+    "id": "7wBiYV0oy1I",
+    "title": "予告",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2020-05-29"
+   }
   },
   {
    "title": "完結編 THE LAST ATTACK",
@@ -146,7 +237,13 @@
    "year": "2024",
    "minutes": 145,
    "group": "extra",
-   "note": "完結編の前編と後編を1本にした映画"
+   "note": "完結編の前編と後編を1本にした映画",
+   "pv": {
+    "id": "PuE1uRbpkTk",
+    "title": "本予告",
+    "channel": "進撃の巨人 - Attack on Titan Official",
+    "date": "2024-09-13"
+   }
   }
  ],
  "latest": {

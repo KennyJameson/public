@@ -28,6 +28,25 @@
    }
   ]
  },
+ "pvs": [
+  {
+   "id": "KIqV8aUPnr8",
+   "title": "SEASON4 予告編",
+   "channel": "FURYU Pictures Channel",
+   "date": "2026-11-06"
+  },
+  {
+   "id": "cujodSycdrg",
+   "title": "SEASON3 ティザーPV第2弾",
+   "channel": "FURYU Pictures Channel"
+  },
+  {
+   "id": "sPDfHlGXeyo",
+   "title": "SEASON2 本予告",
+   "channel": "FURYU Pictures Channel",
+   "date": "2020-12-23"
+  }
+ ],
  "entries": [
   {
    "label": "1期",
@@ -51,7 +70,13 @@
    "year": "2020",
    "episodes": 12,
    "group": "extra",
-   "note": "野クルの3人が山梨をめぐるショートアニメ。見るなら1期のあとに"
+   "note": "野クルの3人が山梨をめぐるショートアニメ。見るなら1期のあとに",
+   "pv": {
+    "id": "s3C66twy5Mw",
+    "title": "特報",
+    "channel": "FURYU Pictures Channel",
+    "date": "2019-08-30"
+   }
   },
   {
    "label": "SEASON2",

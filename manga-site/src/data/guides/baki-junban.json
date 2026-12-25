@@ -24,6 +24,26 @@
    }
   ]
  },
+ "pvs": [
+  {
+   "id": "byt_coSS7Xw",
+   "title": "刃牙道 第2クール メインPV",
+   "channel": "TMSアニメ公式チャンネル",
+   "date": "2026-06-03"
+  },
+  {
+   "id": "bZjIQrQ6UKo",
+   "title": "範馬刃牙 第2期 PV第3弾",
+   "channel": "TMSアニメ公式チャンネル",
+   "date": "2023-09-24"
+  },
+  {
+   "id": "uUA-vUUXHN8",
+   "title": "大擂台賽編 本PV",
+   "channel": "TMSアニメ公式チャンネル",
+   "date": "2020-05-20"
+  }
+ ],
  "entries": [
   {
    "title": "グラップラー刃牙",
@@ -53,7 +73,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "ここから見始めてもOK。世界中の死刑囚が東京へ"
+   "note": "ここから見始めてもOK。世界中の死刑囚が東京へ",
+   "pv": {
+    "id": "VDrtSBvmfHE",
+    "title": "最凶死刑囚 紹介PV",
+    "channel": "TMSアニメ公式チャンネル",
+    "date": "2018-05-09"
+   }
   },
   {
    "title": "バキ 大擂台賽編",
@@ -63,7 +89,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "舞台は中国。『バキ』の後半"
+   "note": "舞台は中国。『バキ』の後半",
+   "pv": {
+    "id": "uUA-vUUXHN8",
+    "title": "本PV",
+    "channel": "TMSアニメ公式チャンネル",
+    "date": "2020-05-20"
+   }
   },
   {
    "title": "範馬刃牙（第1期）",
@@ -73,7 +105,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第1〜12話。刑務所での戦い"
+   "note": "第1〜12話。刑務所での戦い",
+   "pv": {
+    "id": "2mvFAnPtjHU",
+    "title": "予告編",
+    "channel": "Netflix Japan",
+    "date": "2021-07-08"
+   }
   },
   {
    "title": "範馬刃牙（第2期）外伝ピクル・野人戦争編",
@@ -83,7 +121,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第13〜25話"
+   "note": "第13〜25話",
+   "pv": {
+    "id": "f5tDigN20QI",
+    "title": "第2期 PV第1弾",
+    "channel": "TMSアニメ公式チャンネル",
+    "date": "2023-05-10"
+   }
   },
   {
    "title": "範馬刃牙（第2期）地上最強の親子喧嘩編",
@@ -93,7 +137,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第26〜39話。父・勇次郎との対決へ"
+   "note": "第26〜39話。父・勇次郎との対決へ",
+   "pv": {
+    "id": "I1vL-RI6VmI",
+    "title": "第2期 PV第2弾",
+    "channel": "TMSアニメ公式チャンネル",
+    "date": "2023-08-02"
+   }
   },
   {
    "title": "刃牙道（第1クール）",
@@ -103,7 +153,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第1〜13話。宮本武蔵が現代によみがえる"
+   "note": "第1〜13話。宮本武蔵が現代によみがえる",
+   "pv": {
+    "id": "-BsvEK0gCCs",
+    "title": "メインPV",
+    "channel": "TMSアニメ公式チャンネル",
+    "date": "2026-02-04"
+   }
   },
   {
    "title": "刃牙道（第2クール）",
@@ -113,7 +169,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第14〜25話"
+   "note": "第14〜25話",
+   "pv": {
+    "id": "byt_coSS7Xw",
+    "title": "メインPV",
+    "channel": "TMSアニメ公式チャンネル",
+    "date": "2026-06-03"
+   }
   },
   {
    "title": "グラップラー刃牙（OVA）",
@@ -135,7 +197,13 @@
    "year": "2024",
    "minutes": 62,
    "group": "extra",
-   "note": "別の作品との共演。『範馬刃牙』の後に見ると楽しい"
+   "note": "別の作品との共演。『範馬刃牙』の後に見ると楽しい",
+   "pv": {
+    "id": "-zXiDV8uNnI",
+    "title": "予告編",
+    "channel": "Netflix Japan",
+    "date": "2024-05-05"
+   }
   }
  ],
  "latest": {

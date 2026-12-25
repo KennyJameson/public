@@ -26,6 +26,32 @@
   ]
  },
  "extraTitle": "続編のBORUTOと、映画11本",
+ "pvs": [
+  {
+   "id": "yKELA1qBAKA",
+   "title": "アニメ20周年「ROAD OF NARUTO」",
+   "channel": "スタジオぴえろ【公式】",
+   "date": "2022-10-03"
+  },
+  {
+   "id": "GDuI9G_UKcM",
+   "title": "25周年記念PV",
+   "channel": "ジャンプチャンネル",
+   "date": "2024-09-21"
+  },
+  {
+   "id": "_CepR88c3AM",
+   "title": "火の意志PV（アニメ20周年記念）",
+   "channel": "ジャンプチャンネル",
+   "date": "2023-02-27"
+  },
+  {
+   "id": "swq--rdN-2k",
+   "title": "暁PV（アニメ20周年記念）",
+   "channel": "ジャンプチャンネル",
+   "date": "2023-03-22"
+  }
+ ],
  "entries": [
   {
    "label": "無印",
@@ -36,7 +62,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "少年時代のナルト。第136話からはアニメオリジナルの話"
+   "note": "少年時代のナルト。第136話からはアニメオリジナルの話",
+   "pv": {
+    "id": "Wz-M-r5oChU",
+    "title": "少年篇ダイジェスト",
+    "channel": "スタジオぴえろ【公式】",
+    "date": "2023-01-27"
+   }
   },
   {
    "label": "疾風伝",
@@ -47,7 +79,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "2年半後の話。原作の最後まで描かれます"
+   "note": "2年半後の話。原作の最後まで描かれます",
+   "pv": {
+    "id": "swq--rdN-2k",
+    "title": "暁PV（アニメ20周年記念）",
+    "channel": "ジャンプチャンネル",
+    "date": "2023-03-22"
+   }
   },
   {
    "title": "BORUTO -ボルト- NARUTO NEXT GENERATIONS",
@@ -57,7 +95,13 @@
    "minutes": 24,
    "approx": true,
    "group": "extra",
-   "note": "ナルトの息子ボルトが主人公の続編"
+   "note": "ナルトの息子ボルトが主人公の続編",
+   "pv": {
+    "id": "q9ETlUVduVI",
+    "title": "DVD-BOX7 CM",
+    "channel": "アニプレックス チャンネル",
+    "date": "2020-06-26"
+   }
   },
   {
    "title": "大活劇！雪姫忍法帖だってばよ!!",
@@ -137,7 +181,13 @@
    "year": "2014",
    "minutes": 112,
    "group": "extra",
-   "note": "見る目安：疾風伝の第493話のあと"
+   "note": "見る目安：疾風伝の第493話のあと",
+   "pv": {
+    "id": "faz9v2O-zGA",
+    "title": "予告",
+    "channel": "東宝MOVIEチャンネル",
+    "date": "2014-10-31"
+   }
   },
   {
    "title": "BORUTO -NARUTO THE MOVIE-",

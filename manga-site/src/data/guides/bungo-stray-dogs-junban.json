@@ -28,6 +28,26 @@
    }
   ]
  },
+ "pvs": [
+  {
+   "id": "PygD11rmZyw",
+   "title": "十周年記念PV",
+   "channel": "KADOKAWAanime",
+   "date": "2026-04-07"
+  },
+  {
+   "id": "HphXjtvER6g",
+   "title": "DEAD APPLE 復刻上映 予告",
+   "channel": "KADOKAWAanime",
+   "date": "2026-09-05"
+  },
+  {
+   "id": "1eCDPSa6Faw",
+   "title": "第5シーズン PV第2弾",
+   "channel": "KADOKAWAanime",
+   "date": "2023-06-01"
+  }
+ ],
  "entries": [
   {
    "label": "1期",
@@ -38,7 +58,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第1話〜第12話。ここから始める"
+   "note": "第1話〜第12話。ここから始める",
+   "pv": {
+    "id": "4VBmThJ3AZM",
+    "title": "PV第1弾",
+    "channel": "KADOKAWAanime",
+    "date": "2015-11-07"
+   }
   },
   {
    "label": "2期",
@@ -49,7 +75,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第13話〜第24話。最初の4話は過去の話"
+   "note": "第13話〜第24話。最初の4話は過去の話",
+   "pv": {
+    "id": "aeX94e7V0_w",
+    "title": "PV第3弾",
+    "channel": "KADOKAWAanime",
+    "date": "2016-09-18"
+   }
   },
   {
    "label": "第25話",
@@ -60,7 +92,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "原作13巻の限定版に付いたアニメ"
+   "note": "原作13巻の限定版に付いたアニメ",
+   "pv": {
+    "id": "PkRN-PPBdi4",
+    "title": "原作13巻 限定版CM",
+    "channel": "KADOKAWAanime",
+    "date": "2016-11-02"
+   }
   },
   {
    "label": "映画",
@@ -69,7 +107,13 @@
    "year": "2018",
    "minutes": 90,
    "group": "main",
-   "note": "1期・2期の続編。映画だけのオリジナルの物語"
+   "note": "1期・2期の続編。映画だけのオリジナルの物語",
+   "pv": {
+    "id": "6ySfGSAbNc0",
+    "title": "本予告",
+    "channel": "KADOKAWAanime",
+    "date": "2018-02-13"
+   }
   },
   {
    "label": "3期",
@@ -80,7 +124,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第26話〜第37話。最初の3話は「太宰、中也、十五歳」"
+   "note": "第26話〜第37話。最初の3話は「太宰、中也、十五歳」",
+   "pv": {
+    "id": "Bro64355Kws",
+    "title": "PV",
+    "channel": "KADOKAWAanime",
+    "date": "2019-03-15"
+   }
   },
   {
    "label": "4期",
@@ -91,7 +141,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第38話〜第50話。最初の3話は探偵社ができるまでの話"
+   "note": "第38話〜第50話。最初の3話は探偵社ができるまでの話",
+   "pv": {
+    "id": "z9ZhVooqA-Y",
+    "title": "PV第2弾",
+    "channel": "KADOKAWAanime",
+    "date": "2022-11-30"
+   }
   },
   {
    "label": "5期",
@@ -102,7 +158,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "第51話〜第61話。4期からそのまま続く"
+   "note": "第51話〜第61話。4期からそのまま続く",
+   "pv": {
+    "id": "1eCDPSa6Faw",
+    "title": "PV第2弾",
+    "channel": "KADOKAWAanime",
+    "date": "2023-06-01"
+   }
   },
   {
    "title": "文豪ストレイドッグス わん！",
@@ -110,7 +172,13 @@
    "year": "2021",
    "episodes": 12,
    "group": "extra",
-   "note": "ミニキャラのギャグアニメ。キャラを覚えた3期のあとが見やすい"
+   "note": "ミニキャラのギャグアニメ。キャラを覚えた3期のあとが見やすい",
+   "pv": {
+    "id": "FQMZKk5DqEs",
+    "title": "PV",
+    "channel": "KADOKAWAanime",
+    "date": "2020-11-06"
+   }
   },
   {
    "title": "文豪ストレイドッグス わん！2",
@@ -118,7 +186,13 @@
    "year": "2026",
    "episodes": 12,
    "group": "extra",
-   "note": "『わん！』の第2シーズン。2026年7月〜9月に放送"
+   "note": "『わん！』の第2シーズン。2026年7月〜9月に放送",
+   "pv": {
+    "id": "HI0ejq_aNas",
+    "title": "メインPV",
+    "channel": "KADOKAWAanime",
+    "date": "2026-06-11"
+   }
   },
   {
    "title": "映画 文豪ストレイドッグス BEAST",
@@ -126,7 +200,13 @@
    "year": "2022",
    "minutes": 117,
    "group": "extra",
-   "note": "実写映画。敦と芥川の所属が逆の「もしも」の物語"
+   "note": "実写映画。敦と芥川の所属が逆の「もしも」の物語",
+   "pv": {
+    "id": "NSuJuqMGF1o",
+    "title": "本予告",
+    "channel": "KADOKAWAanime",
+    "date": "2021-11-07"
+   }
   }
  ],
  "latest": {

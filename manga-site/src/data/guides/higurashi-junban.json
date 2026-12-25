@@ -29,6 +29,25 @@
    }
   ]
  },
+ "pvs": [
+  {
+   "id": "Tlv6sDFoljg",
+   "title": "新作TVアニメ 制作決定PV",
+   "channel": "KADOKAWAanime",
+   "date": "2026-06-21"
+  },
+  {
+   "id": "i4GaPCEiHIg",
+   "title": "業 PV第3弾",
+   "channel": "KADOKAWAanime",
+   "date": "2020-10-08"
+  },
+  {
+   "id": "WzlsryX43fo",
+   "title": "卒 PV第2弾",
+   "channel": "KADOKAWAanime"
+  }
+ ],
  "entries": [
   {
    "label": "1期",
@@ -39,7 +58,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "謎が出される側。終わりの2編から、答えが見え始める"
+   "note": "謎が出される側。終わりの2編から、答えが見え始める",
+   "pv": {
+    "id": "D2ESrHb6utY",
+    "title": "PV第2弾",
+    "channel": "KADOKAWAanime",
+    "date": "2020-08-20"
+   }
   },
   {
    "label": "外伝",
@@ -59,7 +84,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "1期の謎に答える、解答編"
+   "note": "1期の謎に答える、解答編",
+   "pv": {
+    "id": "4RhUh8aM0XE",
+    "title": "オープニング映像",
+    "channel": "NBCUniversal Anime/Music",
+    "date": "2022-05-13"
+   }
   },
   {
    "label": "OVA",
@@ -70,7 +101,13 @@
    "minutes": 30,
    "approx": true,
    "group": "extra",
-   "note": "「賽殺し編」は解の最後の話の続き。見るなら解のあとに"
+   "note": "「賽殺し編」は解の最後の話の続き。見るなら解のあとに",
+   "pv": {
+    "id": "EeR8waAl2Jw",
+    "title": "オープニング映像",
+    "channel": "NBCUniversal Anime/Music",
+    "date": "2022-05-15"
+   }
   },
   {
    "label": "業",

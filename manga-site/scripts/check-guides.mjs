@@ -22,6 +22,8 @@ for (const file of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
     need(e.kind !== 'TV' || e.episodes || e.future, `TV「${e.title}」に episodes が無い`);
     need(!(e.minutes > 60 && e.episodes > 3), `「${e.title}」の minutes は1話の長さ`);
   }
+  need(g.pvs?.length >= 3, 'pvs（公式PV）は3本以上');
+  for (const v of [...(g.pvs ?? []), ...(g.entries ?? []).flatMap((e) => (e.pv ? [e.pv] : []))]) need(/^[\w-]{11}$/.test(v.id) && v.title && v.channel, `PV「${v.id}」の id・title・channel を確認`);
   for (const s of g.sections ?? []) {
     need(s.h && Array.isArray(s.body), 'sections は h と body[]');
     for (const r of s.table?.rows ?? []) need(r.length === s.table.head.length, `「${s.h}」の表の列の数が合わない`);

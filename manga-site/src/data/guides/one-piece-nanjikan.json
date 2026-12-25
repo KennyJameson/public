@@ -30,6 +30,38 @@
   ]
  },
  "extraTitle": "映画も見るなら（全15本）",
+ "pvs": [
+  {
+   "id": "kkQ04qjbsT4",
+   "title": "エルバフ編 放送開始記念映像",
+   "channel": "ONE PIECE公式YouTubeチャンネル",
+   "date": "2026-03-28"
+  },
+  {
+   "id": "cywJXkBtHMY",
+   "title": "FILM GOD VALLEY 特報",
+   "channel": "ONE PIECE公式YouTubeチャンネル",
+   "date": "2026-12-20"
+  },
+  {
+   "id": "GxUxTtdkW2E",
+   "title": "1000話記念PV",
+   "channel": "ONE PIECE公式YouTubeチャンネル",
+   "date": "2021-11-19"
+  },
+  {
+   "id": "MewJ5bEM-5U",
+   "title": "25周年記念「FAN LETTER」予告",
+   "channel": "ONE PIECE公式YouTubeチャンネル",
+   "date": "2024-10-12"
+  },
+  {
+   "id": "soKl_AiNl9U",
+   "title": "連載25周年記念ムービー",
+   "channel": "ONE PIECE公式YouTubeチャンネル",
+   "date": "2022-07-21"
+  }
+ ],
  "entries": [
   {
    "id": "Q710324",
@@ -133,28 +165,52 @@
    "kind": "映画",
    "year": "2016",
    "minutes": 119,
-   "group": "extra"
+   "group": "extra",
+   "pv": {
+    "id": "urx41HBed1s",
+    "title": "予告編",
+    "channel": "東映映画チャンネル",
+    "date": "2016-07-05"
+   }
   },
   {
    "title": "ONE PIECE STAMPEDE",
    "kind": "映画",
    "year": "2019",
    "minutes": 101,
-   "group": "extra"
+   "group": "extra",
+   "pv": {
+    "id": "N7HfiXJv_OI",
+    "title": "本予告",
+    "channel": "ONE PIECE公式YouTubeチャンネル",
+    "date": "2019-06-26"
+   }
   },
   {
    "title": "ONE PIECE FILM RED",
    "kind": "映画",
    "year": "2022",
    "minutes": 115,
-   "group": "extra"
+   "group": "extra",
+   "pv": {
+    "id": "YAN45KAL5lg",
+    "title": "予告 第2弾",
+    "channel": "ONE PIECE公式YouTubeチャンネル",
+    "date": "2022-07-22"
+   }
   },
   {
    "title": "ONE PIECE FILM GOD VALLEY",
    "kind": "映画",
    "year": "2027年8月6日公開予定",
    "group": "extra",
-   "future": true
+   "future": true,
+   "pv": {
+    "id": "cywJXkBtHMY",
+    "title": "特報",
+    "channel": "ONE PIECE公式YouTubeチャンネル",
+    "date": "2026-12-20"
+   }
   }
  ],
  "latest": {

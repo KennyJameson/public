@@ -28,6 +28,26 @@
    }
   ]
  },
+ "pvs": [
+  {
+   "id": "d2Bp5FE0DCw",
+   "title": "2026年版 PV第6弾",
+   "channel": "Ghost in the Shell Official Channel",
+   "date": "2026-07-08"
+  },
+  {
+   "id": "LDsk1GVCvDo",
+   "title": "1995年の映画 劇場予告",
+   "channel": "Ghost in the Shell Official Channel",
+   "date": "2024-11-17"
+  },
+  {
+   "id": "ASKL_xx-GTE",
+   "title": "SAC_2045 シーズン1 PV",
+   "channel": "Ghost in the Shell Official Channel",
+   "date": "2025-02-04"
+  }
+ ],
  "entries": [
   {
    "label": "S.A.C. 1",
@@ -38,7 +58,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "初めての人はここから。笑い男事件を追う"
+   "note": "初めての人はここから。笑い男事件を追う",
+   "pv": {
+    "id": "xNkmz_sF-tE",
+    "title": "S.A.C. オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
   },
   {
    "label": "S.A.C. 2",
@@ -49,7 +75,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "前作の半年後から始まる続編"
+   "note": "前作の半年後から始まる続編",
+   "pv": {
+    "id": "WjLZvsRwqDQ",
+    "title": "2nd GIG オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
   },
   {
    "label": "S.A.C. 3",
@@ -58,7 +90,13 @@
    "year": "2006",
    "minutes": 109,
    "group": "main",
-   "note": "2nd GIGの2年後を描く長編"
+   "note": "2nd GIGの2年後を描く長編",
+   "pv": {
+    "id": "8UbgKdicYdw",
+    "title": "オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
   },
   {
    "label": "S.A.C. 4",
@@ -69,7 +107,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "3DCGの新しい物語。S.A.C.と同じ声優陣"
+   "note": "3DCGの新しい物語。S.A.C.と同じ声優陣",
+   "pv": {
+    "id": "ASKL_xx-GTE",
+    "title": "PV",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
   },
   {
    "label": "S.A.C. 5",
@@ -80,7 +124,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "シーズン1の続き"
+   "note": "シーズン1の続き",
+   "pv": {
+    "id": "YGYdrTrY9n0",
+    "title": "PV",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2024-08-18"
+   }
   },
   {
    "label": "映画 1",
@@ -89,7 +139,13 @@
    "year": "1995",
    "minutes": 80,
    "group": "main",
-   "note": "押井守監督。1本だけ見るならこれ"
+   "note": "押井守監督。1本だけ見るならこれ",
+   "pv": {
+    "id": "LDsk1GVCvDo",
+    "title": "劇場予告",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2024-11-17"
+   }
   },
   {
    "label": "映画 2",
@@ -98,7 +154,13 @@
    "year": "2004",
    "minutes": 99,
    "group": "main",
-   "note": "1995年の映画の3年後。主役はバトー"
+   "note": "1995年の映画の3年後。主役はバトー",
+   "pv": {
+    "id": "fEVOf0uSmAA",
+    "title": "4Kリマスター予告",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-13"
+   }
   },
   {
    "label": "ARISE 1",
@@ -107,7 +169,13 @@
    "year": "2013",
    "minutes": 59,
    "group": "main",
-   "note": "公安9課ができる前の素子"
+   "note": "公安9課ができる前の素子",
+   "pv": {
+    "id": "KGScOhMnEyg",
+    "title": "PV",
+    "channel": "GITSchannel",
+    "date": "2013-06-22"
+   }
   },
   {
    "label": "ARISE 2",
@@ -115,7 +183,13 @@
    "kind": "映画",
    "year": "2013",
    "minutes": 56,
-   "group": "main"
+   "group": "main",
+   "pv": {
+    "id": "XVH7EMP_mp0",
+    "title": "劇場予告編",
+    "channel": "バンダイチャンネル公式",
+    "date": "2013-10-18"
+   }
   },
   {
    "label": "ARISE 3",
@@ -123,7 +197,13 @@
    "kind": "映画",
    "year": "2014",
    "minutes": 59,
-   "group": "main"
+   "group": "main",
+   "pv": {
+    "id": "T_kuotp5WQ4",
+    "title": "劇場予告編",
+    "channel": "GITSchannel",
+    "date": "2014-05-23"
+   }
   },
   {
    "label": "ARISE 4",
@@ -131,7 +211,13 @@
    "kind": "映画",
    "year": "2014",
    "minutes": 58,
-   "group": "main"
+   "group": "main",
+   "pv": {
+    "id": "-Rv6KV334vM",
+    "title": "劇場本予告",
+    "channel": "GITSchannel",
+    "date": "2014-07-31"
+   }
   },
   {
    "label": "ARISE 5",
@@ -142,7 +228,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "TV版だけの新作。次の映画につながる"
+   "note": "TV版だけの新作。次の映画につながる",
+   "pv": {
+    "id": "BsjfzHegCQA",
+    "title": "ALTERNATIVE ARCHITECTURE CM",
+    "channel": "GITSchannel",
+    "date": "2015-03-13"
+   }
   },
   {
    "label": "ARISE 6",
@@ -151,7 +243,13 @@
    "year": "2015",
    "minutes": 100,
    "group": "main",
-   "note": "ARISEの後の話を描く映画"
+   "note": "ARISEの後の話を描く映画",
+   "pv": {
+    "id": "gCSQJoijLI4",
+    "title": "劇場本予告",
+    "channel": "GITSchannel",
+    "date": "2015-05-29"
+   }
   },
   {
    "label": "2026年版",
@@ -162,7 +260,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "サイエンスSARU制作。これだけで見始められる"
+   "note": "サイエンスSARU制作。これだけで見始められる",
+   "pv": {
+    "id": "d2Bp5FE0DCw",
+    "title": "PV第6弾",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2026-07-08"
+   }
   },
   {
    "label": "総集編",
@@ -171,7 +275,13 @@
    "year": "2005",
    "minutes": 159,
    "group": "extra",
-   "note": "S.A.C.の笑い男事件をまとめた作品"
+   "note": "S.A.C.の笑い男事件をまとめた作品",
+   "pv": {
+    "id": "xNkmz_sF-tE",
+    "title": "S.A.C. オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
   },
   {
    "label": "総集編",
@@ -180,7 +290,13 @@
    "year": "2006",
    "minutes": 161,
    "group": "extra",
-   "note": "2nd GIGの個別の11人事件を再構成"
+   "note": "2nd GIGの個別の11人事件を再構成",
+   "pv": {
+    "id": "WjLZvsRwqDQ",
+    "title": "2nd GIG オープニング映像",
+    "channel": "Ghost in the Shell Official Channel",
+    "date": "2025-02-04"
+   }
   },
   {
    "label": "再編集",
@@ -191,7 +307,13 @@
    "minutes": 24,
    "approx": true,
    "group": "extra",
-   "note": "border:1〜4をTV用に分けて並べ替えたもの"
+   "note": "border:1〜4をTV用に分けて並べ替えたもの",
+   "pv": {
+    "id": "BsjfzHegCQA",
+    "title": "ALTERNATIVE ARCHITECTURE CM",
+    "channel": "GITSchannel",
+    "date": "2015-03-13"
+   }
   },
   {
    "label": "再構成",
@@ -200,7 +322,13 @@
    "year": "2021",
    "minutes": 118,
    "group": "extra",
-   "note": "シーズン1に新しい場面を足した映画"
+   "note": "シーズン1に新しい場面を足した映画",
+   "pv": {
+    "id": "zONmdEOxSNQ",
+    "title": "劇場本予告",
+    "channel": "バンダイナムコフィルムワークス チャンネル",
+    "date": "2021-10-20"
+   }
   },
   {
    "label": "再構成",
@@ -209,7 +337,13 @@
    "year": "2023",
    "minutes": 126,
    "group": "extra",
-   "note": "シーズン2に新しい場面を足した映画"
+   "note": "シーズン2に新しい場面を足した映画",
+   "pv": {
+    "id": "vvqkFmecQJs",
+    "title": "劇場予告編",
+    "channel": "バンダイナムコフィルムワークス チャンネル",
+    "date": "2023-10-22"
+   }
   }
  ],
  "latest": {

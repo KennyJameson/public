@@ -33,6 +33,26 @@
    }
   ]
  },
+ "pvs": [
+  {
+   "id": "5p9Ni10HqXU",
+   "title": "マクロスF プロモーション映像1",
+   "channel": "マクロス MACROSS ch",
+   "date": "2020-08-25"
+  },
+  {
+   "id": "Tt4vjKw2KNk",
+   "title": "絶対LIVE!!!!!! 本予告",
+   "channel": "マクロス MACROSS ch",
+   "date": "2021-09-18"
+  },
+  {
+   "id": "_4Hngnqylo8",
+   "title": "愛・おぼえていますか 4Kリマスター PV",
+   "channel": "マクロス MACROSS ch",
+   "date": "2024-08-21"
+  }
+ ],
  "entries": [
   {
    "title": "超時空要塞マクロス",
@@ -42,7 +62,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "シリーズの原点。全部見るならここから"
+   "note": "シリーズの原点。全部見るならここから",
+   "pv": {
+    "id": "FnjuDdaJNik",
+    "title": "第1話",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-07-09"
+   }
   },
   {
    "title": "超時空要塞マクロス 愛・おぼえていますか",
@@ -50,7 +76,13 @@
    "year": "1984",
    "minutes": 115,
    "group": "main",
-   "note": "初代を新しい解釈で作り直した映画。続編ではない"
+   "note": "初代を新しい解釈で作り直した映画。続編ではない",
+   "pv": {
+    "id": "_4Hngnqylo8",
+    "title": "愛・おぼえていますか 4Kリマスター PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2024-08-21"
+   }
   },
   {
    "title": "マクロスプラス",
@@ -60,7 +92,13 @@
    "minutes": 39,
    "approx": true,
    "group": "main",
-   "note": "新型機のテストパイロット2人の話。これだけでも見られる"
+   "note": "新型機のテストパイロット2人の話。これだけでも見られる",
+   "pv": {
+    "id": "9O1fdRM6yJM",
+    "title": "MOVIE EDITION 4Kリマスター PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2025-11-27"
+   }
   },
   {
    "title": "マクロス7",
@@ -70,7 +108,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "戦場で歌うロックバンドの話"
+   "note": "戦場で歌うロックバンドの話",
+   "pv": {
+    "id": "rNfCn2a4HGA",
+    "title": "マクロス7 4K BD-BOX PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2026-05-27"
+   }
   },
   {
    "title": "マクロスゼロ",
@@ -80,7 +124,13 @@
    "minutes": 32,
    "approx": true,
    "group": "main",
-   "note": "初代の前日譚。初代のあとに見る"
+   "note": "初代の前日譚。初代のあとに見る",
+   "pv": {
+    "id": "f8f2bYkcvC4",
+    "title": "Blu-ray Box PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2023-10-21"
+   }
   },
   {
    "title": "マクロスF",
@@ -90,7 +140,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "2人の歌姫が登場。はじめての1本におすすめ"
+   "note": "2人の歌姫が登場。はじめての1本におすすめ",
+   "pv": {
+    "id": "5p9Ni10HqXU",
+    "title": "プロモーション映像1",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-25"
+   }
   },
   {
    "title": "マクロスΔ",
@@ -100,7 +156,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "5人組の音楽ユニット「ワルキューレ」の話"
+   "note": "5人組の音楽ユニット「ワルキューレ」の話",
+   "pv": {
+    "id": "tzSChl5Han4",
+    "title": "PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-25"
+   }
   },
   {
    "title": "劇場版マクロスΔ 激情のワルキューレ",
@@ -108,7 +170,13 @@
    "year": "2018",
    "minutes": 120,
    "group": "main",
-   "note": "TV版を作り直した映画。『絶対LIVE!!!!!!』の前編にあたる"
+   "note": "TV版を作り直した映画。『絶対LIVE!!!!!!』の前編にあたる",
+   "pv": {
+    "id": "hDa9YDSomgE",
+    "title": "本予告",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-25"
+   }
   },
   {
    "title": "劇場版マクロスΔ 絶対LIVE!!!!!!",
@@ -116,7 +184,13 @@
    "year": "2021",
    "minutes": 110,
    "group": "main",
-   "note": "『激情のワルキューレ』の続き。最後に見る"
+   "note": "『激情のワルキューレ』の続き。最後に見る",
+   "pv": {
+    "id": "Tt4vjKw2KNk",
+    "title": "本予告",
+    "channel": "マクロス MACROSS ch",
+    "date": "2021-09-18"
+   }
   },
   {
    "title": "超時空要塞マクロス Flash Back 2012",
@@ -124,7 +198,13 @@
    "year": "1987",
    "episodes": 1,
    "group": "extra",
-   "note": "名場面を再編集した音楽映像。初代と『愛・おぼえていますか』のあとに"
+   "note": "名場面を再編集した音楽映像。初代と『愛・おぼえていますか』のあとに",
+   "pv": {
+    "id": "_4Hngnqylo8",
+    "title": "愛・おぼえていますか 4Kリマスター PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2024-08-21"
+   }
   },
   {
    "title": "超時空要塞マクロスII -LOVERS AGAIN-",
@@ -140,7 +220,13 @@
    "year": "1995",
    "minutes": 115,
    "group": "extra",
-   "note": "OVA全4話の再編集に新しい映像を加え、ラストが違う"
+   "note": "OVA全4話の再編集に新しい映像を加え、ラストが違う",
+   "pv": {
+    "id": "9O1fdRM6yJM",
+    "title": "MOVIE EDITION 4Kリマスター PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2025-11-27"
+   }
   },
   {
    "title": "マクロス7 銀河がオレを呼んでいる!",
@@ -148,7 +234,12 @@
    "year": "1995",
    "minutes": 30,
    "group": "extra",
-   "note": "『マクロス7』の特別編"
+   "note": "『マクロス7』の特別編",
+   "pv": {
+    "id": "fzSqmmOwNL0",
+    "title": "マクロス7 第1話",
+    "channel": "マクロス MACROSS ch"
+   }
   },
   {
    "title": "マクロス7 TV未放映話",
@@ -158,7 +249,13 @@
    "minutes": 24,
    "approx": true,
    "group": "extra",
-   "note": "TVで流れなかった3話。『マクロス7』のあとに"
+   "note": "TVで流れなかった3話。『マクロス7』のあとに",
+   "pv": {
+    "id": "rNfCn2a4HGA",
+    "title": "マクロス7 4K BD-BOX PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2026-05-27"
+   }
   },
   {
    "title": "マクロス ダイナマイト7",
@@ -166,7 +263,12 @@
    "year": "1997",
    "episodes": 4,
    "group": "extra",
-   "note": "『マクロス7』の1年後の話"
+   "note": "『マクロス7』の1年後の話",
+   "pv": {
+    "id": "fzSqmmOwNL0",
+    "title": "マクロス7 第1話",
+    "channel": "マクロス MACROSS ch"
+   }
   },
   {
    "title": "劇場版マクロスF 〜イツワリノウタヒメ〜",
@@ -174,7 +276,13 @@
    "year": "2009",
    "minutes": 120,
    "group": "extra",
-   "note": "『マクロスF』を作り直した2部作の前編"
+   "note": "『マクロスF』を作り直した2部作の前編",
+   "pv": {
+    "id": "uJ8bVju1udU",
+    "title": "予告",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-26"
+   }
   },
   {
    "title": "劇場版マクロスF 〜サヨナラノツバサ〜",
@@ -182,7 +290,13 @@
    "year": "2011",
    "minutes": 115,
    "group": "extra",
-   "note": "2部作の後編。前編とセットで見る"
+   "note": "2部作の後編。前編とセットで見る",
+   "pv": {
+    "id": "nYWeaB82ayQ",
+    "title": "予告編",
+    "channel": "マクロス MACROSS ch",
+    "date": "2020-08-25"
+   }
   },
   {
    "title": "マクロスFB7 オレノウタヲキケ!",
@@ -190,7 +304,13 @@
    "year": "2012",
    "minutes": 90,
    "group": "extra",
-   "note": "『7』の再編集と『F』の新作を合わせた作品。両方見てから"
+   "note": "『7』の再編集と『F』の新作を合わせた作品。両方見てから",
+   "pv": {
+    "id": "rNfCn2a4HGA",
+    "title": "マクロス7 4K BD-BOX PV",
+    "channel": "マクロス MACROSS ch",
+    "date": "2026-05-27"
+   }
   },
   {
    "title": "劇場短編マクロスF 〜時の迷宮〜",
@@ -198,7 +318,13 @@
    "year": "2021",
    "minutes": 13,
    "group": "extra",
-   "note": "完全新作の短編。『F』のあとに"
+   "note": "完全新作の短編。『F』のあとに",
+   "pv": {
+    "id": "ok845OkqyVM",
+    "title": "本予告",
+    "channel": "マクロス MACROSS ch",
+    "date": "2021-09-18"
+   }
   }
  ],
  "latest": {

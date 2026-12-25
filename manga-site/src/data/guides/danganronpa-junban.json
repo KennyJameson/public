@@ -28,6 +28,25 @@
    }
   ]
  },
+ "pvs": [
+  {
+   "id": "0AaOjY0cBzg",
+   "title": "『3』PV",
+   "channel": "NBCUniversal Anime/Music",
+   "date": "2016-07-05"
+  },
+  {
+   "id": "R9AQjGxQGdw",
+   "title": "『3』プロモーションムービー",
+   "channel": "スパイク・チュンソフト",
+   "date": "2015-12-01"
+  },
+  {
+   "id": "TmobY-jCjy4",
+   "title": "1期 PV",
+   "channel": "NBCUniversal Anime/Music"
+  }
+ ],
  "entries": [
   {
    "label": "1期",
@@ -70,7 +89,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "過去の話。ゲーム『2』のキャラクターが出る"
+   "note": "過去の話。ゲーム『2』のキャラクターが出る",
+   "pv": {
+    "id": "0AaOjY0cBzg",
+    "title": "『3』PV",
+    "channel": "NBCUniversal Anime/Music",
+    "date": "2016-07-05"
+   }
   },
   {
    "label": "3・希望編",
@@ -81,7 +106,13 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "2つの編の結末。必ず最後に"
+   "note": "2つの編の結末。必ず最後に",
+   "pv": {
+    "id": "IV37QdQGaZk",
+    "title": "『3』PV",
+    "channel": "NBCUniversal Anime/Music",
+    "date": "2016-03-25"
+   }
   },
   {
    "label": "特典",
@@ -90,7 +121,13 @@
    "year": "2017",
    "episodes": 1,
    "group": "extra",
-   "note": "ゲーム『V3』の限定版に付いたアニメ。ゲーム『2』を遊んだ人向け"
+   "note": "ゲーム『V3』の限定版に付いたアニメ。ゲーム『2』を遊んだ人向け",
+   "pv": {
+    "id": "sFhHlws4QGI",
+    "title": "紹介映像",
+    "channel": "スパイク・チュンソフト",
+    "date": "2016-12-02"
+   }
   }
  ],
  "sections": [
