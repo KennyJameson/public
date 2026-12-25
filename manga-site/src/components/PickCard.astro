@@ -1,0 +1,33 @@
+---
+// 作品1本のカード（/anime/hajimete/・kanketsu/）。見た目は styles/picks.css
+import PvThumb from './PvThumb.astro';
+import PickVod from './PickVod.astro';
+import type { Pv } from '../lib/pv';
+import type { PickService } from '../lib/picks';
+interface Props {
+  w: { key: string; title: string; href: string | null; pv: Pv | null; services: PickService[]; text: string; care: string };
+  /** 題名の上の小さい行 */
+  kicker: string;
+  /** 題名の下の行（年・話数） */
+  meta: string;
+  catch?: string;
+  /** 選んだ理由（出典つき） */
+  why: { text: string; url: string };
+}
+const { w, kicker, meta, catch: lead, why } = Astro.props;
+---
+<article class="card nk-work" id={w.key}>
+  {w.pv && <PvThumb pv={w.pv} work={w.title} href={w.href} label={!/第\d+話/.test(w.pv.title)} />}
+  <div class="nk-head">
+    <p class="nk-kicker">{kicker}</p>
+    <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
+    <p class="muted">{meta}</p>
+  </div>
+  {lead && <p class="nk-catch">{lead}</p>}
+  <p>{w.text}</p>
+  <dl class="nk-facts">
+    <div><dt>選んだ理由</dt><dd><a href={why.url} target="_blank" rel="noopener">{why.text}</a></dd></div>
+    <div><dt>気をつけて</dt><dd>{w.care}</dd></div>
+    {w.services.length > 0 && <div><dt>見られる所</dt><PickVod services={w.services} /></div>}
+  </dl>
+</article>

@@ -2,33 +2,22 @@
 // 泣けるアニメ。順番は、公開されているアンケートの上位10位に名前が出た回数（src/data/nakeru.json）。
 // 配信先は作品ページと同じ確認済みデータ（availability）から自動で出し、確認できたサービスだけを書く。
 // 画像は公式YouTubeのサムネイル（PvThumb）だけ。結末にふれることは書かない。
+import '../../styles/picks.css';
 import Base from '../../layouts/Base.astro';
+import PickVod from '../../components/PickVod.astro';
 import PvThumb from '../../components/PvThumb.astro';
 import data from '../../data/nakeru.json';
 import { availability } from '../../lib/catalog';
 import { vodInfo, vodUrl, isPaid, ctaLabel } from '../../lib/anime';
-import { franchises, workHref } from '../../lib/franchise';
-import { pvOfFranchise, type Pv } from '../../lib/pv';
+import { pickLook, serviceName as nameOf, type PickItem } from '../../lib/picks';
 import { dateLabel } from '../../lib/offers';
 import { ogPath } from '../../lib/og-cards';
 
-type Item = { key: string; title: string; slug: string; work: string; year: string; pv?: Pv };
 const total = data.surveys.length;
-const nameOf = (k: string) => vodInfo[k]?.name ?? k;
-const look = (x: Item) => {
-  const f = franchises.find((g) => g.slug === x.slug);
-  const av = availability[x.work];
-  return {
-    href: f ? workHref(f) : null,
-    pv: x.pv ?? (f ? pvOfFranchise(f) : null),
-    checkedAt: av?.checkedAt ?? null,
-    services: av && !av.none ? Object.entries(av.services).map(([k, status]) => ({ k, status: status as string, paid: isPaid(k), url: vodUrl(k, x.title) })) : [],
-  };
-};
-const works = data.works.map((w) => ({ ...w, ...look(w as Item), n: w.in.length }));
+const works = data.works.map((w) => ({ ...w, ...pickLook(w as PickItem), n: w.in.length }));
 /** 回数が同じ作品は同じ順位にする */
 const rankOf = (n: number) => works.filter((w) => w.n > n).length + 1;
-const films = data.films.map((w) => ({ ...w, ...look(w as Item) }));
+const films = data.films.map((w) => ({ ...w, ...pickLook(w as PickItem) }));
 const all = [...works, ...films];
 const checked = dateLabel(data.countedAt);
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
@@ -86,7 +75,7 @@ const description = `「泣けるアニメ」のアンケート${total}回（${y
               {w.services.length > 0 && (
                 <div>
                   <dt>見られる所</dt>
-                  <dd class="nk-vod">{w.services.map((s) => <span><a class={s.paid ? 'paid' : undefined} href={s.url} rel={s.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{nameOf(s.k)}</a><small>（{s.status}）</small></span>)}</dd>
+                  <PickVod services={w.services} />
                 </div>
               )}
             </dl>
@@ -116,7 +105,7 @@ const description = `「泣けるアニメ」のアンケート${total}回（${y
               <dl class="nk-facts">
                 <div>
                   <dt>見られる所</dt>
-                  <dd class="nk-vod">{w.services.map((s) => <span><a class={s.paid ? 'paid' : undefined} href={s.url} rel={s.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{nameOf(s.k)}</a><small>（{s.status}）</small></span>)}</dd>
+                  <PickVod services={w.services} />
                 </div>
               </dl>
             )}
@@ -168,46 +157,3 @@ const description = `「泣けるアニメ」のアンケート${total}回（${y
     <p>動画は、アニメの製作会社・配給会社・放送局の公式YouTubeチャンネルのものです。</p>
   </Fragment>
 </Base>
-
-<style>
-  .nk-sub { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; }
-  .nk-lead { margin-top: 12px; }
-  .nk-pick { margin: 0; padding-block: 4px; }
-  .nk-pick div { padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .nk-pick div:last-child { border-bottom: 0; }
-  .nk-pick dt { font-size: 14px; line-height: 1.6; color: var(--sub); }
-  .nk-pick dd { margin: 0; font-weight: 700; line-height: 1.6; }
-  .nk-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
-  .nk-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; scroll-margin-top: 16px; }
-  .nk-count { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font-size: 14px; line-height: 1.6; }
-  .nk-count b { font-size: 20px; line-height: 1.4; }
-  .nk-dots { display: inline-flex; gap: 4px; }
-  .nk-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
-  .nk-dots i.on { background: var(--ink); }
-  .nk-head h3 { font-size: 20px; }
-  .nk-catch { font-weight: 700; line-height: 1.6; }
-  .nk-facts { margin: 0; border-top: 1px solid var(--line); }
-  .nk-facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
-  .nk-facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
-  .nk-facts dt { color: var(--sub); }
-  .nk-facts dd { margin: 0; }
-  .nk-vod { display: flex; flex-wrap: wrap; gap: 0 16px; }
-  .nk-vod a { display: inline-block; line-height: 32px; margin-top: -5px; }
-  .nk-vod a.paid { color: var(--accent-text); font-weight: 700; }
-  .nk-vod small { font-size: 12px; color: var(--sub); }
-  .nk-after { margin-top: 24px; }
-  .nk-svcs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
-  .nk-svc { display: flex; flex-direction: column; gap: 8px; }
-  .nk-svc .btn { margin-top: auto; }
-  .nk-n { display: flex; justify-content: space-between; align-items: baseline; line-height: 1.4; }
-  .nk-n strong { font-size: 26px; margin-right: 2px; }
-  .nk-names { font-size: 14px; line-height: 1.7; }
-  .nk-notes { margin: 24px 0 0; padding-left: calc(16px + 1.2em); }
-  .nk-surveys { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
-  .nk-surveys li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-  @media (min-width: 768px) {
-    .nk-list, .nk-svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .nk-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
-    .nk-pick div:nth-last-child(2) { border-bottom: 0; }
-  }
-</style>

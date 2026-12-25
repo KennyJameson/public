@@ -1,0 +1,44 @@
+/* 「〇〇なアニメ」をまとめたページ（/anime/nakeru/・hajimete/・kanketsu/）の共通の見た目。.container を付けて、global.css の .card や .note より優先させる */
+.container .nk-sub { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; }
+.container .nk-lead { margin-top: 12px; }
+.container .nk-pick { margin: 0; padding-block: 4px; }
+.container .nk-pick div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.container .nk-pick div:last-child { border-bottom: 0; }
+.container .nk-pick dt { font-size: 14px; line-height: 1.6; color: var(--sub); }
+.container .nk-pick dd { margin: 0; font-weight: 700; line-height: 1.6; }
+.container .nk-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
+.container .nk-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; scroll-margin-top: 16px; }
+.container .nk-count { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font-size: 14px; line-height: 1.6; }
+.container .nk-count b { font-size: 20px; line-height: 1.4; }
+.container .nk-dots { display: inline-flex; gap: 4px; }
+.container .nk-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.container .nk-dots i.on { background: var(--ink); }
+.container .nk-head h3 { font-size: 20px; }
+.container .nk-catch { font-weight: 700; line-height: 1.6; }
+.container .nk-facts { margin: 0; border-top: 1px solid var(--line); }
+.container .nk-facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+.container .nk-facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.container .nk-facts dt { color: var(--sub); }
+.container .nk-facts dd { margin: 0; }
+.container .nk-vod { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.container .nk-vod a { display: inline-block; line-height: 32px; margin-top: -5px; }
+.container .nk-vod a.paid { color: var(--accent-text); font-weight: 700; }
+.container .nk-vod small { font-size: 12px; color: var(--sub); }
+.container .nk-after { margin-top: 24px; }
+.container .nk-svcs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
+.container .nk-svc { display: flex; flex-direction: column; gap: 8px; }
+.container .nk-svc .btn { margin-top: auto; }
+.container .nk-n { display: flex; justify-content: space-between; align-items: baseline; line-height: 1.4; }
+.container .nk-n strong { font-size: 26px; margin-right: 2px; }
+.container .nk-names { font-size: 14px; line-height: 1.7; }
+.container .nk-notes { margin: 24px 0 0; padding-left: calc(16px + 1.2em); }
+.container .nk-surveys { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+.container .nk-surveys li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+@media (min-width: 768px) {
+  .container .nk-list, .container .nk-svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .container .nk-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+  .container .nk-pick div:nth-last-child(2) { border-bottom: 0; }
+}
+.container .nk-kicker { margin: 0 0 4px; font-size: 14px; font-weight: 700; line-height: 1.6; }
+.container .nk-more { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+.container .nk-more li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
