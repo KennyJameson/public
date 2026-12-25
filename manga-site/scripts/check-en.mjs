@@ -38,7 +38,8 @@ for (const f of files) {
     total += w;
     const [min, max] = s?.kind === 'From Japan' ? [120, 320] : [60, 200];
     if (w < min || w > max) err(`${at}.text は${min}〜${max}語（今 ${w}語）`);
-    if (/crunchyroll|netflix|hulu|prime video|free trial/i.test(s?.text ?? '') && s?.kind !== 'From Japan') err(`${at} 本文に配信サービス名を書かない（米国の配信は us に書く）`);
+    // 配信サービス名は事実（「Netflixで世界配信」など）なら書いてよい。料金・無料体験は書かない
+    if (/free trial|\$\d|per month|subscription price/i.test(s?.text ?? '')) err(`${at} 本文に料金・無料体験を書かない`);
   });
   if (total && (total < 400 || total > 1100)) err(`本文の合計は400〜1,100語（今 ${total}語）`);
   const us = c.us ?? [];
