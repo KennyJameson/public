@@ -1,0 +1,18 @@
+{
+ "title": "LUPIN ZERO",
+ "checkedAt": "2026-12-26",
+ "services": {
+  "dmmtv": "見放題"
+ },
+ "sources": [
+  {
+   "name": "DMM TV「LUPIN ZERO」",
+   "url": "https://tv.dmm.com/vod/detail/?season=gvav10uijm328z2z8t2bjd1y1"
+  },
+  {
+   "name": "アニメ『LUPIN ZERO』公式サイト",
+   "url": "https://lupin-zero.com/story/"
+  }
+ ],
+ "note": "DMM TVの独占配信です。"
+}

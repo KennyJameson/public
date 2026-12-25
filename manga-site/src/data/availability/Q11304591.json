@@ -1,0 +1,25 @@
+{
+ "title": "サザエさん",
+ "checkedAt": "2026-12-26",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "FOD"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「サザエさん【傑作選】」",
+   "url": "https://video.unext.jp/title/SID0187914"
+  },
+  {
+   "name": "U-NEXT「サザエさん【1960～70年代】」",
+   "url": "https://video.unext.jp/title/SID0187913"
+  },
+  {
+   "name": "フジテレビのお知らせ（傑作選470話の追加）",
+   "url": "https://prtimes.com/main/html/rd/p/000001835.000000084.html"
+  }
+ ],
+ "note": "昔の放送から選ばれた約1,000話です。最新の放送の見逃し配信はありません。"
+}

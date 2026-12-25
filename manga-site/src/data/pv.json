@@ -9209,6 +9209,41 @@
      "channel": "「KING AMUSEMENT CREATIVE」公式チャンネル"
     }
    ]
+  },
+  "Q115534096": {
+   "checkedAt": "2026-12-26",
+   "videos": [
+    {
+     "id": "6H1Sd53SOhI",
+     "title": "本予告",
+     "channel": "TMSアニメ公式チャンネル"
+    },
+    {
+     "id": "V6pqP_HuuTw",
+     "title": "ノンクレジットOP",
+     "channel": "TMSアニメ公式チャンネル"
+    },
+    {
+     "id": "GVe0TNMU61o",
+     "title": "キャラクターPV：ルパン",
+     "channel": "TMSアニメ公式チャンネル"
+    }
+   ]
+  },
+  "Q100827682": {
+   "checkedAt": "2026-12-26",
+   "videos": [
+    {
+     "id": "CHB1EytE8C8",
+     "title": "Blu-ray BOX発売記念PV",
+     "channel": "バンダイナムコフィルムワークス チャンネル"
+    },
+    {
+     "id": "LuTkVOeVihA",
+     "title": "Blu-ray BOX発売告知CM",
+     "channel": "バンダイナムコフィルムワークス チャンネル"
+    }
+   ]
   }
  }
 }
