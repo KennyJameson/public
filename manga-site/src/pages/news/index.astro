@@ -5,9 +5,16 @@ import PvThumb from '../../components/PvThumb.astro';
 import { newsItems, newsHref, mdLabel, isNewNews } from '../../lib/news';
 ---
 <Base title="アニメのニュース｜新作・続編・放送日の発表まとめ" description="新作アニメ・続編・劇場版・放送日の発表を、公式サイトや公式YouTubeで確かめてまとめています。" breadcrumbs={[{ name: 'ニュース' }]}>
+  <header class="nw-hero">
+    <div class="container nw-hero-in">
+      <div class="nw-hero-body">
+        <h1><b>新しい順</b><span>アニメの</span><span>ニュース</span><small>公式の情報で確認ずみ</small></h1>
+      </div>
+      <img src="/images/mio/news-3d.webp" width="429" height="400" alt="新聞を広げる、アニメネットの案内役みお" fetchpriority="high" />
+    </div>
+  </header>
   <div class="container">
-    <h1>アニメのニュース</h1>
-    <p class="muted">新作・続編・放送日の発表を、公式の情報で確かめてまとめています。</p>
+    <p class="muted nw-lead">新作・続編・劇場版の決定や、放送日の発表をまとめています。</p>
     <div class="news-list">
       {newsItems.map((n) => (
         <div class="news-item with-pvt">
@@ -21,3 +28,26 @@ import { newsItems, newsHref, mdLabel, isNewNews } from '../../lib/news';
     </div>
   </div>
 </Base>
+
+<style>
+  /* 細いヒーロー：大きさと位置は今期ランキング（anime/ranking.astro の .rk-hero）にそろえる */
+  .nw-hero { background: var(--ink); color: #fff; overflow: hidden; }
+  .nw-hero-in { position: relative; display: flex; align-items: center; height: 176px; }
+  .nw-hero-body { position: relative; z-index: 1; }
+  .nw-hero h1 { font-size: min(33px, 8.4vw); font-weight: 900; line-height: 1.25; letter-spacing: .02em; }
+  .nw-hero h1 b { display: table; margin-bottom: 8px; padding: 0 8px; border-radius: var(--radius); background: var(--accent); font-size: 14px; font-weight: 700; line-height: 24px; letter-spacing: 0; }
+  .nw-hero h1 span { display: block; white-space: nowrap; }
+  .nw-hero h1 small { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; line-height: 24px; letter-spacing: 0; color: #b9c0c7; }
+  .nw-hero img { position: absolute; right: 0; bottom: 0; max-width: none; width: auto; height: 168px; }
+  .nw-lead { margin-top: 16px; }
+  @media (max-width: 374px) {
+    .nw-hero img { height: 40vw; }
+    .nw-hero h1 small { font-size: 12px; }
+  }
+  @media (min-width: 600px) {
+    .nw-hero-in { height: 200px; }
+    .nw-hero h1 { font-size: 40px; }
+    .nw-hero h1 span { display: inline-block; }
+    .nw-hero img { right: 32px; height: 192px; }
+  }
+</style>
