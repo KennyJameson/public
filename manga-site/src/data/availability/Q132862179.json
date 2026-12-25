@@ -1,0 +1,36 @@
+{
+ "title": "勇者パーティを追い出された器用貧乏 〜パーティ事情で付与術士をやっていた剣士、万能へと至る〜",
+ "checkedAt": "2026-12-26",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題",
+  "prime": "見放題",
+  "lemino": "見放題",
+  "netflix": "見放題",
+  "hulu": "見放題",
+  "abema": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル",
+  "Disney+",
+  "アニメ放題",
+  "TELASA",
+  "J:COM STREAM",
+  "Pontaパス"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0252774"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/9461/"
+  },
+  {
+   "name": "アニメ公式サイト（配信情報）",
+   "url": "https://kiyou-bimbou.com/"
+  }
+ ]
+}
