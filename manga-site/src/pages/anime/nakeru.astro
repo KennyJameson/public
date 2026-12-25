@@ -1,0 +1,213 @@
+---
+// 泣けるアニメ。順番は、公開されているアンケートの上位10位に名前が出た回数（src/data/nakeru.json）。
+// 配信先は作品ページと同じ確認済みデータ（availability）から自動で出し、確認できたサービスだけを書く。
+// 画像は公式YouTubeのサムネイル（PvThumb）だけ。結末にふれることは書かない。
+import Base from '../../layouts/Base.astro';
+import PvThumb from '../../components/PvThumb.astro';
+import data from '../../data/nakeru.json';
+import { availability } from '../../lib/catalog';
+import { vodInfo, vodUrl, isPaid, ctaLabel } from '../../lib/anime';
+import { franchises, workHref } from '../../lib/franchise';
+import { pvOfFranchise, type Pv } from '../../lib/pv';
+import { dateLabel } from '../../lib/offers';
+import { ogPath } from '../../lib/og-cards';
+
+type Item = { key: string; title: string; slug: string; work: string; year: string; pv?: Pv };
+const total = data.surveys.length;
+const nameOf = (k: string) => vodInfo[k]?.name ?? k;
+const look = (x: Item) => {
+  const f = franchises.find((g) => g.slug === x.slug);
+  const av = availability[x.work];
+  return {
+    href: f ? workHref(f) : null,
+    pv: x.pv ?? (f ? pvOfFranchise(f) : null),
+    checkedAt: av?.checkedAt ?? null,
+    services: av && !av.none ? Object.entries(av.services).map(([k, status]) => ({ k, status: status as string, paid: isPaid(k), url: vodUrl(k, x.title) })) : [],
+  };
+};
+const works = data.works.map((w) => ({ ...w, ...look(w as Item), n: w.in.length }));
+/** 回数が同じ作品は同じ順位にする */
+const rankOf = (n: number) => works.filter((w) => w.n > n).length + 1;
+const films = data.films.map((w) => ({ ...w, ...look(w as Item) }));
+const all = [...works, ...films];
+const checked = dateLabel(data.countedAt);
+const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+const min = Math.min(...works.map((w) => w.n));
+const years = [Math.min(...data.surveys.map((s) => s.year)), Math.max(...data.surveys.map((s) => s.year))];
+const short = works.filter((w) => w.episodes <= 13).sort((a, b) => a.episodes - b.episodes);
+const people = data.surveys.map((s) => s.n);
+
+const pick = [
+  { q: '1本だけ選ぶなら', key: 'violet' },
+  { q: '週末に見終わりたい（全11話）', key: 'anohana' },
+  { q: '笑って、泣きたい', key: 'ansatsu' },
+  { q: '泣いたあと、元気になりたい', key: 'yorimoi' },
+].map((p) => ({ ...p, w: works.find((w) => w.key === p.key)! }));
+
+/** サービスごとの、見放題の本数 */
+const counts = [...new Set(all.flatMap((w) => w.services.map((s) => s.k)))]
+  .map((k) => ({ k, name: nameOf(k), list: all.filter((w) => w.services.some((s) => s.k === k && !/レンタル|課金/.test(s.status))) }))
+  .filter((c) => c.list.length > 0)
+  .sort((a, b) => b.list.length - a.list.length);
+
+const title = `泣けるアニメおすすめ${works.length}選【${data.countedAt.slice(0, 4)}年】アンケート${total}回で選ばれた名作と配信先`;
+const description = `「泣けるアニメ」のアンケート${total}回（${years[0]}〜${years[1]}年）で、上位に何回選ばれたかを数えました。${total}回すべてに入ったのは『${works[0].title}』。結末のネタバレなしで、全何話か、どんな人に合うか、見られる配信サービスまでわかります。泣けるアニメ映画${films.length}本も。`;
+---
+<Base title={title} description={description} ogImage={ogPath('anime-nakeru')} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '泣けるアニメ' }]}>
+  <div class="container">
+    <h1>泣けるアニメおすすめ{works.length}選<span class="nk-sub">アンケート{total}回で、何回選ばれた？</span></h1>
+    <p class="nk-lead">いちばん選ばれているのは<b>『{works[0].title}』</b>です。{years[0]}年から{years[1]}年に行われた「泣けるアニメ」のアンケート{total}回のうち、{works[0].n}回すべてで上位10位に入りました。</p>
+    <p class="muted">結末のネタバレはありません。集計は{checked}。</p>
+
+    <section class="section" id="answer">
+      <h2 class="section-title">迷ったら、この4本</h2>
+      <dl class="card nk-pick">
+        {pick.map((p) => <div><dt>{p.q}</dt><dd><a href={`#${p.key}`}>{p.w.title}</a></dd></div>)}
+      </dl>
+    </section>
+
+    <section class="section" id="list">
+      <h2 class="section-title">何度も選ばれた、泣けるアニメ{works.length}選</h2>
+      <p>上位10位に{min}回以上入った作品を、回数が多い順に並べました。</p>
+      <div class="nk-list">
+        {works.map((w) => (
+          <article class="card nk-work" id={w.key}>
+            <PvThumb pv={w.pv} work={w.title} href={w.href} label fallback="ここに載せられる公式の動画がありません" />
+            <div class="nk-head">
+              <p class="nk-count"><b>{rankOf(w.n)}位</b><span class="nk-dots" aria-hidden="true">{data.surveys.map((_, i) => <i class={i < w.n ? 'on' : undefined} />)}</span><span>{total}回中{w.n}回</span></p>
+              <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
+              <p class="muted">{w.year}〜・{w.length}</p>
+            </div>
+            <p class="nk-catch">{w.catch}</p>
+            <p>{w.text}</p>
+            <dl class="nk-facts">
+              <div><dt>こんな人に</dt><dd>{w.for}</dd></div>
+              {w.news && w.news.until >= today && <div><dt>お知らせ</dt><dd>{w.news.text}（<a href={w.news.url} target="_blank" rel="noopener">{w.news.name}</a>）</dd></div>}
+              {w.services.length > 0 && (
+                <div>
+                  <dt>見られる所</dt>
+                  <dd class="nk-vod">{w.services.map((s) => <span><a class={s.paid ? 'paid' : undefined} href={s.url} rel={s.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{nameOf(s.k)}</a><small>（{s.status}）</small></span>)}</dd>
+                </div>
+              )}
+            </dl>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="short">
+      <h2 class="section-title">短くて泣けるアニメは？</h2>
+      <p>1クール（13話以内）で終わるのは、{short.map((w, i) => <>{i > 0 && '、'}<a href={`#${w.key}`}>『{w.title}』</a>（全{w.episodes}話）</>)}の{short.length}本です。1話を約24分とすると、全部見ても{Math.ceil(short[0].episodes * 24 / 60)}時間から{Math.ceil(short[short.length - 1].episodes * 24 / 60)}時間ほど。土日で見終わります。</p>
+    </section>
+
+    <section class="section" id="movie">
+      <h2 class="section-title">1本で泣けるアニメ映画{films.length}本</h2>
+      <p>「泣けるアニメ映画」のアンケートは2回分を見ました（{data.filmSurveys.map((s) => `${s.by}・${s.n}人`).join('、')}）。両方で上位10位に入ったのが、この{films.length}本です。</p>
+      <div class="nk-list">
+        {films.map((w) => (
+          <article class="card nk-work" id={w.key}>
+            <PvThumb pv={w.pv} work={w.title} href={w.href} label fallback="ここに載せられる公式の動画がありません" />
+            <div class="nk-head">
+              <h3>{w.href ? <a href={w.href}>{w.title}</a> : w.title}</h3>
+              <p class="muted">{w.year}公開</p>
+            </div>
+            <p>{w.text}</p>
+            {w.services.length > 0 && (
+              <dl class="nk-facts">
+                <div>
+                  <dt>見られる所</dt>
+                  <dd class="nk-vod">{w.services.map((s) => <span><a class={s.paid ? 'paid' : undefined} href={s.url} rel={s.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{nameOf(s.k)}</a><small>（{s.status}）</small></span>)}</dd>
+                </div>
+              </dl>
+            )}
+          </article>
+        ))}
+      </div>
+      <p class="nk-after">『ヴァイオレット・エヴァーガーデン』には、テレビシリーズの続きを描く劇場版もあります。先にテレビシリーズを見てください。</p>
+    </section>
+
+    <section class="section" id="service">
+      <h2 class="section-title">1つのサービスで何本見られる？</h2>
+      <p>このページの{all.length}本のうち、公式ページで見放題（または配信中）と確認できた本数です。</p>
+      <div class="nk-svcs">
+        {counts.map((c) => (
+          <div class="card nk-svc">
+            <p class="nk-n"><b>{c.name}</b><span><strong>{c.list.length}</strong>本</span></p>
+            <p class="nk-names">{c.list.map((w) => w.title).join('、')}</p>
+            <p class="muted">{vodInfo[c.k]?.price && `${vodInfo[c.k].price}／`}無料体験：{vodInfo[c.k]?.trial ?? 'なし'}</p>
+            <a class="btn btn-free" href={vodUrl(c.k)} rel={isPaid(c.k) ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{ctaLabel(c.k, `${c.name}の公式サイトへ`)}</a>
+          </div>
+        ))}
+      </div>
+      <ul class="note nk-notes">
+        <li>確認できたサービスだけを書いています。ほかのサービスで配信されていることもあります。</li>
+        <li>配信は予告なく終わることがあります。登録する前に、見たい作品のページを開いて確かめてください。</li>
+        <li>無料体験は、初めて登録する人が対象です。無料期間が終わると月額料金がかかります。</li>
+      </ul>
+    </section>
+
+    <section class="section" id="how">
+      <h2 class="section-title">どうやって選んだ？</h2>
+      <p>編集部の好みではなく、公開されているアンケートで上位10位（同じ順位を含む）に名前が出た回数だけで並べました。シリーズの続きに入った票は、同じ作品として数えています。</p>
+      <ul class="nk-surveys">
+        {data.surveys.map((s) => <li><span>{s.year}年</span><a href={s.url} target="_blank" rel="noopener">{s.by}</a><span>{s.n.toLocaleString('ja-JP')}人が回答</span></li>)}
+      </ul>
+      <ul class="note nk-notes">
+        <li>{total}回のうち{data.surveys.filter((s) => s.by === 'アニメ！アニメ！').length}回は、同じアニメサイトの読者が答えたものです。世の中全体の人気とは違うことがあります。</li>
+        <li>答えた人数は{Math.min(...people).toLocaleString('ja-JP')}人から{Math.max(...people).toLocaleString('ja-JP')}人まで差がありますが、どれも1回として数えました。</li>
+        <li>最近の作品は、アンケートに出られる回数が少ないので不利になります。</li>
+      </ul>
+    </section>
+  </div>
+  <Fragment slot="sources">
+    <ul>
+      {data.surveys.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.by}「泣けるアニメ」アンケート（{s.year}年）</a></li>)}
+      {data.filmSurveys.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.by}「泣けるアニメ映画」アンケート</a></li>)}
+      {all.filter((w) => availability[w.work]?.sources?.length).map((w) => <li>{w.title}：{availability[w.work].sources!.map((s, i) => <>{i > 0 && '、'}<a href={s.url} target="_blank" rel="nofollow noopener">{s.name}</a></>)}（{dateLabel(w.checkedAt!)}確認）</li>)}
+    </ul>
+    <p>動画は、アニメの製作会社・配給会社・放送局の公式YouTubeチャンネルのものです。</p>
+  </Fragment>
+</Base>
+
+<style>
+  .nk-sub { display: block; margin-top: 4px; font-size: 16px; line-height: 1.5; }
+  .nk-lead { margin-top: 12px; }
+  .nk-pick { margin: 0; padding-block: 4px; }
+  .nk-pick div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .nk-pick div:last-child { border-bottom: 0; }
+  .nk-pick dt { font-size: 14px; line-height: 1.6; color: var(--sub); }
+  .nk-pick dd { margin: 0; font-weight: 700; line-height: 1.6; }
+  .nk-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
+  .nk-work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; scroll-margin-top: 16px; }
+  .nk-count { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font-size: 14px; line-height: 1.6; }
+  .nk-count b { font-size: 20px; line-height: 1.4; }
+  .nk-dots { display: inline-flex; gap: 4px; }
+  .nk-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+  .nk-dots i.on { background: var(--ink); }
+  .nk-head h3 { font-size: 20px; }
+  .nk-catch { font-weight: 700; line-height: 1.6; }
+  .nk-facts { margin: 0; border-top: 1px solid var(--line); }
+  .nk-facts > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+  .nk-facts > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .nk-facts dt { color: var(--sub); }
+  .nk-facts dd { margin: 0; }
+  .nk-vod { display: flex; flex-wrap: wrap; gap: 0 16px; }
+  .nk-vod a { display: inline-block; line-height: 32px; margin-top: -5px; }
+  .nk-vod a.paid { color: var(--accent-text); font-weight: 700; }
+  .nk-vod small { font-size: 12px; color: var(--sub); }
+  .nk-after { margin-top: 24px; }
+  .nk-svcs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; margin-top: 16px; }
+  .nk-svc { display: flex; flex-direction: column; gap: 8px; }
+  .nk-svc .btn { margin-top: auto; }
+  .nk-n { display: flex; justify-content: space-between; align-items: baseline; line-height: 1.4; }
+  .nk-n strong { font-size: 26px; margin-right: 2px; }
+  .nk-names { font-size: 14px; line-height: 1.7; }
+  .nk-notes { margin: 24px 0 0; padding-left: calc(16px + 1.2em); }
+  .nk-surveys { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+  .nk-surveys li { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 768px) {
+    .nk-list, .nk-svcs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nk-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
+    .nk-pick div:nth-last-child(2) { border-bottom: 0; }
+  }
+</style>
