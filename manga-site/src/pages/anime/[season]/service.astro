@@ -4,7 +4,9 @@
 import Base from '../../../layouts/Base.astro';
 import FaqList from '../../../components/FaqList.astro';
 import type { Faq } from '../../../lib/work-faq';
+import SubscCost from '../../../components/SubscCost.astro';
 import { ctaLabel } from '../../../lib/anime';
+import { costRows, subscLink } from '../../../lib/subsc';
 import { seasonLabel, seasonMonths, currentQuarter, type SeasonRow } from '../../../lib/season';
 import { seasonVodPages, type vodStats } from '../../../lib/season-vod';
 import { dateText } from '../../../lib/official';
@@ -44,6 +46,7 @@ const faq: Faq[] = [{
   after: `です。${cheap && !tops.includes(cheap) ? `安さで選ぶなら${cheap.name}（${cheap.price}・${cheap.works.length}作品）、` : ''}${early[0] ? `早く見たいなら最速・先行配信が多い${early.filter((s) => s.early === maxEarly).map((s) => s.name).join('・')}（${maxEarly}作品）` : ''}${(cheap && !tops.includes(cheap)) || early[0] ? 'が向いています。' : ''}見たい作品が決まっているときは、その作品があるかを先に確かめてください。`.replace('、が向いて', 'が向いて'),
   href: '#works', more: 'サービスごとの作品を見る',
 }];
+const costs = costRows(stats);
 const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
 ---
 <Base title={title} ogImage={ogPath(`season-${slug}`)} description={description} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: `${label}アニメ`, href: `/anime/${slug}/` }, { name: '配信サービス別の作品数' }]}>
@@ -59,6 +62,7 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
           <li>1つだけ入るなら、{topNames}が{Math.round((max / total) * 100)}%の作品をカバーします。</li>
           {pairs[0].n > max && <li>2つ入るなら、{pairText}で{pairs[0].n}作品まで増えます。</li>}
           {early[0] && <li>最速・先行配信がいちばん多いのは、{early.filter((s) => s.early === maxEarly).map((s) => s.name).join('・')}（{maxEarly}作品）です。</li>}
+          {costs[0] && <li>月額を作品数で割ると、いちばん割安なのは{costs[0].name}（月額{costs[0].yen.toLocaleString('ja-JP')}円で{costs[0].works}作品、1作品あたり約{Math.round(costs[0].per)}円）です。</li>}
         </ul>
       </div>
     </section>
@@ -76,6 +80,17 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
       </ol>
       <p class="note">棒の長さは、{total}作品のうち何作品が見られるかの割合です。</p>
     </section>
+
+    {costs.length > 1 && (
+      <section class="section" id="cost">
+        <h2 class="section-title">月額と作品数で比べる</h2>
+        <SubscCost rows={costs} label="作品数" />
+        <div class="sv-btns">
+          {costs.slice(0, 2).map((c) => <a class="btn" {...subscLink(c.k)} target="_blank">{ctaLabel(c.k, `${c.name}を見てみる`)}</a>)}
+        </div>
+        <p class="sv-more"><a href="/anime/subsc/">過去の作品も含めて、アニメが多いサブスクを比べる ›</a></p>
+      </section>
+    )}
 
     {early.length > 0 && (
       <section class="section" id="early">
@@ -127,7 +142,7 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
           <ul>
             {s.works.map(({ row, early: e }) => <li>{row.href ? <a href={row.href}>{row.title}</a> : row.title}{e && <span class="sv-tag">{e}</span>}</li>)}
           </ul>
-          <a class="btn btn-free" href={s.url} rel="sponsored nofollow noopener" target="_blank">{ctaLabel(s.k, `${s.name}を見てみる${s.trial ? `（${s.trial}）` : ''}`)}</a>
+          <a class="btn btn-free" {...subscLink(s.k)} target="_blank">{ctaLabel(s.k, `${s.name}を見てみる${s.trial ? `（${s.trial}）` : ''}`)}</a>
         </details>
       ))}
       {others.length > 0 && <p class="note">このほか、{others.filter((o) => o.name !== 'TVer').slice(0, 6).map((o) => `${o.name}（${o.n}作品）`).join('、')}などでも配信されます。{others.some((o) => o.name === 'TVer') && `無料で見られるTVerは${others.find((o) => o.name === 'TVer')!.n}作品です。`}</p>}
@@ -191,6 +206,10 @@ const pageUrl = new URL(`/anime/${slug}/service/`, Astro.site).href;
   .sv-det li { padding: 4px 0; }
   .sv-det .btn, .sv-wide { width: 100%; height: auto; min-height: 48px; white-space: normal; text-align: center; line-height: 1.4; padding: 8px 16px; }
   .sv-det .btn { margin-bottom: 16px; }
+  .sv-btns { display: grid; gap: 8px; margin-top: 16px; }
+  .sv-btns .btn { width: 100%; height: auto; min-height: 48px; padding: 8px 16px; white-space: normal; text-align: center; line-height: 1.4; }
+  @media (min-width: 720px) { .sv-btns { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .sv-more { margin: 16px 0 0; }
   .sv-tag { display: inline-block; margin-left: 8px; padding: 4px 6px; font-size: 12px; line-height: 1; border-radius: 2px; background: #fff1ec; color: var(--accent-text); }
   .sv-cite { font-size: 14px; background: var(--warm); padding: 8px 12px; overflow-wrap: anywhere; margin-bottom: 0; }
 </style>
