@@ -1,13 +1,23 @@
 {
  "title": "劇場版メイドインアビス 深き魂の黎明",
- "checkedAt": "2026-12-20",
+ "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0059039"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=n2me5je3yszfmuf8as5gjmopy"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=24772"
   }
  ]
 }

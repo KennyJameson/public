@@ -1,9 +1,11 @@
 {
  "title": "劇場版BLEACH MEMORIES OF NOBODY",
- "checkedAt": "2026-12-20",
+ "checkedAt": "2026-12-25",
  "services": {
   "unext": "見放題",
-  "netflix": "見放題"
+  "netflix": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題"
  },
  "sources": [
   {
@@ -13,6 +15,14 @@
   {
    "name": "Netflix 作品ページ",
    "url": "https://www.netflix.com/jp/title/70105167"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=1j0nha7nacxowgg9bfykcu70u"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=27279"
   }
  ]
 }

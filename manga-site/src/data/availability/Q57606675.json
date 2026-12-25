@@ -1,13 +1,23 @@
 {
  "title": "七つの大罪",
- "checkedAt": "2026-12-23",
+ "checkedAt": "2026-12-25",
  "services": {
-  "unext": "見放題"
+  "unext": "見放題",
+  "dmmtv": "見放題",
+  "danime": "見放題"
  },
  "sources": [
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0017697"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=j32bo9w2mjib7n84v1omkqqw9"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=20357"
   }
  ]
 }

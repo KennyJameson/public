@@ -1,9 +1,10 @@
 {
  "title": "魔法少女まどか☆マギカ",
- "checkedAt": "2026-12-23",
+ "checkedAt": "2026-12-25",
  "services": {
   "unext": "見放題",
-  "dmmtv": "見放題"
+  "dmmtv": "見放題",
+  "danime": "見放題"
  },
  "sources": [
   {
@@ -13,6 +14,10 @@
   {
    "name": "DMM TV 作品ページ",
    "url": "https://tv.dmm.com/vod/detail/?season=a9u9960v0xx879caswg9u7z72"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10234"
   }
  ]
 }
