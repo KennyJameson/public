@@ -161,6 +161,31 @@
    }
   ]
  },
+ "watch": {
+  "title": "刃牙のアニメはどこで見られる？",
+  "text": [
+   "2018年の『バキ』から『刃牙道』までは、Netflixで全話見られます。アニメの公式サイトでも、Netflixでの配信が案内されています（2026年12月25日に確認）。",
+   "2001年の『グラップラー刃牙』は、いま配信しているサービスを公式の案内で確かめられませんでした。見つからない時は『バキ』から始めて大丈夫です。"
+  ],
+  "items": [
+   {
+    "name": "『バキ』（最凶死刑囚編・大擂台賽編）をNetflixで見る",
+    "url": "https://www.netflix.com/title/80204451"
+   },
+   {
+    "name": "『範馬刃牙』をNetflixで見る",
+    "url": "https://www.netflix.com/title/81236338"
+   },
+   {
+    "name": "『刃牙道』をNetflixで見る",
+    "url": "https://www.netflix.com/title/81922765"
+   },
+   {
+    "name": "『範馬刃牙VSケンガンアシュラ』をNetflixで見る",
+    "url": "https://www.netflix.com/title/81648184"
+   }
+  ]
+ },
  "sections": [
   {
    "h": "近道は2018年の『バキ』から",
@@ -328,6 +353,18 @@
   {
    "name": "Wikipedia英語版（2001年版の放送日と話数の確認）",
    "url": "https://en.wikipedia.org/wiki/Baki_the_Grappler_(2001_TV_series)"
+  },
+  {
+   "name": "バキ 最凶死刑囚編 公式（配信の案内）",
+   "url": "https://baki-anime.jp/1st/onair/"
+  },
+  {
+   "name": "バキ 大擂台賽編 公式（配信の案内）",
+   "url": "https://baki-anime.jp/2nd/onair/"
+  },
+  {
+   "name": "範馬刃牙 公式（配信の案内）",
+   "url": "https://baki-anime.jp/3rd/"
   }
  ],
  "checkedAt": "2026-12-25",
