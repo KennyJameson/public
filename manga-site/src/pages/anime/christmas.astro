@@ -4,7 +4,7 @@
 import Base from '../../layouts/Base.astro';
 import PvThumb from '../../components/PvThumb.astro';
 import data from '../../data/christmas.json';
-import { vodInfo, isPaid, ctaLabel } from '../../lib/anime';
+import { vodInfo, vodUrl, isPaid, ctaLabel } from '../../lib/anime';
 import { franchises, workHref } from '../../lib/franchise';
 import { dateLabel } from '../../lib/offers';
 import { ogPath } from '../../lib/og-cards';
@@ -19,7 +19,7 @@ const hrefOf = (slug: string | null) => {
 };
 const nameOf = (k: string) => vodInfo[k]?.name ?? (k === 'disney' ? 'Disney+' : k);
 /** 広告リンクがあるサービスはそのリンク、無ければ公式の作品ページへ直接 */
-const linkOf = (s: Service) => (vodInfo[s.k]?.affiliate ? { url: vodInfo[s.k].url, paid: true } : { url: s.url, paid: false });
+const linkOf = (s: Service, title: string) => (vodInfo[s.k]?.affiliate ? { url: vodUrl(s.k, title), paid: true } : { url: s.url, paid: false });
 /** レンタル・購入ではない区分。dアニメストアは作品ページに区分が無いので「配信中」と書く */
 const flat = (s: Service) => s.status === '見放題' || s.status === '配信中';
 const ordered = (list: Service[]) => [...list].sort((a, b) => Number(flat(b)) - Number(flat(a)) || Number(isPaid(b.k)) - Number(isPaid(a.k)));
@@ -86,7 +86,7 @@ const description = `『東京ゴッドファーザーズ』『涼宮ハルヒ�
                   <dt>配信</dt>
                   <dd class="xm-vod">
                     {ordered(f.services).map((s) => {
-                      const l = linkOf(s);
+                      const l = linkOf(s, f.title);
                       return <span><a class={l.paid ? 'paid' : undefined} href={l.url} rel={l.paid ? 'sponsored nofollow noopener' : 'nofollow noopener'} target="_blank">{nameOf(s.k)}</a><small>（{s.status}）</small></span>;
                     })}
                   </dd>

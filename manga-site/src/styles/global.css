@@ -1178,3 +1178,6 @@ html.pvm-open { overflow: hidden; }
 .ss-card > .kv-line { grid-column: 1; margin-top: 8px; }
 .ss-card:has(> .kv-line) { grid-template-rows: auto 1fr; }
 .ss-card:has(> .kv-line) > .pvt-body { grid-column: 2; grid-row: 1 / 3; }
+
+/* アクセストレードの計測用1x1画像（src/middleware.ts）。ボタンの文字の位置をずらさない */
+a > img[src^="https://h.accesstrade.net/sp/rr"] { position: absolute; }

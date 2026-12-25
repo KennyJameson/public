@@ -7,6 +7,10 @@ const vod = JSON.parse(await readFile('src/data/vod.json', 'utf8'));
 const vodKeys = new Set(Object.keys(vod.services ?? vod).filter((k) => !k.startsWith('_')));
 const today = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 const errors = [];
+// Huluの広告（アクセストレード）はTBS作品の紹介が禁止。TBS系で放送の作品が ngWorks（広告を出さない作品）に入っているかを見る
+const official = JSON.parse(await readFile('src/data/official.json', 'utf8'));
+const huluNg = JSON.parse(await readFile('src/data/affiliate.json', 'utf8')).services.hulu.candidates.find((c) => c.asp === 'accesstrade')?.ngWorks ?? [];
+const onTbs = (key) => /TBS系|TBSテレビ|(^|[^A-Z-])TBS(?=[ 　・、／/])/.test(((official.works ?? official)[key]?.seasons ?? []).map((s) => `${s.broadcast ?? ''} ${s.broadcastNote ?? ''}`).join(' '));
 let n = 0;
 for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort()) {
   n++;
@@ -21,6 +25,7 @@ for (const name of (await readdir(dir)).filter((f) => f.endsWith('.json')).sort(
     if (!vodKeys.has(k)) err(`services のキーは vod.json のもの（${[...vodKeys].join(' ')}）。${k} は others に書く`);
     if (typeof v !== 'string' || !v) err(`services.${k} は「見放題」「レンタル」などの文字`);
   }
+  if (d.services?.hulu && d.title && onTbs(key) && !huluNg.some((w) => d.title.includes(w))) err(`TBS系で放送の作品。src/data/affiliate.json の hulu → accesstrade の ngWorks に題名「${d.title}」を足す（Huluの広告はTBS作品の紹介が禁止）`);
   if (d.others !== undefined && (!Array.isArray(d.others) || d.others.some((x) => typeof x !== 'string'))) err('others は文字の配列');
   const empty = !Object.keys(d.services ?? {}).length && !(d.others ?? []).length;
   if (empty && d.none !== true) err('配信が1つも無いときは "none": true を書く');

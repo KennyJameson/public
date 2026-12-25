@@ -1,5 +1,5 @@
 ---
-import { arcsForVolume, vodInfo, vodOrder, ctaLabel } from '../lib/anime';
+import { arcsForVolume, vodInfo, vodOrder, ctaLabel, vodUrl } from '../lib/anime';
 interface Props { anime: any; volume: any }
 const { anime, volume } = Astro.props;
 const arcs = arcsForVolume(volume, anime.arcs);
@@ -19,7 +19,7 @@ const picks = vodOrder.filter((k) => seasonIds.length > 0 && seasonIds.every((id
         </ul>
         <div class="anime-cta">
           {picks.map((k) => (
-            <a class={`btn ${vodInfo[k].trial ? 'btn-free' : 'btn-outline'}`} href={vodInfo[k].url} rel="sponsored nofollow noopener" target="_blank">
+            <a class={`btn ${vodInfo[k].trial ? 'btn-free' : 'btn-outline'}`} href={vodUrl(k, anime.title ?? '呪術廻戦')} rel="sponsored nofollow noopener" target="_blank">
               {ctaLabel(k, `${vodInfo[k].name}${vodInfo[k].trial ? `（${vodInfo[k].trial}）` : ''}`)}
             </a>
           ))}
