@@ -38,7 +38,12 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "なでしことリンが出会う、始まりの冬"
+   "note": "なでしことリンが出会う、始まりの冬",
+   "pv": {
+    "id": "vKZHnNF-v_Y",
+    "title": "予告編",
+    "channel": "FURYU Pictures Channel"
+   }
   },
   {
    "title": "へやキャン△",
@@ -57,7 +62,12 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "大晦日のソロキャンプから伊豆キャンプまで"
+   "note": "大晦日のソロキャンプから伊豆キャンプまで",
+   "pv": {
+    "id": "sPDfHlGXeyo",
+    "title": "本予告",
+    "channel": "FURYU Pictures Channel"
+   }
   },
   {
    "label": "SEASON3",
@@ -68,10 +78,20 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "最終話の題名は「4月2日、花見キャンプ」"
+   "note": "最終話の題名は「4月2日、花見キャンプ」",
+   "pv": {
+    "id": "cujodSycdrg",
+    "title": "ティザーPV第2弾",
+    "channel": "FURYU Pictures Channel"
+   }
   },
   {
    "title": "映画 ゆるキャン△",
+   "pv": {
+    "id": "xmVdq3iJsDQ",
+    "title": "告知CM",
+    "channel": "FURYU Pictures Channel"
+   },
    "kind": "映画",
    "year": "2022",
    "minutes": 120,
@@ -80,6 +100,11 @@
   },
   {
    "label": "SEASON4",
+   "pv": {
+    "id": "KIqV8aUPnr8",
+    "title": "予告編",
+    "channel": "FURYU Pictures Channel"
+   },
    "title": "ゆるキャン△ SEASON4",
    "kind": "TV",
    "year": "2027",
@@ -116,41 +141,41 @@
    ],
    "table": {
     "head": [
-     "物語の順",
+     "順",
      "作品",
      "いつの話か",
-     "公開された順"
+     "公開順"
     ],
     "rows": [
      [
       "1",
       "1期",
       "高校1年の冬。2人の出会い",
-      "1番目"
+      "1"
      ],
      [
       "2",
       "SEASON2",
       "大晦日から",
-      "3番目"
+      "3"
      ],
      [
       "3",
       "SEASON3",
       "SEASON2の続き。最終話は4月2日の花見キャンプ",
-      "5番目"
+      "5"
      ],
      [
       "4",
       "SEASON4（2027年4月から）",
       "進級して、新入生が入ったあと",
-      "6番目"
+      "6"
      ],
      [
       "5",
       "映画",
       "社会人になってから",
-      "4番目"
+      "4"
      ]
     ]
    }

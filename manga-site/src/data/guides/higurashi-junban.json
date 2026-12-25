@@ -67,6 +67,8 @@
    "kind": "OVA",
    "year": "2009",
    "episodes": 5,
+   "minutes": 30,
+   "approx": true,
    "group": "extra",
    "note": "「賽殺し編」は解の最後の話の続き。見るなら解のあとに"
   },
@@ -79,7 +81,12 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "同じ村、同じ夏から始まる新しい物語"
+   "note": "同じ村、同じ夏から始まる新しい物語",
+   "pv": {
+    "id": "i4GaPCEiHIg",
+    "title": "PV第3弾",
+    "channel": "KADOKAWAanime"
+   }
   },
   {
    "label": "卒",
@@ -90,7 +97,12 @@
    "minutes": 24,
    "approx": true,
    "group": "main",
-   "note": "業の続き。業を見てから"
+   "note": "業の続き。業を見てから",
+   "pv": {
+    "id": "WzlsryX43fo",
+    "title": "PV第2弾",
+    "channel": "KADOKAWAanime"
+   }
   },
   {
    "label": "OVA",
@@ -98,6 +110,8 @@
    "kind": "OVA",
    "year": "2011",
    "episodes": 4,
+   "minutes": 29,
+   "approx": true,
    "group": "extra",
    "note": "いつもの作品とは雰囲気が大きく違う4話"
   },
@@ -176,7 +190,7 @@
     "head": [
      "作品",
      "話数",
-     "見るなら",
+     "いつ",
      "どんな人に"
     ],
     "rows": [
@@ -239,7 +253,7 @@
  ],
  "notes": [
   "TVアニメは1話約24分で計算しています。",
-  "猫殺し編・礼・煌は1話の長さを公式で確認できなかったため、合計時間に入れていません。"
+  "礼は1話約30分、煌は約29分で計算しています（U-NEXTの表示の平均）。猫殺し編は長さを公式で確認できなかったため、合計時間に入れていません。"
  ],
  "sources": [
   {
@@ -261,6 +275,14 @@
   {
    "name": "アニメハック ひぐらしのなく頃に卒",
    "url": "https://anime.eiga.com/program/109326/"
+  },
+  {
+   "name": "U-NEXT（礼の長さ）",
+   "url": "https://www.video.unext.jp/title/SID0016489/c_txt=b"
+  },
+  {
+   "name": "U-NEXT（煌の長さ）",
+   "url": "https://www.video.unext.jp/title/SID0002300/c_txt=b"
   },
   {
    "name": "フリーウィル（拡のDVD）",
