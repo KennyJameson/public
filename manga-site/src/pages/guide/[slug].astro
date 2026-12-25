@@ -3,6 +3,8 @@
 import Base from '../../layouts/Base.astro';
 import VodBuyBox from '../../components/VodBuyBox.astro';
 import GuideManga from '../../components/GuideManga.astro';
+import GuideChart from '../../components/GuideChart.astro';
+import GuideCalendar from '../../components/GuideCalendar.astro';
 import PvThumb from '../../components/PvThumb.astro';
 import { guides, guideHref, guideTotals, guideWorks, fillGuide, minutesOf, type Guide } from '../../lib/guides';
 import { franchises, vodGroupsOf, workHref } from '../../lib/franchise';
@@ -66,18 +68,18 @@ const ld = JSON.stringify({
   publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
 }).replace(/</g, '\\u003c');
 ---
-<Base title={t(g.title)} description={t(g.description)} ogImage={og} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(f ? [{ name: f.title, href: workHref(f) }] : []), { name: isTime ? '全話で何時間？' : '見る順番' }]}>
+<Base title={t(g.title)} description={t(g.description)} ogImage={og} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, ...(f ? [{ name: f.title, href: workHref(f) }] : []), { name: g.crumb ?? (isTime ? '全話で何時間？' : '見る順番') }]}>
   <script type="application/ld+json" set:html={ld} />
   <div class="container article guide">
     <h1>{t(g.h1)}</h1>
-    <p class="muted">{dateLabel(g.updatedAt)}更新・話数と時間は{dateLabel(g.checkedAt)}に確認</p>
+    <p class="muted">{dateLabel(g.updatedAt)}更新・{g.entries.some((e) => e.episodes) ? '話数と時間' : '公開日と長さ'}は{dateLabel(g.checkedAt)}に確認</p>
 
     <div class="gd-hero">
       {heroPvs.map((v, i) => <PvThumb pv={v} work={g.name} href={f ? workHref(f) : undefined} large={i === 0} label={i === 0} />)}
     </div>
 
     <section class="section answer gd-answer" id="answer">
-      <p class="q">{isTime ? '答え' : '答え：この順番で見ればOK'}</p>
+      <p class="q">{g.answerTitle ?? (isTime ? '答え' : '答え：この順番で見ればOK')}</p>
       {g.answer.big && <p class="gd-big">{t(g.answer.big)}</p>}
       <p class="gd-lead">{t(g.answer.lead)}</p>
       <dl class="gd-points">
@@ -86,7 +88,7 @@ const ld = JSON.stringify({
     </section>
 
     <section class="section" id="list">
-      <h2 class="section-title">{isTime ? `${g.name}のアニメは全部で何時間？内訳の表` : `${g.name}のアニメを見る順番の一覧`}</h2>
+      <h2 class="section-title">{g.listTitle ?? (isTime ? `${g.name}のアニメは全部で何時間？内訳の表` : `${g.name}のアニメを見る順番の一覧`)}</h2>
       <ol class="gd-list">
         {main.map((e, i) => (
           <li class:list={{ 'is-future': e.future }}>
@@ -157,13 +159,16 @@ const ld = JSON.stringify({
         <h2 class="section-title">{t(s.h)}</h2>
         <div class="stack">
           {s.body.map((p) => <p>{t(p)}</p>)}
+          {s.chart && <GuideChart chart={s.chart} />}
+          {s.calendar && <GuideCalendar cal={s.calendar} />}
           {s.table && (
             <table class="gd-table">
               <thead><tr>{s.table.head.map((h) => <th>{t(h)}</th>)}</tr></thead>
-              <tbody>{s.table.rows.map((r) => <tr>{r.map((c) => <td class={isNum(c) ? 'num' : undefined}>{t(c)}</td>)}</tr>)}</tbody>
+              <tbody>{s.table.rows.map((r) => <tr>{r.map((c, i) => <td class={isNum(c) || (i === 0 && s.table!.keepFirst) ? 'num' : undefined}>{t(c)}</td>)}</tr>)}</tbody>
             </table>
           )}
           {s.list && <ul class="list">{s.list.map((x) => <li>{t(x)}</li>)}</ul>}
+          {(s.after ?? []).map((p) => <p>{t(p)}</p>)}
         </div>
       </section>
     ))}
@@ -202,7 +207,7 @@ const ld = JSON.stringify({
   </div>
   <Fragment slot="sources">
     <ul>{g.sources.map((s) => <li><a href={s.url} target="_blank" rel="noopener">{s.name}</a></li>)}</ul>
-    <p>{dateLabel(g.checkedAt)}に確認。合計の時間は、上の表の話数と長さから当サイトが計算しました。</p>
+    <p>{dateLabel(g.checkedAt)}に確認。合計の時間は、上の表の{g.entries.some((e) => e.episodes) ? '話数と長さ' : '長さ'}から当サイトが計算しました。</p>
   </Fragment>
 </Base>
 

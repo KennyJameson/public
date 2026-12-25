@@ -1,0 +1,33 @@
+---
+// 記事（/guide/<slug>/）の横の棒グラフ。数字は記事データの sections[].chart に書く。棒は必ず0から始める。
+import type { GuideChart } from '../lib/guides';
+interface Props { chart: GuideChart }
+const { chart } = Astro.props;
+const max = Math.max(...chart.rows.map((r) => r.value));
+const valueOf = (r: GuideChart['rows'][number]) => r.text ?? `${r.value}${chart.unit ?? ''}`;
+---
+<figure class="gc">
+  <figcaption>{chart.title}</figcaption>
+  <dl class="gc-rows">
+    {chart.rows.map((r) => (
+      <div class:list={{ 'is-hl': r.hl }}>
+        <dt>{r.label}</dt>
+        <dd><span class="gc-track" aria-hidden="true"><i style={`width:${((r.value / max) * 100).toFixed(2)}%`}></i></span><b>{valueOf(r)}</b></dd>
+      </div>
+    ))}
+  </dl>
+  {chart.cap && <p class="gc-cap">{chart.cap}</p>}
+</figure>
+
+<style>
+  .gc { margin: 24px 0; padding: 16px; background: var(--warm); border-radius: var(--radius); }
+  .gc figcaption { font-weight: 700; line-height: 1.5; }
+  .gc-rows { display: grid; gap: 12px; margin: 16px 0 0; }
+  .gc-rows dt { font-size: 14px; line-height: 20px; }
+  .gc-rows dd { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 8px; align-items: center; height: 24px; margin: 0; }
+  .gc-track { display: block; height: 16px; }
+  .gc-track i { display: block; height: 16px; background: var(--ink); border-radius: 0 4px 4px 0; }
+  .is-hl .gc-track i { background: var(--accent); }
+  .gc-rows b { font-size: 14px; line-height: 24px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .gc-cap { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--sub); }
+</style>

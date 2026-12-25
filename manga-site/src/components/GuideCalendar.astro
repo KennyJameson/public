@@ -1,0 +1,59 @@
+---
+// 記事（/guide/<slug>/）の「1日1本」の予定表。日付は start から自動で並べる。数字は一覧の番号と同じ。
+import type { GuideCalendar } from '../lib/guides';
+interface Props { cal: GuideCalendar }
+const { cal } = Astro.props;
+const DAY = 86400e3;
+const at = (d: string) => Date.parse(`${d}T00:00:00Z`);
+const start = at(cal.start);
+const goal = at(cal.goal.date);
+const last = start + (cal.count - 1) * DAY;
+if (goal <= last) throw new Error(`予定表「${cal.title}」：${cal.goal.date}までに${cal.count}本が終わらない`);
+const first = start - new Date(start).getUTCDay() * DAY;
+const end = goal + (6 - new Date(goal).getUTCDay()) * DAY;
+const cells = Array.from({ length: (end - first) / DAY + 1 }, (_, i) => {
+  const t = first + i * DAY;
+  const d = new Date(t);
+  const no = t >= start && t <= last ? (t - start) / DAY + 1 : null;
+  return { date: i === 0 || d.getUTCDate() === 1 ? `${d.getUTCMonth() + 1}/${d.getUTCDate()}` : `${d.getUTCDate()}`, no, goal: t === goal };
+});
+const weeks = Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7));
+---
+<figure class="gcal">
+  <figcaption>{cal.title}</figcaption>
+  <table>
+    <thead><tr>{[...'日月火水木金土'].map((w) => <th scope="col">{w}</th>)}</tr></thead>
+    <tbody>
+      {weeks.map((w) => (
+        <tr>
+          {w.map((c) => (
+            <td class:list={{ 'is-on': c.no, 'is-goal': c.goal }}>
+              <span>{c.date}</span>
+              <b>{c.goal ? cal.goal.text : c.no ?? ''}</b>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  {cal.cap && <p class="gcal-cap">{cal.cap}</p>}
+</figure>
+
+<style>
+  .gcal { margin: 24px 0; padding: 16px; background: var(--warm); border-radius: var(--radius); }
+  .gcal figcaption { font-weight: 700; line-height: 1.5; }
+  /* サイト共通の「スマホでは表を1行ずつの箱にする」を使わず、カレンダーの形のまま見せる */
+  .gcal table { display: table; width: 100%; min-width: 0; margin-top: 12px; table-layout: fixed; border-collapse: separate; border-spacing: 2px; }
+  .gcal thead { display: table-header-group; }
+  .gcal tbody { display: table-row-group; }
+  .gcal tr { display: table-row; }
+  .gcal th, .gcal td { display: table-cell; padding: 0; border: 0; text-align: center; }
+  .gcal th { background: none; font-size: 12px; line-height: 24px; color: var(--sub); }
+  .gcal td { height: 48px; vertical-align: top; color: var(--sub); }
+  .gcal td.is-on { background: #fff; color: var(--ink); }
+  .gcal td.is-goal { background: var(--accent-text); color: #fff; }
+  .gcal td span { display: block; font-size: 12px; line-height: 20px; }
+  .gcal td b { display: block; font-size: 16px; line-height: 24px; font-variant-numeric: tabular-nums; }
+  .gcal td.is-goal b { font-size: 14px; }
+  .gcal-cap { margin-top: 12px; font-size: 14px; line-height: 1.6; color: var(--sub); }
+</style>
