@@ -301,6 +301,114 @@
      "url": "https://www.youtube.com/watch?v=qR_sc5W0_24"
     }
    ]
+  },
+  {
+   "key": "umamusume-2-2026-12",
+   "title": "ウマ娘 プリティーダービー Season 2",
+   "episodes": "全13話",
+   "channel": "ぱかチューブっ!",
+   "channelUrl": "https://www.youtube.com/@UMAMUSUME_official",
+   "videos": [
+    {
+     "id": "tRocs380PTk",
+     "label": "全13話"
+    }
+   ],
+   "start": "2026-12-19T15:45:00+09:00",
+   "end": "2027-01-01T15:44:00+09:00",
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "ウマ娘プロジェクト公式X",
+     "url": "https://x.com/uma_musu/status/2134178588400537899"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=tRocs380PTk"
+    }
+   ]
+  },
+  {
+   "key": "umamusume-3-2026-12",
+   "title": "ウマ娘 プリティーダービー Season 3",
+   "episodes": "全13話",
+   "channel": "ぱかチューブっ!",
+   "channelUrl": "https://www.youtube.com/@UMAMUSUME_official",
+   "videos": [
+    {
+     "id": "abC61e9y7Po",
+     "label": "全13話"
+    }
+   ],
+   "start": "2026-12-20T15:45:00+09:00",
+   "end": "2027-01-02T15:44:00+09:00",
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "ウマ娘プロジェクト公式X",
+     "url": "https://x.com/uma_musu/status/2133881634252542129"
+    },
+    {
+     "name": "終了日時の掲載記事",
+     "url": "https://0115765.com/archives/218595"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=abC61e9y7Po"
+    }
+   ]
+  },
+  {
+   "key": "mushishi-2026-12",
+   "title": "蟲師",
+   "episodes": "全26話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "VKkrfJ15Vv0",
+     "label": "全26話"
+    }
+   ],
+   "start": "2026-12-04T17:00:00+09:00",
+   "end": "2027-01-04T16:59:00+09:00",
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "電ファミニコゲーマー（2026年12月4日）",
+     "url": "https://news.denfaminicogamer.jp/news/2612044j"
+    },
+    {
+     "name": "YouTube アニメタイムズ",
+     "url": "https://www.youtube.com/watch?v=VKkrfJ15Vv0"
+    }
+   ]
+  },
+  {
+   "key": "kokkoku-2026-12",
+   "title": "刻刻",
+   "episodes": "全12話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "Nhs63nJXBvQ",
+     "label": "全12話"
+    }
+   ],
+   "start": "2026-12-01T17:00:00+09:00",
+   "end": "2027-01-01T16:59:00+09:00",
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/post/Ugkxk1RZutLC5CZbRWx9eoTvKUrN4dgzTEfl"
+    },
+    {
+     "name": "YouTube アニメタイムズ",
+     "url": "https://www.youtube.com/watch?v=Nhs63nJXBvQ"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
@@ -728,7 +836,7 @@
    "end": "2026-12-29T23:59:00+09:00",
    "free": "放送後に無料で見られる期間は発表されていないので、放送時間に見るのが確実",
    "url": "https://abema.tv/channels/abema-anime/slots/Aabs9h768ZqmWX",
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -758,7 +866,7 @@
    "end": "2027-01-03T22:30:00+09:00",
    "free": "放送は登録なしで無料。見逃し（タイムシフト）は7日間・要アカウント",
    "url": "https://live.nicovideo.jp/watch/lv351918556",
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "電ファミニコゲーマー（2026年12月11日）",
@@ -842,7 +950,7 @@
    "end": "2027-01-08T23:59:00+09:00",
    "free": "1月8日（金）までの期間限定チャンネル",
    "url": "https://abema.tv/now-on-air/shinchan-special",
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -866,7 +974,7 @@
    "end": "2027-01-04T23:59:00+09:00",
    "free": "放送後3日間は無料で見られます",
    "url": "https://abema.tv/channels/special-plus-7/slots/9Hhvw7btQqEhdH",
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
@@ -1028,7 +1136,7 @@
    "end": "2027-01-10T23:30:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/channels/90s-anime-1/slots/8conPv58tA34zj",
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",

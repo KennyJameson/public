@@ -496,7 +496,22 @@
     {
      "label": "第2期",
      "start": "2027-01-13",
-     "broadcast": "テレビ東京 毎週水曜24時、テレビ愛知 毎週水曜25時30分、テレビ大阪 毎週水曜25時35分、BSテレ東 1月14日から毎週木曜24時30分、AT-X 1月17日から毎週日曜23時"
+     "broadcast": "テレビ東京 毎週水曜24時、テレビ愛知 毎週水曜25時30分、テレビ大阪 毎週水曜25時35分、BSテレ東 1月14日から毎週木曜24時30分、AT-X 1月17日から毎週日曜23時",
+     "streamStart": "2027年1月13日（水）24時30分からABEMA・dアニメストアで最速配信、1月16日（土）24時30分から順次配信",
+     "stream": [
+      {
+       "service": "abema",
+       "day": "水",
+       "time": "24:30",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "水",
+       "time": "24:30",
+       "tag": "最速"
+      }
+     ]
     }
    ],
    "cast": [
@@ -559,9 +574,13 @@
     {
      "date": "2026-12-18",
      "text": "第2期の放送日が決定"
+    },
+    {
+     "date": "2026-12-26",
+     "text": "第2期の配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-26",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「狼と香辛料」公式サイト",
@@ -574,6 +593,14 @@
     {
      "name": "TVアニメ「狼と香辛料」公式サイト ON AIR",
      "url": "https://spice-and-wolf.com/onair/"
+    },
+    {
+     "name": "TVアニメ「狼と香辛料」公式サイト 配信情報",
+     "url": "https://spice-and-wolf.com/streaming/"
+    },
+    {
+     "name": "公式サイト NEWS（2026年12月26日）",
+     "url": "https://spice-and-wolf.com/news/detail_261226_03.html"
     }
    ]
   },
@@ -1155,7 +1182,31 @@
    "seasons": [
     {
      "start": "2027-01-08",
-     "broadcast": "日本テレビ系「FRIDAY ANIME NIGHT（フラアニ）」枠 毎週金曜23時（第1話は23時45分）、BS日テレ 1月12日から毎週火曜25時、AT-X 1月14日から毎週木曜21時"
+     "broadcast": "日本テレビ系「FRIDAY ANIME NIGHT（フラアニ）」枠 毎週金曜23時（第1話は23時45分）、BS日テレ 1月12日から毎週火曜25時、AT-X 1月14日から毎週木曜21時",
+     "streamStart": "2027年1月8日（金）24時15分からPrime Videoで最速配信（第2話から毎週金曜23時30分）、1月10日（日）24時15分から順次配信",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "金",
+       "time": "23:30",
+       "tag": "最速"
+      },
+      {
+       "service": "abema",
+       "day": "日",
+       "time": "24:00"
+      },
+      {
+       "service": "danime",
+       "day": "日",
+       "time": "24:00"
+      },
+      {
+       "service": "unext",
+       "day": "日",
+       "time": "24:00"
+      }
+     ]
     }
    ],
    "cast": [
@@ -1218,9 +1269,13 @@
     {
      "date": "2026-12-18",
      "text": "放送日・放送枠が決定"
+    },
+    {
+     "date": "2026-12-27",
+     "text": "配信サービスが決定、Prime Videoが最速"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「気になってる人が男じゃなかった」公式サイト ON AIR",
@@ -2187,7 +2242,25 @@
     {
      "start": "2027-01-07",
      "broadcast": "TOKYO MX 毎週木曜24時、BS12 トゥエルビ 毎週木曜26時",
-     "streamStart": "各配信サイトで順次配信予定"
+     "streamStart": "2027年1月4日（月）24時からPrime Videoで先行・最速配信、1月7日（木）24時からdアニメストア・U-NEXTほか、1月12日（火）24時から順次配信",
+     "stream": [
+      {
+       "service": "prime",
+       "day": "月",
+       "time": "24:00",
+       "tag": "最速"
+      },
+      {
+       "service": "danime",
+       "day": "木",
+       "time": "24:00"
+      },
+      {
+       "service": "unext",
+       "day": "木",
+       "time": "24:00"
+      }
+     ]
     }
    ],
    "cast": [
@@ -2210,9 +2283,13 @@
     {
      "date": "2026-12-19",
      "text": "放送日・放送局が決定"
+    },
+    {
+     "date": "2026-12-27",
+     "text": "配信サービスが決定、Prime Videoが3日先行"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する」公式サイト ON AIR",
@@ -7044,7 +7121,7 @@
      "text": "12月27日に1〜7話を一挙放送"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「スピリットサークル」公式サイト ON AIR / STAFF&CAST",
@@ -7129,7 +7206,7 @@
      "text": "放送日・最速配信が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「アラフォー賢者の異世界生活日記」公式サイト ON AIR / STAFF&CAST",
@@ -7295,7 +7372,7 @@
      "text": "放送日・最速配信が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「描くなるうえは」公式サイト ON AIR",
@@ -7362,7 +7439,7 @@
      "text": "配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "テレビ東京 アニメ「ペロペロ★スパ～クルズ」ON AIR / STAFF",
@@ -7444,7 +7521,7 @@
      "text": "放送日・TVer配信が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「ねこねこ三国志」公式サイト ON AIR / CAST&STAFF",
@@ -7598,7 +7675,7 @@
      "text": "放送日・先行配信が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「アルカナディア」公式サイト ON AIR / STAFF & CAST",
@@ -7634,7 +7711,7 @@
      "text": "2nd Seasonの放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「異世界でチート能力を手にした俺は」公式サイト ON AIR 2nd",
@@ -7709,7 +7786,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「俺と悠兄！」公式サイト ON AIR / STAFF&CAST",
@@ -7747,7 +7824,7 @@
      "text": "Season2の放送日・最速配信が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「世界最高の暗殺者、異世界貴族に転生する」公式サイト ON AIR",
@@ -7877,7 +7954,7 @@
      "text": "第2期の放送日・先行配信が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「猫と竜」公式サイト ONAIR",
@@ -7991,7 +8068,7 @@
      "text": "新シリーズの放送日・配信が決定"
     }
    ],
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "テレビ東京 アニメ「えぶりでいホスト」ON AIR / STAFF",
@@ -16100,6 +16177,308 @@
      "url": "https://anime.eiga.com/news/128210/"
     }
    ]
+  },
+  "Q70331950": {
+   "officialSite": "https://bclover.jp/",
+   "seasons": [
+    {
+     "label": "2nd Season",
+     "start": "2026-10-03",
+     "end": "2026-12-26",
+     "broadcast": "テレ東系列 毎週土曜23時、BSテレ東 毎週水曜24時",
+     "streamStart": "アニメタイムズ・Lemino・U-NEXT・アニメ放題で10月4日（日）12時から先行配信、10月8日（木）12時からほかのサービスで順次配信",
+     "episodes": 13
+    },
+    {
+     "label": "Final Season",
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "cast": [
+    {
+     "role": "アスタ",
+     "name": "梶原岳人"
+    },
+    {
+     "role": "ユノ",
+     "name": "島﨑信長"
+    },
+    {
+     "role": "ヤミ・スケヒロ",
+     "name": "諏訪部順一"
+    },
+    {
+     "role": "ノエル・シルヴァ",
+     "name": "優木かな"
+    },
+    {
+     "role": "ナハト・ファウスト",
+     "name": "下野紘"
+    },
+    {
+     "role": "リーベ",
+     "name": "岡本信彦"
+    },
+    {
+     "role": "ダンテ・ゾグラティス",
+     "name": "小山力也"
+    },
+    {
+     "role": "ゼノン・ゾグラティス",
+     "name": "鈴木達央"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "田畠裕基"
+    },
+    {
+     "role": "監督",
+     "name": "種村綾隆"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大知慶一郎"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "竹田逸子"
+    },
+    {
+     "role": "音楽",
+     "name": "関美奈子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオぴえろ"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-26",
+     "text": "Final Seasonの制作が決定"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "TVアニメ「ブラッククローバー」公式サイト NEWS（2026年12月26日）",
+     "url": "https://bclover.jp/news/detail.php?id=1137932"
+    },
+    {
+     "name": "TVアニメ「ブラッククローバー」2nd Season公式サイト ON AIR & STREAMING",
+     "url": "https://bclover.jp/onair/"
+    },
+    {
+     "name": "公式サイト STAFF & CAST",
+     "url": "https://bclover.jp/staffcast/"
+    }
+   ]
+  },
+  "Q136708889": {
+   "officialSite": "https://www.cho-kaguyahime.com/",
+   "updates": [
+    {
+     "date": "2026-12-26",
+     "text": "スピンオフ漫画「超かぐやメシ！」のアニメ化が決定"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "アニメハック（2026年12月26日）",
+     "url": "https://anime.eiga.com/news/128217/"
+    },
+    {
+     "name": "電ファミニコゲーマー（2026年12月26日）",
+     "url": "https://news.denfaminicogamer.jp/news/2612263f"
+    }
+   ]
+  },
+  "Q140619997": {
+   "officialSite": "https://www.realuso-anime.com/",
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "TBS・CBCほか"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "にいち"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-25",
+     "text": "2027年にTBS・CBCほかで放送と発表"
+    }
+   ],
+   "sources": [
+    {
+     "name": "アニメ「現実もたまには嘘をつく」公式サイト",
+     "url": "https://www.realuso-anime.com/"
+    },
+    {
+     "name": "アニメイトタイムズ（2026年12月25日）",
+     "url": "https://www.animatetimes.com/news/details.php?id=1798198552"
+    }
+   ],
+   "checkedAt": "2026-12-27"
+  },
+  "Q140329422": {
+   "officialSite": "https://rebelrobotica-anime.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "Mika Pikazo／吉上亮／ARCH"
+    },
+    {
+     "role": "総監督",
+     "name": "大沼心"
+    },
+    {
+     "role": "監督",
+     "name": "尾上皓紀"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "吉上亮"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "山吉一幸"
+    },
+    {
+     "role": "音楽",
+     "name": "尾澤拓実、寺田志保"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "SILVER LINK."
+    }
+   ],
+   "sources": [
+    {
+     "name": "オリジナルアニメ「レベルロボチカ」公式サイト",
+     "url": "https://rebelrobotica-anime.com/"
+    }
+   ],
+   "checkedAt": "2026-12-27"
+  },
+  "Q135207653": {
+   "officialSite": "https://gate2.co/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "柳内たくみ"
+    },
+    {
+     "role": "監督",
+     "name": "髙橋亨"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "浦畑達彦"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "藤田しげる"
+    },
+    {
+     "role": "音楽",
+     "name": "藤澤慶昌"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオM2"
+    }
+   ],
+   "sources": [
+    {
+     "name": "PR TIMES（2027年放送の発表）",
+     "url": "https://prtimes.com/main/html/rd/p/000000203.000004331.html"
+    }
+   ],
+   "checkedAt": "2026-12-27"
+  },
+  "Q130581148": {
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "イアルマス",
+     "name": "古川慎"
+    },
+    {
+     "role": "ガーベイジ",
+     "name": "楠木ともり"
+    },
+    {
+     "role": "ララジャ",
+     "name": "山下大輝"
+    },
+    {
+     "role": "アイニッキ",
+     "name": "早見沙織"
+    },
+    {
+     "role": "ベルカナン",
+     "name": "若山詩音"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "蝸牛くも"
+    },
+    {
+     "role": "監督",
+     "name": "小林智樹"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "荒川稔久"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "岩本里奈"
+    },
+    {
+     "role": "音楽",
+     "name": "松尾早人"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "新風"
+    }
+   ],
+   "sources": [
+    {
+     "name": "電撃オンライン（2026年6月30日）",
+     "url": "https://dengekionline.com/article/202606/79926"
+    },
+    {
+     "name": "オリコンニュース",
+     "url": "https://www.oricon.co.jp/news/2464722/full/"
+    }
+   ],
+   "checkedAt": "2026-12-27"
   }
  }
 }
