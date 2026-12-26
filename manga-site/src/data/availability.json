@@ -1830,7 +1830,7 @@
    ]
   },
   "Q142028773": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {
     "abema": "配信",
     "danime": "配信",
@@ -1863,7 +1863,7 @@
    ]
   },
   "Q139500594": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "services": {
     "danime": "配信（最速）",
     "abema": "配信（最速）",
@@ -1885,7 +1885,8 @@
     "ビデオマーケット",
     "FOD",
     "music.jp",
-    "カンテレドーガ"
+    "カンテレドーガ",
+    "TVer"
    ],
    "sources": [
     {
@@ -1895,7 +1896,7 @@
    ]
   },
   "Q136893062": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {
     "abema": "配信（最速）",
     "danime": "配信",
@@ -1926,7 +1927,7 @@
    ]
   },
   "Q141180464": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {
     "prime": "配信",
     "hulu": "配信",
@@ -1951,7 +1952,7 @@
    ]
   },
   "Q142346050": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {},
    "others": [
     "TVer"
@@ -1964,7 +1965,7 @@
    ]
   },
   "Q131519224": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "services": {
     "abema": "配信（先行）",
     "danime": "配信（先行）",
@@ -1985,7 +1986,8 @@
     "アニメ放題",
     "テレ朝動画",
     "ニコニコチャンネル",
-    "バンダイチャンネル"
+    "バンダイチャンネル",
+    "TVer"
    ],
    "sources": [
     {
@@ -1995,7 +1997,7 @@
    ]
   },
   "Q113648737": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {
     "danime": "配信",
     "abema": "配信",
@@ -2025,7 +2027,7 @@
    "note": "2nd Seasonの配信先です。"
   },
   "Q133459050": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {
     "danime": "配信",
     "dmmtv": "配信",
@@ -2053,7 +2055,7 @@
    ]
   },
   "Q105523561": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {
     "abema": "配信（最速）",
     "danime": "配信（最速）",
@@ -2087,7 +2089,7 @@
    "note": "Season2の配信先です。"
   },
   "Q132651824": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {
     "danime": "配信（先行）",
     "abema": "配信（先行）",
@@ -2116,7 +2118,7 @@
    "note": "第2期の配信先です。"
   },
   "Q131457029": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-27",
    "services": {
     "danime": "配信",
     "dmmtv": "配信",
@@ -2803,6 +2805,139 @@
      "url": "https://hokuhokusei-pr.com"
     }
    ]
+  },
+  "Q120076961": {
+   "checkedAt": "2026-12-27",
+   "services": {
+    "abema": "配信（最速）",
+    "danime": "配信（最速）",
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題",
+    "netflix": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "ネットもテレ東",
+    "TVer",
+    "カンテレドーガ",
+    "ビデオマーケット",
+    "music.jp",
+    "FOD",
+    "HAPPY!動画"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「狼と香辛料」公式サイト 配信情報",
+     "url": "https://spice-and-wolf.com/streaming/"
+    },
+    {
+     "name": "公式サイト NEWS（2026年12月26日）",
+     "url": "https://spice-and-wolf.com/news/detail_261226_03.html"
+    }
+   ],
+   "note": "第2期の配信先です。"
+  },
+  "Q132544635": {
+   "checkedAt": "2026-12-27",
+   "services": {
+    "prime": "見放題（最速）",
+    "abema": "見放題",
+    "danime": "見放題",
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "netflix": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "FOD",
+    "AnimeFesta",
+    "ディズニープラス",
+    "WOWOWオンデマンド",
+    "TVer",
+    "カンテレドーガ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「気になってる人が男じゃなかった」公式サイト ON AIR",
+     "url": "https://kinioto-anime.com/onair/"
+    }
+   ]
+  },
+  "Q137690989": {
+   "checkedAt": "2026-12-27",
+   "services": {
+    "prime": "見放題（先行）",
+    "danime": "見放題",
+    "unext": "見放題",
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "アニメタイムズ",
+    "バンダイチャンネル",
+    "ふらっと動画",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "ニコニコ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する」公式サイト ON AIR",
+     "url": "https://boukensha-license-anime.com/onair/"
+    }
+   ]
+  },
+  "Q70331950": {
+   "checkedAt": "2026-12-27",
+   "services": {
+    "unext": "見放題（先行）",
+    "lemino": "配信（先行）",
+    "danime": "見放題",
+    "abema": "見放題",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "hulu": "見放題"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "ディズニープラス",
+    "FOD",
+    "バンダイチャンネル",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "ニコニコ",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ブラッククローバー」2nd Season公式サイト ON AIR & STREAMING",
+     "url": "https://bclover.jp/onair/"
+    }
+   ],
+   "note": "2nd Seasonの配信先です。"
   }
  }
 }
