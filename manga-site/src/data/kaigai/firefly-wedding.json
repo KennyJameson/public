@@ -1,0 +1,112 @@
+{
+ "slug": "firefly-wedding",
+ "anime": [
+  "Q137759805"
+ ],
+ "title": "ホタルの嫁入り",
+ "short": "ホタルの嫁入り",
+ "date": "2026-12-27",
+ "scope": "最終回のあと",
+ "checkedAt": "2026-12-26",
+ "lead": "最終回（12月25日放送）のあとに、海外で投稿された英語の感想を集めました。目立つのは「秋アニメでいちばん好き」という声と、直後に発表された第2期を喜ぶ声です。",
+ "image": {
+  "src": "/images/kaigai/firefly-wedding.webp",
+  "width": 480,
+  "height": 270,
+  "alt": "アニメ『ホタルの嫁入り』の公式グッズ（オンラインくじ）の画像。桜の下を歩く紗都子と進平",
+  "credit": "画像：PR TIMES（公式グッズの画像）©橘オレコ／小学館／アニメ「ホタルの嫁入り」製作委員会"
+ },
+ "groups": [
+  {
+   "id": "love",
+   "title": "夢中になった！"
+  },
+  {
+   "id": "s2",
+   "title": "第2期が待ちきれない"
+  }
+ ],
+ "voices": [
+  {
+   "group": "top",
+   "ja": "秋アニメの中で、文句なしにいちばん好き",
+   "en": "This one was hands down my favourite from autumn",
+   "by": "eldritchmoon.love",
+   "url": "https://bsky.app/profile/did:plc:ilxig6vszyjfey6qmanldwfg/post/3n5jpjejr5c2j",
+   "at": "2026-12-25T23:06Z",
+   "likes": 5
+  },
+  {
+   "group": "love",
+   "ja": "どっちのカップルも大好き。全話、本当に楽しかった",
+   "en": "I love both ships and really enjoyed every episode.",
+   "by": "baileyhowls.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:ma654isqvru5ngi743lpklxp/post/3n5jurorfwk2l",
+   "at": "2026-12-26T00:40Z",
+   "likes": 4
+  },
+  {
+   "group": "love",
+   "ja": "（絵には厳しい意見だけど、危ない恋の相手について）これは珍しく、自分にちゃんと刺さった",
+   "en": "this is a rare case where it actually worked for me",
+   "by": "yukinogatari.moe",
+   "url": "https://bsky.app/profile/did:plc:rgzahvqagit73sq2bg4wxxws/post/3n5kikpzdsk22",
+   "at": "2026-12-26T06:34Z",
+   "likes": 4
+  },
+  {
+   "group": "love",
+   "ja": "『ホタルの嫁入り』に夢中になれて、よかった",
+   "en": "but it was worth it to be invested in Firefly Wedding",
+   "by": "mon0eye.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:v6gglwvucdpdbhlr7reaui6x/post/3n5jbcond7c2r",
+   "at": "2026-12-25T18:51Z",
+   "likes": 2
+  },
+  {
+   "group": "love",
+   "ja": "すばらしい作品！",
+   "en": "Great series!",
+   "by": "pikespendragon.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:pyxrydkqnxsj5ovcthalrpdv/post/3n5j7yfkipc23",
+   "at": "2026-12-25T18:28Z",
+   "likes": 1
+  },
+  {
+   "group": "love",
+   "ja": "最高だった！ 何を求められているか、ちゃんとわかってる",
+   "en": "This was great! They understood the assignment",
+   "by": "slashneggs.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:v5gy3f7rmp2tp2isa5u5lbro/post/3n5kdtfwgzl2k",
+   "at": "2026-12-26T05:09Z",
+   "likes": 0
+  },
+  {
+   "group": "s2",
+   "ja": "第2期が待ちきれない！",
+   "en": "I can’t wait for season 2!",
+   "by": "baileyhowls.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:ma654isqvru5ngi743lpklxp/post/3n5jurorfwk2l",
+   "at": "2026-12-26T00:40Z",
+   "likes": 4
+  },
+  {
+   "group": "s2",
+   "ja": "（第2期の発表に）今日はまたひとつ、最高のクリスマスプレゼントをもらった",
+   "en": "that's another great Xmas present today",
+   "by": "mon0eye.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:v6gglwvucdpdbhlr7reaui6x/post/3n5izldwi7k2s",
+   "at": "2026-12-25T16:33Z",
+   "likes": 2
+  },
+  {
+   "group": "s2",
+   "ja": "第2期があると知って、わくわくしてる",
+   "en": "excited to know there's a second season coming out",
+   "by": "apothecaryjo.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:deonzpxgrhu2exvnjkdceclq/post/3n5j6e6mio22p",
+   "at": "2026-12-25T17:59Z",
+   "likes": 1
+  }
+ ]
+}
