@@ -90,8 +90,9 @@ for (const f of await readdir('src/data/intros').catch(() => [])) {
   if (!f.endsWith('.json')) continue;
   if ((await read(`src/data/intros/${f}`, {})).sections?.length) withSections.add(f.slice(0, -5));
 }
-const rw = writable
-  .filter((g) => intros[g.key] && !withSections.has(g.key))
+// 新しい作品を休んでいる間（index-freeze.json）も、書き直しは季節に関係なく全部の作品が対象。
+const rw = fr
+  .filter((g) => !skip.has(g.key) && intros[g.key] && !withSections.has(g.key))
   .map((g) => ({ g, s: score(g) }))
   .sort((a, b) => b.s - a.s || a.g.key.localeCompare(b.g.key))
   .map(({ g, s }) => [g.key, g.slug, clean(g.title), s, legacyKeys.has(g.key) ? 'intros.json' : 'file'].join('\t'));
