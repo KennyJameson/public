@@ -561,7 +561,7 @@
      "text": "第2期の放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「狼と香辛料」公式サイト",
@@ -618,6 +618,10 @@
      "name": "高橋李依"
     },
     {
+     "role": "柏家禄郎",
+     "name": "花江夏樹"
+    },
+    {
      "role": "阿良川志ん太",
      "name": "福山潤"
     },
@@ -632,10 +636,6 @@
     {
      "role": "阿良川一剣",
      "name": "平田広明"
-    },
-    {
-     "role": "阿良川全生",
-     "name": "立木文彦"
     }
    ],
    "staff": [
@@ -652,9 +652,13 @@
     {
      "date": "2026-12-18",
      "text": "第2期の放送・配信日が決定"
+    },
+    {
+     "date": "2026-12-20",
+     "text": "柏家禄郎役が花江夏樹に決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「あかね噺」公式サイト ON AIR",
@@ -663,6 +667,10 @@
     {
      "name": "アニメ映画.com あかね噺（第2期）",
      "url": "https://anime.eiga.com/program/113220/"
+    },
+    {
+     "name": "TVアニメ「あかね噺」公式サイト",
+     "url": "https://akane-banashi.com/"
     }
    ]
   },
@@ -7817,7 +7825,7 @@
      "name": "Qzil.la"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "アニメ「SEKIRO: NO DEFEAT」公式サイト ON AIR",
@@ -7893,7 +7901,7 @@
      "text": "第2クールの放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-26",
    "sources": [
     {
      "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
@@ -11507,11 +11515,15 @@
    ],
    "sources": [
     {
+     "name": "TVアニメ「最強魔法師の隠遁計画」公式サイト",
+     "url": "https://saikyo-mahoushi.com"
+    },
+    {
      "name": "プレスリリース（PR TIMES 2026年12月16日）",
      "url": "https://prtimes.com/main/html/rd/p/000000015.000149197.html"
     }
    ],
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-26"
   },
   "Q120411944": {
    "updates": [
@@ -15406,6 +15418,686 @@
     {
      "name": "MANTANWEB（2026年12月25日）",
      "url": "https://mantan-web.jp/article/20261225dog00m200077000a.html"
+    }
+   ]
+  },
+  "Q140356423": {
+   "officialSite": "https://goikkyoku.jp/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "北王子冴",
+     "name": "花岩香奈"
+    },
+    {
+     "role": "神南千星",
+     "name": "船戸ゆり絵"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "卯花つかさ"
+    },
+    {
+     "role": "監督",
+     "name": "かおり"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "筆安一幸"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "大塚舞"
+    },
+    {
+     "role": "音楽",
+     "name": "sakai asuka"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "FelixFilm"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-19",
+     "text": "2027年放送とメインキャスト2人が決定"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "TVアニメ「ごきげんよう、一局いかが？」公式サイト",
+     "url": "https://goikkyoku.jp/"
+    },
+    {
+     "name": "ファミ通.com（キャスト・スタッフ）",
+     "url": "https://www.famitsu.com/article/202612/97954"
+    }
+   ]
+  },
+  "Q142347441": {
+   "officialSite": "https://eikyushimei-anm.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "カナエサト"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-01",
+     "text": "2027年のTVアニメ化が決定"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "TVアニメ「永久指名おねがいします！」公式サイト",
+     "url": "https://eikyushimei-anm.com/"
+    },
+    {
+     "name": "アニメ！アニメ！（2026年12月1日）",
+     "url": "https://animeanime.jp/article/2026/12/01/105257.html"
+    }
+   ]
+  },
+  "Q142244314": {
+   "officialSite": "https://sonomono-anime.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ワズ",
+     "name": "伊東健人"
+    },
+    {
+     "role": "メアル",
+     "name": "小倉唯"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ナハァト"
+    },
+    {
+     "role": "総監督",
+     "name": "大畑晃一"
+    },
+    {
+     "role": "監督",
+     "name": "金承徳"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大畑晃一、守宮尚志"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "大畑晃一、崔蓮秀"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "寿門堂"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-11-22",
+     "text": "メインキャスト2人が決定"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "プレスリリース（PR TIMES 2026年11月22日）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261122/330324.html"
+    },
+    {
+     "name": "アニメハック その者。のちに…",
+     "url": "https://anime.eiga.com/program/113430/"
+    }
+   ]
+  },
+  "Q142111148": {
+   "officialSite": "https://nanatsuya-shinobu-anime.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "二ノ宮知子"
+    },
+    {
+     "role": "監督",
+     "name": "今千秋"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "水上清資"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "古木舞"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "J.C.STAFF"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "アニメ！アニメ！（2026年11月11日）",
+     "url": "https://animeanime.jp/article/2026/11/11/104696.html"
+    },
+    {
+     "name": "アニメハック 七つ屋 志のぶの宝石匣",
+     "url": "https://anime.eiga.com/program/113420/"
+    }
+   ]
+  },
+  "Q142285377": {
+   "officialSite": "https://25jiakasakade-anime.com/",
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "TBS"
+    }
+   ],
+   "cast": [
+    {
+     "role": "白崎由岐",
+     "name": "斉藤壮馬"
+    },
+    {
+     "role": "羽山麻水",
+     "name": "佐藤拓也"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "夏野寛子"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-11-26",
+     "text": "TBSでの放送とメインキャストが決定"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "アニメ！アニメ！（2026年11月26日）",
+     "url": "https://animeanime.jp/article/2026/11/26/105099.html"
+    },
+    {
+     "name": "アニメハック 25時、赤坂で",
+     "url": "https://anime.eiga.com/program/113435/"
+    }
+   ]
+  },
+  "Q138566900": {
+   "officialSite": "https://honedora.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "イブ",
+     "name": "花澤香菜"
+    },
+    {
+     "role": "ネム",
+     "name": "井上和彦"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "雪白いち"
+    },
+    {
+     "role": "監督",
+     "name": "仁科くにやす"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "山田由香"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "渥美智也"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "動画工房"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "TVアニメ「骨ドラゴンのマナ娘」公式サイト",
+     "url": "https://honedora.com"
+    }
+   ]
+  },
+  "Q139583413": {
+   "officialSite": "https://hokuhokusei-pr.com",
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "TBS",
+     "streamStart": "2027年からNetflixで世界独占配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "御山慧",
+     "name": "大野智敬"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "入江亜季"
+    },
+    {
+     "role": "監督",
+     "name": "久保洋祐"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "久保田誓"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Qzil.la"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "TVアニメ「北北西に曇と往け」公式サイト",
+     "url": "https://hokuhokusei-pr.com"
+    },
+    {
+     "name": "プレスリリース（PR TIMES 2026年10月）",
+     "url": "https://prtimes.jp/main/html/rd/p/000000034.000102194.html"
+    }
+   ]
+  },
+  "Q134610932": {
+   "officialSite": "https://nakanohito-pr.com",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "レミリア・ローゼ・グラウプナー",
+     "name": "沢城みゆき"
+    },
+    {
+     "role": "エミ",
+     "name": "高橋李依"
+    },
+    {
+     "role": "ピナ・ブランシュ",
+     "name": "佐倉綾音"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "まきぶろ"
+    },
+    {
+     "role": "監督",
+     "name": "飯田薫久"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "吉野弘幸"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "長澤礼子"
+    },
+    {
+     "role": "音楽",
+     "name": "片山修志"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ROLL2"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "TVアニメ「悪役令嬢の中の人」公式サイト",
+     "url": "https://nakanohito-pr.com"
+    }
+   ]
+  },
+  "Q140650884": {
+   "officialSite": "https://studio-cabana.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "牧ゆかり",
+     "name": "鈴代紗弓"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "馬あぐり"
+    },
+    {
+     "role": "監督",
+     "name": "牛嶋新一郎"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "平林佐和子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "佐川遥"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "JUVENAGE"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "TVアニメ「スタジオカバナ」公式サイト",
+     "url": "https://studio-cabana.com/news/42/"
+    }
+   ]
+  },
+  "Q137328527": {
+   "officialSite": "https://kabenukebug-anime.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "アンリ",
+     "name": "碧乃梨心"
+    },
+    {
+     "role": "エレレート",
+     "name": "寺澤百花"
+    },
+    {
+     "role": "オーロイア",
+     "name": "小鹿なお"
+    },
+    {
+     "role": "ドン",
+     "name": "辻井健吾"
+    },
+    {
+     "role": "ギジェルモ",
+     "name": "鈴木達央"
+    },
+    {
+     "role": "スカーレット",
+     "name": "八巻アンナ"
+    },
+    {
+     "role": "ラッチ",
+     "name": "堀江瞬"
+    },
+    {
+     "role": "マリス",
+     "name": "伊藤彩沙"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "北川ニキタ（小説）、畑優以（漫画）"
+    },
+    {
+     "role": "監督",
+     "name": "春日森春木"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "細川博司"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "宮本浩史"
+    },
+    {
+     "role": "音楽",
+     "name": "松野恭平"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "デュランダル×天狗工房"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "TVアニメ「最弱な僕は＜壁抜けバグ＞で成り上がる」公式サイト",
+     "url": "https://kabenukebug-anime.com/"
+    }
+   ]
+  },
+  "Q136298677": {
+   "officialSite": "https://fuunsaikyo.asmik-ace.co.jp/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "フクフク（作画：中林ずん）"
+    },
+    {
+     "role": "監督",
+     "name": "池田重隆"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "水月秋"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "原由美子、長田雄樹"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "イーストフィッシュスタジオ"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "TVアニメ「不運からの最強男」公式サイト",
+     "url": "https://fuunsaikyo.asmik-ace.co.jp/"
+    },
+    {
+     "name": "アスミック・エース",
+     "url": "https://www.asmik-ace.co.jp/news/contents/19148/"
+    }
+   ]
+  },
+  "Q136644302": {
+   "officialSite": "https://kingpropose.com/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "cast": [
+    {
+     "role": "久遠崎彩禍",
+     "name": "高橋李依"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "橘公司（イラスト：つなこ）"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "電撃オンライン（放送時期・キャスト）",
+     "url": "https://dengekionline.com/article/202610/91972"
+    },
+    {
+     "name": "ラノベニュースオンライン",
+     "url": "https://ln-news.com/articles/127047"
+    }
+   ]
+  },
+  "Q142097114": {
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "泉（キャラクター原案：Aちき、漫画：乙須ミツヤ）"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "ORICON NEWS（アニメ化決定）",
+     "url": "https://www.oricon.co.jp/news/2491644/full/?anc=205"
+    }
+   ]
+  },
+  "Q116699251": {
+   "officialSite": "https://www.anime-chiikawa.jp",
+   "seasons": [
+    {
+     "start": "2022-04-04",
+     "broadcast": "フジテレビ系「めざましテレビ」内 毎週火曜・金曜 7時38分ごろ",
+     "free": [
+      "YouTube",
+      "TVer",
+      "FOD"
+     ]
+    }
+   ],
+   "cast": [
+    {
+     "role": "ちいかわ",
+     "name": "青木遥"
+    },
+    {
+     "role": "ハチワレ",
+     "name": "田中誠人"
+    },
+    {
+     "role": "うさぎ",
+     "name": "小澤亜李"
+    },
+    {
+     "role": "モモンガ",
+     "name": "井口裕香"
+    },
+    {
+     "role": "くりまんじゅう",
+     "name": "淺井孝行"
+    },
+    {
+     "role": "ラッコ",
+     "name": "内田雄馬"
+    },
+    {
+     "role": "シーサー",
+     "name": "島袋美由利"
+    },
+    {
+     "role": "古本屋",
+     "name": "春海百乃"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "ナガノ"
+    },
+    {
+     "role": "監督",
+     "name": "松村樹里亜"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "朝倉夕貴"
+    },
+    {
+     "role": "音楽",
+     "name": "トクマルシューゴ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "動画工房"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-26",
+     "text": "1月5日から新エピソードの放送を再開"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "アニメ「ちいかわ」公式サイト",
+     "url": "https://www.anime-chiikawa.jp"
+    },
+    {
+     "name": "アニメハック（2026年12月26日・放送再開）",
+     "url": "https://anime.eiga.com/news/128210/"
     }
    ]
   }

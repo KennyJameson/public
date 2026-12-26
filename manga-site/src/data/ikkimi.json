@@ -275,6 +275,32 @@
      "url": "https://www.youtube.com/watch?v=8Tn3GEWWfmA"
     }
    ]
+  },
+  {
+   "key": "initial-d-1st-2026-12",
+   "title": "頭文字D First Stage",
+   "episodes": "全26話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "qR_sc5W0_24",
+     "label": "全26話"
+    }
+   ],
+   "start": null,
+   "end": "2027-01-07T16:59:00+09:00",
+   "checkedAt": "2026-12-26",
+   "sources": [
+    {
+     "name": "電ファミニコゲーマー（2026年12月26日）",
+     "url": "https://news.denfaminicogamer.jp/news/261226f"
+    },
+    {
+     "name": "YouTube アニメタイムズ",
+     "url": "https://www.youtube.com/watch?v=qR_sc5W0_24"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
