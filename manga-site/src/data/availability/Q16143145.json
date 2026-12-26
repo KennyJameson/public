@@ -1,0 +1,18 @@
+{
+ "title": "めぞん一刻",
+ "checkedAt": "2026-12-27",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ（第1シーズン）",
+   "url": "https://video.unext.jp/title/SID0017131"
+  },
+  {
+   "name": "U-NEXT 作品ページ（第2シーズン）",
+   "url": "https://video.unext.jp/title/SID0017605"
+  }
+ ],
+ "note": "「デジタルリマスター版」の第1・第2シーズンとして配信されています。"
+}
