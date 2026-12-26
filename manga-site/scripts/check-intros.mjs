@@ -2,6 +2,7 @@
 // 定期実行が push する前に必ず実行する。
 // 使い方: node scripts/check-intros.mjs   → 問題があれば一覧を出して終了コード1
 import { readFile, readdir } from 'node:fs/promises';
+import { checkFacts, report } from './check-facts.mjs';
 
 const dir = 'src/data/intros';
 const legacy = JSON.parse(await readFile('src/data/intros.json', 'utf8')).works ?? {};
@@ -106,8 +107,11 @@ for (const name of (await readdir(xdir).catch(() => [])).filter((f) => f.endsWit
   if (new Set(all).size !== all.length) err('すでにあるポストと同じものが入っている');
   for (const m of overLimit(merged)) err(`既存と合わせて${m === 'manga' ? '漫画' : 'アニメ'}の感想が${MAX_X}件を超えている`);
 }
+// ---- 名前の書き間違い・英語だけの出典・「放送されています」（check-facts.mjs） ----
+const factsOk = report(await checkFacts());
 if (errors.length) {
   console.error(`NG ${errors.length}件\n` + errors.join('\n'));
   process.exit(1);
 }
+if (!factsOk) process.exit(1);
 console.log(`OK 紹介文ファイル ${n}件・Xの感想の追い足し ${nx}件`);

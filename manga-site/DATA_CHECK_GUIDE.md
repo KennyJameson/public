@@ -33,7 +33,7 @@
 確かめられなかったものは、ここに書かない。
 
 ## 4. main に入れる
-1. `node scripts/check-availability.mjs` が OK で、`official.json`・`ranking-overrides.json`・`data-check-ok.json` が正しいJSONであることを確かめる。
+1. `node scripts/check-availability.mjs` と `node scripts/check-facts.mjs`（名前の点検。直し方は INTRO_GUIDE.md 5-0節）が OK で、`official.json`・`ranking-overrides.json`・`data-check-ok.json` が正しいJSONであることを確かめる。
 2. ブランチ `auto/data-check-YYYYMMDD`、コミットメッセージとマージの commit_title の先頭に **必ず `[Skip CI]`**。PRの本文に、直した作品・根拠のURLを書く。
 3. すぐに squash でマージする（公開は次の朝3時のビルド）。
 
