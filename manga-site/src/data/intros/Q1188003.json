@@ -42,7 +42,7 @@
   {
    "type": "history",
    "heading": "2011年から続く長い旅",
-   "text": "最初のアニメは2011年1月8日に始まり、翌年3月まで全65話が放送されました。その後も『G』『overDress』『will+Dress』『Divinez』と、主人公や舞台を変えながらシリーズが続いています。15周年を記念した新作『ベールリフト』は、2027年1月9日スタートです。",
+   "text": "最初のアニメは2011年1月8日に始まり、翌年3月まで全65話が放送されました。その後も『G』『overDress』『will+Dress』『Divinez』と、主人公や舞台を変えながらシリーズが続いています。『Divinez』は、2026年11月に放送された全3話の『運命星戦編』で完結しました。15周年を記念した新作『ベールリフト』は、2027年1月9日スタートです。",
    "visuals": [
     {
      "kind": "youtube",
@@ -69,18 +69,18 @@
  ],
  "sources": [
   {
-   "name": "アニメイトタイムズ 作品情報",
-   "url": "https://www.animatetimes.com/tag/details.php?id=2180"
-  },
-  {
    "name": "Wikipedia「カードファイト!! ヴァンガード」",
    "url": "https://ja.wikipedia.org/wiki/カードファイト!!_ヴァンガード"
   },
   {
    "name": "アニメハック（ベールリフト）",
    "url": "https://anime.eiga.com/program/113460/"
+  },
+  {
+   "name": "アニメイトタイムズ（Divinez 運命星戦編）",
+   "url": "https://www.animatetimes.com/tag/details.php?id=28214"
   }
  ],
  "xPosts": [],
- "updatedAt": "2026-12-24"
+ "updatedAt": "2026-12-27"
 }
