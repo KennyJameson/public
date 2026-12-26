@@ -2791,6 +2791,18 @@
      "url": "https://freefire-anime.jp/"
     }
    ]
+  },
+  "Q139583413": {
+   "checkedAt": "2026-12-26",
+   "services": {
+    "netflix": "独占配信"
+   },
+   "sources": [
+    {
+     "name": "TVアニメ「北北西に曇と往け」公式サイト",
+     "url": "https://hokuhokusei-pr.com"
+    }
+   ]
   }
  }
 }
