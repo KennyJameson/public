@@ -9579,6 +9579,56 @@
      "channel": "アニプレックス チャンネル"
     }
    ]
+  },
+  "Q2603402": {
+   "checkedAt": "2026-12-26",
+   "videos": [
+    {
+     "id": "yDzLk7Qm7YM",
+     "title": "50周年記念アニメーション",
+     "channel": "東映特撮YouTube Official"
+    },
+    {
+     "id": "15sYJnZAdo0",
+     "title": "第1話",
+     "channel": "東映シアターオンライン"
+    },
+    {
+     "id": "6WfeT6JRx1U",
+     "title": "第2話",
+     "channel": "東映シアターオンライン"
+    }
+   ]
+  },
+  "Q12972499": {
+   "checkedAt": "2026-12-26",
+   "videos": [
+    {
+     "id": "7dkdPuPYXtY",
+     "title": "第1話",
+     "channel": "ちゃおチャンネル【公式】CIAO"
+    }
+   ]
+  },
+  "Q130325809": {
+   "checkedAt": "2026-12-26",
+   "videos": [
+    {
+     "id": "8LCmGz-fXnc",
+     "title": "第1話「ズッコケ三人組出動!!」",
+     "channel": "日本アニメーション・シアター"
+    }
+   ]
+  },
+  "Q700969": {
+   "checkedAt": "2026-12-26",
+   "videos": [
+    {
+     "id": "EqTNU63yJVM",
+     "title": "続編『花仙子-之魔法香対論』先行PV第1弾",
+     "channel": "東映アニメーション公式YouTubeチャンネル"
+    }
+   ]
   }
  }
 }
