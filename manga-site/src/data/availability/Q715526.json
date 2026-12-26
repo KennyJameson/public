@@ -1,0 +1,20 @@
+{
+ "title": "サマーウォーズ",
+ "checkedAt": "2026-12-27",
+ "services": {
+  "netflix": "配信中"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/70134425"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/6078/"
+  }
+ ]
+}
