@@ -211,6 +211,28 @@
    }
   },
   {
+   "season": "2027-winter",
+   "service": "Netflix",
+   "region": "US",
+   "url": "https://www.netflix.com/title/82036677",
+   "sources": [
+    {
+     "name": "What's on Netflix (January 2027 list for the US)",
+     "url": "https://www.whats-on-netflix.com/coming-soon/whats-coming-to-netflix-in-january-2027/"
+    },
+    {
+     "name": "Anime Corner (Netflix start date)",
+     "url": "https://animecorner.me/bride-of-the-barrier-master-anime-reveals-main-trailer-visual-additional-cast-opening-theme-song-artist"
+    }
+   ],
+   "checkedAt": "2026-12-26",
+   "works": {
+    "Q126094980": {
+     "start": "2027-01-06"
+    }
+   }
+  },
+  {
    "season": "2027-spring",
    "service": "Crunchyroll",
    "region": "Worldwide except Japan, Mainland China, North Korea and South Korea",
