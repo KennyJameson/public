@@ -1516,7 +1516,7 @@
      "text": "2027年4月に放送開始"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「エレキシード」公式サイト",
@@ -1575,7 +1575,7 @@
      "name": "TROYCA"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「再婚承認を要求します」公式サイト",
@@ -1616,7 +1616,7 @@
      "name": "J.C.STAFF"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「入学傭兵」公式サイト",
@@ -3123,18 +3123,74 @@
    "officialSite": "https://the-vermilion-mask.com/",
    "seasons": [
     {
+     "label": "第1クール",
      "start": "2026-10-10",
      "broadcast": "読売テレビ・日本テレビ系全国ネット 毎週土曜17時30分（夕方5時30分）",
      "free": [
       "TVer"
      ]
+    },
+    {
+     "label": "第2クール ボタンの国編",
+     "start": "2027-04",
+     "broadcast": "読売テレビ・日本テレビ系全国ネット（一部地域を除く。放送日時は後日発表）"
     }
    ],
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "アニメ「朱色の仮面」公式サイト",
      "url": "https://the-vermilion-mask.com/"
+    },
+    {
+     "name": "アニメハック「朱色の仮面 第2クール」（キャスト・スタッフ）",
+     "url": "https://anime.eiga.com/program/113138/"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ペル・ダレスト",
+     "name": "木村太飛"
+    },
+    {
+     "role": "ソナルエ・メイウッド",
+     "name": "山本悠有希"
+    },
+    {
+     "role": "モク・シャリブ",
+     "name": "浦和希"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "Dr.Poro"
+    },
+    {
+     "role": "監督",
+     "name": "渡邉徹明"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "大東大介"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "東島久志"
+    },
+    {
+     "role": "音楽",
+     "name": "桶狭間ありさ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "100studio"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-27",
+     "text": "「ボタンの国編」が2027年4月に放送開始"
     }
    ]
   },
@@ -4431,7 +4487,7 @@
      "text": "TBS系28局での放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「カリスマ」公式サイト ON AIR & STREAMING",
@@ -4512,7 +4568,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「異世界道楽に飽きたら」公式サイト",
@@ -5099,7 +5155,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「モブ顔令嬢」公式サイト",
@@ -5692,7 +5748,7 @@
      "text": "2027年4月の放送開始が決定"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「涙雨とセレナーデ」公式サイト",
@@ -7254,7 +7310,7 @@
      "text": "1月4日からテレビ東京で放送"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "テレビ東京 アニメ「新 美味しんぼ」番組ページ",
@@ -7902,7 +7958,7 @@
      "name": "Qzil.la"
     }
    ],
-   "checkedAt": "2026-12-26",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "アニメ「SEKIRO: NO DEFEAT」公式サイト ON AIR",
@@ -7978,7 +8034,7 @@
      "text": "第2クールの放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-26",
+   "checkedAt": "2026-12-27",
    "sources": [
     {
      "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
@@ -16479,6 +16535,502 @@
     }
    ],
    "checkedAt": "2026-12-27"
+  },
+  "new-free-fire-daybreak": {
+   "title": "Free Fire: Daybreak",
+   "en": "Free Fire: Daybreak",
+   "type": "TVアニメ",
+   "officialSite": "https://freefire-anime.jp/",
+   "seasons": [
+    {
+     "start": "2027-04",
+     "streamStart": "2027年4月から公式YouTubeチャンネルで全話を世界同時配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "ケリー",
+     "name": "市ノ瀬加那"
+    },
+    {
+     "role": "ハヤト",
+     "name": "山下誠一郎"
+    },
+    {
+     "role": "モコ",
+     "name": "七蒼花梨"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "高橋賢"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "浅藤蛍"
+    },
+    {
+     "role": "音楽",
+     "name": "藤本コウジ（Sus4 Inc.）"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "studio CANDYBOX"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-08",
+     "text": "メインキャストとYouTubeでの全話配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "アニメ「Free Fire: Daybreak」公式サイト",
+     "url": "https://freefire-anime.jp/"
+    }
+   ]
+  },
+  "new-nikonikos": {
+   "title": "にこにこず",
+   "en": "Nikonikos",
+   "type": "TVアニメ",
+   "officialSite": "https://tv-aichi.co.jp/Nikonikos/",
+   "seasons": [
+    {
+     "start": "2027-01-10",
+     "broadcast": "テレビ愛知 毎週日曜22時48分"
+    }
+   ],
+   "cast": [
+    {
+     "role": "かめ",
+     "name": "暁月クララ"
+    },
+    {
+     "role": "らいおん",
+     "name": "七海ロナ"
+    },
+    {
+     "role": "ぱんだ",
+     "name": "藤宮コトハ"
+    },
+    {
+     "role": "いぬ",
+     "name": "江波キョウカ"
+    },
+    {
+     "role": "くま",
+     "name": "香鳴ハノン"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "わかる"
+    },
+    {
+     "role": "監督",
+     "name": "大久保翔太"
+    },
+    {
+     "role": "脚本",
+     "name": "芦原健介"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "DLE、OBETA AI STUDIO"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-27",
+     "text": "1月10日からテレビ愛知で放送"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "テレビ愛知「にこにこず」番組ページ",
+     "url": "https://tv-aichi.co.jp/Nikonikos/"
+    },
+    {
+     "name": "アニメハック（キャスト・スタッフ）",
+     "url": "https://anime.eiga.com/program/113509/"
+    }
+   ]
+  },
+  "Q137799986": {
+   "officialSite": "https://medalist-pr.com/",
+   "seasons": [
+    {
+     "start": "2027-02-19",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "cast": [
+    {
+     "role": "結束いのり",
+     "name": "春瀬なつみ"
+    },
+    {
+     "role": "明浦路司",
+     "name": "大塚剛央"
+    },
+    {
+     "role": "狼嵜光",
+     "name": "市ノ瀬加那"
+    },
+    {
+     "role": "夜鷹純",
+     "name": "内田雄馬"
+    },
+    {
+     "role": "鹿本すず",
+     "name": "伊藤彩沙"
+    },
+    {
+     "role": "鴗鳥理凰",
+     "name": "小市眞琴"
+    },
+    {
+     "role": "岡崎いるか",
+     "name": "山村響"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "つるまいかだ"
+    },
+    {
+     "role": "監督",
+     "name": "山本靖貴"
+    },
+    {
+     "role": "脚本",
+     "name": "花田十輝"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "亀山千夏"
+    },
+    {
+     "role": "音楽",
+     "name": "林ゆうき"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "ENGI"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-24",
+     "text": "主題歌がキタニタツヤ「夜間飛行」に決定"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "「メダリスト」公式サイト",
+     "url": "https://medalist-pr.com/"
+    },
+    {
+     "name": "MOVIE WALKER PRESS（主題歌）",
+     "url": "https://press.moviewalker.jp/news/article/1471919/"
+    }
+   ]
+  },
+  "Q141962438": {
+   "officialSite": "https://bocchi.rocks/",
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "cast": [
+    {
+     "role": "伊地知星歌",
+     "name": "内田真礼"
+    },
+    {
+     "role": "伊地知虹夏",
+     "name": "鈴代紗弓"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "はまじあき"
+    },
+    {
+     "role": "監督",
+     "name": "若林信"
+    },
+    {
+     "role": "脚本",
+     "name": "吉田恵里香"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "堀口悠紀子"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "CloverWorks"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "「ぼっち・ざ・ろっく！」公式サイト",
+     "url": "https://bocchi.rocks/"
+    }
+   ]
+  },
+  "Q139740765": {
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "たらちねジョン"
+    },
+    {
+     "role": "監督",
+     "name": "石立太一"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "京都アニメーション"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "gamebiz（2026年5月11日・映画化の発表）",
+     "url": "https://gamebiz.jp/news/425659"
+    }
+   ]
+  },
+  "Q141611695": {
+   "officialSite": "https://www.tv-asahi.co.jp/obocchamakun-reborn/",
+   "seasons": [
+    {
+     "start": "2027",
+     "broadcast": "テレビ朝日系列（放送日時は後日発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "おぼっちゃまくん",
+     "name": "神代知衣"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "小林よしのり"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "Green Gold Animation"
+    },
+    {
+     "role": "制作協力",
+     "name": "シンエイ動画、Sony Pictures Networks India"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "テレビ朝日のプレスリリース（2026年10月1日・PR TIMES、インサイド掲載）",
+     "url": "https://www.inside-games.jp/release/prtimes/20261001/310492.html"
+    }
+   ]
+  },
+  "Q141885107": {
+   "officialSite": "https://www.toei-anim.co.jp/tv/dualshadow/",
+   "seasons": [
+    {
+     "start": "2027"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "KAI-YOU（2026年10月27日・制作決定の発表）",
+     "url": "https://kai-you.net/article/96961"
+    }
+   ]
+  },
+  "Q122386776": {
+   "officialSite": "https://www.madoka-magica.com/wr/",
+   "seasons": [
+    {
+     "start": "2026-08-28",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "cast": [
+    {
+     "role": "鹿目まどか",
+     "name": "悠木碧"
+    },
+    {
+     "role": "暁美ほむら",
+     "name": "斎藤千和"
+    },
+    {
+     "role": "巴マミ",
+     "name": "水橋かおり"
+    },
+    {
+     "role": "美樹さやか",
+     "name": "喜多村英梨"
+    },
+    {
+     "role": "佐倉杏子",
+     "name": "野中藍"
+    },
+    {
+     "role": "百江なぎさ",
+     "name": "阿澄佳奈"
+    },
+    {
+     "role": "紫丁香",
+     "name": "若山詩音"
+    },
+    {
+     "role": "セルマ・テレーゼ",
+     "name": "黒沢ともよ"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "Magica Quartet"
+    },
+    {
+     "role": "総監督",
+     "name": "新房昭之"
+    },
+    {
+     "role": "監督",
+     "name": "宮本幸裕"
+    },
+    {
+     "role": "脚本",
+     "name": "虚淵玄（ニトロプラス）"
+    },
+    {
+     "role": "音楽",
+     "name": "梶浦由記"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "シャフト"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "「ワルプルギスの廻天」公式サイト",
+     "url": "https://www.madoka-magica.com/wr/"
+    },
+    {
+     "name": "アニメハック（キャスト・スタッフ）",
+     "url": "https://anime.eiga.com/program/109406/"
+    }
+   ]
+  },
+  "Q140411994": {
+   "officialSite": "https://kusuriyanohitorigoto.jp/movie/",
+   "seasons": [
+    {
+     "start": "2026-12-11",
+     "broadcast": "全国の劇場で公開"
+    }
+   ],
+   "cast": [
+    {
+     "role": "猫猫",
+     "name": "悠木碧"
+    },
+    {
+     "role": "壬氏",
+     "name": "大塚剛央"
+    },
+    {
+     "role": "銀山",
+     "name": "見上愛"
+    },
+    {
+     "role": "沐清",
+     "name": "伊瀬茉莉也"
+    },
+    {
+     "role": "水蛇",
+     "name": "小野賢章"
+    },
+    {
+     "role": "若晴",
+     "name": "沢城みゆき"
+    },
+    {
+     "role": "秋雨",
+     "name": "渡辺久美子"
+    },
+    {
+     "role": "未滝",
+     "name": "飛田展男"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "日向夏"
+    },
+    {
+     "role": "監督",
+     "name": "長沼範裕"
+    },
+    {
+     "role": "脚本",
+     "name": "柿原優子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中谷友紀子"
+    },
+    {
+     "role": "音楽",
+     "name": "神前暁、Kevin Penkin、桶狭間ありさ"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "TOHO animation STUDIO"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "sources": [
+    {
+     "name": "劇場版「薬屋のひとりごと」公式サイト STAFF/CAST",
+     "url": "https://kusuriyanohitorigoto.jp/movie/staffcast/"
+    },
+    {
+     "name": "アニメハック（公開日）",
+     "url": "https://anime.eiga.com/program/112944/"
+    }
+   ]
   }
  }
 }
