@@ -1583,6 +1583,36 @@
      "url": "https://prtimes.com/main/html/rd/p/000004546.000064643.html"
     }
    ]
+  },
+  {
+   "key": "abema-haruhi-2026-12",
+   "title": "涼宮ハルヒの憂鬱",
+   "parts": "2009年放送版 全28話・劇場版『涼宮ハルヒの消失』",
+   "service": "ABEMA",
+   "channel": "アニメLIVEチャンネル2",
+   "slots": [
+    {
+     "start": "2026-12-18T06:00:00+09:00",
+     "label": "『涼宮ハルヒの憂鬱』全28話",
+     "url": "https://abema.tv/channels/anime-live2/slots/9Rg5neAXiQeU71"
+    },
+    {
+     "start": "2026-12-18T20:00:00+09:00",
+     "label": "『涼宮ハルヒの消失』",
+     "url": "https://abema.tv/channels/anime-live2/slots/9Rg5894KSyHNG7"
+    }
+   ],
+   "airEnd": "2026-12-18T23:00:00+09:00",
+   "end": "2027-01-01T20:00:00+09:00",
+   "free": "放送後2週間は無料で見られます",
+   "url": "https://abema.tv/channels/anime-live2/slots/9Rg5neAXiQeU71",
+   "checkedAt": "2026-12-28",
+   "sources": [
+    {
+     "name": "電ファミニコゲーマー（2026年12月17日）",
+     "url": "https://news.denfaminicogamer.jp/news/261217w"
+    }
+   ]
   }
  ]
 }
