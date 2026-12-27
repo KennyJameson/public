@@ -1,0 +1,24 @@
+{
+ "title": "ザ☆ウルトラマン",
+ "checkedAt": "2026-12-27",
+ "services": {
+  "dmmtv": "見放題",
+  "unext": "見放題",
+  "abema": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT「ザ☆ウルトラマン」",
+   "url": "https://video.unext.jp/title/SID0042110"
+  },
+  {
+   "name": "DMM TV「ザ☆ウルトラマン」",
+   "url": "https://tv.dmm.com/vod/detail/?season=efgedqdxer6f6jx0bnhiub4j1"
+  },
+  {
+   "name": "ABEMA「ザ☆ウルトラマン」",
+   "url": "https://abema.tv/video/title/769-23"
+  }
+ ],
+ "note": "テレビアニメ全50話の配信先です。DMM TVは2027年1月31日までの予定です。"
+}
