@@ -159,11 +159,16 @@
     {
      "name": "Anitrendz (HIDIVE announcement)",
      "url": "https://anitrendz.net/news/2026/11/17/hidive-licenses-giant-ojosama-for-winter-2027-streaming/"
+    },
+    {
+     "name": "AMC Global Media, HIDIVE's parent company (January 2027 premiere dates)",
+     "url": "https://www.amcglobalmedia.com/2026/12/17/amc-global-medias-january-highlights-include-mayfair-witches-salem-coven-irish-blood-mama-june-and-more/"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-27",
    "works": {
     "Q112151235": {
+     "start": "2027-01-11",
      "title": "Giant Ojosama"
     }
    }
@@ -181,11 +186,39 @@
     {
      "name": "SciFi Japan (HIDIVE announcement)",
      "url": "https://www.scifijapan.com/news/cclaimed-manga-series-murcielago-getting-anime-adaptation-hidive-to-stream-simulcast-exclusively"
+    },
+    {
+     "name": "AMC Global Media, HIDIVE's parent company (January 2027 premiere dates)",
+     "url": "https://www.amcglobalmedia.com/2026/12/17/amc-global-medias-january-highlights-include-mayfair-witches-salem-coven-irish-blood-mama-june-and-more/"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-27",
    "works": {
-    "Q22127735": {}
+    "Q22127735": {
+     "start": "2027-01-09"
+    }
+   }
+  },
+  {
+   "season": "2027-winter",
+   "service": "HIDIVE",
+   "region": "US, Canada, UK, Ireland, Australia and New Zealand",
+   "url": "https://www.animenewsnetwork.com/press-release/2026-12-23/historie-arrives-on-hidive-starting-january/.245180",
+   "sources": [
+    {
+     "name": "Anime Corner (HIDIVE announcement)",
+     "url": "https://animecorner.me/hidive-to-stream-parasyte-creators-historie-anime-starting-on-january-8/"
+    },
+    {
+     "name": "Animation Magazine (HIDIVE announcement)",
+     "url": "https://www.animationmagazine.net/2026/12/historie-anime-epic-from-parasyte-creator-joins-hidive-winter-lineup/"
+    }
+   ],
+   "checkedAt": "2026-12-27",
+   "works": {
+    "Q1192726": {
+     "start": "2027-01-08"
+    }
    }
   },
   {
