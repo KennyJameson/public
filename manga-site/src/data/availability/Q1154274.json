@@ -1,0 +1,14 @@
+{
+ "title": "メジャー",
+ "checkedAt": "2026-12-28",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ（第1シリーズ）",
+   "url": "https://video.unext.jp/title/SID0002339"
+  }
+ ],
+ "note": "第1シリーズの配信先です。"
+}
