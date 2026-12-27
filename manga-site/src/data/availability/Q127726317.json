@@ -1,0 +1,17 @@
+{
+ "title": "メジャーセカンド",
+ "checkedAt": "2026-12-28",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ（第1シリーズ）",
+   "url": "https://video.unext.jp/title/SID0034205"
+  },
+  {
+   "name": "U-NEXT 作品ページ（第2シリーズ）",
+   "url": "https://video.unext.jp/title/SID0047154"
+  }
+ ]
+}
