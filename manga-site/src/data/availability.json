@@ -2782,10 +2782,10 @@
    ]
   },
   "Q135214933": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-27",
    "services": {},
    "others": [
-    "公式YouTube"
+    "YouTube（公式チャンネル）"
    ],
    "sources": [
     {
@@ -2938,19 +2938,6 @@
     }
    ],
    "note": "2nd Seasonの配信先です。"
-  },
-  "new-free-fire-daybreak": {
-   "checkedAt": "2026-12-27",
-   "services": {},
-   "others": [
-    "YouTube（公式チャンネル）"
-   ],
-   "sources": [
-    {
-     "name": "アニメ「Free Fire: Daybreak」公式サイト",
-     "url": "https://freefire-anime.jp/"
-    }
-   ]
   }
  }
 }
