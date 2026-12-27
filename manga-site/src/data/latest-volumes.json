@@ -4,7 +4,7 @@
   "Q48751907": {
    "titleSuffix": "漫画2種類と小説",
    "lead": "『薬屋のひとりごと』は、同じ原作小説から2種類の漫画が出ています。スクウェア・エニックス版（作画：ねこクラゲ）と、小学館版『猫猫の後宮謎解き手帳』（作画：倉田三ノ路）です。それぞれの最新刊と、原作小説の最新刊をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "bg",
@@ -122,7 +122,7 @@
   "Q98642652": {
    "titleSuffix": "",
    "lead": "『葬送のフリーレン』（原作：山田鐘人／作画：アベツカサ）の漫画最新刊と、次の巻の予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -155,7 +155,8 @@
     }
    ],
    "notes": [
-    "16巻の発売日は、2026年12月21日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "16巻の発売日は、2026年12月28日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "漫画の本編は、2027年にシリーズ連載を予定していると公式Xで発表されています。",
     "TVアニメ第3期【黄金郷編】は、2027年10月から日本テレビ系で放送予定です。"
    ],
    "sources": [
@@ -178,13 +179,17 @@
     {
      "name": "電撃オンライン（15巻の発売日）",
      "url": "https://dengekionline.com/article/202512/61149"
+    },
+    {
+     "name": "モデルプレス（公式Xの連載再開のお知らせ）",
+     "url": "https://mdpr.jp/news/detail/4887025"
     }
    ]
   },
   "Q28667972": {
    "titleSuffix": "",
    "lead": "『ONE PIECE』（尾田栄一郎）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -205,7 +210,7 @@
     }
    ],
    "notes": [
-    "117巻の発売日は、2026年12月21日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "117巻の発売日は、2026年12月28日時点で公式に発表されていません。発表されしだい、このページを更新します。",
     "新作アニメ『THE ONE PIECE』は2027年2月からスタート予定です。"
    ],
    "sources": [
@@ -222,7 +227,7 @@
   "Q105087026": {
    "titleSuffix": "",
    "lead": "『SAKAMOTO DAYS』（鈴木祐斗）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -242,12 +247,14 @@
      "next": {
       "vol": 30,
       "date": "2027-01-04",
-      "isbn": "9784088853185"
+      "isbn": "9784088853185",
+      "price": 572
      },
      "officialUrl": "https://www.shueisha.co.jp/books/items/contents.html?isbn=978-4-08-885235-5"
     }
    ],
    "notes": [
+    "31巻が最終巻で、2027年4月に発売予定です。グッズ付き同梱版は2027年4月30日発売予定です。",
     "TVアニメ第2期は2027年1月から放送予定です。"
    ],
    "sources": [
@@ -262,6 +269,18 @@
     {
      "name": "電撃オンライン（29巻の発売日・価格）",
      "url": "https://dengekionline.com/article/202308/1081"
+    },
+    {
+     "name": "コラボカフェ（30巻の発売日・価格）",
+     "url": "https://collabo-cafe.com/events/collabo/sakamotodays-comics30-release-2"
+    },
+    {
+     "name": "コミックナタリー（最終31巻の発売予定）",
+     "url": "https://natalie.mu/comic/news/699269"
+    },
+    {
+     "name": "にじめん（31巻グッズ付き同梱版の発売日）",
+     "url": "https://nijimen.kusuguru.co.jp/topics/666067"
     }
    ]
   },
@@ -322,7 +341,7 @@
   "Q22341690": {
    "titleSuffix": "",
    "lead": "『ワンパンマン』（原作：ONE／作画：村田雄介）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -343,7 +362,7 @@
     }
    ],
    "notes": [
-    "39巻の発売日は、2026年12月21日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "39巻の発売日は、2026年12月28日時点で公式に発表されていません。発表されしだい、このページを更新します。",
     "TVアニメ第3期の第2クールは2027年1月から放送予定です。"
    ],
    "sources": [
@@ -360,7 +379,7 @@
   "Q123515772": {
    "titleSuffix": "",
    "lead": "『気になってる人が男じゃなかった』（新井すみこ）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -379,7 +398,8 @@
       "vol": 5,
       "date": "2027-01-13",
       "price": 1485,
-      "edition": "グッズ付きの特装版（4,840円）も同時発売"
+      "edition": "グッズ付きの特装版（4,840円）も同時発売",
+      "isbn": "9784043302710"
      },
      "officialUrl": "https://www.kadokawa.co.jp/product/322505000989/"
     }
@@ -395,13 +415,17 @@
     {
      "name": "KADOKAWAプレスリリース（PR TIMES、VOL.5の発売日）",
      "url": "https://animeanime.jp/release/prtimes/20260831/309273.html"
+    },
+    {
+     "name": "KADOKAWA『気になってる人が男じゃなかった VOL.5』",
+     "url": "https://www.kadokawa.co.jp/product/322607000603/"
     }
    ]
   },
   "Q28684028": {
    "titleSuffix": "",
    "lead": "『ザ・ファブル』（南勝久）シリーズの漫画最新刊と、次の巻の発売予定をまとめました。現在は第3部『The third secret』が連載中です。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -417,12 +441,16 @@
       "date": "2026-11-06",
       "price": 792
      },
-     "next": null,
+     "next": {
+      "vol": 7,
+      "date": "2027-02-05",
+      "price": 825,
+      "isbn": "9784065467480"
+     },
      "officialUrl": "https://www.kodansha.co.jp/titles/1000048804"
     }
    ],
    "notes": [
-    "7巻の発売日は、2026年12月21日時点で公式に発表されていません。発表されしだい、このページを更新します。",
     "TVアニメ第2期は2027年1月から放送予定です。"
    ],
    "sources": [
@@ -433,13 +461,17 @@
     {
      "name": "電撃オンライン（6巻の発売日）",
      "url": "https://dengekionline.com/article/202611/92460"
+    },
+    {
+     "name": "コラボカフェ（7巻の発売日・価格）",
+     "url": "https://collabo-cafe.com/events/collabo/the-fable-third-secret-comics7-release"
     }
    ]
   },
   "Q111437353": {
    "titleSuffix": "",
    "lead": "『あかね噺』（原作：末永裕樹／作画：馬上鷹将）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -487,7 +519,7 @@
   "Q43238003": {
    "titleSuffix": "",
    "lead": "『魔入りました!入間くん』（西修）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -505,7 +537,8 @@
      "next": {
       "vol": 52,
       "date": "2027-01-07",
-      "price": 594
+      "price": 594,
+      "isbn": "9784253021838"
      },
      "officialUrl": "https://www.akitashoten.co.jp/series/7482"
     }
@@ -521,13 +554,17 @@
     {
      "name": "電撃オンライン（52巻の発売日・価格）",
      "url": "https://dengekionline.com/article/202611/93449"
+    },
+    {
+     "name": "コラボカフェ（52巻の発売日・ISBN）",
+     "url": "https://collabo-cafe.com/events/collabo/irumakun-comics52-release/"
     }
    ]
   },
   "Q109368327": {
    "titleSuffix": "",
    "lead": "『黒岩メダカに私の可愛いが通じない』（久世蘭）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -546,7 +583,8 @@
      "next": {
       "vol": 27,
       "date": "2027-01-15",
-      "price": 594
+      "price": 594,
+      "isbn": "9784065465394"
      },
      "officialUrl": "https://www.kodansha.co.jp/comic/products/0000431868"
     }
@@ -568,7 +606,7 @@
   "Q112114773": {
    "titleSuffix": "",
    "lead": "『マリッジトキシン』（原作：静脈／作画：依田瑞稀）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -586,7 +624,8 @@
      "next": {
       "vol": 20,
       "date": "2027-01-04",
-      "isbn": "9784088853390"
+      "isbn": "9784088853390",
+      "price": 638
      },
      "officialUrl": "https://books.shueisha.co.jp/info/comics/3707.html"
     }
@@ -616,7 +655,7 @@
   "Q1192726": {
    "titleSuffix": "",
    "lead": "『ヒストリエ』（岩明均）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -637,7 +676,7 @@
     }
    ],
    "notes": [
-    "13巻の発売日は、2026年12月21日時点で公式に発表されていません。発表されしだい、このページを更新します。",
+    "13巻の発売日は、2026年12月28日時点で公式に発表されていません。発表されしだい、このページを更新します。",
     "TVアニメは2027年1月から放送予定です。"
    ],
    "sources": [
@@ -653,8 +692,8 @@
   },
   "Q111611202": {
    "titleSuffix": "",
-   "lead": "『ひらやすみ』（真造圭伍）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-21",
+   "lead": "『ひらやすみ』（真造圭伍）は、11巻で完結しました。最終巻の発売日と価格をまとめました。",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -666,28 +705,27 @@
      "magazine": "ビッグコミックスピリッツ",
      "kind": "漫画",
      "latest": {
-      "vol": 10,
-      "date": "2026-04-30",
-      "price": 770
-     },
-     "next": {
       "vol": 11,
-      "date": "2026-12-28"
+      "date": "2026-12-28",
+      "price": 770,
+      "isbn": "9784098641963"
      },
-     "officialUrl": "https://shogakukan-comic.jp/book?isbn=9784098638871"
+     "next": null,
+     "officialUrl": "https://shogakukan-comic.jp/book?isbn=9784098641963"
     }
    ],
    "notes": [
-    "TVアニメは2027年1月から放送予定です。"
+    "全11巻で完結しています。",
+    "TVアニメは2027年1月9日から放送予定です。"
    ],
    "sources": [
     {
-     "name": "小学館コミック『ひらやすみ 10』",
-     "url": "https://shogakukan-comic.jp/book?isbn=9784098638871"
+     "name": "小学館コミック『ひらやすみ 11』",
+     "url": "https://shogakukan-comic.jp/book?isbn=9784098641963"
     },
     {
-     "name": "小学館コミック『ひらやすみ 9』",
-     "url": "https://shogakukan-comic.jp/book?isbn=9784098635191"
+     "name": "小学館プレスリリース（最終11集の発売・アニメの放送日）",
+     "url": "https://www.zaikei.co.jp/releases/3786544/"
     }
    ]
   },
@@ -899,7 +937,7 @@
   "Q122713274": {
    "titleSuffix": "",
    "lead": "『カグラバチ』（外薗健）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
@@ -911,19 +949,17 @@
      "magazine": "週刊少年ジャンプ",
      "kind": "漫画",
      "latest": {
-      "vol": 12,
-      "date": "2026-09-04"
-     },
-     "next": {
       "vol": 13,
       "date": "2026-12-28",
       "price": 572,
       "isbn": "9784088853192"
      },
+     "next": null,
      "officialUrl": "https://comic.kagurabachi.jp/"
     }
    ],
    "notes": [
+    "14巻の発売日は、2026年12月28日時点で公式に発表されていません。発表されしだい、このページを更新します。",
     "TVアニメは2027年4月から放送予定です。"
    ],
    "sources": [
@@ -983,7 +1019,7 @@
   "Q85876636": {
    "titleSuffix": "",
    "lead": "『僕の心のヤバイやつ』（桜井のりお）の漫画最新刊と、次の巻の発売予定をまとめました。",
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2026-12-28",
    "series": [
     {
      "id": "comic",
