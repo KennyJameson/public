@@ -2938,6 +2938,155 @@
     }
    ],
    "note": "2nd Seasonの配信先です。"
+  },
+  "Q123484832": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "netflix": "配信",
+    "abema": "配信",
+    "danime": "配信",
+    "dmmtv": "配信",
+    "hulu": "配信",
+    "prime": "配信",
+    "unext": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "Disney+",
+    "FOD",
+    "アニメ放題",
+    "TELASA",
+    "バンダイチャンネル",
+    "WOWOWオンデマンド"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「アオのハコ」公式サイト",
+     "url": "https://aonohako-anime.com/"
+    }
+   ]
+  },
+  "Q138713665": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "unext": "見放題",
+    "prime": "見放題",
+    "abema": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "アニメタイムズ",
+    "FOD",
+    "WOWOWオンデマンド",
+    "バンダイチャンネル",
+    "TELASA"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「彼方から」公式サイト ON AIR",
+     "url": "https://kanatakara-anime.com/onair/"
+    }
+   ]
+  },
+  "Q138643972": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "danime": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "abema": "配信",
+    "prime": "配信"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "TELASA",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「転生ゴブリンだけど質問ある？」公式サイト ON AIR",
+     "url": "https://tengobu-anime.com/onair/index.html"
+    }
+   ]
+  },
+  "Q138714382": {
+   "checkedAt": "2026-12-27",
+   "services": {
+    "danime": "配信",
+    "unext": "配信",
+    "abema": "配信",
+    "dmmtv": "配信",
+    "prime": "配信",
+    "lemino": "配信",
+    "hulu": "配信"
+   },
+   "others": [
+    "アニメ放題",
+    "アニメタイムズ",
+    "FODプレミアム",
+    "TELASA",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「塩対応の佐藤さんが俺にだけ甘い」公式サイト ON AIR",
+     "url": "https://shioama-anime.com/onair.html"
+    }
+   ]
+  },
+  "Q141365788": {
+   "checkedAt": "2026-12-27",
+   "services": {
+    "abema": "配信",
+    "prime": "配信",
+    "hulu": "配信",
+    "unext": "配信",
+    "danime": "配信",
+    "dmmtv": "配信",
+    "lemino": "配信"
+   },
+   "others": [
+    "テレ朝動画",
+    "TELASA",
+    "アニメ放題",
+    "バンダイチャンネル",
+    "アニメタイムズ"
+   ],
+   "sources": [
+    {
+     "name": "テレビ朝日・シンエイ動画ほかのプレスリリース（2026年10月28日・アニメ！アニメ！掲載）",
+     "url": "https://animeanime.jp/release/prtimes/20261028/322791.html"
+    }
+   ]
+  },
+  "Q138665913": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "abema": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "prime": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "FOD",
+    "TELASA",
+    "アニメ放題",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "「Battle Spirits [Re] 絶界の空」公式サイト",
+     "url": "https://www.bn-pictures.co.jp/battlespirits/"
+    }
+   ]
   }
  }
 }
