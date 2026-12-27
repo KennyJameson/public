@@ -1,0 +1,17 @@
+{
+ "title": "ライチDE光クラブ",
+ "checkedAt": "2026-12-28",
+ "services": {},
+ "none": true,
+ "note": "Prime Videoの作品ページは直接確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXTの検索結果（舞台と実写映画だけで、アニメは出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E3%83%A9%E3%82%A4%E3%83%81%E5%85%89%E3%82%AF%E3%83%A9%E3%83%96"
+  },
+  {
+   "name": "Filmarks（2026年11月時点・配信サービスなし）",
+   "url": "https://filmarks.com/animes/1488/1988/vod"
+  }
+ ]
+}
