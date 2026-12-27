@@ -1,0 +1,33 @@
+{
+ "title": "団地ともお",
+ "checkedAt": "2026-12-27",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「団地ともお」",
+   "url": "https://video.unext.jp/title/SID0015626"
+  },
+  {
+   "name": "U-NEXT「団地ともお 第2シリーズ」",
+   "url": "https://video.unext.jp/title/SID0063387"
+  },
+  {
+   "name": "U-NEXT「団地ともお スペシャル」",
+   "url": "https://video.unext.jp/title/SID0063388"
+  },
+  {
+   "name": "バンダイチャンネル「団地ともお」",
+   "url": "https://www.b-ch.com/titles/4009/"
+  },
+  {
+   "name": "バンダイチャンネル「団地ともお 第2シリーズ」",
+   "url": "https://www.b-ch.com/titles/5774/"
+  }
+ ],
+ "note": "第1シリーズ・第2シリーズの全78話と、スペシャルの配信先です。"
+}

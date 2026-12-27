@@ -1,0 +1,21 @@
+{
+ "title": "アイドルマスター XENOGLOSSIA",
+ "checkedAt": "2026-12-27",
+ "services": {
+  "dmmtv": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "DMM TV「アイドルマスター XENOGLOSSIA」",
+   "url": "https://tv.dmm.com/vod/detail/?season=er99ohih09k6r7xyr2jvzgfik"
+  },
+  {
+   "name": "バンダイチャンネル「アイドルマスター XENOGLOSSIA」",
+   "url": "https://www.b-ch.com/titles/827/"
+  }
+ ],
+ "note": "テレビアニメ全26話の配信先です。"
+}
