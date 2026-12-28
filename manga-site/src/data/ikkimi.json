@@ -1613,6 +1613,94 @@
      "url": "https://news.denfaminicogamer.jp/news/261217w"
     }
    ]
+  },
+  {
+   "key": "abema-eupho-2027-01",
+   "title": "響け!ユーフォニアム",
+   "parts": "1期（番外編つき）・2期・3期",
+   "service": "ABEMA",
+   "channel": "アニメLIVE3チャンネル",
+   "slots": [
+    {
+     "start": "2027-01-03T22:00:00+09:00",
+     "label": "1期 #1〜13＋番外編",
+     "url": "https://abema.go.link/78P5n"
+    },
+    {
+     "start": "2027-01-04T10:00:00+09:00",
+     "label": "1期（2回目）",
+     "url": "https://abema.go.link/78P5n"
+    },
+    {
+     "start": "2027-01-04T22:00:00+09:00",
+     "label": "2期 #1〜13",
+     "url": "https://abema.go.link/78P5n"
+    },
+    {
+     "start": "2027-01-05T10:00:00+09:00",
+     "label": "2期（2回目）",
+     "url": "https://abema.go.link/78P5n"
+    },
+    {
+     "start": "2027-01-05T22:00:00+09:00",
+     "label": "3期 #1〜13",
+     "url": "https://abema.go.link/78P5n"
+    },
+    {
+     "start": "2027-01-06T10:00:00+09:00",
+     "label": "3期（2回目）",
+     "url": "https://abema.go.link/78P5n"
+    }
+   ],
+   "airEnd": "2027-01-06T16:00:00+09:00",
+   "end": "2027-01-13T16:00:00+09:00",
+   "free": "それぞれの放送後1週間は無料で見られます",
+   "url": "https://abema.go.link/78P5n",
+   "checkedAt": "2026-12-28",
+   "sources": [
+    {
+     "name": "『響け！ユーフォニアム』公式サイト ニュース（2026年12月23日）",
+     "url": "https://anime-eupho.com/news/"
+    }
+   ]
+  },
+  {
+   "key": "abema-bang-dream-2026-12",
+   "title": "BanG Dream!",
+   "parts": "ゆめ∞みた・It's MyGO!!!!!・Ave Mujica（各13話）",
+   "service": "ABEMA",
+   "slots": [
+    {
+     "start": "2026-12-27T20:30:00+09:00",
+     "label": "バンドリ！ ゆめ∞みた（全13話）",
+     "url": "https://abema.tv/video/title/283-38"
+    },
+    {
+     "start": "2026-12-28T15:30:00+09:00",
+     "label": "It's MyGO!!!!!（全13話）",
+     "url": "https://abema.tv/video/title/244-6"
+    },
+    {
+     "start": "2026-12-29T15:30:00+09:00",
+     "label": "Ave Mujica（全13話）",
+     "url": "https://abema.tv/video/title/283-26"
+    }
+   ],
+   "airEnd": "2026-12-29T22:00:00+09:00",
+   "end": "2027-01-05T22:00:00+09:00",
+   "free": "それぞれの放送後1週間は見られます",
+   "url": "https://abema.tv/video/title/283-26",
+   "checkedAt": "2026-12-28",
+   "sources": [
+    {
+     "name": "バンドリ！公式サイト ニュース",
+     "url": "https://bang-dream.com/news/2491/"
+    },
+    {
+     "name": "ANIHK（公式Xの発表・日時）",
+     "url": "https://anihk.com/ja/news/bang-dream-abema-three-series-marathon"
+    }
+   ]
   }
  ]
 }

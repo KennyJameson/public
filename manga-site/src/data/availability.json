@@ -3087,6 +3087,168 @@
      "url": "https://www.bn-pictures.co.jp/battlespirits/"
     }
    ]
+  },
+  "Q137160971": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "danime": "見放題（先行）",
+    "unext": "見放題（先行）",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "prime": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "アニメタイムズ",
+    "FOD",
+    "AnimeFesta",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "dアニメストア ニコニコ支店",
+    "dアニメストア for Prime Video",
+    "dアニメストア for LINEマンガ"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「カリスマ」公式サイト ON AIR & STREAMING",
+     "url": "https://anime.charisma-house.com/#onairStreaming"
+    }
+   ]
+  },
+  "Q141499686": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "prime": "見放題（先行）",
+    "unext": "見放題（先行）",
+    "danime": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "dmmtv": "見放題",
+    "abema": "見放題"
+   },
+   "others": [
+    "アニメ放題",
+    "アニメタイムズ",
+    "シンエイ動画チャンネル",
+    "FOD",
+    "TELASA",
+    "J:COM STREAM",
+    "みるプラス",
+    "WOWOWオンデマンド",
+    "ニコニコチャンネル",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "ファミ通.com（配信情報のプレスリリース・2026年12月23日）",
+     "url": "https://www.famitsu.com/article/202612/98322"
+    },
+    {
+     "name": "ファミ通.com（Prime Video 2027年1月の配信予定の発表）",
+     "url": "https://www.famitsu.com/article/202612/98492"
+    }
+   ]
+  },
+  "Q135909068": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "prime": "配信"
+   },
+   "sources": [
+    {
+     "name": "ファミ通.com（Prime Video 2027年1月の配信予定の発表）",
+     "url": "https://www.famitsu.com/article/202612/98492"
+    }
+   ]
+  },
+  "Q132879181": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "prime": "配信"
+   },
+   "sources": [
+    {
+     "name": "ファミ通.com（Prime Video 2027年1月の配信予定の発表）",
+     "url": "https://www.famitsu.com/article/202612/98492"
+    }
+   ]
+  },
+  "Q136766236": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "abema": "独占見放題",
+    "danime": "独占見放題"
+   },
+   "sources": [
+    {
+     "name": "dアニメストア 特集ページ",
+     "url": "https://animestore.docomo.ne.jp/animestore/CP/CP00002162"
+    },
+    {
+     "name": "プレスリリース（PR TIMES・2026年8月25日）",
+     "url": "https://animeanime.jp/release/prtimes/20260825/307940.html"
+    }
+   ]
+  },
+  "Q139595853": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "abema": "配信（最速）",
+    "danime": "配信（最速）",
+    "unext": "見放題"
+   },
+   "sources": [
+    {
+     "name": "ABEMA 番組ページ",
+     "url": "https://abema.tv/channels/abema-anime/slots/8conQp7NkZpR1h"
+    },
+    {
+     "name": "U-NEXT 作品ページ",
+     "url": "https://video.unext.jp/title/SID0316385"
+    },
+    {
+     "name": "アニメ！アニメ！（2026年10月7日）",
+     "url": "https://animeanime.jp/article/2026/10/07/103580.html"
+    }
+   ]
+  },
+  "Q136411723": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "unext": "見放題",
+    "danime": "配信"
+   },
+   "sources": [
+    {
+     "name": "U-NEXT 作品ページ",
+     "url": "https://video.unext.jp/title/SID0316387"
+    },
+    {
+     "name": "dアニメストア 作品ページ",
+     "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=29299&partId=29299001"
+    }
+   ]
+  },
+  "Q136928426": {
+   "checkedAt": "2026-12-28",
+   "services": {
+    "unext": "配信",
+    "danime": "配信"
+   },
+   "sources": [
+    {
+     "name": "U-NEXT 作品ページ",
+     "url": "https://video.unext.jp/title/SID0316410"
+    },
+    {
+     "name": "dアニメストア 作品ページ",
+     "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=29298&partId=29298001"
+    }
+   ]
   }
  }
 }
