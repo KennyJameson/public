@@ -1,0 +1,18 @@
+{
+ "title": "あらしのよるに",
+ "checkedAt": "2026-12-28",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "レンタル"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0029892"
+  },
+  {
+   "name": "DMM TV 作品ページ",
+   "url": "https://tv.dmm.com/vod/detail/?season=a4b8jv2e9ki6350dwe0vhyvhp"
+  }
+ ]
+}

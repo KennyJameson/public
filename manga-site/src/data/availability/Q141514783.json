@@ -1,0 +1,20 @@
+{
+ "title": "ムヒョとロージーの魔法律相談事務所",
+ "checkedAt": "2026-12-28",
+ "services": {
+  "dmmtv": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル（レンタル）"
+ ],
+ "sources": [
+  {
+   "name": "DMM TV 作品ページ（第1期）",
+   "url": "https://tv.dmm.com/vod/detail/?season=8g8hnqp9fwdk55odt3ubatv2x"
+  },
+  {
+   "name": "DMM TV 作品ページ（第2期）",
+   "url": "https://tv.dmm.com/vod/detail/?season=eezu3wwat78edna0271cejzos"
+  }
+ ]
+}

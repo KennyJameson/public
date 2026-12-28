@@ -1,0 +1,25 @@
+{
+ "title": "メタルファイト ベイブレード",
+ "checkedAt": "2026-12-28",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT「メタルファイト ベイブレード」",
+   "url": "https://video.unext.jp/title/SID0003164"
+  },
+  {
+   "name": "U-NEXT「メタルファイト ベイブレード 〜爆〜」",
+   "url": "https://video.unext.jp/title/SID0003165"
+  },
+  {
+   "name": "U-NEXT「メタルファイト ベイブレード 4D」",
+   "url": "https://video.unext.jp/title/SID0003166"
+  },
+  {
+   "name": "U-NEXT「劇場版 メタルファイト ベイブレード VS太陽」",
+   "url": "https://video.unext.jp/title/SID0003327"
+  }
+ ]
+}

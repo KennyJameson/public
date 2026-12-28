@@ -12145,6 +12145,90 @@
      "channel": "Rakuten Content Central【ANIME】"
     }
    ]
+  },
+  "Q141514783": {
+   "checkedAt": "2026-12-28",
+   "videos": [
+    {
+     "id": "1Twrl9RUxE4",
+     "title": "PV",
+     "channel": "Animax Japan",
+     "date": "2018-07-02"
+    },
+    {
+     "id": "snVL8xnuSko",
+     "title": "PV第2弾",
+     "channel": "Animax Japan",
+     "date": "2018-07-13"
+    },
+    {
+     "id": "AE3GEaLjOqk",
+     "title": "第2期 本PV",
+     "channel": "Animax Japan",
+     "date": "2020-06-10"
+    }
+   ]
+  },
+  "Q626427": {
+   "checkedAt": "2026-12-28",
+   "videos": [
+    {
+     "id": "IbxaFJY3ie8",
+     "title": "予告編（劇場版）",
+     "channel": "獏エンタープライズ メディア・アーカイブ",
+     "date": "2025-12-06"
+    },
+    {
+     "id": "uR_zowKGbhw",
+     "title": "特報・主題歌aiko「スター」ver.",
+     "channel": "獏エンタープライズ メディア・アーカイブ",
+     "date": "2025-11-29"
+    }
+   ]
+  },
+  "Q141514885": {
+   "checkedAt": "2026-12-28",
+   "videos": [
+    {
+     "id": "NfEr9D6cx0k",
+     "title": "第1話「ダッシュ軍団登場」",
+     "channel": "ミニ四駆チャンネル【コロコロ×タミヤ公式】",
+     "date": "2021-09-01"
+    }
+   ]
+  },
+  "Q50696474": {
+   "checkedAt": "2026-12-28",
+   "videos": [
+    {
+     "id": "rsKq1TXJ5hw",
+     "title": "第1作の名場面",
+     "channel": "ベイチューブ|BEYBLADE Channel",
+     "date": "2025-08-05"
+    },
+    {
+     "id": "9ziBJ8zgRxo",
+     "title": "〜爆〜の名場面",
+     "channel": "ベイチューブ|BEYBLADE Channel",
+     "date": "2025-08-19"
+    },
+    {
+     "id": "Y_LsXxeVXeY",
+     "title": "4Dの名場面",
+     "channel": "ベイチューブ|BEYBLADE Channel"
+    }
+   ]
+  },
+  "Q136265667": {
+   "checkedAt": "2026-12-28",
+   "videos": [
+    {
+     "id": "3b8HHLNy_9Q",
+     "title": "名場面",
+     "channel": "ベイチューブ|BEYBLADE Channel",
+     "date": "2026-08-12"
+    }
+   ]
   }
  }
 }
