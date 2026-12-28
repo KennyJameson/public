@@ -1,0 +1,40 @@
+{
+ "title": "メダリスト",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  {
+   "label": "第1期",
+   "volume": 4
+  },
+  {
+   "label": "第2期",
+   "volume": 7
+  }
+ ],
+ "basis": "titles",
+ "upcomingScope": "全日本ノービス大会",
+ "checkedAt": "2026-12-28",
+ "sources": [
+  {
+   "name": "WEBザテレビジョン（第2期の各話の題名）",
+   "url": "https://thetv.jp/program/0001066935/plot/"
+  },
+  {
+   "name": "英語版Wikipedia（各巻の収録話）",
+   "url": "https://en.wikipedia.org/wiki/Medalist_(manga)"
+  },
+  {
+   "name": "DTI「映画『メダリスト』はいつから？」（第1期は1〜4巻、第2期は5〜7巻）",
+   "url": "https://www.dream.jp/douga/tips_d/article39299.html"
+  },
+  {
+   "name": "講談社「メダリスト」7巻",
+   "url": "https://www.kodansha.co.jp/comic/products/0000370958"
+  },
+  {
+   "name": "ファミ通（映画は全日本ノービス大会を描く）",
+   "url": "https://www.famitsu.com/article/202603/69420"
+  }
+ ]
+}
