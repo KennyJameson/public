@@ -1,0 +1,25 @@
+{
+ "title": "強殖装甲ガイバー",
+ "checkedAt": "2026-12-29",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年11月時点の情報で確かめています。dアニメストアとPrime Videoは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「ガイバー」の検索結果（アニメは出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E3%82%AC%E3%82%A4%E3%83%90%E3%83%BC"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年11月時点）",
+   "url": "https://filmarks.com/movies/20712/vod"
+  }
+ ]
+}
