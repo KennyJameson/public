@@ -6,7 +6,7 @@ import Base from '../../layouts/Base.astro';
 import Toc from '../../components/Toc.astro';
 import XPosts from '../../components/XPosts.astro';
 import { franchises, workHref, hasMangaPage, ym, type Franchise } from '../../lib/franchise';
-import { hasLatestPage, latestOf, jpDate, jpDateW, type Series } from '../../lib/latest';
+import { hasLatestPage, isCompleted, latestOf, jpDate, jpDateW, type Series } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
 import AmazonLinks from '../../components/AmazonLinks.astro';
 import { amazonPaper, amazonKindle, type AmazonButton } from '../../lib/amazon';
@@ -33,11 +33,14 @@ const seriesButtons = (s: Series): AmazonButton[] => [
   ...(s.latest.vol > 1 ? [{ label: '1巻から読む（Amazon）', href: amazonPaper(s.bookTitle, 1), wide: true }] : []),
 ];
 const yen = (n?: number) => (n ? `${n.toLocaleString('ja-JP')}円（税込）` : null);
-const nextLabel = (s: Series) => (s.next ? `${s.next.vol}巻は${jpDateW(s.next.date)}発売予定` : `${s.latest.vol + 1}巻の発売日は未発表`);
+const nextLabel = (s: Series) => (isCompleted(s) ? `全${s.latest.vol}巻で完結` : s.next ? `${s.next.vol}巻は${jpDateW(s.next.date)}発売予定` : `${s.latest.vol + 1}巻の発売日は未発表`);
+// 全シリーズが完結していたら、「次巻の予定」の代わりに完結を伝える
+const done = series.every(isCompleted);
+const heading = done ? (series.length > 1 ? '完結した巻数と最終巻の発売日' : `全${main.latest.vol}巻で完結・最終巻の発売日`) : '発売日と次巻の予定';
 
-const title = `${T}の最新刊は何巻？${d.titleSuffix ? `${d.titleSuffix}の` : ''}発売日と次巻の予定【${ym()}】`;
+const title = `${T}の最新刊は何巻？${d.titleSuffix ? `${d.titleSuffix}の` : ''}${heading}【${ym()}】`;
 const description = series.length > 1
-  ? `『${T}』の最新刊は、${series.map((s) => `${s.name}が${s.latest.vol}巻（${jpDate(s.latest.date)}発売）`).join('、')}です。次の巻の発売予定もまとめました。`
+  ? `『${T}』の最新刊は、${series.map((s) => `${s.name}が${s.latest.vol}巻（${jpDate(s.latest.date)}発売）`).join('、')}です。${done ? '最終巻まで発売されています。' : '次の巻の発売予定もまとめました。'}`
   : `『${T}』の最新刊は${main.latest.vol}巻（${jpDate(main.latest.date)}発売）です。${nextLabel(main)}。正規版で読む方法もまとめました。`;
 
 const toc = [
@@ -49,10 +52,13 @@ const faq = [
     q: `${series.length > 1 ? `${s.name}の` : ''}最新刊は何巻？`,
     a: `${s.latest.vol}巻です。${jpDate(s.latest.date)}に発売されました。`,
   })),
-  ...series.map((s) => ({
+  ...series.map((s) => isCompleted(s) ? {
+    q: `${series.length > 1 ? `${s.name}の` : ''}${s.latest.vol + 1}巻は出る？`,
+    a: `全${s.latest.vol}巻で完結しているため、${s.latest.vol + 1}巻の発売予定はありません。`,
+  } : {
     q: `${series.length > 1 ? `${s.name}の` : ''}次の巻（${s.next?.vol ?? s.latest.vol + 1}巻）はいつ発売？`,
     a: s.next ? `${jpDateW(s.next.date)}に発売予定です。` : `まだ公式に発表されていません（${dateLabel(d.checkedAt)}時点）。発表されしだい、このページを更新します。`,
-  })),
+  }),
   { q: '無料で読めるサイトはある？', a: '出版社の公式アプリや電子書籍ストアで、試し読みや無料キャンペーンが行われることがあります。無断で公開している海賊版サイトは違法で、ウイルスや詐欺の危険もあるので使わないようにしましょう。' },
 ];
 const faqLd = JSON.stringify({
@@ -65,7 +71,7 @@ import { ogPathOf } from '../../lib/og-cards';
 <Base title={title} description={description} ogImage={ogPathOf(f, 'saishinkan')} breadcrumbs={[{ name: T, href: workHref(f) }, { name: '最新刊' }]} rawTitle={T}>
   <div class="container">
     <section class="section card page-head" id="intro">
-      <h1>{T}の最新刊は何巻？発売日と次巻の予定</h1>
+      <h1>{T}の最新刊は何巻？{heading}</h1>
       <p style="margin-top:12px">{d.lead}</p>
       <p class="checked">{dateLabel(d.checkedAt)}に出版社の公式情報で確認</p>
     </section>
@@ -96,7 +102,7 @@ import { ogPathOf } from '../../lib/og-cards';
             <dt>発売日</dt><dd>{jpDateW(s.latest.date)}</dd>
             {yen(s.latest.price) && <><dt>価格</dt><dd>{yen(s.latest.price)}</dd></>}
             {s.latest.edition && <><dt>特装版</dt><dd>{s.latest.edition}</dd></>}
-            <dt>次の巻</dt><dd>{s.next ? `${s.next.vol}巻：${jpDateW(s.next.date)}発売予定${s.next.price ? `・${yen(s.next.price)}` : ''}` : `${s.latest.vol + 1}巻：未発表`}</dd>
+            <dt>次の巻</dt><dd>{isCompleted(s) ? `なし（全${s.latest.vol}巻で完結）` : s.next ? `${s.next.vol}巻：${jpDateW(s.next.date)}発売予定${s.next.price ? `・${yen(s.next.price)}` : ''}` : `${s.latest.vol + 1}巻：未発表`}</dd>
             <dt>著者</dt><dd>{s.creator}</dd>
             <dt>出版社</dt><dd>{s.publisher}（{s.label}）</dd>
             {s.magazine && <><dt>連載</dt><dd>{s.magazine}</dd></>}
