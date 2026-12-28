@@ -1,13 +1,44 @@
 {
  "title": "しろたん",
- "checkedAt": "2026-12-28",
+ "checkedAt": "2026-12-29",
  "services": {
-  "unext": "見放題"
+  "abema": "見放題",
+  "prime": "見放題",
+  "hulu": "見放題",
+  "unext": "見放題",
+  "danime": "見放題",
+  "dmmtv": "見放題",
+  "lemino": "見放題"
  },
+ "others": [
+  "テレ朝動画",
+  "TELASA",
+  "アニメ放題",
+  "バンダイチャンネル",
+  "アニメタイムズ",
+  "J:COM STREAM",
+  "milplus"
+ ],
  "sources": [
+  {
+   "name": "ABEMA TIMES（2026年12月20日時点の配信先の一覧）",
+   "url": "https://times.abema.tv/articles/-/10299165"
+  },
+  {
+   "name": "テレビ朝日・シンエイ動画ほかのプレスリリース（2026年10月28日・アニメ！アニメ！掲載）",
+   "url": "https://animeanime.jp/release/prtimes/20261028/322791.html"
+  },
   {
    "name": "U-NEXT 作品ページ",
    "url": "https://video.unext.jp/title/SID0316411"
+  },
+  {
+   "name": "ABEMA 作品ページ",
+   "url": "https://abema.tv/video/title/12-33"
+  },
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci?workId=29274"
   }
  ]
 }
