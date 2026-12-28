@@ -1,0 +1,21 @@
+{
+ "title": "しゃばけ",
+ "checkedAt": "2026-12-29",
+ "services": {
+  "prime": "独占見放題"
+ },
+ "sources": [
+  {
+   "name": "アニメ公式サイト（Prime Videoの案内）",
+   "url": "https://shabake-official.com/"
+  },
+  {
+   "name": "gamebiz（アニプレックスの発表。見放題独占配信）",
+   "url": "https://gamebiz.jp/news/412223"
+  },
+  {
+   "name": "JustWatch（2026年12月22日時点の配信先）",
+   "url": "https://www.justwatch.com/jp/テレビ番組/shiyabake-2025"
+  }
+ ]
+}
