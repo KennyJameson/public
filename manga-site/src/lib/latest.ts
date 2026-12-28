@@ -16,6 +16,8 @@ export type Series = {
   kind: string;
   latest: Vol;
   next: Vol | null;
+  /** 最終巻の巻数（完結が公式に発表されているときだけ）。最新刊がこの巻になると「完結」と表示する */
+  finalVol?: number;
   extra?: string;
   officialUrl: string;
   rakuten?: { title: string; publisher?: string; exclude?: string[] };
@@ -61,6 +63,8 @@ export const latestOf = (f: Franchise): LatestWork | null => {
   const w = works[f.key];
   return w ? { ...w, series: w.series.map(settle) } : null;
 };
+/** 最終巻まで発売済みか（最終巻の発売日が来るまでは、今までどおり次の巻の予定を出す） */
+export const isCompleted = (s: Series) => !!s.finalVol && !s.next && s.latest.vol >= s.finalVol;
 export const hasLatestPage = (f: Franchise) => !!works[f.key];
 export const latestHref = (f: Franchise) => `/${f.slug}/saishinkan/`;
 

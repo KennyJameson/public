@@ -21,7 +21,7 @@ import { timelineOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueO
 import { nextPicksOf } from '../../lib/similar';
 import { vodInfo, vodOrder } from '../../lib/anime';
 import { dateLabel } from '../../lib/offers';
-import { latestOf, latestHref, jpDate } from '../../lib/latest';
+import { latestOf, isCompleted, latestHref, jpDate } from '../../lib/latest';
 import { sequelOf, sequelHref, sequelLabel, statusText } from '../../lib/sequels';
 import {
   franchises, animeOf, kanaOf, richOf, mangaOf, hasMangaPage, latestVolumeNo,
@@ -171,7 +171,7 @@ const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).
                 <p class="choice-title">漫画を読む</p>
                 <p class="choice-desc">無料・お得に読む方法・最新刊・巻の一覧・作者の作品など</p>
                 <a class="btn choice-go" href={`/${f.slug}/manga/`}>漫画『{T}』へ<span aria-hidden="true">›</span></a>
-                {latest && <a class="choice-sub" href={latestHref(f)}>最新刊{latest.series[0].latest.vol}巻の発売日と次の巻の予定 ›</a>}
+                {latest && <a class="choice-sub" href={latestHref(f)}>最新刊{latest.series[0].latest.vol}巻の発売日{latest.series.every(isCompleted) ? '（完結）' : 'と次の巻の予定'} ›</a>}
               </div>
             </div>
           )}
@@ -205,7 +205,7 @@ const rk = animeOf(f).map((w) => currentRankOf(w.id)).filter((x) => x !== null).
           {latest.series.map((s) => (
             <span class="latest-link-row">{latest.series.length > 1 && <span class="muted">{s.name}</span>}<strong>{s.latest.vol}巻</strong>（{jpDate(s.latest.date)}発売）</span>
           ))}
-          <span class="latest-link-more">発売日と次の巻の予定を見る ›</span>
+          <span class="latest-link-more">{latest.series.every(isCompleted) ? '最終巻の発売日を見る' : '発売日と次の巻の予定を見る'} ›</span>
         </a>
       </section>
     )}

@@ -250,7 +250,8 @@
       "isbn": "9784088853185",
       "price": 572
      },
-     "officialUrl": "https://www.shueisha.co.jp/books/items/contents.html?isbn=978-4-08-885235-5"
+     "officialUrl": "https://www.shueisha.co.jp/books/items/contents.html?isbn=978-4-08-885235-5",
+     "finalVol": 31
     }
    ],
    "notes": [
@@ -711,7 +712,8 @@
       "isbn": "9784098641963"
      },
      "next": null,
-     "officialUrl": "https://shogakukan-comic.jp/book?isbn=9784098641963"
+     "officialUrl": "https://shogakukan-comic.jp/book?isbn=9784098641963",
+     "finalVol": 11
     }
    ],
    "notes": [
@@ -1018,7 +1020,7 @@
   },
   "Q85876636": {
    "titleSuffix": "",
-   "lead": "『僕の心のヤバイやつ』（桜井のりお）の漫画最新刊と、次の巻の発売予定をまとめました。",
+   "lead": "『僕の心のヤバイやつ』（桜井のりお）は、14巻で完結しました。最終巻の発売日をまとめました。",
    "checkedAt": "2026-12-28",
    "series": [
     {
@@ -1035,7 +1037,8 @@
       "edition": "約200ページの画集付き特装版も同時発売"
      },
      "next": null,
-     "officialUrl": "https://www.akitashoten.co.jp/comics/4253019242"
+     "officialUrl": "https://www.akitashoten.co.jp/comics/4253019242",
+     "finalVol": 14
     }
    ],
    "notes": [

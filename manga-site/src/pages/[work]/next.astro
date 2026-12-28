@@ -5,7 +5,7 @@
 import Base from '../../layouts/Base.astro';
 import { franchises, workHref, animeOf, bestVodOf, vodGroupsOf, ym, type Franchise } from '../../lib/franchise';
 import { vodInfo, vodOrder, vodUrl, confirmedOnly } from '../../lib/anime';
-import { latestOf, latestHref, jpDate } from '../../lib/latest';
+import { latestOf, isCompleted, latestHref, jpDate } from '../../lib/latest';
 import { dateLabel } from '../../lib/offers';
 import { lastRangeOf, rangeOf } from '../../lib/source-range';
 import { hasSequelPage, sequelOf, sequelOnAir, sequelLabel, sequelAnswer, statusText, ymdLabel, shortDate, hasStarted, sequelFranchises, sequelHref } from '../../lib/sequels';
@@ -163,7 +163,7 @@ import { pvListOfFranchise } from '../../lib/pv';
         <div class="next-box sequel-manga">
           {nextVol && <p class="strong">{coveredText}</p>}
           {mainSeries && <p class="muted">最新刊は{mainSeries.bookTitle && mainSeries.bookTitle !== T && `『${mainSeries.bookTitle}』`}{mainSeries.latest.vol}巻（{jpDate(mainSeries.latest.date)}発売）</p>}
-          {mainSeries && <a class="btn btn-outline" href={latestHref(f)}>最新刊と次の巻の発売日を見る</a>}
+          {mainSeries && <a class="btn btn-outline" href={latestHref(f)}>{isCompleted(mainSeries) ? '最終巻の発売日を見る' : '最新刊と次の巻の発売日を見る'}</a>}
         </div>
       </section>
     )}
