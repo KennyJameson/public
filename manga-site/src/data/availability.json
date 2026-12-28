@@ -84,7 +84,7 @@
    "note": "第2期の配信先です。"
   },
   "Q113110865": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "配信",
     "prime": "配信",
@@ -152,7 +152,7 @@
    "note": "第2期の配信先です。"
   },
   "Q125914887": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "danime": "配信（先行）",
     "unext": "配信（先行）",
@@ -187,7 +187,7 @@
    "note": "Season2の配信先です。"
   },
   "Q115754239": {
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "配信（最速）",
     "danime": "配信（最速）",
@@ -277,7 +277,7 @@
    "note": "2027年1月から配信予定。"
   },
   "Q137582771": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "danime": "配信（最速）",
     "abema": "配信",
@@ -483,7 +483,7 @@
    ]
   },
   "Q138745501": {
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "services": {
     "netflix": "配信（先行）",
     "unext": "配信",
@@ -607,7 +607,7 @@
    ]
   },
   "Q126958206": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "配信",
     "danime": "配信",
@@ -1499,7 +1499,7 @@
    "note": "第2期の配信先です。"
   },
   "Q22341674": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "見放題",
     "danime": "見放題",
@@ -1507,8 +1507,7 @@
     "netflix": "見放題",
     "hulu": "見放題",
     "prime": "見放題",
-    "unext": "見放題",
-    "lemino": "見放題"
+    "unext": "見放題"
    },
    "others": [
     "アニメ放題",
@@ -1516,9 +1515,8 @@
     "J:COM STREAM",
     "TELASA",
     "バンダイチャンネル",
-    "FOD",
-    "Pontaパス",
-    "milplus"
+    "milplus",
+    "FOD（都度課金）"
    ],
    "sources": [
     {
@@ -1526,7 +1524,7 @@
      "url": "https://onepunchman-anime.net/onair/"
     }
    ],
-   "note": "第3期の配信先です。"
+   "note": "第3期 第2クールの配信先です。"
   },
   "Q140041688": {
    "checkedAt": "2026-12-21",
@@ -2279,7 +2277,7 @@
    "note": "「業物語 かれんオウガ」の配信先です。"
   },
   "new-demons-crest": {
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-29",
    "services": {
     "prime": "独占配信"
    },
@@ -2291,7 +2289,7 @@
    ]
   },
   "Q140353833": {
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-29",
    "services": {
     "prime": "配信（先行）",
     "dmmtv": "配信（先行）",
@@ -2415,7 +2413,7 @@
    ]
   },
   "new-crowned-in-a-hundred-days": {
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "見放題",
     "prime": "見放題",
@@ -2440,7 +2438,7 @@
    ]
   },
   "Q141395078": {
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "見放題（先行）",
     "danime": "見放題（先行）",
@@ -2464,7 +2462,7 @@
    ]
   },
   "Q141341336": {
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "services": {
     "prime": "配信",
     "dmmtv": "配信",
@@ -2494,7 +2492,7 @@
    ]
   },
   "new-wanpaku-touken-ranbu": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "prime": "見放題",
     "danime": "見放題",
@@ -2538,7 +2536,7 @@
    ]
   },
   "new-komadori-mofmof-parade": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {},
    "others": [
     "YouTube（公式チャンネル）"
@@ -2551,7 +2549,7 @@
    ]
   },
   "new-karada-ni-ii-otoko": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "dmmtv": "配信（地上波同時）",
     "danime": "見放題",
@@ -2656,7 +2654,7 @@
    "note": "第2期の配信先です。"
   },
   "new-mofusand": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "配信",
     "prime": "配信",
@@ -3249,6 +3247,37 @@
      "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=29298&partId=29298001"
     }
    ]
+  },
+  "Q133300331": {
+   "checkedAt": "2026-12-29",
+   "services": {
+    "abema": "見放題",
+    "prime": "見放題",
+    "dmmtv": "見放題",
+    "danime": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題",
+    "netflix": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "Disney+",
+    "FOD",
+    "J:COM STREAM",
+    "milplus",
+    "TELASA",
+    "WOWOWオンデマンド",
+    "アニメ放題",
+    "ニコニコチャンネル",
+    "バンダイチャンネル"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
+     "url": "https://futsutsuka.net/onair/"
+    }
+   ],
+   "note": "第1クールの配信先です。"
   }
  }
 }

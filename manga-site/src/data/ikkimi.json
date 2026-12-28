@@ -833,14 +833,18 @@
     }
    ],
    "airEnd": "2026-12-29T23:59:00+09:00",
-   "end": "2026-12-29T23:59:00+09:00",
-   "free": "放送後に無料で見られる期間は発表されていないので、放送時間に見るのが確実",
+   "end": "2027-01-31T23:59:00+09:00",
+   "free": "第1期から第3期の最新話まで、1月末まで無料で見られます",
    "url": "https://abema.tv/channels/abema-anime/slots/Aabs9h768ZqmWX",
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "ABEMA プレスリリース（2026年12月18日・Game*Spark掲載）",
      "url": "https://www.gamespark.jp/release/prtimes/20261218/337402.html"
+    },
+    {
+     "name": "ABEMA プレスリリース（2026年12月4日・Game*Spark掲載）",
+     "url": "https://www.gamespark.jp/release/prtimes/20261204/333658.html"
     }
    ]
   },
@@ -1699,6 +1703,34 @@
     {
      "name": "ANIHK（公式Xの発表・日時）",
      "url": "https://anihk.com/ja/news/bang-dream-abema-three-series-marathon"
+    }
+   ]
+  },
+  {
+   "key": "abema-doraemon-2026-12",
+   "title": "ドラえもん",
+   "parts": "TVアニメ93話と映画10作品",
+   "service": "ABEMA",
+   "channel": "「ドラえもん」特設無料チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-29T00:00:00+09:00",
+     "label": "この日から2027年1月4日（月）まで毎日放送（開始時刻は未発表）"
+    }
+   ],
+   "airEnd": "2027-01-04T23:59:00+09:00",
+   "end": "2027-01-11T23:59:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/now-on-air/doraemon",
+   "checkedAt": "2026-12-29",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（2026年12月22日・リセマム掲載）",
+     "url": "https://resemom.jp/release/prtimes/20261222/243076.html"
+    },
+    {
+     "name": "ABEMA TIMES",
+     "url": "https://times.abema.tv/visions/articles/-/10300438"
     }
    ]
   }

@@ -298,7 +298,7 @@
      "text": "3rd seasonの放送・配信日が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "アニメ「シャングリラ・フロンティア」公式サイト ON AIR",
@@ -788,7 +788,7 @@
      "text": "Season2の放送・配信日が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「黒岩メダカに私の可愛いが通じない」公式サイト ON AIR",
@@ -900,7 +900,7 @@
      "text": "第3期の配信先と配信時刻を追加"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「マッシュル-MASHLE-」公式サイト ON AIR",
@@ -1165,7 +1165,7 @@
      "text": "放送日・配信日が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「地雷なんですか？地原さん」公式サイト ON AIR",
@@ -2228,7 +2228,7 @@
      "text": "追加キャストに間宮康弘・高梨謙吾・日高里菜"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「雑用付与術師が自分の最強に気付くまで」公式サイト ON AIR",
@@ -2548,7 +2548,7 @@
      "text": "Prime Videoでの先行配信など配信先を掲載"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「すだちの魔王城」公式サイト ON AIR",
@@ -2640,11 +2640,11 @@
     {
      "label": "第2クール",
      "start": "2027-01-06",
-     "broadcast": "テレビ朝日系全国ネット「IMAnimation W」毎週水曜23時45分ほか",
+     "broadcast": "テレビ朝日系全国ネット「IMAnimation W」毎週水曜23時45分、朝日放送 毎週水曜深夜1時3分、AT-X 1月10日から毎週日曜21時30分",
      "streamStart": "2027年1月7日（木）0時15分から順次配信"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "アニメ「魔法騎士レイアース」公式サイト ON AIR",
@@ -4966,7 +4966,7 @@
      "text": "ABEMA・dアニメストア先行など配信先が決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「死して生きるSSS級ハンター」公式サイト ONAIR",
@@ -5978,13 +5978,43 @@
     {
      "label": "第3期 第2クール",
      "start": "2027-01-09",
-     "broadcast": "テレビ東京ほか 毎週土曜23時、BSテレ東 毎週土曜24時"
+     "broadcast": "テレビ東京ほか 毎週土曜23時、BSテレ東 毎週土曜24時、AT-X 1月15日から毎週金曜23時、アニマックス 1月30日から毎週土曜23時30分",
+     "streamStart": "2027年1月9日（土）23時30分から見放題で順次配信",
+     "stream": [
+      {
+       "service": "netflix",
+       "day": "土",
+       "time": "23:30"
+      },
+      {
+       "service": "unext",
+       "day": "土",
+       "time": "23:30"
+      },
+      {
+       "service": "danime",
+       "day": "土",
+       "time": "23:30"
+      },
+      {
+       "service": "prime",
+       "day": "土",
+       "time": "23:30"
+      }
+     ],
+     "free": [
+      "ABEMA"
+     ]
     }
    ],
    "updates": [
     {
      "date": "2026-12-19",
      "text": "第3期第2クールの放送局が決定"
+    },
+    {
+     "date": "2026-12-25",
+     "text": "第2クールの配信開始日時が決定"
     }
    ],
    "sources": [
@@ -5993,7 +6023,7 @@
      "url": "https://onepunchman-anime.net/onair/"
     }
    ],
-   "checkedAt": "2026-12-24"
+   "checkedAt": "2026-12-29"
   },
   "Q136407355": {
    "officialSite": "https://www.marriagetoxin-anime.com/",
@@ -7779,7 +7809,7 @@
      "text": "配信サービスとエンディング曲が決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「アオハル・ワンスモア」公式サイト ON AIR / STAFF&CAST",
@@ -8173,11 +8203,75 @@
      "text": "第2クールの放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-28",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト ON AIR",
      "url": "https://futsutsuka.net/onair/"
+    },
+    {
+     "name": "TVアニメ「ふつつかな悪女ではございますが」公式サイト",
+     "url": "https://futsutsuka.net/"
+    }
+   ],
+   "cast": [
+    {
+     "role": "黄玲琳",
+     "name": "石見舞菜香"
+    },
+    {
+     "role": "朱慧月",
+     "name": "川井田夏海"
+    },
+    {
+     "role": "詠尭明",
+     "name": "古川慎"
+    },
+    {
+     "role": "辰宇",
+     "name": "梅原裕一郎"
+    },
+    {
+     "role": "莉莉",
+     "name": "菱川花菜"
+    },
+    {
+     "role": "黄冬雪",
+     "name": "ニケライ ファラナーゼ"
+    },
+    {
+     "role": "黄絹秀",
+     "name": "五十嵐麗"
+    },
+    {
+     "role": "金清佳",
+     "name": "中原麻衣"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "中村颯希"
+    },
+    {
+     "role": "監督",
+     "name": "山﨑みつえ"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "中村能子"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "菊池愛"
+    },
+    {
+     "role": "音楽",
+     "name": "橋本由香利"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "動画工房"
     }
    ]
   },
@@ -9783,7 +9877,7 @@
      "text": "1月8日からのテレビ放送と配信先を確認"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "アニメ「デモンズ・クレスト」公式サイト",
@@ -11467,7 +11561,7 @@
      "url": "https://100nichi-o.com/"
     }
    ],
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-29"
   },
   "new-ikki-tousen-archetype-advent": {
    "title": "一騎当千 Archetype Advent",
@@ -11891,7 +11985,7 @@
      "text": "1月6日からの放送と配信先を掲載"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「わんぱく！刀剣乱舞」公式サイト",
@@ -12079,7 +12173,7 @@
      "text": "1月10日からの放送情報を掲載"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "「こまどり モフモフパレード」公式サイト 放送・配信",
@@ -12161,7 +12255,7 @@
      "text": "1月3日からの放送と配信先を掲載"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "TVアニメ「カラダにイイ男」公式サイト On Air",
@@ -13518,8 +13612,10 @@
      "start": "2027-01-10",
      "broadcast": "テレ東系6局ネット「アニもり！」内 毎週日曜7時",
      "free": [
-      "YouTube"
-     ]
+      "YouTube",
+      "ABEMA"
+     ],
+     "streamStart": "QTORYの公式YouTubeチャンネルと各配信サービスで毎週水曜8時から順次配信"
     }
    ],
    "cast": [
@@ -13572,7 +13668,7 @@
      "text": "1月10日からテレ東系での放送が決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "アニメ「mofusand」公式サイト",
@@ -15706,9 +15802,13 @@
     {
      "date": "2026-12-25",
      "text": "第4期の題名が「超電磁砲F」に決定"
+    },
+    {
+     "date": "2026-12-28",
+     "text": "第4期の特報映像が公開"
     }
    ],
-   "checkedAt": "2026-12-26",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "電撃オンライン（2026年12月26日）",
@@ -15717,6 +15817,10 @@
     {
      "name": "MANTANWEB（2026年12月25日）",
      "url": "https://mantan-web.jp/article/20261225dog00m200077000a.html"
+    },
+    {
+     "name": "映画.com（2026年12月28日）",
+     "url": "https://anime.eiga.com/news/128234/"
     }
    ]
   },
@@ -19214,6 +19318,65 @@
     {
      "name": "電ファミニコゲーマー（2026年10月13日・放送と配信の開始）",
      "url": "https://news.denfaminicogamer.jp/news/261013l"
+    }
+   ]
+  },
+  "Q137602656": {
+   "officialSite": "https://ruridra-anime.jp/",
+   "seasons": [
+    {
+     "start": "2027",
+     "quarter": "2027-autumn",
+     "broadcast": "全国ネット（放送局・放送日時は未発表）"
+    }
+   ],
+   "cast": [
+    {
+     "role": "青木ルリ",
+     "name": "小見川千明"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "眞藤雅興"
+    },
+    {
+     "role": "監督",
+     "name": "山村卓也"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "樋口七海"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "門脇未来"
+    },
+    {
+     "role": "音楽",
+     "name": "Tomggg"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "京都アニメーション"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-28",
+     "text": "2027年秋の放送と青木ルリ役の声優が決定"
+    }
+   ],
+   "checkedAt": "2026-12-29",
+   "sources": [
+    {
+     "name": "TVアニメ「ルリドラゴン」公式サイト",
+     "url": "https://ruridra-anime.jp/"
+    },
+    {
+     "name": "電撃オンライン（2026年12月28日）",
+     "url": "https://dengekionline.com/article/202612/98822"
     }
    ]
   }
