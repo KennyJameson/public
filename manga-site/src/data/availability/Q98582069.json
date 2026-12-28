@@ -1,0 +1,13 @@
+{
+ "title": "うずまき",
+ "checkedAt": "2026-12-29",
+ "services": {
+  "netflix": "配信中"
+ },
+ "sources": [
+  {
+   "name": "Netflix 作品ページ（日本）",
+   "url": "https://www.netflix.com/jp/title/81776687"
+  }
+ ]
+}
