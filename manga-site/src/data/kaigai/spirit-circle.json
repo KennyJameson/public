@@ -1,0 +1,125 @@
+{
+ "slug": "spirit-circle",
+ "anime": [
+  "Q142028773"
+ ],
+ "title": "スピリットサークル",
+ "short": "スピリットサークル",
+ "date": "2026-12-30",
+ "scope": "第1〜7話のあと",
+ "checkedAt": "2026-12-29",
+ "lead": "12月27日に第1〜7話が一挙に放送・配信されたあと、海外で投稿された英語の感想を集めました。目立つのは「いいアニメ化」と喜ぶ声です。第1話のテンポはゆっくりめ、という声もありました。",
+ "image": {
+  "src": "/images/kaigai/spirit-circle.webp",
+  "width": 480,
+  "height": 270,
+  "alt": "アニメ『スピリットサークル』の場面。かばんを振り上げて追いかける石神鉱子と、あわてて逃げる桶屋風太",
+  "credit": "画像：PR TIMES ©水上悟志・少年画報社／ツインエンジン"
+ },
+ "groups": [
+  {
+   "id": "adapt",
+   "title": "いいアニメ化になっている"
+  },
+  {
+   "id": "love",
+   "title": "夢中になった"
+  },
+  {
+   "id": "first",
+   "title": "まず第1話を見た"
+  }
+ ],
+ "voices": [
+  {
+   "group": "top",
+   "ja": "すごくいい仕事をしてる！！",
+   "en": "they are doing such a good job!!",
+   "by": "miketoole.com",
+   "url": "https://bsky.app/profile/did:plc:pwlbex6tvna2mhy3wr2rlbai/post/3n5rozclfyk2g",
+   "at": "2026-12-29T03:18Z",
+   "likes": 15
+  },
+  {
+   "group": "adapt",
+   "ja": "全体として、今のところアニメ化にはかなり満足",
+   "en": "On the whole I'm pretty satisfied with the adaptation so far.",
+   "by": "jetzeroinfinity.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:sk7lz6owqtk3o76w3ofpdgoc/post/3n5nwcvn4kk2w",
+   "at": "2026-12-27T15:18Z",
+   "likes": 9
+  },
+  {
+   "group": "adapt",
+   "ja": "このアニメ化、すごく気に入ってる",
+   "en": "i'm liking the adaptation a lot",
+   "by": "gaywinduser.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:3s77klzyddva2sjmiesf5v7j/post/3n5phpcupoc2m",
+   "at": "2026-12-28T06:02Z",
+   "likes": 6
+  },
+  {
+   "group": "adapt",
+   "ja": "アニメ『スピリットサークル』、期待できる出だし",
+   "en": "spirit circle anime off to an encouraging start",
+   "by": "iro.obsidianmoonshine.com",
+   "url": "https://bsky.app/profile/did:plc:farqqrwujtxha7kavz7tnwrb/post/3n5pgf7za3c25",
+   "at": "2026-12-28T05:38Z",
+   "likes": 6
+  },
+  {
+   "group": "love",
+   "ja": "アニメに泣かされた",
+   "en": "the Spirit Circle anime had me crying",
+   "by": "jetzeroinfinity.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:sk7lz6owqtk3o76w3ofpdgoc/post/3n5nwcvn4kk2w",
+   "at": "2026-12-27T15:18Z",
+   "likes": 9
+  },
+  {
+   "group": "love",
+   "ja": "史上最高のアニメかもしれない",
+   "en": "That might be the greatest anime ever made",
+   "by": "exosailorscout.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:rbryyix3vblvx6lkt545wgni/post/3n5p374vegk2k",
+   "at": "2026-12-28T02:18Z",
+   "likes": 4
+  },
+  {
+   "group": "love",
+   "ja": "本当にいい作品。今すぐ見るのをおすすめする",
+   "en": "Spirit Circle is really good and I recommend you watch it right now.",
+   "by": "lettucekitteh.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:fkifznzh7jpzbrcuisvgdz6l/post/3n5pchiachs2u",
+   "at": "2026-12-28T04:28Z",
+   "likes": 4
+  },
+  {
+   "group": "love",
+   "ja": "ありがたい。まさにこれが見たかった",
+   "en": "Thank god man this is exactly what I wanted.",
+   "by": "akasinan.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:auu5ka2a7szilln4vzmk44qo/post/3n5pcv6ovxk2p",
+   "at": "2026-12-28T04:36Z",
+   "likes": 3
+  },
+  {
+   "group": "first",
+   "ja": "『惑星のさみだれ』のアニメも、これくらいきれいだったらよかったのに",
+   "en": "why couldn't the Hoshi No Samidare anime look this good?",
+   "by": "rahkshi.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:ael5iop6dmwew3vq3ab7xjih/post/3n5qhnvpiak2k",
+   "at": "2026-12-28T15:34Z",
+   "likes": 0
+  },
+  {
+   "group": "first",
+   "ja": "テンポは少しゆっくり。でも、急ぎ足よりはいい",
+   "en": "The pacing felt a little slow, but I'd rather that than rushed.",
+   "by": "jinglespigtails.bsky.social",
+   "url": "https://bsky.app/profile/did:plc:djlwyjjnlhlghozhl2pnd54x/post/3n5ocovjahk2w",
+   "at": "2026-12-27T18:59Z",
+   "likes": 0
+  }
+ ]
+}
