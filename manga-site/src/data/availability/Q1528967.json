@@ -1,0 +1,19 @@
+{
+ "title": "Kanon",
+ "checkedAt": "2026-12-30",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「Kanon」の検索結果（この作品は出ない）",
+   "url": "https://www.video.unext.jp/freeword/Kanon"
+  },
+  {
+   "name": "Filmarks（2026年11月時点の配信情報）",
+   "url": "https://filmarks.com/animes/2644/3366/vod"
+  }
+ ]
+}
