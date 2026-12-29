@@ -13323,6 +13323,51 @@
      "channel": "VAP Official"
     }
    ]
+  },
+  "Q101216684": {
+   "checkedAt": "2026-12-29",
+   "videos": [
+    {
+     "id": "loF1lARHRR4",
+     "title": "第1話（本編）",
+     "channel": "ちゃおチャンネル【公式】CIAO"
+    }
+   ]
+  },
+  "Q141784382": {
+   "checkedAt": "2026-12-29",
+   "videos": [
+    {
+     "id": "prn8i2DSthI",
+     "title": "第1話（本編）",
+     "channel": "うっかりペネロペ公式チャンネル"
+    },
+    {
+     "id": "W7VxvRoUHJ8",
+     "title": "第55話（本編）",
+     "channel": "うっかりペネロペ公式チャンネル"
+    }
+   ]
+  },
+  "Q2706986": {
+   "checkedAt": "2026-12-29",
+   "videos": [
+    {
+     "id": "_0066wttSb0",
+     "title": "オープニング",
+     "channel": "TAB Channel / タブ【Toei Animation Beyond】"
+    }
+   ]
+  },
+  "Q11673894": {
+   "checkedAt": "2026-12-29",
+   "videos": [
+    {
+     "id": "7w75dzq4Hug",
+     "title": "第1話（本編）",
+     "channel": "サンライズ  SUNRISE Official "
+    }
+   ]
   }
  }
 }
