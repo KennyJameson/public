@@ -1,0 +1,6 @@
+{
+  "_説明": "Wikidataの話数や1話の長さ（分）が違う・足りない作品だけ、正しい数を書く。キーはWikidataのアニメID。episodes は全シリーズを足した話数、minutes は1話（映画・OVAは本編）の長さで、直す方だけ書けばよい。sourceに確認したページ",
+  "works": {
+    "Q141784382": { "episodes": 80, "minutes": 5, "title": "うっかりペネロペ（28＋26＋13＋13話）", "source": ["https://www.nippon-animation.co.jp/work/1906/", "https://www.nippon-animation.co.jp/work/1920/", "https://thetvdb.com/series/penelope/allseasons/official"] }
+  }
+}
