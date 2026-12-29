@@ -423,17 +423,26 @@
     {
      "start": "2026-12-22T00:30:00+09:00",
      "label": "無料公開スタート（全話いつでも見られます）"
+    },
+    {
+     "start": "2026-12-31T11:00:00+09:00",
+     "label": "全22話の一挙放送",
+     "url": "https://abema.tv/channels/abema-anime/slots/8fwPwzu91Zudu9"
     }
    ],
    "airEnd": "2027-01-19T00:30:00+09:00",
    "end": "2027-01-19T00:30:00+09:00",
    "free": "2027年1月18日（月）24時30分まで全話無料",
    "url": "https://abema.tv/video/title/172-61",
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "ABEMA プレスリリース（PR TIMES）",
      "url": "https://prtimes.com/main/html/rd/p/000004434.000064643.html"
+    },
+    {
+     "name": "ABEMA プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004553.000064643.html"
     }
    ]
   },
@@ -734,17 +743,26 @@
     {
      "start": "2026-12-26T00:00:00+09:00",
      "label": "無料公開スタート（開始時刻は未発表）"
+    },
+    {
+     "start": "2027-01-01T09:00:00+09:00",
+     "label": "全24話の一挙放送",
+     "url": "https://abema.tv/channels/abema-anime/slots/8fwQcCe3ikF5Xd"
     }
    ],
    "airEnd": "2027-03-20T23:59:00+09:00",
    "end": "2027-03-20T23:59:00+09:00",
    "free": "2027年3月20日まで全話無料",
    "url": "https://abema.tv/video/title/26-199",
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "sources": [
     {
      "name": "電ファミニコゲーマー（2026年12月23日・ABEMA発表）",
      "url": "https://news.denfaminicogamer.jp/news/2612232k"
+    },
+    {
+     "name": "ABEMA プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004553.000064643.html"
     }
    ]
   },
@@ -1731,6 +1749,204 @@
     {
      "name": "ABEMA TIMES",
      "url": "https://times.abema.tv/visions/articles/-/10300438"
+    }
+   ]
+  },
+  {
+   "key": "abema-lycoris-2027-01",
+   "title": "リコリス・リコイル",
+   "parts": "全13話",
+   "service": "ABEMA",
+   "channel": "ABEMA アニメSPECIAL2チャンネル",
+   "slots": [
+    {
+     "start": "2027-01-01T16:00:00+09:00",
+     "label": "全13話（1回目）",
+     "url": "https://abema.tv/channels/anime-special-2/slots/8j5kJ5NiQ1XfuH"
+    },
+    {
+     "start": "2027-01-01T22:00:00+09:00",
+     "label": "全13話（2回目）"
+    },
+    {
+     "start": "2027-01-02T04:00:00+09:00",
+     "label": "全13話（3回目）"
+    }
+   ],
+   "airEnd": "2027-01-02T10:00:00+09:00",
+   "end": "2027-01-09T10:00:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/anime-special-2/slots/8j5kJ5NiQ1XfuH",
+   "checkedAt": "2026-12-29",
+   "sources": [
+    {
+     "name": "ファミ通.com（2026年12月29日・ABEMA発表）",
+     "url": "https://www.famitsu.com/article/202612/98828"
+    },
+    {
+     "name": "電ファミニコゲーマー（2026年12月29日・ABEMA発表）",
+     "url": "https://news.denfaminicogamer.jp/news/261229i"
+    }
+   ]
+  },
+  {
+   "key": "abema-killlakill-2027-01",
+   "title": "キルラキル",
+   "parts": "全24話",
+   "service": "ABEMA",
+   "channel": "ABEMA アニメSPECIAL2チャンネル",
+   "slots": [
+    {
+     "start": "2027-01-02T10:00:00+09:00",
+     "label": "全24話（1回目）",
+     "url": "https://abema.tv/channels/anime-special-2/slots/EoYHMnuRfHw7gb"
+    },
+    {
+     "start": "2027-01-02T22:00:00+09:00",
+     "label": "全24話（2回目）"
+    }
+   ],
+   "airEnd": "2027-01-03T10:00:00+09:00",
+   "end": "2027-01-10T10:00:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/anime-special-2/slots/EoYHMnuRfHw7gb",
+   "checkedAt": "2026-12-29",
+   "sources": [
+    {
+     "name": "ファミ通.com（2026年12月29日・ABEMA発表）",
+     "url": "https://www.famitsu.com/article/202612/98828"
+    },
+    {
+     "name": "電ファミニコゲーマー（2026年12月29日・ABEMA発表）",
+     "url": "https://news.denfaminicogamer.jp/news/261229i"
+    }
+   ]
+  },
+  {
+   "key": "abema-darlifra-2027-01",
+   "title": "ダーリン・イン・ザ・フランキス",
+   "parts": "全24話",
+   "service": "ABEMA",
+   "channel": "ABEMA アニメSPECIAL2チャンネル",
+   "slots": [
+    {
+     "start": "2027-01-03T10:00:00+09:00",
+     "label": "全24話（1回目）",
+     "url": "https://abema.tv/channels/anime-special-2/slots/8j5kyVETYximRh"
+    },
+    {
+     "start": "2027-01-03T22:00:00+09:00",
+     "label": "全24話（2回目）"
+    }
+   ],
+   "airEnd": "2027-01-04T10:00:00+09:00",
+   "end": "2027-01-11T10:00:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/anime-special-2/slots/8j5kyVETYximRh",
+   "checkedAt": "2026-12-29",
+   "sources": [
+    {
+     "name": "ファミ通.com（2026年12月29日・ABEMA発表）",
+     "url": "https://www.famitsu.com/article/202612/98828"
+    },
+    {
+     "name": "電ファミニコゲーマー（2026年12月29日・ABEMA発表）",
+     "url": "https://news.denfaminicogamer.jp/news/261229i"
+    }
+   ]
+  },
+  {
+   "key": "abema-onepunchman-2027-01",
+   "title": "ワンパンマン",
+   "parts": "第1期〜第3期第1クール（#1〜36）",
+   "service": "ABEMA",
+   "channel": "ABEMAアニメチャンネル",
+   "slots": [
+    {
+     "start": "2027-01-02T10:00:00+09:00",
+     "label": "第1期（#1〜12）",
+     "url": "https://abema.tv/channels/abema-anime/slots/8conNh2xtsdax7"
+    },
+    {
+     "start": "2027-01-02T15:45:00+09:00",
+     "label": "第2期（#13〜24）",
+     "url": "https://abema.tv/channels/abema-anime/slots/8coo3Vj289c22B"
+    },
+    {
+     "start": "2027-01-03T04:00:00+09:00",
+     "label": "第3期 第1クール（#25〜36）",
+     "url": "https://abema.tv/channels/abema-anime/slots/8conNzcoriEvBH"
+    }
+   ],
+   "airEnd": "2027-01-03T10:00:00+09:00",
+   "end": "2027-01-06T10:00:00+09:00",
+   "free": "放送後3日間は無料で見られます",
+   "url": "https://abema.tv/channels/abema-anime/slots/8conNh2xtsdax7",
+   "checkedAt": "2026-12-29",
+   "sources": [
+    {
+     "name": "ABEMA プレスリリース（PR TIMES）",
+     "url": "https://prtimes.com/main/html/rd/p/000004553.000064643.html"
+    }
+   ]
+  },
+  {
+   "key": "abema-datealive-2027-01",
+   "title": "デート・ア・ライブ",
+   "parts": "第1期〜第5期・劇場版・デート・ア・バレット",
+   "service": "ABEMA",
+   "channel": "ABEMA",
+   "slots": [
+    {
+     "start": "2027-01-01T13:30:00+09:00",
+     "label": "デート・ア・ライブ（1〜12話）",
+     "url": "https://abema.tv/channels/late-night-anime/slots/9QBhH8JxR2KX8K"
+    },
+    {
+     "start": "2027-01-01T20:00:00+09:00",
+     "label": "デート・ア・ライブII（1〜10話）",
+     "url": "https://abema.tv/channels/late-night-anime/slots/9QBhGXGHfNUVdZ"
+    },
+    {
+     "start": "2027-01-02T01:30:00+09:00",
+     "label": "デート・ア・ライブIII（1〜12話）",
+     "url": "https://abema.tv/channels/late-night-anime/slots/AFJf4eBykvjz23"
+    },
+    {
+     "start": "2027-01-02T07:30:00+09:00",
+     "label": "デート・ア・ライブIV（1〜12話）",
+     "url": "https://abema.tv/channels/late-night-anime/slots/AFJf4KpL5H8ins"
+    },
+    {
+     "start": "2027-01-02T13:30:00+09:00",
+     "label": "デート・ア・ライブV（1〜12話）",
+     "url": "https://abema.tv/channels/late-night-anime/slots/AFJezPsD5L1UC7"
+    },
+    {
+     "start": "2027-01-02T19:30:00+09:00",
+     "label": "劇場版 万由里ジャッジメント",
+     "url": "https://abema.tv/channels/late-night-anime/slots/9QBhHj1E1UFqYT"
+    },
+    {
+     "start": "2027-01-02T21:00:00+09:00",
+     "label": "デート・ア・バレット デッド・オア・バレット",
+     "url": "https://abema.tv/channels/late-night-anime/slots/9QBhE6RwQuRCW3"
+    },
+    {
+     "start": "2027-01-02T21:30:00+09:00",
+     "label": "デート・ア・バレット ナイトメア・オア・クイーン",
+     "url": "https://abema.tv/channels/late-night-anime/slots/9QBhGpj3H81TBd"
+    }
+   ],
+   "airEnd": "2027-01-02T22:05:00+09:00",
+   "end": "2027-01-02T22:05:00+09:00",
+   "free": "放送後の無料期間は発表されていない",
+   "url": "https://abema.tv/channels/late-night-anime/slots/9QBhH8JxR2KX8K",
+   "checkedAt": "2026-12-29",
+   "sources": [
+    {
+     "name": "「デート・ア・ライブF Last Date」公式サイト（2026年12月26日）",
+     "url": "https://date-a-livef-anime.com/news/?p=64"
     }
    ]
   }
