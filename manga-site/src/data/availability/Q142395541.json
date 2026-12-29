@@ -1,0 +1,26 @@
+{
+ "title": "OH!MYコンブ",
+ "checkedAt": "2026-12-30",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "Prime Video",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年11月時点の情報で確かめています。dアニメストアは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXTの検索結果（この作品は出ない）",
+   "url": "https://www.video.unext.jp/freeword/OH%21MY%E3%82%B3%E3%83%B3%E3%83%96"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年11月時点）",
+   "url": "https://filmarks.com/animes/3638/4912/vod"
+  }
+ ]
+}
