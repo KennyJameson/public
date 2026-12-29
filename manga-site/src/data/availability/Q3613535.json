@@ -1,0 +1,20 @@
+{
+ "title": "アマガミSS",
+ "checkedAt": "2026-12-30",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「アマガミSS」",
+   "url": "https://video.unext.jp/title/SID0010850"
+  },
+  {
+   "name": "バンダイチャンネル「アマガミSS」",
+   "url": "https://www.b-ch.com/titles/4125/"
+  }
+ ]
+}
