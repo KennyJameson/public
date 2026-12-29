@@ -1,0 +1,19 @@
+{
+ "title": "PSYREN -サイレン-",
+ "status": "known",
+ "book": "漫画",
+ "aired": [
+  { "label": "第1期（第10話まで）", "volume": 5, "partial": true }
+ ],
+ "upcomingScope": "影虎奪還編",
+ "basis": "titles",
+ "checkedAt": "2026-12-29",
+ "recheckAt": "2027-03-29",
+ "sources": [
+  { "name": "TVアニメ「PSYREN -サイレン-」公式サイト（第10話のあらすじ）", "url": "https://psyren-anime.com/story/call10" },
+  { "name": "WEBザテレビジョン（各話の題名）", "url": "https://thetv.jp/program/0001076890/plot/" },
+  { "name": "Wikipedia英語版（原作の収録話の一覧）", "url": "https://en.wikipedia.org/wiki/List_of_Psyren_chapters" },
+  { "name": "つぎの巻（アニメは原作の何巻までの記事）", "url": "https://tsuginokan.com/work/psyren/" },
+  { "name": "Anime Corner（第11話からの放送日の記事）", "url": "https://animecorner.me/psyren-anime-new-episodes-announced/" }
+ ]
+}
