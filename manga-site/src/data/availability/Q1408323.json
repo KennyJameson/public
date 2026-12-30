@@ -1,0 +1,24 @@
+{
+ "title": "劇場版「ああっ女神さまっ」",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「ああっ女神さまっ」の検索結果（劇場版は出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E3%81%82%E3%81%82%E3%81%A3%E5%A5%B3%E7%A5%9E%E3%81%95%E3%81%BE%E3%81%A3"
+  },
+  {
+   "name": "Filmarks 動画配信（2026年11月時点で配信なし）",
+   "url": "https://filmarks.com/movies/29953/vod"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "title": "ファンタジスタドール",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "dアニメストア",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "sources": [
+  {
+   "name": "dアニメストア 作品ページ（現在公開されていない）",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci?workId=10929"
+  },
+  {
+   "name": "U-NEXT「ファンタジスタドール」の検索結果（この作品は出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E3%83%95%E3%82%A1%E3%83%B3%E3%82%BF%E3%82%B8%E3%82%B9%E3%82%BF%E3%83%89%E3%83%BC%E3%83%AB"
+  },
+  {
+   "name": "Filmarks 動画配信（2026年11月時点で配信なし）",
+   "url": "https://filmarks.com/animes/798/1617/vod"
+  }
+ ]
+}
