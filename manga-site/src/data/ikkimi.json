@@ -288,9 +288,9 @@
      "label": "全26話"
     }
    ],
-   "start": null,
+   "start": "2026-12-25T17:00:00+09:00",
    "end": "2027-01-07T16:59:00+09:00",
-   "checkedAt": "2026-12-26",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "電ファミニコゲーマー（2026年12月26日）",
@@ -299,6 +299,10 @@
     {
      "name": "YouTube アニメタイムズ",
      "url": "https://www.youtube.com/watch?v=qR_sc5W0_24"
+    },
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
     }
    ]
   },
@@ -407,6 +411,308 @@
     {
      "name": "YouTube アニメタイムズ",
      "url": "https://www.youtube.com/watch?v=Nhs63nJXBvQ"
+    }
+   ]
+  },
+  {
+   "key": "molcar-2026-12",
+   "title": "PUI PUI モルカー",
+   "episodes": "第1期 全12話＋DRIVING SCHOOL 全12話",
+   "channel": "TVアニメ『PUI PUI モルカー』公式",
+   "channelUrl": "https://www.youtube.com/@molcar_anime",
+   "videos": [
+    {
+     "id": "ttCW91aguXc",
+     "label": "DRIVING SCHOOL 全12話"
+    },
+    {
+     "id": "9Lo8RuUJKs0",
+     "label": "第1期 全12話"
+    }
+   ],
+   "start": "2026-12-30T00:00:00+09:00",
+   "end": "2027-01-03T23:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "「PUI PUI モルカー」公式サイト",
+     "url": "https://molcar-anime.com/news/"
+    },
+    {
+     "name": "ファミ通.com（配信期間）",
+     "url": "https://www.famitsu.com/article/202612/98083"
+    }
+   ]
+  },
+  {
+   "key": "hajime-no-ippo-1-10-2026-12",
+   "title": "はじめの一歩",
+   "episodes": "第1話〜第10話（以後は毎週金曜に5話ずつ、2027年4月16日まで）",
+   "channel": "VAP Official",
+   "channelUrl": "https://www.youtube.com/@video_vap",
+   "videos": [
+    {
+     "id": "lJBUepIjNDw",
+     "label": "第1話〜第10話"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-08T17:00:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "YouTube VAP Official（動画の説明にある配信スケジュール）",
+     "url": "https://www.youtube.com/watch?v=lJBUepIjNDw"
+    }
+   ]
+  },
+  {
+   "key": "initial-d-2nd-2026-12",
+   "title": "頭文字D Second Stage",
+   "episodes": "全13話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "xAC656TF58I",
+     "label": "全13話"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-07T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "initial-d-3rd-2026-12",
+   "title": "頭文字D Third Stage",
+   "episodes": "本編",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "q-Zvg0DqpT8",
+     "label": "本編"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-07T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "initial-d-4th-2026-12",
+   "title": "頭文字D Fourth Stage",
+   "episodes": "全24話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "_2BloNgvxf8",
+     "label": "全24話"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-07T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "initial-d-5th-2026-12",
+   "title": "頭文字D Fifth Stage",
+   "episodes": "全14話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "0vGyr1dcVKI",
+     "label": "全14話"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-07T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "initial-d-final-2026-12",
+   "title": "頭文字D Final Stage",
+   "episodes": "全4話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "qSN2BHVR4OI",
+     "label": "全4話"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-07T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "initial-d-legend-2026-12",
+   "title": "新劇場版「頭文字D」",
+   "episodes": "Legend1 -覚醒-・Legend2 -闘走-・Legend3 -夢現-",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "dSAj8E3cgrc",
+     "label": "Legend1 -覚醒-"
+    },
+    {
+     "id": "JcVnUs60GUg",
+     "label": "Legend2 -闘走-"
+    },
+    {
+     "id": "KraDsZ3Jpoc",
+     "label": "Legend3 -夢現-"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-07T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "mf-ghost-2-2026-12",
+   "title": "MFゴースト 2nd Season",
+   "episodes": "全12話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "XlV_VeLvTLs",
+     "label": "全12話"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-07T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "nagatoro-2-2026-12",
+   "title": "イジらないで、長瀞さん 2nd Attack",
+   "episodes": "全12話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "G_2qmyuO9mc",
+     "label": "全12話"
+    }
+   ],
+   "start": "2026-12-25T17:00:00+09:00",
+   "end": "2027-01-25T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "kimiai-2026-12",
+   "title": "「きみを愛する気はない」と言った次期公爵様がなぜか溺愛してきます",
+   "episodes": "全12話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "HaVArpjRSUQ",
+     "label": "全12話"
+    }
+   ],
+   "start": "2026-12-25T18:00:00+09:00",
+   "end": "2027-01-10T23:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "beck-2026-12",
+   "title": "BECK",
+   "episodes": "全26話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "BbL-oB7jvBc",
+     "label": "全26話"
+    }
+   ],
+   "start": "2026-12-18T17:00:00+09:00",
+   "end": "2027-01-18T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
+    }
+   ]
+  },
+  {
+   "key": "reborn-1-33-2026-12",
+   "title": "家庭教師ヒットマンREBORN!",
+   "episodes": "第1話〜第33話",
+   "channel": "アニメタイムズ",
+   "channelUrl": "https://www.youtube.com/@animetimes-ch",
+   "videos": [
+    {
+     "id": "ov24JrNuRjg",
+     "label": "第1話〜第33話"
+    }
+   ],
+   "start": "2026-12-11T17:00:00+09:00",
+   "end": "2027-01-11T16:59:00+09:00",
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメタイムズ公式YouTubeの告知",
+     "url": "https://www.youtube.com/@animetimes-ch/posts"
     }
    ]
   }
