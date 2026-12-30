@@ -339,7 +339,7 @@
    ]
   },
   "Q136243033": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "unext": "見放題（最速）",
     "netflix": "見放題",
@@ -371,7 +371,7 @@
    ]
   },
   "Q138581827": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "prime": "見放題（最速先行）",
     "danime": "見放題",
@@ -402,7 +402,7 @@
    ]
   },
   "Q140135377": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "見放題（最速）",
     "unext": "見放題（最速）",
@@ -468,7 +468,7 @@
    ]
   },
   "Q136409695": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "配信（最速）",
     "unext": "配信（最速）",
@@ -490,7 +490,8 @@
     "HAPPY!動画",
     "ビデオマーケット",
     "music.jp",
-    "カンテレドーガ"
+    "カンテレドーガ",
+    "MBS動画イズム"
    ],
    "sources": [
     {
@@ -529,7 +530,7 @@
    ]
   },
   "Q138284603": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "配信（最速）",
     "abema": "配信（最速）",
@@ -564,7 +565,7 @@
    ]
   },
   "Q135658547": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "見放題（最速）",
     "danime": "見放題（最速）",
@@ -594,7 +595,7 @@
    ]
   },
   "Q140435560": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "netflix": "見放題",
     "prime": "見放題",
@@ -1074,7 +1075,7 @@
    ]
   },
   "Q124407941": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "配信",
     "unext": "配信",
@@ -1090,7 +1091,16 @@
     "アニメ放題",
     "ニコニコチャンネル",
     "バンダイチャンネル",
-    "FOD"
+    "FOD",
+    "Rチャンネル",
+    "HAPPY!動画",
+    "ふらっと動画",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ",
+    "ムービーフルPlus",
+    "ムービーフル",
+    "OnGenムービー"
    ],
    "sources": [
     {
@@ -1459,7 +1469,7 @@
    ]
   },
   "Q136407355": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "見放題",
     "dmmtv": "見放題",
@@ -1478,7 +1488,11 @@
     "milplus",
     "FOD",
     "カンテレドーガ",
-    "ニコニコチャンネル"
+    "ニコニコチャンネル",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "ムービーフル"
    ],
    "sources": [
     {
@@ -1489,7 +1503,7 @@
    "note": "第2期の配信先です。"
   },
   "Q130239943": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "配信",
     "dmmtv": "配信",
@@ -2693,7 +2707,7 @@
    ]
   },
   "Q130958449": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "見放題（先行）",
     "dmmtv": "見放題（先行）",
@@ -3295,6 +3309,34 @@
     }
    ],
    "note": "第1クールの配信先です。"
+  },
+  "new-beat-and-motion": {
+   "checkedAt": "2026-12-30",
+   "services": {
+    "netflix": "独占配信（2027年配信予定）"
+   },
+   "others": [],
+   "sources": [
+    {
+     "name": "アニメ「BEAT&MOTION」公式サイト",
+     "url": "https://beatandmotion-anime.com"
+    }
+   ],
+   "note": "2027年に配信予定。"
+  },
+  "new-death-stranding-isolations": {
+   "checkedAt": "2026-12-30",
+   "services": {},
+   "others": [
+    "Disney+"
+   ],
+   "sources": [
+    {
+     "name": "ディズニープラス公式",
+     "url": "https://www.disneyplus.com/ja-jp/explore/articles/death_stranding_isolations_1113"
+    }
+   ],
+   "note": "2027年に独占配信予定。"
   }
  }
 }

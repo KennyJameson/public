@@ -1737,7 +1737,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「風を継ぐもの」公式サイト ON AIR",
@@ -1828,7 +1828,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「ブレス」公式サイト ON AIR",
@@ -1841,7 +1841,7 @@
    "seasons": [
     {
      "start": "2027-01-09",
-     "broadcast": "TOKYO MX・BS11ほか 毎週土曜23時30分（連続2クール）",
+     "broadcast": "TOKYO MX・とちぎテレビ・群馬テレビ・BS11 毎週土曜23時30分、MBS 毎週土曜27時8分（連続2クール）",
      "streamStart": "ABEMA・U-NEXT・アニメ放題で1月9日（土）23時30分から地上波同時・最速配信。1月12日（火）からほかのサービスで配信",
      "stream": [
       {
@@ -1924,7 +1924,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「電撃デイジー」公式サイト ON AIR",
@@ -2051,7 +2051,7 @@
    "seasons": [
     {
      "start": "2027-01-05",
-     "broadcast": "TOKYO MX 毎週火曜23時、MBS 毎週火曜27時、BS11 毎週火曜25時ほか",
+     "broadcast": "TOKYO MX 毎週火曜23時、MBS 毎週火曜27時、BS11 毎週火曜25時、テレビ愛知 毎週火曜26時5分、AT-X 1月7日から毎週木曜22時、とちぎテレビ 1月7日から毎週木曜23時",
      "streamStart": "dアニメストア・U-NEXT・アニメ放題で1月5日（火）22時30分から地上波先行・最速配信。1月10日（日）から毎週日曜22時30分にほかのサービスで配信",
      "stream": [
       {
@@ -2146,7 +2146,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「茉莉花官吏伝」公式サイト ON AIR",
@@ -2329,7 +2329,7 @@
    "seasons": [
     {
      "start": "2027-01-01",
-     "broadcast": "AT-X 1月1日から毎週金曜22時30分、TOKYO MX 1月8日から毎週金曜25時、BS日テレ 毎週金曜26時ほか",
+     "broadcast": "AT-X 1月1日から毎週金曜22時30分、TOKYO MX 1月8日から毎週金曜25時、BS日テレ 1月8日から毎週金曜26時、CBCテレビ 1月8日から毎週金曜26時23分（初回は26時59分）",
      "streamStart": "dアニメストア・ABEMA・U-NEXT・アニメ放題で1月1日（金）25時から地上波先行・最速配信。1月8日からほかのサービスで順次配信",
      "stream": [
       {
@@ -2409,7 +2409,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「おデブ悪女に転生したら、なぜかラスボス王子様に執着されています」公式サイト ON AIR",
@@ -2432,7 +2432,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「欠けた月のメルセデス」公式サイト ON AIR",
@@ -2649,7 +2649,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「MURCIÉLAGO -ムルシエラゴ-」公式サイト ON AIR",
@@ -3729,7 +3729,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「ゾンビのあふれた世界で俺だけが襲われない」公式サイト ON AIR",
@@ -5317,7 +5317,7 @@
    "seasons": [
     {
      "start": "2027-01-07",
-     "broadcast": "TOKYO MX 毎週木曜24時30分、BS11 毎週木曜24時30分、群馬テレビ 毎週木曜25時、メ～テレ 毎週木曜26時30分、MBS 毎週土曜27時38分（1月9日から）",
+     "broadcast": "TOKYO MX 毎週木曜24時30分、BS11 毎週木曜24時30分、群馬テレビ 毎週木曜25時、メ～テレ 毎週木曜26時30分、MBS 毎週土曜27時38分（1月9日から）、AT-X 毎週月曜23時（1月11日から）",
      "streamStart": "dアニメストア・DMM TVで1月7日（木）25時から見放題先行配信。ほかのサービスは1月10日（日）25時から順次配信",
      "stream": [
       {
@@ -5342,6 +5342,10 @@
        "day": "日",
        "time": "25:00"
       }
+     ],
+     "free": [
+      "ABEMA",
+      "ニコニコ生放送"
      ]
     }
    ],
@@ -5415,7 +5419,7 @@
      "text": "放送日・放送局が決定"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「異世界マンチキン」公式サイト ON AIR",
@@ -6165,7 +6169,7 @@
      "url": "https://www.marriagetoxin-anime.com/onair/index.html"
     }
    ],
-   "checkedAt": "2026-12-25"
+   "checkedAt": "2026-12-30"
   },
   "Q130239943": {
    "officialSite": "https://yaiba-pr.com/",
@@ -6249,7 +6253,7 @@
      "url": "https://yaiba-pr.com/onair/index.html"
     }
    ],
-   "checkedAt": "2026-12-25"
+   "checkedAt": "2026-12-30"
   },
   "Q140041688": {
    "officialSite": "https://tempal-anime.net/",
@@ -10208,7 +10212,7 @@
      "text": "1月22日の劇場公開が決定"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "劇場版「アイカツスターズ！」公式サイト",
@@ -13312,7 +13316,7 @@
      "name": "feel."
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「のあ先輩はともだち。」公式サイト",
@@ -15653,7 +15657,7 @@
      "text": "新作が1月8日からテレビ東京で放送"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "テレビ東京 番組公式ページ",
@@ -15800,7 +15804,7 @@
      "name": "サンライズ"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "「機動戦士ガンダムSEED FREEDOM」公式サイト",
@@ -20384,6 +20388,194 @@
     {
      "name": "電撃オンライン（放送時期・スタッフ）",
      "url": "https://dengekionline.com/article/202610/92616"
+    }
+   ]
+  },
+  "Q142305005": {
+   "officialSite": "https://killershark.jp/",
+   "seasons": [
+    {
+     "broadcast": "放送時期は未発表"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "くぼけん"
+    },
+    {
+     "role": "監督",
+     "name": "深瀬重"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "村越繁"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "郁山想"
+    },
+    {
+     "role": "音楽",
+     "name": "井内啓二"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "スタジオリングス"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-11-27",
+     "text": "TVアニメ化が発表"
+    }
+   ],
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "TVアニメ「異世界喰滅のサメ」公式サイト",
+     "url": "https://killershark.jp/"
+    },
+    {
+     "name": "PR TIMES（2026年11月27日）",
+     "url": "https://prtimes.com/main/html/rd/p/000001061.000049835.html"
+    }
+   ]
+  },
+  "Q142347684": {
+   "officialSite": "https://koekano.com/",
+   "seasons": [
+    {
+     "broadcast": "放送時期は未発表。カンテレ・フジテレビ系全国ネット「火アニバル!!」枠で放送"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "矢村いち"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-01",
+     "text": "TVアニメ化が発表"
+    }
+   ],
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "TVアニメ「声がだせない少女は「彼女が優しすぎる」と思っている」公式サイト",
+     "url": "https://koekano.com/"
+    }
+   ]
+  },
+  "new-beat-and-motion": {
+   "title": "BEAT&MOTION",
+   "en": "Beat and Motion",
+   "type": "Webアニメ",
+   "officialSite": "https://beatandmotion-anime.com",
+   "seasons": [
+    {
+     "start": "2027",
+     "streamStart": "2027年にNetflixで世界独占配信"
+    }
+   ],
+   "cast": [
+    {
+     "role": "平山竜彦",
+     "name": "梅田修一朗"
+    },
+    {
+     "role": "柏木ニコ",
+     "name": "胡麻鶴彩"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "藤田直樹"
+    },
+    {
+     "role": "監督",
+     "name": "駒田由貴"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "森江美咲"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "青木一紀"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "MAPPA"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-06-19",
+     "text": "2027年にNetflixで独占配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "アニメ「BEAT&MOTION」公式サイト",
+     "url": "https://beatandmotion-anime.com"
+    },
+    {
+     "name": "PR TIMES（2026年6月19日）",
+     "url": "https://prtimes.com/main/html/rd/p/000000001.000185566.html"
+    }
+   ]
+  },
+  "new-death-stranding-isolations": {
+   "title": "DEATH STRANDING ISOLATIONS",
+   "en": "Death Stranding Isolations",
+   "type": "Webアニメ",
+   "officialSite": "https://www.disneyplus.com/ja-jp/explore/articles/death_stranding_isolations_1113",
+   "basedOn": [
+    {
+     "id": "Q24666782",
+     "title": "Death Stranding"
+    }
+   ],
+   "seasons": [
+    {
+     "start": "2027",
+     "streamStart": "2027年にディズニープラスで独占配信（題名は仮題）"
+    }
+   ],
+   "staff": [
+    {
+     "role": "監督",
+     "name": "佐野誉幸"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "冲方丁"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "E&H production"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2025-11-13",
+     "text": "2027年にディズニープラスで独占配信が決定"
+    }
+   ],
+   "checkedAt": "2026-12-30",
+   "sources": [
+    {
+     "name": "ディズニープラス公式",
+     "url": "https://www.disneyplus.com/ja-jp/explore/articles/death_stranding_isolations_1113"
+    },
+    {
+     "name": "アニメハック（シリーズ構成）",
+     "url": "https://anime.eiga.com/news/127764/"
     }
    ]
   }
