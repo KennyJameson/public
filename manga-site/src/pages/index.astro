@@ -9,7 +9,7 @@ import { dateLabel } from '../lib/offers';
 import { campaignsCheckedAt } from '../lib/anime';
 import { featuredFranchises } from '../lib/featured';
 import { rankRows, rankingSeason } from '../lib/ranking';
-import { menuSeasons } from '../lib/season';
+import { menuSeasons, jstToday } from '../lib/season';
 import MioCard from '../components/MioCard.astro';
 import HeroPv from '../components/HeroPv.astro';
 import { pvOf, pvOfWork, pvOfFranchise, ctaOfFranchise } from '../lib/pv';
@@ -51,19 +51,29 @@ const shortName = (k: string) => ({ danime: 'dアニメ', prime: 'Prime' } as Re
 const shortTrial = (t: string) => (t.includes('初月') ? '初月無料' : t.match(/(\d+)日間?無料/) ? `${t.match(/(\d+)日間?無料/)![1]}日無料` : '無料体験');
 // ヒーロー：よく見られている作品（注目のアニメの上位4つ）
 const heroTags = featured.slice(0, 4).map(({ f }) => f);
-// ヒーロー：もうすぐ放送（月までわかっている作品を近い順に。足りなければ年だけの作品）
+// もうすぐ放送（始まる前の作品ページをGoogleに早く見つけてもらうため、24作品まで並べる。2026-12-31）
+// ふだんは、月までわかっている作品を近い順に（足りなければ年だけの作品）
 const upcomingAll = catalog.filter(isUpcoming);
 const hasMonth = (w: { start?: string }) => !w.start!.endsWith('-01-01');
-const soon = [...upcomingAll.filter(hasMonth), ...upcomingAll.filter((w) => !hasMonth(w))]
+const soonByCatalog = [...upcomingAll.filter(hasMonth), ...upcomingAll.filter((w) => !hasMonth(w))]
   .sort((a, b) => Number(!hasMonth(a)) - Number(!hasMonth(b)) || a.start!.localeCompare(b.start!))
   .slice(0, 6)
   .map((w) => {
     const f = franchiseOfAnime.get(w.id);
-    return { w, href: f ? workHref(f) : '/anime/upcoming/', when: startLabel(w).replace('（予定）', '') + (hasMonth(w) ? '〜' : '') };
+    return { w, title: w.title, href: f ? workHref(f) : '/anime/upcoming/', when: startLabel(w).replace('（予定）', '') + (hasMonth(w) ? '〜' : '') };
   });
+// 季節の変わり目は、ランキング上位の作品（続編も入る）から、きょう以降に始まる作品を日付順に
+const heroSeason = rankingSeason();
+const soonRanked = (heroSeason ? rankRows(heroSeason.rows) : [])
+  .slice(0, 30)
+  .map((r) => r.row)
+  .filter((r) => r.href && r.start?.length === 10 && r.start >= jstToday())
+  .sort((a, b) => a.start!.localeCompare(b.start!))
+  .slice(0, 24)
+  .map((r) => ({ w: r.work, title: r.title, href: r.href!, when: `${Number(r.start!.slice(5, 7))}月${Number(r.start!.slice(8))}日〜` }));
+const soon = soonRanked.length >= 6 ? soonRanked : soonByCatalog;
 // ヒーローのPV：今期アニメランキングの順に、公式PVがある作品の最新PVを最大10本。足りなければ注目のアニメの順
 const newestPv = (ws: Parameters<typeof pvOf>[0][]) => ws.flatMap((w) => pvOf(w) ?? []).sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))[0];
-const heroSeason = rankingSeason();
 const heroRanked = (heroSeason ? rankRows(heroSeason.rows) : [])
   .map((r) => ({ rank: r.rank, title: r.row.title, href: r.row.href ?? '/anime/ranking/', pv: newestPv([r.row.work]) }))
   .filter((x) => x.pv)
@@ -157,9 +167,9 @@ const leadText = leadNews ? (leadNews.lead?.length ? leadNews.lead.join('') : le
       <section class="hu-row" id="soon">
         <div class="hu-head"><h2><a href="/anime/upcoming/">もうすぐ放送<small>{upcomingAll.length}作品</small><i aria-hidden="true"></i></a></h2></div>
         <ul class="hu-rail">
-          {soon.map(({ w, href, when }) => {
+          {soon.map(({ w, title: rawTitle, href, when }) => {
             const f = franchiseOfAnime.get(w.id);
-            const title = w.title.normalize('NFKC');
+            const title = rawTitle.normalize('NFKC');
             const pv = pvOfWork(w);
             return (
               <li>
