@@ -223,6 +223,28 @@
   },
   {
    "season": "2027-winter",
+   "service": "HIDIVE",
+   "region": "US, Canada, UK, Ireland, Australia and New Zealand",
+   "url": "https://www.animenewsnetwork.com/press-release/2026-12-28/post-apocalyptic-tsugumi-project-premieres-january-7-on-hidive-for-winter-2027-simulcast-season/.245312",
+   "sources": [
+    {
+     "name": "Anime Corner (HIDIVE announcement)",
+     "url": "https://animecorner.me/hidive-tsugumi-project-january-7-premiere/"
+    },
+    {
+     "name": "Anime Trending (HIDIVE announcement)",
+     "url": "https://www.animetrending.com/news/2026/12/28/hidive-licenses-tsugumi-project-for-winter-2027-streaming"
+    }
+   ],
+   "checkedAt": "2026-12-30",
+   "works": {
+    "Q113954252": {
+     "start": "2027-01-07"
+    }
+   }
+  },
+  {
+   "season": "2027-winter",
    "service": "Netflix",
    "region": "Worldwide",
    "url": "https://x.com/NetflixAnime/status/2129712493668786431",
