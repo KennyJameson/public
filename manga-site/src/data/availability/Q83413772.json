@@ -1,0 +1,24 @@
+{
+ "title": "バリバリ伝説",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ（PART I 筑波篇）",
+   "url": "https://video.unext.jp/title/SID0158136"
+  },
+  {
+   "name": "U-NEXT 作品ページ（PART II 鈴鹿篇）",
+   "url": "https://video.unext.jp/title/SID0158137"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/8833/"
+  }
+ ]
+}
