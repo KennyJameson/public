@@ -1,0 +1,20 @@
+{
+ "title": "GS美神",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「GS美神」",
+   "url": "https://video.unext.jp/title/SID0014785"
+  },
+  {
+   "name": "バンダイチャンネル「GS美神」",
+   "url": "https://www.b-ch.com/titles/4852/"
+  }
+ ]
+}

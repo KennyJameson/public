@@ -1,0 +1,25 @@
+{
+ "title": "GS美神",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年11月時点の情報で確かめています。dアニメストアは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「GS美神」の検索結果（出るのはテレビ版だけ）",
+   "url": "https://www.video.unext.jp/freeword/GS%E7%BE%8E%E7%A5%9E"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年11月時点）",
+   "url": "https://filmarks.com/movies/13999/vod"
+  }
+ ]
+}

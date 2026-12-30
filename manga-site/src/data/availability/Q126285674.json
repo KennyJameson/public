@@ -1,0 +1,25 @@
+{
+ "title": "あずきちゃん",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年11月時点の情報で確かめています。dアニメストアは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「あずきちゃん」の検索結果（アニメは出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E3%81%82%E3%81%9A%E3%81%8D%E3%81%A1%E3%82%83%E3%82%93"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年11月時点）",
+   "url": "https://filmarks.com/animes/1365/1813/vod"
+  }
+ ]
+}

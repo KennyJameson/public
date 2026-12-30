@@ -1,0 +1,25 @@
+{
+ "title": "ひょっこりひょうたん島",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年11月時点の情報で確かめています。dアニメストアは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「ひょっこりひょうたん島」の検索結果（この映画は出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E3%81%B2%E3%82%87%E3%81%A3%E3%81%93%E3%82%8A%E3%81%B2%E3%82%87%E3%81%86%E3%81%9F%E3%82%93%E5%B3%B6"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年11月時点）",
+   "url": "https://filmarks.com/movies/14469/vod"
+  }
+ ]
+}
