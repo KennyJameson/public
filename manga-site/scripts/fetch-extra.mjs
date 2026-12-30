@@ -29,6 +29,13 @@ async function sparql(q) {
 const add = (arr, v, max) => v && !arr.includes(v) && arr.length < max && arr.push(v);
 const prev = await loadState('extra.json', { fetchedAt: null, anime: {}, originals: {} });
 
+// 1話（映画・OVAは本編）の長さの誤りや抜けは episode-overrides.json で直す（前回のデータを使うときも）
+const episodeOverrides = JSON.parse(await readFile('src/data/episode-overrides.json', 'utf8')).works;
+const fixDur = (anime) => {
+  for (const [id, o] of Object.entries(episodeOverrides)) if (o.minutes) anime[id] = { genres: [], wiki: null, ...anime[id], dur: o.minutes };
+  return anime;
+};
+
 try {
   const anime = {};
   for (const t of TYPES) {
@@ -82,8 +89,8 @@ try {
     await sleep(1500);
   }
   console.log(`原作の追加情報 ${Object.keys(originals).length}件`);
-  await saveState('extra.json', { fetchedAt: new Date().toISOString(), source: 'Wikidata (CC0)', anime, originals });
+  await saveState('extra.json', { fetchedAt: new Date().toISOString(), source: 'Wikidata (CC0)', anime: fixDur(anime), originals });
 } catch (e) {
   console.warn(`${e.message}。前回のデータを使います`);
-  await saveState('extra.json', prev);
+  await saveState('extra.json', { ...prev, anime: fixDur(prev.anime) });
 }

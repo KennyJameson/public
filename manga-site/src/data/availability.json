@@ -36,7 +36,7 @@
    "note": "第3期の配信先です。"
   },
   "Q120490939": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {},
    "sources": [
     {
@@ -50,7 +50,7 @@
    "note": "第2期の配信先です。"
   },
   "Q126127689": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "netflix": "配信（第1話先行）",
     "abema": "配信",
@@ -218,9 +218,16 @@
    "note": "第3期の配信先です。"
   },
   "Q137651830": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
-    "prime": "配信（最速）"
+    "prime": "配信（最速）",
+    "abema": "見放題",
+    "danime": "見放題",
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "netflix": "見放題",
+    "hulu": "見放題",
+    "lemino": "見放題"
    },
    "sources": [
     {
@@ -228,10 +235,20 @@
      "url": "https://www.historie.info/"
     }
    ],
-   "note": "ほかの配信サービスでも1月13日から順次配信。"
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "J:COM STREAM",
+    "TELASA",
+    "バンダイチャンネル",
+    "ふらっと動画",
+    "milplus",
+    "WOWOWオンデマンド",
+    "ニコニコ"
+   ]
   },
   "Q123555905": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "prime": "配信（先行）",
     "unext": "配信",
@@ -263,7 +280,7 @@
    "note": "其の二の配信先です。"
   },
   "Q135437619": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "netflix": "配信",
     "unext": "配信"
@@ -322,7 +339,7 @@
    ]
   },
   "Q136243033": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "unext": "見放題（最速）",
     "netflix": "見放題",
@@ -354,7 +371,7 @@
    ]
   },
   "Q138581827": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "prime": "見放題（最速先行）",
     "danime": "見放題",
@@ -385,7 +402,7 @@
    ]
   },
   "Q140135377": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "見放題（最速）",
     "unext": "見放題（最速）",
@@ -416,7 +433,7 @@
    ]
   },
   "Q135905951": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-29",
    "services": {
     "netflix": "配信（先行）",
     "abema": "見放題",
@@ -451,7 +468,7 @@
    ]
   },
   "Q136409695": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "配信（最速）",
     "unext": "配信（最速）",
@@ -473,7 +490,8 @@
     "HAPPY!動画",
     "ビデオマーケット",
     "music.jp",
-    "カンテレドーガ"
+    "カンテレドーガ",
+    "MBS動画イズム"
    ],
    "sources": [
     {
@@ -512,7 +530,7 @@
    ]
   },
   "Q138284603": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "配信（最速）",
     "abema": "配信（最速）",
@@ -547,7 +565,7 @@
    ]
   },
   "Q135658547": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "見放題（最速）",
     "danime": "見放題（最速）",
@@ -577,7 +595,7 @@
    ]
   },
   "Q140435560": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "netflix": "見放題",
     "prime": "見放題",
@@ -636,7 +654,7 @@
    "note": "第2クールの配信先です。"
   },
   "Q134168762": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "見放題",
     "netflix": "見放題",
@@ -666,7 +684,7 @@
    ]
   },
   "Q137917221": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "配信",
     "danime": "配信",
@@ -743,7 +761,7 @@
    "note": "第1クールの配信先です。"
   },
   "Q132449749": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "見放題",
     "danime": "見放題",
@@ -796,7 +814,7 @@
    ]
   },
   "Q137351587": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "見放題",
     "prime": "見放題",
@@ -970,7 +988,7 @@
    ]
   },
   "Q137759469": {
-   "checkedAt": "2026-12-19",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "見放題",
     "unext": "見放題",
@@ -1057,7 +1075,7 @@
    ]
   },
   "Q124407941": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "配信",
     "unext": "配信",
@@ -1073,7 +1091,16 @@
     "アニメ放題",
     "ニコニコチャンネル",
     "バンダイチャンネル",
-    "FOD"
+    "FOD",
+    "Rチャンネル",
+    "HAPPY!動画",
+    "ふらっと動画",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ",
+    "ムービーフルPlus",
+    "ムービーフル",
+    "OnGenムービー"
    ],
    "sources": [
     {
@@ -1084,7 +1111,7 @@
    "note": "Prime Videoは2027年4月30日から全話一挙配信。"
   },
   "Q141576973": {
-   "checkedAt": "2026-12-26",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "見放題",
     "prime": "見放題",
@@ -1442,7 +1469,7 @@
    ]
   },
   "Q136407355": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "見放題",
     "dmmtv": "見放題",
@@ -1461,7 +1488,11 @@
     "milplus",
     "FOD",
     "カンテレドーガ",
-    "ニコニコチャンネル"
+    "ニコニコチャンネル",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "ムービーフル"
    ],
    "sources": [
     {
@@ -1472,7 +1503,7 @@
    "note": "第2期の配信先です。"
   },
   "Q130239943": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "abema": "配信",
     "dmmtv": "配信",
@@ -2249,7 +2280,7 @@
    ]
   },
   "Q124310059": {
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-29",
    "services": {
     "abema": "配信",
     "danime": "配信",
@@ -2315,7 +2346,7 @@
    ]
   },
   "Q133571046": {
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-29",
    "services": {
     "hulu": "配信（先行）",
     "abema": "配信（先行）",
@@ -2517,7 +2548,7 @@
    ]
   },
   "new-cardfight-vanguard-veillift": {
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-29",
    "services": {
     "danime": "配信",
     "prime": "配信",
@@ -2676,7 +2707,7 @@
    ]
   },
   "Q130958449": {
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2026-12-30",
    "services": {
     "danime": "見放題（先行）",
     "dmmtv": "見放題（先行）",
@@ -3278,6 +3309,34 @@
     }
    ],
    "note": "第1クールの配信先です。"
+  },
+  "new-beat-and-motion": {
+   "checkedAt": "2026-12-30",
+   "services": {
+    "netflix": "独占配信（2027年配信予定）"
+   },
+   "others": [],
+   "sources": [
+    {
+     "name": "アニメ「BEAT&MOTION」公式サイト",
+     "url": "https://beatandmotion-anime.com"
+    }
+   ],
+   "note": "2027年に配信予定。"
+  },
+  "new-death-stranding-isolations": {
+   "checkedAt": "2026-12-30",
+   "services": {},
+   "others": [
+    "Disney+"
+   ],
+   "sources": [
+    {
+     "name": "ディズニープラス公式",
+     "url": "https://www.disneyplus.com/ja-jp/explore/articles/death_stranding_isolations_1113"
+    }
+   ],
+   "note": "2027年に独占配信予定。"
   }
  }
 }

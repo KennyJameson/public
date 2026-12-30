@@ -30,7 +30,7 @@
   {
    "service": "Hulu",
    "url": "https://www.hulu.com/series/death-note-9065c6f1-4d2d-4150-a1ef-58bced498809",
-   "checkedAt": "2026-10-09"
+   "checkedAt": "2026-12-30"
   }
  ],
  "sources": [
@@ -55,5 +55,5 @@
    "url": "https://en.wikipedia.org/wiki/Death_Note"
   }
  ],
- "updatedAt": "2026-12-24"
+ "updatedAt": "2026-12-30"
 }

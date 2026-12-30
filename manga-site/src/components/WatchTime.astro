@@ -28,7 +28,7 @@ const gt = guide && guideTotals(guide);
           {rows.map((r) => (<tr><td><a href={`/${f.slug}/anime/#${r.w.id}`}>{r.w.title}</a></td><td>{r.note}</td><td>{r.minutes ? hm(r.minutes) : '—'}</td></tr>))}
         </tbody>
       </table>
-      <p class="note">話数・上映時間はWikidataの情報から計算。1話の長さがわからないTVアニメは24分として計算しています。</p>
+      <p class="note">話数・上映時間はWikidataなどの情報から計算。1話の長さがわからないTVアニメは24分として計算しています。</p>
     </div>
   </section>
 )}

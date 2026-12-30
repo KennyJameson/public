@@ -1,0 +1,20 @@
+{
+ "title": "H2",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "sources": [
+  {
+   "name": "dアニメストア「H2」（現在公開されておりません）",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=25006"
+  },
+  {
+   "name": "U-NEXT「H2」の検索結果（アニメは出ない）",
+   "url": "https://www.video.unext.jp/freeword/H2"
+  },
+  {
+   "name": "Filmarks（2026年11月時点で配信サービスなし）",
+   "url": "https://filmarks.com/animes/2833/3578/vod"
+  }
+ ]
+}

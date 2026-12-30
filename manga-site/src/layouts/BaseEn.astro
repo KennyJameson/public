@@ -12,14 +12,16 @@ interface Props {
   jaIndexed?: boolean;
   bodyClass?: string;
   breadcrumbs?: { name: string; href?: string }[];
+  /** シェアされた時の画像のパス。無ければサイト共通の画像 */
+  ogImage?: string;
 }
-const { title, description, noindex = true, jaPath = '/', jaIndexed = true, bodyClass, breadcrumbs = [] } = Astro.props;
+const { title, description, noindex = true, jaPath = '/', jaIndexed = true, bodyClass, breadcrumbs = [], ogImage: ogImagePath } = Astro.props;
 const siteName = 'anime-net';
 const gaId = import.meta.env.PUBLIC_GA_ID as string | undefined;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const jaUrl = new URL(jaPath, Astro.site).href;
 const fullTitle = `${title} | ${siteName}`;
-const ogImage = new URL('/og-image.png?v=20261219', Astro.site).href;
+const ogImage = new URL(ogImagePath ?? '/og-image.png?v=20261219', Astro.site).href;
 const crumbs = [{ name: 'Home', href: '/en/' }, ...breadcrumbs];
 ---
 <!doctype html>

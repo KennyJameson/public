@@ -1,0 +1,25 @@
+{
+ "title": "劇場版 天地無用! in LOVE",
+ "checkedAt": "2026-12-30",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年11月時点の情報で確かめています。dアニメストアは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「天地無用」の検索結果（この映画は出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E5%A4%A9%E5%9C%B0%E7%84%A1%E7%94%A8%20in%20LOVE"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年11月時点）",
+   "url": "https://filmarks.com/movies/33305/vod"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "title": "イナズマイレブン",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT「イナズマイレブン フットボールフロンティア編」",
+   "url": "https://video.unext.jp/title/SID0002458"
+  },
+  {
+   "name": "U-NEXT「イナズマイレブン 脅威の侵略者編」",
+   "url": "https://video.unext.jp/title/SID0012237"
+  },
+  {
+   "name": "U-NEXT「イナズマイレブン 世界への挑戦!!編」",
+   "url": "https://video.unext.jp/title/SID0012238"
+  }
+ ]
+}

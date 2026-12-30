@@ -1,0 +1,26 @@
+{
+ "title": "ツヨシしっかりしなさい",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Prime Video",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年11月時点の情報で確かめています。dアニメストアは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「ツヨシしっかりしなさい」の検索結果（アニメは出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E3%83%84%E3%83%A8%E3%82%B7%E3%81%97%E3%81%A3%E3%81%8B%E3%82%8A%E3%81%97%E3%81%AA%E3%81%95%E3%81%84"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年11月時点）",
+   "url": "https://filmarks.com/animes/2951/3733/vod"
+  }
+ ]
+}

@@ -51,10 +51,13 @@ const day = (v) => (v ? v.slice(0, 10) : null);
 const titleOverrides = JSON.parse(await readFile('src/data/title-overrides.json', 'utf8')).titles;
 // 日本での公開日と違う開始日（映画祭での先行上映など）は start-overrides.json で直す
 const startOverrides = JSON.parse(await readFile('src/data/start-overrides.json', 'utf8')).starts;
+// 話数の誤りは episode-overrides.json で直す（1話の長さは fetch-extra.mjs で直す）
+const episodeOverrides = JSON.parse(await readFile('src/data/episode-overrides.json', 'utf8')).works;
 const fixWork = (w) => ({
   ...w,
   start: startOverrides[w.id]?.start ?? w.start,
   title: titleOverrides[w.id] ?? w.title,
+  episodes: episodeOverrides[w.id]?.episodes ?? w.episodes,
   // 原作の名前も同じ一覧で直す（作品ページの「原作」の欄と年表に出る）
   basedOn: (w.basedOn ?? []).map((b) => (titleOverrides[b.id] ? { ...b, title: titleOverrides[b.id] } : b)),
 });

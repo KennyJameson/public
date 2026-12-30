@@ -30,7 +30,7 @@
   {
    "service": "Hulu",
    "url": "https://www.hulu.com/series/sailor-moon-4e1c9108-f973-48fb-8824-a69280ca0438",
-   "checkedAt": "2026-10-09"
+   "checkedAt": "2026-12-30"
   }
  ],
  "sources": [
@@ -51,5 +51,5 @@
    "url": "https://en.wikipedia.org/wiki/Sailor_Moon"
   }
  ],
- "updatedAt": "2026-12-24"
+ "updatedAt": "2026-12-30"
 }

@@ -1,0 +1,20 @@
+{
+ "title": "愛の若草物語",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0002135"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ（見放題対象）",
+   "url": "https://www.b-ch.com/titles/2545/"
+  }
+ ]
+}

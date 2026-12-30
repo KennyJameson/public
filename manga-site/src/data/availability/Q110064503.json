@@ -1,0 +1,25 @@
+{
+ "title": "X -エックス-",
+ "checkedAt": "2026-12-30",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年11月時点の情報で確かめています。dアニメストアは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXTの検索結果（この作品は出ない）",
+   "url": "https://www.video.unext.jp/freeword/X%20%E3%82%A8%E3%83%83%E3%82%AF%E3%82%B9%20CLAMP"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年11月時点）",
+   "url": "https://filmarks.com/animes/2768/3513/vod"
+  }
+ ]
+}

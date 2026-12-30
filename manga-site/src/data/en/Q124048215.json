@@ -30,7 +30,7 @@
   {
    "service": "Netflix",
    "url": "https://www.netflix.com/title/82031882",
-   "checkedAt": "2026-10-22",
+   "checkedAt": "2026-12-30",
    "source": "https://about.netflix.com/en/news/the-ramparts-of-ice-title-announcement"
   }
  ],
@@ -56,5 +56,5 @@
    "url": "https://en.wikipedia.org/wiki/The_Ramparts_of_Ice"
   }
  ],
- "updatedAt": "2026-12-24"
+ "updatedAt": "2026-12-30"
 }

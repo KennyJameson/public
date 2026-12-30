@@ -1,0 +1,16 @@
+{
+ "title": "ARMS",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "sources": [
+  {
+   "name": "U-NEXT 検索結果",
+   "url": "https://www.video.unext.jp/freeword/PROJECT%20ARMS"
+  },
+  {
+   "name": "Filmarks 配信サービス一覧（2026年10月時点）",
+   "url": "https://filmarks.com/animes/2743/3484/vod"
+  }
+ ]
+}

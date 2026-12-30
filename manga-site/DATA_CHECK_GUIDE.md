@@ -21,6 +21,7 @@
 | `key-missing` `key-title` | ファイルのキーと作品が合わない | 正しいキーがわかれば、そのファイルのキー（ファイル名）を直す |
 | `season-*` `date-*` `stream-gap` | 放送日・期・曜日の矛盾 | 公式サイトを見て `src/data/official.json` を直し、`checkedAt` を今日にする |
 | `vod-*` | 配信先の食い違い | 公式サイトの配信ページか各サービスの作品ページを見て `src/data/availability/<キー>.json`（無ければ作る）を直し、`checkedAt` を今日にする。書き方は AVAILABILITY_GUIDE.md |
+| （点検には出ない）話数・1話の長さの誤り | 作品ページの「全◯話×◯分」が違う | `src/data/episode-overrides.json` に正しい話数・分数と、確認したページを書く |
 | `twin` | 同じ作品の二重登録 | 直さず報告する。どちらを残すか決まったら `src/data/same-works.json` に書く |
 | `article:` | 記事に報酬の出るリンクが無い、ほかのページからの入口が無い、または画像も図も無い（`scripts/check-articles.mjs`） | 配信先は公式ページで確かめて `src/data/availability/<キー>.json` に足す。確かめられない時と、入口や画像・図が無い時は、直さず報告する |
 | `check-failed` | 点検プログラムが止まった | 直さず報告する |

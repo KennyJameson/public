@@ -1114,7 +1114,7 @@ html.pvm-open { overflow: hidden; }
 .en-src li { margin: 8px 0; overflow-wrap: anywhere; }
 /* 英語版ニュース（/en/news/）2026-12-20 */
 .en-news-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
-.en-news-thumb { flex: none; width: 128px; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; background: #000; }
+.en-news-thumb { flex: none; align-self: flex-start; width: 128px; aspect-ratio: 16/9; border-radius: var(--radius); overflow: hidden; background: #000; }
 .en-news-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .en-news-noimg { display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 700; background: var(--ink); }
 .en-news .en-pv { margin-top: 0; }

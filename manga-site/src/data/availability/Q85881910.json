@@ -1,0 +1,17 @@
+{
+ "title": "泣きたい私は猫をかぶる",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "netflix": "独占配信"
+ },
+ "sources": [
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/81281872"
+  },
+  {
+   "name": "映画公式サイト（Netflixにて全世界独占配信中）",
+   "url": "https://nakineko-movie.com/"
+  }
+ ]
+}

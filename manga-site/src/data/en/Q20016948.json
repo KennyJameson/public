@@ -30,7 +30,7 @@
   {
    "service": "Netflix",
    "url": "https://www.netflix.com/title/81564899",
-   "checkedAt": "2026-10-21"
+   "checkedAt": "2026-12-30"
   }
  ],
  "sources": [
@@ -51,5 +51,5 @@
    "url": "https://en.wikipedia.org/wiki/Delicious_in_Dungeon"
   }
  ],
- "updatedAt": "2026-12-24"
+ "updatedAt": "2026-12-30"
 }
