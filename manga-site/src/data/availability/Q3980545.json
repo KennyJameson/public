@@ -1,0 +1,29 @@
+{
+ "title": "たまごっち!",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "note": "U-NEXTで確認できたのは「ラブリーたまとも編」だけです。バンダイチャンネルには「ハッピーハーモニー編」「コレクトたまハート編」もあります。",
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0015606"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/2678/"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/3876/"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/3877/"
+  }
+ ]
+}
