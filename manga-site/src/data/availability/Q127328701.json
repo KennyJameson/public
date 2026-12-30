@@ -1,0 +1,25 @@
+{
+ "title": "SANDA",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "unext": "見放題",
+  "netflix": "配信中"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0306387"
+  },
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/82904248"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/9770/"
+  }
+ ]
+}
