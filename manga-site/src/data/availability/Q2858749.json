@@ -1,0 +1,17 @@
+{
+ "title": "アップルシード",
+ "checkedAt": "2026-12-31",
+ "services": {},
+ "none": true,
+ "note": "Prime Videoは作品ページを直接確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「アップルシード」の検索結果（この作品は出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E3%82%A2%E3%83%83%E3%83%97%E3%83%AB%E3%82%B7%E3%83%BC%E3%83%89"
+  },
+  {
+   "name": "Filmarks（2026年9月時点の配信情報）",
+   "url": "https://filmarks.com/movies/8838/vod"
+  }
+ ]
+}
