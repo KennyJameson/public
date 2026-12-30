@@ -1,0 +1,222 @@
+---
+// 独自データの記事：日本と海外で人気が真逆のアニメ。数字はすべて src/data/gyaku-ninki.json（Wikipediaの記事が読まれた回数）。
+// 順番と倍率はデータから計算する。作品の説明（notes）だけが手書き。順位が入れかわって説明の無い作品が入ったら、ビルドを止めて知らせる
+import Base from '../../layouts/Base.astro';
+import Toc from '../../components/Toc.astro';
+import ShareButtons from '../../components/ShareButtons.astro';
+import PvThumb from '../../components/PvThumb.astro';
+import GuideManga from '../../components/GuideManga.astro';
+import PickVod from '../../components/PickVod.astro';
+import { pickLook } from '../../lib/picks';
+import { franchises, workHref } from '../../lib/franchise';
+import { ogPath } from '../../lib/og-cards';
+import { dateLabel } from '../../lib/offers';
+import type { Pv } from '../../lib/pv';
+import pvData from '../../data/pv.json';
+import d from '../../data/gyaku-ninki.json';
+import '../../styles/picks.css';
+
+type Row = (typeof d.works)[number];
+type Note = { work: string; text: string; src?: { name: string; url: string }[]; pv?: Pv };
+const TOP = 6;
+const pvs = pvData.works as unknown as Record<string, { videos: Pv[] }>;
+const notes: Record<string, Note> = {
+  '美味しんぼ': { work: 'Q135851009', pv: pvs.Q141499686?.videos[0], text: '累計1億3500万部の料理漫画です。2027年1月4日の深夜から、前のシリーズが終わって35年ぶりの新しいアニメ『新 美味しんぼ』がテレビ東京で始まります。', src: [{ name: 'マイナビニュース', url: 'https://news.mynavi.jp/article/20261126-5413795/' }] },
+  '忍たま乱太郎': { work: 'Q713975', text: '1993年からテレビで続く、忍者の学校のアニメです。日本では、子どもの頃に見ていた大人も多そうです。', src: [{ name: 'MOVIE WALKER PRESS', url: 'https://press.moviewalker.jp/news/article/1229365/p2/' }] },
+  'ダイヤのA': { work: 'Q62583581', pv: { id: 'kLbI4teuPTc', title: 'actⅡ Second Season 第2クール PV', channel: 'TVアニメ「ダイヤのA」シリーズ' }, text: '甲子園をめざす高校野球のアニメです。2026年は新しいシリーズが2回に分かれ、4月と10月からテレビ東京で放送されました。', src: [{ name: 'テレビ東京', url: 'https://www.tv-tokyo.co.jp/anime/diaace2_2nd/' }, { name: '公式YouTube', url: 'https://www.youtube.com/watch?v=__XC2eLwj3M' }] },
+  'アンダーニンジャ': { work: 'Q115937512', text: '忍者がいまの日本に隠れて暮らしている、という物語です。2023年の秋にアニメが放送され、2025年1月には実写映画も公開されました。', src: [{ name: 'アニメハック', url: 'https://anime.eiga.com/program/109660/' }, { name: '映画.com', url: 'https://eiga.com/movie/102362/' }] },
+  'タッチ': { work: 'Q124471463', pv: { id: 'll15Sqmn8ms', title: '劇場版 背番号のないエース 予告編', channel: '株式会社ビデックス' }, text: 'こちらも高校野球です。原作者のあだち充さんの漫画は、ほとんどが英語で読めないと、海外の本のサイトが2016年に書いています。', src: [{ name: 'Book Riot（英語）', url: 'https://bookriot.com/from-touch-to-cross-game-the-manga-of-mitsuru-adachi/' }] },
+  '鉄鍋のジャン!': { work: 'Q137392211', text: '1000万部を超える中華料理の漫画です。2026年7月5日から、テレビ東京でアニメが放送されました。1位の『美味しんぼ』と同じ、料理の作品です。', src: [{ name: 'ファミ通.com', url: 'https://www.famitsu.com/article/202605/74888' }] },
+  '天使のたまご': { work: 'Q1754057', pv: { id: '4X9LM3aTiyY', title: '4K版 アメリカの予告編', channel: 'GKIDS Films' }, text: '押井守監督の、1985年のアニメです。2025年11月に4K版がアメリカの映画館で上映され、最初の2日間は興行ランキングの4位に入りました。', src: [{ name: 'Anime News Network（英語）', url: 'https://www.animenewsnetwork.com/news/2025-11-25/angel-egg-anime-4k-remaster-earns-usd676000-in-2-days-at-no.4-in-u.s/.231388' }] },
+  'ハウルの動く城': { work: 'Q29011', pv: { id: 'ARCQf2CEr8k', title: '20周年 アメリカの予告編', channel: 'GKIDS Films' }, text: 'スタジオジブリの、宮崎駿監督の映画です。日本・アメリカ・カナダを除く国では、2020年4月にNetflixで配信が始まりました。', src: [{ name: 'Impress Watch', url: 'https://www.watch.impress.co.jp/docs/news/1230232.html' }] },
+  '火垂るの墓': { work: 'Q274520', pv: { id: 'QZbcx0WNrMU', title: 'アメリカの予告編', channel: 'GKIDS Films' }, text: '2024年9月16日に、日本を除く190以上の国と地域のNetflixで配信が始まりました。日本でも、2025年と2026年の夏に配信されています。', src: [{ name: 'Netflix（2026年）', url: 'https://about.netflix.com/ja/news/grave-of-the-fireflies-2026' }, { name: '映画ナタリー', url: 'https://natalie.mu/eiga/news/623845' }, { name: 'Netflix（英語）', url: 'https://about.netflix.com/en/news/grave-of-the-fireflies-streams-september-16' }] },
+  'マッハGoGoGo': { work: 'Q133186401', pv: { id: 'k8Bl9Pw0Wnw', title: '第1話「飛ばせ！マッハ号（前編）」', channel: 'タツノコチャンネル' }, text: 'アメリカでは1967年から『Speed Racer』の名前で放送され、子ども番組の定番になりました。', src: [{ name: 'Encyclopedia.com（英語）', url: 'https://www.encyclopedia.com/arts/culture-magazines/speed-racer' }] },
+  '崖の上のポニョ': { work: 'Q236728', pv: { id: 'h6XP82TyFWw', title: 'アメリカの予告編', channel: 'GKIDS Films' }, text: 'こちらもスタジオジブリの映画です。アメリカでは2009年8月に927の映画館で公開され、最初の週末は9位でした。', src: [{ name: 'Anime News Network（英語）', url: 'https://www.animenewsnetwork.com/news/2009-08-16/miyazaki-ponyo-opens-at-no.9-with-us$3.5-million' }] },
+  '東京ゴッドファーザーズ': { work: 'Q917278', pv: { id: 'ZL_2E-HfIZY', title: 'アメリカの予告編（英語字幕）', channel: 'GKIDS Films' }, text: 'クリスマスイブの東京で、3人のホームレスが赤ちゃんを拾う物語です。今敏監督の作品で、英語版は12か月の3分の1以上が12月に読まれています。', src: [{ name: 'GKIDS（英語）', url: 'https://gkids.com/2020/02/25/gkids-to-theatrically-re-release-tokyo-godfathers-in-new-york-city-los-angeles/' }] },
+};
+const up = (w: Row) => w.en / w.ja; // 1より大きいと英語版のほうが多い
+const times = (w: Row) => Math.max(up(w), 1 / up(w)).toFixed(1);
+const ranked = [...d.works].sort((a, b) => up(a) - up(b));
+const jp = ranked.slice(0, TOP);
+const ov = ranked.slice(-TOP).reverse();
+const card = (w: Row) => {
+  const n = notes[w.t];
+  if (!n) throw new Error(`gyaku-ninki: 『${w.t}』の説明が無い（順位が入れかわった）`);
+  return { w, n, look: pickLook({ title: w.t, slug: w.slug ?? '', work: n.work, pv: n.pv }) };
+};
+const sides = [
+  { id: 'japan', h: `日本で人気、海外では控えめな${TOP}作品`, lead: '日本語版が、英語版の何倍読まれたかの順です。', list: jp.map(card) },
+  { id: 'world', h: `海外で人気、日本では控えめな${TOP}作品`, lead: '英語版が、日本語版の何倍読まれたかの順です。', list: ov.map(card) },
+];
+const man = (n: number) => (n >= 1e5 ? `${Math.round(n / 1e4)}万回` : `${(n / 1e4).toFixed(1)}万回`);
+const N = d.works.length;
+const both = d.works.filter((w) => up(w) > 0.5 && up(w) < 2).sort((a, b) => Math.min(b.ja, b.en) - Math.min(a.ja, a.en)).slice(0, 3);
+const same = d.works.filter((w) => up(w) > 0.5 && up(w) < 2).length;
+const ball = d.baseball; // 野球のアニメ。英語版が min より少なくて表に入らない作品も含む
+const ballOut = ball.filter((w) => Math.min(w.ja, w.en) < d.min).length;
+if (ball.some((w) => w.en >= w.ja) || d.ghibli.some((t) => !d.works.some((w) => w.t === t && w.en > w.ja))) throw new Error('gyaku-ninki: 野球かジブリの文がデータと合わない');
+const minMan = `${d.min / 1e4}万回`;
+const maxT = Math.max(...[...jp, ...ov].map((w) => Number(times(w))));
+const hrefOf = (w: Row) => { const f = franchises.find((x) => x.slug === w.slug); return f ? workHref(f) : null; };
+const [j1, o1] = [jp[0], ov[0]];
+const title = `日本と海外で人気が真逆のアニメ${TOP * 2}選。${N}作品の数字を比べた`;
+const description = `『${j1.t}』は日本で${times(j1)}倍、『${o1.t}』は海外で${times(o1)}倍。日本語版と英語版のWikipediaで読まれた回数を${N}作品で比べ、人気が真逆のアニメを${TOP * 2}作品紹介します。`;
+const og = ogPath('anime-gyaku-ninki');
+const toc = [
+  { id: 'chart', label: `真逆の${TOP * 2}作品をグラフで見る` },
+  ...sides.map((s) => ({ id: s.id, label: s.h })),
+  { id: 'both', label: 'どちらでも人気の作品もある' },
+  { id: 'why', label: '真逆になる2つの理由' },
+  { id: 'method', label: '調べ方と、この数字の弱い所' },
+];
+const ld = JSON.stringify({
+  '@context': 'https://schema.org', '@type': 'Article', headline: title, description, inLanguage: 'ja',
+  datePublished: `${d.checkedAt}T00:00:00+09:00`, dateModified: `${d.checkedAt}T00:00:00+09:00`,
+  ...(og && { image: new URL(og, Astro.site).href }),
+  author: { '@type': 'Organization', name: 'アニメネット', url: new URL('/about/', Astro.site).href },
+  publisher: { '@type': 'Organization', name: 'BBQ株式会社' },
+}).replace(/</g, '\\u003c');
+---
+<Base title={title} description={description} ogImage={og} breadcrumbs={[{ name: 'アニメ一覧', href: '/anime/' }, { name: '日本と海外で人気が真逆のアニメ' }]}>
+  <script type="application/ld+json" set:html={ld} />
+  <div class="container article gn">
+    <section class="section card stack page-head">
+      <h1>日本と海外で人気が真逆のアニメ{TOP * 2}選</h1>
+      <p>日本ではおなじみなのに、海外ではあまり調べられていない。その反対の作品もあります。有名な{N}作品のWikipediaが読まれた回数を、日本語版と英語版で比べました。</p>
+      <p class="checked">{dateLabel(d.checkedAt)}に集計／アニメネット調べ</p>
+    </section>
+
+    <div class="answer">
+      <p class="q">わかったこと</p>
+      <ul class="gn-points">
+        <li>いちばん日本側だったのは<strong>『{j1.t}』</strong>。日本語版が英語版の{times(j1)}倍読まれています。</li>
+        <li>いちばん海外側だったのは<strong>『{o1.t}』</strong>。英語版が日本語版の{times(o1)}倍です。</li>
+        <li>野球のアニメは、調べた{ball.length}作品とも日本側でした。スタジオジブリの映画は、調べた{d.ghibli.length}作品とも英語版のほうが多く読まれています。</li>
+      </ul>
+    </div>
+
+    <Toc items={toc} />
+
+    <section class="section" id="chart">
+      <h2 class="section-title">真逆の{TOP * 2}作品をグラフで見る</h2>
+      <figure class="gn-fig">
+        <figcaption>どちらの記事が、何倍多く読まれたか</figcaption>
+        {[{ h: '日本語版のほうが多い', l: jp, c: 'k-jp' }, { h: '英語版のほうが多い', l: ov, c: 'k-en' }].map((g) => (
+          <div class="gn-g">
+            <p class="gn-key"><i class={g.c}></i>{g.h}</p>
+            {g.l.map((w) => (
+              <div class="gn-row"><span>{w.t}</span><div><i class={g.c} style={`width:${(Number(times(w)) / maxT) * 100}%`}></i></div><b>{times(w)}倍</b></div>
+            ))}
+          </div>
+        ))}
+        <p class="gn-cap">2025年12月〜2026年11月の12か月の合計で比べました。</p>
+      </figure>
+    </section>
+
+    {sides.map((s) => (
+      <section class="section" id={s.id}>
+        <h2 class="section-title">{s.h}</h2>
+        <p>{s.lead}</p>
+        <div class="nk-list">
+          {s.list.map(({ w, n, look }, i) => (
+            <article class="card nk-work">
+              <PvThumb pv={look.pv} work={w.t} href={look.href} fallback="PV準備中" />
+              <div class="nk-head">
+                <p class="nk-kicker">{i + 1}位・{s.id === 'japan' ? '日本' : '海外'}で{times(w)}倍</p>
+                <h3>{look.href ? <a href={look.href}>{w.t}</a> : w.t}</h3>
+              </div>
+              <div class="gn-two">
+                {[{ l: '日本語版', v: w.ja, c: 'k-jp' }, { l: '英語版', v: w.en, c: 'k-en' }].map((x) => (
+                  <div class="gn-row"><span>{x.l}</span><div><i class={x.c} style={`width:${(x.v / Math.max(w.ja, w.en)) * 100}%`}></i></div><b>{man(x.v)}</b></div>
+                ))}
+              </div>
+              <p>{n.text}</p>
+              {(look.services.length > 0) && <dl class="nk-facts"><div><dt>見られる所</dt><PickVod services={look.services} /></div></dl>}
+            </article>
+          ))}
+        </div>
+        {s.id === 'japan' && <GuideManga manga={{ title: j1.t, vol: 1, slug: j1.slug ?? undefined, h: `『${j1.t}』を漫画で読むなら`, text: '日本側で1位になった作品です。漫画は1巻から読めます。' }} />}
+      </section>
+    ))}
+
+    <section class="section" id="both">
+      <h2 class="section-title">どちらでも人気の作品もある</h2>
+      <div class="stack">
+        <p>{N}作品のうち{same}作品は、差が2倍もありませんでした。どちらでもよく読まれていたのは、この{both.length}作品です。</p>
+        <ul class="list">
+          {both.map((w) => <li>{hrefOf(w) ? <a href={hrefOf(w)!}>{w.t}</a> : w.t}（日本語版 {man(w.ja)}、英語版 {man(w.en)}）</li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <h2 class="section-title">真逆になる2つの理由</h2>
+      <div class="stack">
+        <p>数字だけでは、理由までは決められません。ここからは編集部の見方です。</p>
+        <h3>1. 題材が、その国の暮らしに近い</h3>
+        <p>野球のアニメは、調べた{ball.length}作品とも日本語版のほうが読まれていました。{ball.map((w) => `『${w.t}』は${times(w)}倍`).join('、')}です。甲子園のように、日本で育った人ならすぐわかる題材は、日本側に寄るようです。</p>
+        <h3>2. 海外の人が見られる場所がある</h3>
+        <p>スタジオジブリの映画は、調べた{d.ghibli.length}作品とも英語版のほうが読まれていました。日本・アメリカ・カナダを除く国では、2020年から多くのジブリ作品をNetflixで見られるようになっています。アメリカでは映画館でも公開されてきました。『マッハGoGoGo』はテレビ、『天使のたまご』は映画館と、海外で見られる場所があった作品が並びました。</p>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <h2 class="section-title">調べ方と、この数字の弱い所</h2>
+      <div class="stack">
+        <ul class="list">
+          <li>同じ作品を説明している日本語版と英語版の記事が、2025年12月〜2026年11月に読まれた回数を比べました。自動のアクセスは除いた数字です。</li>
+          <li>アニメネットが選んだ有名な{d.candidates}作品を調べ、どちらの版でも{minMan}以上読まれた{N}作品で比べました。全部のアニメの順位ではありません。</li>
+          <li>「海外」は、英語版のことです。英語版は日本からも読めますし、フランス語やスペイン語などの読者は入っていません。</li>
+          <li>読まれた回数は、好きな人の数や見た人の数とは違います。</li>
+          <li>記事には、アニメのほかに原作の漫画や実写映画の話も入っています。作品によって、記事の分かれ方も違います。『火垂るの墓』の日本語版は、原作の小説と映画が1つの記事です。</li>
+          <li>片方の版が{minMan}より少ない作品は、少しの差で倍率が大きく動くので外しました。『じゃりン子チエ』や『アフロサムライ』などです。野球のアニメのうち{ballOut}作品も、同じ理由で表には入っていません。</li>
+          <li>『サイバーパンク エッジランナーズ』も外しました。日本語版の記事ができたのが2026年7月で、12か月を比べられないためです。『アルプスの少女ハイジ』は、つながっている英語版の記事が小説のものなので外しました。</li>
+          <li>動画「日本と海外で人気が真逆のアニメ8選」とは、作品の数と比べ方が違うので、並ぶ作品も違います。</li>
+        </ul>
+        <details class="gn-more">
+          <summary>{N}作品の数字を全部見る</summary>
+          <div class="gn-all">
+            <p class="gn-ar gn-ah"><span>作品</span><span>日本語版</span><span>英語版</span></p>
+            {[...d.works].sort((a, b) => up(a) - up(b)).map((w) => <p class="gn-ar"><span>{w.t}</span><span>{man(w.ja)}</span><span>{man(w.en)}</span></p>)}
+          </div>
+        </details>
+        <p class="muted">集計と文：アニメネット編集部／運営：BBQ株式会社（<a href="/about/">運営者情報</a>）</p>
+      </div>
+    </section>
+
+    <ShareButtons title="日本と海外で人気が真逆のアニメ" text={`『${j1.t}』は日本で${times(j1)}倍、『${o1.t}』は海外で${times(o1)}倍。人気が真逆のアニメ${TOP * 2}選`} />
+  </div>
+  <Fragment slot="sources">
+    <ul>
+      <li>読まれた回数：<a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/" target="_blank" rel="noopener">Wikimedia Pageviews API</a>（CC0）</li>
+      {sides.flatMap((s) => s.list).map(({ w, n }) => n.src?.map((x) => <li>『{w.t}』：<a href={x.url} target="_blank" rel="noopener">{x.name}</a></li>))}
+    </ul>
+  </Fragment>
+</Base>
+<style>
+  .gn > .answer { margin-top: 24px; }
+  .gn-points { margin: 8px 0 0; padding-left: 1.2em; }
+  .gn-points li + li { margin-top: 8px; }
+  .gn-fig { margin: 16px 0 0; padding: 16px; background: var(--warm); border-radius: var(--radius); }
+  .gn-fig figcaption { font-weight: 700; line-height: 1.5; }
+  .gn-g { margin-top: 16px; }
+  .gn-key { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; line-height: 24px; }
+  .gn-key i { width: 12px; height: 12px; }
+  .k-jp { background: var(--accent); }
+  .k-en { background: #2f7f86; }
+  .gn-row { display: grid; grid-template-columns: 152px minmax(0, 1fr) 56px; gap: 8px; align-items: center; min-height: 32px; font-size: 14px; line-height: 16px; }
+  .gn-two .gn-row { grid-template-columns: 64px minmax(0, 1fr) 72px; }
+  .gn-row i { display: block; height: 24px; border-radius: 0 4px 4px 0; }
+  .gn-row b { font-size: 16px; text-align: right; font-variant-numeric: tabular-nums; }
+  .gn-cap { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--sub); }
+  .gn-more { border: 1px solid var(--line); border-radius: var(--radius); }
+  .gn-more summary { padding: 12px 16px; line-height: 24px; font-weight: 700; cursor: pointer; }
+  .gn-all { padding: 0 16px 16px; }
+  .gn-ar { display: grid; grid-template-columns: minmax(0, 1fr) 72px 72px; gap: 8px; margin: 0; padding: 8px 0; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+  .gn-ar span + span { text-align: right; font-variant-numeric: tabular-nums; }
+  .gn-ah { font-weight: 700; }
+  @media (min-width: 720px) {
+    .gn-fig { padding: 24px; }
+    .gn-fig .gn-row { grid-template-columns: 200px minmax(0, 1fr) 64px; }
+  }
+</style>
