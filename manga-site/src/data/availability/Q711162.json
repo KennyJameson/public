@@ -1,0 +1,25 @@
+{
+ "title": "SDガンダムフォース",
+ "checkedAt": "2026-12-30",
+ "services": {
+  "unext": "見放題",
+  "dmmtv": "レンタル"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「SDガンダムフォース」",
+   "url": "https://video.unext.jp/title/SID0014067"
+  },
+  {
+   "name": "バンダイチャンネル「SDガンダムフォース」",
+   "url": "https://www.b-ch.com/titles/1593/"
+  },
+  {
+   "name": "DMM TV「SDガンダムフォース」",
+   "url": "https://tv.dmm.com/vod/detail/?season=4njwphccoskhmso7v5gs13vx4"
+  }
+ ]
+}
