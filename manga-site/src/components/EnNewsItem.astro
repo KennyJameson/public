@@ -1,0 +1,16 @@
+---
+// 英語版ニュースの1行（一覧 /en/news/ と、記事の下の「Read next」で共通）
+import { newsEnHref, enDate, type NewsEnItem } from '../lib/news-en';
+import { thumbMqWebp, thumbMqJpg } from '../lib/pv';
+interface Props { item: NewsEnItem }
+const { item: e } = Astro.props;
+---
+<a class="en-news-item" href={newsEnHref(e)}>
+  {e.ja.video ? (
+    <picture class="en-news-thumb"><source srcset={thumbMqWebp(e.ja.video.id)} type="image/webp" /><img src={thumbMqJpg(e.ja.video.id)} width="320" height="180" alt="" loading="lazy" /></picture>
+  ) : <span class="en-news-thumb en-news-noimg">anime-net</span>}
+  <span class="pvt-body">
+    <span class="news-date">{e.tag} · {enDate(e.ja.date)}</span>
+    <span class="news-title">{e.title}</span>
+  </span>
+</a>

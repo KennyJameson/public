@@ -8,6 +8,7 @@ import { sequelOf, sequelLabel, statusText, ymdLabel, hasStarted } from './seque
 import { dateLabel } from './offers';
 import { seasonHeadOf } from './season-head';
 import { newsItems, type NewsItem } from './news';
+import { newsEnItems, enDate, type NewsEnItem } from './news-en';
 import { seasonPages, seasonLabel } from './season';
 import { vodStats } from './season-vod';
 import { rankRows, rankingSeason, rankingUpdatedAt } from './ranking';
@@ -56,6 +57,7 @@ const latestCard = (f: Franchise): OgCard => {
 
 const clip = (s: string, n: number) => ([...s].length > n ? `${[...s].slice(0, n - 1).join('')}…` : s);
 const newsCard = (n: NewsItem): OgCard => ({ kicker: 'アニメニュース', title: `${n.subject.replace(/^TVアニメ(?=『)/, '')}\n${n.short}`, chips: [{ text: n.tag, tone: 'orange' }], date: checked(n.checkedAt) });
+const newsEnCard = (e: NewsEnItem): OgCard => ({ kicker: 'Anime news from Japan', title: e.title, chips: [{ text: e.tag, tone: 'orange' }], date: enDate(e.ja.date) });
 const seasonCard = (p: ReturnType<typeof seasonPages>[number]): OgCard => {
   const confirmed = p.rows.filter((r) => r.confirmed);
   const top = vodStats(p.rows, p.y, p.q).stats[0];
@@ -87,6 +89,7 @@ const buildCards = (): { id: string; card: OgCard }[] => {
     if (hasLatestPage(f)) out.push({ id: `${f.slug}-saishinkan`, card: latestCard(f) });
   }
   for (const n of newsItems) out.push({ id: `news-${n.slug}`, card: newsCard(n) });
+  for (const e of newsEnItems) out.push({ id: `en-news-${e.slug}`, card: newsEnCard(e) });
   for (const p of seasonPages()) out.push({ id: `season-${p.slug}`, card: seasonCard(p) });
   const rk = rankingCard();
   if (rk) out.push({ id: 'anime-ranking', card: rk });
