@@ -284,6 +284,46 @@
    "works": {
     "Q122713274": {}
    }
+  },
+  {
+   "season": "2027-spring",
+   "service": "HIDIVE",
+   "region": "US, Canada, UK, Ireland, Australia and New Zealand",
+   "url": "https://www.amcglobalmedia.com/2026/12/04/original-near-future-anime-lona-from-acclaimed-wit-studio-lands-at-hidive-for-spring-2027-season/",
+   "sources": [
+    {
+     "name": "Anime Corner (HIDIVE announcement)",
+     "url": "https://animecorner.me/hidive-acquires-wit-studios-original-sci-fi-anime-lona-to-exclusively-stream-in-spring-2027/"
+    },
+    {
+     "name": "Animation Magazine (HIDIVE announcement)",
+     "url": "https://www.animationmagazine.net/2026/12/anime-frontier-hidive-announces-lona-dangers-in-my-heart-s3-for-spring/"
+    }
+   ],
+   "checkedAt": "2026-12-30",
+   "works": {
+    "Q140372230": {}
+   }
+  },
+  {
+   "season": "2027-spring",
+   "service": "HIDIVE",
+   "region": "US, Canada, UK, Ireland, Australia and New Zealand",
+   "url": "https://www.animenewsnetwork.com/press-release/2026-12-05/the-dangers-in-my-heart-returns-for-season-3-on-hidive-in-april-2027/.244498",
+   "sources": [
+    {
+     "name": "Anime Corner (HIDIVE announcement)",
+     "url": "https://animecorner.me/the-dangers-in-my-heart-season-3-to-stream-on-hidive-in-april-2027-english-sub-trailer-and-visual-revealed/"
+    },
+    {
+     "name": "Animation Magazine (HIDIVE announcement)",
+     "url": "https://www.animationmagazine.net/2026/12/anime-frontier-hidive-announces-lona-dangers-in-my-heart-s3-for-spring/"
+    }
+   ],
+   "checkedAt": "2026-12-30",
+   "works": {
+    "Q85876636": {}
+   }
   }
  ]
 }
