@@ -30,7 +30,7 @@
   {
    "service": "Hulu",
    "url": "https://www.hulu.com/series/hunter-x-hunter-4160deed-5e27-4f23-aa9a-a8e4f126e9cb",
-   "checkedAt": "2026-10-07"
+   "checkedAt": "2026-12-30"
   }
  ],
  "sources": [
@@ -51,5 +51,5 @@
    "url": "https://ja.wikipedia.org/wiki/HUNTER%C3%97HUNTER"
   }
  ],
- "updatedAt": "2026-12-24"
+ "updatedAt": "2026-12-30"
 }
