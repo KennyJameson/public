@@ -264,7 +264,7 @@ import PvModal from '../components/PvModal.astro';
           return loading;
         };
         var esc = function (s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-        var hits = [];
+        var hits = [], exactWait = false;
         var render = function () {
           var q = norm(input.value);
           if (!q || !data) { list.hidden = true; return; }
@@ -278,20 +278,25 @@ import PvModal from '../components/PvModal.astro';
             }
             return best;
           };
-          hits = data.map(function (w) { return { w: w, sc: score(w) }; })
+          var found = data.map(function (w) { return { w: w, sc: score(w) }; })
             .filter(function (x) { return x.sc < 9; })
-            .sort(function (a, b) { return a.sc - b.sc || a.w.i - b.w.i; })
-            .slice(0, 8).map(function (x) { return x.w; });
-          list.innerHTML = hits.length
-            ? hits.map(function (w) { return '<li><a href="' + w.h + '">' + esc(w.t) + '<small>' + w.m + '</small></a></li>'; }).join('')
+            .sort(function (a, b) { return a.sc - b.sc || a.w.i - b.w.i; });
+          // URLが空の作品は、まだ中身が無い。候補には出さず、名前がぴったりの時か、ほかに候補が無い時だけ「準備中」と伝える
+          hits = found.filter(function (x) { return x.w.h; }).slice(0, 8).map(function (x) { return x.w; });
+          var wait = found.filter(function (x) { return !x.w.h; })[0];
+          exactWait = !!wait && wait.sc === 0 && found.every(function (x) { return x.sc > 0 || !x.w.h; });
+          var waitLine = wait && (exactWait || !hits.length) ? '<li class="empty">『' + esc(wait.w.t) + '』のページは準備中です</li>' : '';
+          list.innerHTML = waitLine ? waitLine + hitsHtml() : hits.length
+            ? hitsHtml()
             : '<li class="empty">見つかりませんでした</li>';
           list.hidden = false;
         };
+        var hitsHtml = function () { return hits.map(function (w) { return '<li><a href="' + w.h + '">' + esc(w.t) + '<small>' + w.m + '</small></a></li>'; }).join(''); };
         input.addEventListener('focus', load, { once: true });
         input.addEventListener('input', function () { load().then(render); });
         form.addEventListener('submit', function (e) {
           e.preventDefault();
-          load().then(function () { render(); if (hits[0]) location.href = hits[0].h; });
+          load().then(function () { render(); if (hits[0] && !exactWait) location.href = hits[0].h; });
         });
         document.addEventListener('click', function (e) { if (!form.contains(e.target)) list.hidden = true; });
         });

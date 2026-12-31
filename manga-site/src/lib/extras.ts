@@ -4,7 +4,7 @@ import extraData from '../data/catalog/extra.json';
 import pvData from '../data/catalog/pageviews.json';
 import awardsData from '../data/catalog/awards.json';
 import {
-  franchises, animeOf, mangaWorkOf, mangaOf, latestVolumeNo, richOf, mangaHref, workHref, indexableParent, type Franchise,
+  franchises, animeOf, mangaWorkOf, mangaOf, latestVolumeNo, richOf, mangaHref, workHref, indexableParent, hasContent, type Franchise,
 } from './franchise';
 import type { CatalogWork } from './catalog';
 
@@ -151,7 +151,7 @@ export const buyRouteOf = (f: Franchise) => {
 /** 診断ページ用：人気上位の作品の特徴 */
 export const recommendPool = (n = 600) =>
   [...feats.values()]
-    .filter((x) => x.genres.length)
+    .filter((x) => x.genres.length && hasContent(x.f))
     .sort((a, b) => b.pop - a.pop)
     .slice(0, n)
     .map((x) => ({ t: x.f.title, h: hrefOf(x.f), g: x.genres, a: x.f.anime.length > 0, m: !!x.f.mangaOnly || x.f.originals.length > 0, f: x.f }));
