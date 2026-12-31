@@ -5,7 +5,7 @@
 //   sitemap … サイトマップにあるのに、無い・noindex・転送のページ
 //   title  … 検索に出すページどうしの、同じ題名／題名・説明が無い
 //   pending … 検索に出すページの「確認中」
-// 見つけても公開は止めない。結果は dist/data/site-check.json。読むのは毎朝と月曜の自己改善の作業（手順は KAIZEN_GUIDE.md）。
+// 見つけても公開は止めない。結果は dist/data/site-check.json。読むのは毎朝と水曜の自己改善の作業（手順は KAIZEN_GUIDE.md）。
 // ケニーさんが見つけた問題は、同じ物を次から見つけられるよう、ここに点検を足す。確かめて正しかった物は src/data/site-check-ok.json に理由つきで書く。
 import { readFile, readdir, writeFile, mkdir, access } from 'node:fs/promises';
 import { join } from 'node:path';
