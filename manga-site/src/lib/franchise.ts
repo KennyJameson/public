@@ -173,8 +173,20 @@ export const startLabel = (w: CatalogWork) => {
   return isUpcoming(w) ? `${base}（予定）` : base;
 };
 
-/** 漫画の一覧に出す作品（原作が漫画のアニメ作品＋アニメ化されていない漫画） */
-export const mangaFranchises = franchises.filter((f) => f.mangaOnly || hasMangaPage(f));
+/**
+ * 中身のある作品か：紹介文・配信先の確認・公式情報・最新刊ページ・くわしい解説のどれかがある（2026-12-31 ケニーさん決定）。
+ * 無い作品のページは残すが、来た人が「中身が無い」とがっかりしないよう、サイトの中から入口を作らない。
+ * 検索（search-index）・漫画一覧・診断は、ある作品だけを出す。ほかのページのリンクは middleware.ts がまとめて外し、作品名の文字だけ残す。
+ * 中身が入ると、次のビルドで自動で入口に戻る。
+ */
+export const hasContent = (f: Franchise) =>
+  !!richOf(f) || !!introOf(f) || verifiedAnime(f).length > 0 || animeOf(f).some((w) => officialOf(w)) ||
+  !!latestWorks[f.key] || deepSlugs.has(f.slug) || !!mangaOf(f);
+/** 中身の無い作品の slug（リンクを外す相手） */
+export const emptySlugs = new Set(franchises.filter((f) => !hasContent(f)).map((f) => f.slug));
+
+/** 漫画の一覧に出す作品（原作が漫画のアニメ作品＋漫画だけの作品）。中身のある作品だけ */
+export const mangaFranchises = franchises.filter((f) => (f.mangaOnly || hasMangaPage(f)) && hasContent(f));
 /** 作品ページの正式なURL。アニメがある作品は /<slug>/anime/、漫画だけの作品は /<slug>/（12/22 1つに統一。/<slug>/ は /anime/ へ移動するだけ） */
 export const workHref = (f: Franchise) => (f.mangaOnly ? `/${f.slug}/` : `/${f.slug}/anime/`);
 export const mangaHref = (f: Franchise) => (hasMangaPage(f) ? `/${f.slug}/manga/` : workHref(f));
