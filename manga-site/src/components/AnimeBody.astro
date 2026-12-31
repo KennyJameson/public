@@ -138,6 +138,8 @@ const facts = [
   ['漫画', richF ? `全${richF.totalVolumes}巻（${richF.status}）` : vol ? `既刊${vol}巻` : null],
 ].filter(([, v]) => v) as [string, string][];
 const sequel = sequelOf(f);
+// 最新刊ページがある作品は、必ずここからリンクする（リンクの無いページを作らない）
+const latest = latestOf(f);
 const officials = works.map(officialOf).filter(Boolean);
 const hasOnair = officials.length > 0;
 const hasCast = officials.some((o) => (o!.cast?.length ?? 0) + (o!.staff?.length ?? 0) > 0);
@@ -153,6 +155,7 @@ const hasData = wt.total > 0 || timelineOf(f).length >= 2 || !!pageviewsOf(f);
 const withTabs = withManga;
 import WorkHead from './WorkHead.astro';
 import WorkTabs from './WorkTabs.astro';
+import { latestOf, latestHref, isCompleted, jpDate } from '../lib/latest';
 
 ---
 <Base
@@ -278,6 +281,18 @@ import WorkTabs from './WorkTabs.astro';
       </div>
     )}
     {!rich && <SourceRange f={f} />}
+
+    {latest && (
+      <section class="section" id="latest">
+        <h2 class="section-title">『{T}』の最新刊</h2>
+        <a class="card latest-link" href={latestHref(f)}>
+          {latest.series.map((s) => (
+            <span class="latest-link-row">{latest.series.length > 1 && <span class="muted">{s.name}</span>}<strong>{s.latest.vol}巻</strong>（{jpDate(s.latest.date)}発売）</span>
+          ))}
+          <span class="latest-link-more">{latest.series.every(isCompleted) ? '最終巻の発売日を見る' : '発売日と次の巻の予定を見る'} ›</span>
+        </a>
+      </section>
+    )}
 
     {amazonItems.length > 0 && (
       <section class="section" id="amazon">
