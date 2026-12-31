@@ -715,6 +715,32 @@
      "url": "https://www.youtube.com/@animetimes-ch/posts"
     }
    ]
+  },
+  {
+   "key": "galient-2026-12",
+   "title": "機甲界ガリアン",
+   "episodes": "総集編2本（第1話〜第25話の内容）とOVA「鉄の紋章」",
+   "channel": "サンライズ SUNRISE Official",
+   "channelUrl": "https://www.youtube.com/@サンライズ",
+   "videos": [
+    {
+     "id": "y4TXWIqwNmE",
+     "label": "大地の章・天空の章・鉄の紋章"
+    }
+   ],
+   "start": "2026-12-31T20:00:00+09:00",
+   "end": "2027-01-02T23:59:00+09:00",
+   "checkedAt": "2026-12-31",
+   "sources": [
+    {
+     "name": "ファミ通.com（サンライズの発表）",
+     "url": "https://www.famitsu.com/article/202612/97606"
+    },
+    {
+     "name": "YouTube サンライズ公式",
+     "url": "https://www.youtube.com/watch?v=y4TXWIqwNmE"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
@@ -2282,6 +2308,75 @@
     {
      "name": "プレミアムゲームペディア（2026年12月10日）",
      "url": "https://premium.gamepedia.jp/hobby/archives/313921"
+    }
+   ]
+  },
+  {
+   "key": "abema-strangefake-2026-12",
+   "title": "Fate/strange Fake",
+   "parts": "TVアニメ 全13話とTVスペシャル",
+   "service": "ABEMA",
+   "channel": "ABEMAアニメ3チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-30T23:30:00+09:00",
+     "label": "全13話＋TVスペシャル",
+     "url": "https://abema.tv/channels/abema-anime-3/slots/9QBhJePmdvYioh"
+    },
+    {
+     "start": "2026-12-31T07:00:00+09:00",
+     "label": "全13話＋TVスペシャル（2回目）"
+    }
+   ],
+   "airEnd": "2026-12-31T14:00:00+09:00",
+   "end": "2027-01-07T14:00:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/abema-anime-3/slots/9QBhJePmdvYioh",
+   "checkedAt": "2026-12-31",
+   "sources": [
+    {
+     "name": "ベストカレンダー（ABEMAの発表）",
+     "url": "https://bestcalendar.jp/press/176909"
+    },
+    {
+     "name": "AppBank（2026年12月26日）",
+     "url": "https://www.appbank.net/2026/12/26/entertainment/anime/3215876.php"
+    }
+   ]
+  },
+  {
+   "key": "abema-karanokyoukai-2026-12",
+   "title": "空の境界",
+   "parts": "劇場版シリーズ（第一章〜未来福音 extra chorus）",
+   "service": "ABEMA",
+   "channel": "ABEMAアニメ3チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-31T14:00:00+09:00",
+     "label": "第一章〜第六章"
+    },
+    {
+     "start": "2027-01-01T00:00:00+09:00",
+     "label": "第七章〜未来福音 extra chorus"
+    },
+    {
+     "start": "2027-01-01T05:00:00+09:00",
+     "label": "全作品（2回目）"
+    }
+   ],
+   "airEnd": "2027-01-01T16:00:00+09:00",
+   "end": "2027-01-08T16:00:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/abema-anime-3/slots/9QBhGWkknBVUSj",
+   "checkedAt": "2026-12-31",
+   "sources": [
+    {
+     "name": "ベストカレンダー（ABEMAの発表）",
+     "url": "https://bestcalendar.jp/press/176909"
+    },
+    {
+     "name": "AppBank（2026年12月26日）",
+     "url": "https://www.appbank.net/2026/12/26/entertainment/anime/3215876.php"
     }
    ]
   }

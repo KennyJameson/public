@@ -1302,7 +1302,7 @@
      "text": "配信サービスが決定、Prime Videoが最速"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「気になってる人が男じゃなかった」公式サイト ON AIR",
@@ -1401,7 +1401,7 @@
      "name": "ぎゃろっぷ"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「新こちら葛飾区亀有公園前派出所」公式サイト",
@@ -2304,6 +2304,26 @@
     {
      "role": "原作",
      "name": "斧名田マニマニ"
+    },
+    {
+     "role": "監督",
+     "name": "稲葉友紀"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "稲葉友紀"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "吉川佳織"
+    },
+    {
+     "role": "音楽",
+     "name": "王舟・奥野大樹"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "studioぱれっと"
     }
    ],
    "updates": [
@@ -2316,11 +2336,15 @@
      "text": "配信サービスが決定、Prime Videoが3日先行"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「冒険者ライセンスを剥奪されたおっさんだけど、愛娘ができたのでのんびり人生を謳歌する」公式サイト ON AIR",
      "url": "https://boukensha-license-anime.com/onair/"
+    },
+    {
+     "name": "TVアニメ公式サイト STAFF & CAST",
+     "url": "https://boukensha-license-anime.com/staffcast/"
     }
    ]
   },
@@ -4803,7 +4827,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「異世界道楽に飽きたら」公式サイト",
@@ -5390,7 +5414,7 @@
      "text": "放送日が決定"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「モブ顔令嬢」公式サイト",
@@ -7539,7 +7563,7 @@
      "text": "放送日・最速配信が決定"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「アラフォー賢者の異世界生活日記」公式サイト ON AIR / STAFF&CAST",
@@ -7714,7 +7738,7 @@
      "text": "放送日・最速配信が決定"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-30",
    "sources": [
     {
      "name": "TVアニメ「描くなるうえは」公式サイト ON AIR",
@@ -7728,7 +7752,7 @@
     {
      "start": "2027-01-10",
      "broadcast": "テレ東系列6局「アニもり！」内 毎週日曜7時00分",
-     "streamStart": "2027年1月10日（日）7時30分からPrime Video・Hulu・U-NEXT・dアニメストアほかで順次配信"
+     "streamStart": "2027年1月10日（日）7時30分からPrime Video・Hulu・U-NEXT・dアニメストアほかで順次配信、ABEMAは4月1日（木）0時から"
     }
    ],
    "cast": [
@@ -7781,7 +7805,7 @@
      "text": "配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "テレビ東京 アニメ「ペロペロ★スパ～クルズ」ON AIR / STAFF",
@@ -8017,7 +8041,7 @@
      "text": "放送日・先行配信が決定"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「アルカナディア」公式サイト ON AIR / STAFF & CAST",
@@ -8128,7 +8152,7 @@
      "text": "放送日・配信サービスが決定"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「俺と悠兄！」公式サイト ON AIR / STAFF&CAST",
@@ -8304,11 +8328,71 @@
      "text": "第2期の放送日・先行配信が決定"
     }
    ],
-   "checkedAt": "2026-12-27",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「猫と竜」公式サイト ONAIR",
      "url": "https://nekoryuu-pr.com/"
+    }
+   ],
+   "cast": [
+    {
+     "role": "猫竜",
+     "name": "子安武人"
+    },
+    {
+     "role": "ママにゃん",
+     "name": "井上喜久子"
+    },
+    {
+     "role": "シロタエ",
+     "name": "和泉風花"
+    },
+    {
+     "role": "クロバネ",
+     "name": "速水 奨"
+    },
+    {
+     "role": "ハイブチ",
+     "name": "杉山紀彰"
+    },
+    {
+     "role": "チークロ",
+     "name": "河瀬茉希"
+    },
+    {
+     "role": "クロタマ",
+     "name": "徳留慎乃佑"
+    },
+    {
+     "role": "アンネロッサ",
+     "name": "安済知佳"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "アマラ"
+    },
+    {
+     "role": "監督",
+     "name": "オ ジング"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "広田光毅"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "倉員千晶、西野理惠"
+    },
+    {
+     "role": "音楽",
+     "name": "小畑貴裕"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "OLM"
     }
    ]
   },
@@ -11220,7 +11304,7 @@
      "name": "エイトビット"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「魔女と傭兵」公式サイト",
@@ -11982,7 +12066,7 @@
      "url": "https://www.animatetimes.com/news/details.php?id=1783084450"
     }
    ],
-   "checkedAt": "2026-12-23"
+   "checkedAt": "2026-12-31"
   },
   "Q140163167": {
    "officialSite": "https://saikyo-mahoushi.com",
@@ -12915,7 +12999,7 @@
      "text": "第2期の第2クールが2027年4月に決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「アオアシ」公式サイト",
@@ -13135,7 +13219,7 @@
      "text": "2027年4月の放送とキャストが決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「重兵装型女子高生」公式サイト",
@@ -14100,7 +14184,7 @@
      "text": "第2期の新キャストに上田麗奈と竹中悠斗"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「スキップとローファー」公式サイト",
@@ -14185,7 +14269,7 @@
      "text": "2027年4月の放送とキャストが発表"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2026-12-31",
    "sources": [
     {
      "name": "TVアニメ「みなみけ これから」公式サイト",
