@@ -46,7 +46,7 @@ const countByYear = (y: number) => catalog.filter((w) => yearOf(w) === y).length
       <p>好きなアニメの制作会社の、ほかの作品もチェック。<a href="/studio/">アニメ制作会社一覧を見る</a></p>
     </section>
 
-    <section class="section">
+    <section class="section" id="year">
       <h2 class="section-title">年代から探す</h2>
       <ul class="year-list">
         {years.map((y) => <li><a href={`/anime/year/${y}/`}>{y}年</a>（{countByYear(y)}作品）</li>)}
