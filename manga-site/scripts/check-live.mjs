@@ -22,7 +22,7 @@ else {
     drop('pages', 'ページ数', 0.02);
     drop('sitemap', 'サイトマップの件数', 0.1);
     drop('ads', '広告リンク', 0.02);
-    for (const k of ['orphan', 'broken', 'sitemap', 'title']) if (now.counts[k] > (old.counts[k] ?? 0)) bad.push(`点検の${k}が増えた ${old.counts[k] ?? 0}→${now.counts[k]}`);
+    for (const k of ['orphan', 'broken', 'anchor', 'sitemap', 'title']) if (now.counts[k] > (old.counts[k] ?? 0)) bad.push(`点検の${k}が増えた ${old.counts[k] ?? 0}→${now.counts[k]}`);
   }
   console.log(now.checkedAt, JSON.stringify(now.totals), JSON.stringify(now.counts));
 }

@@ -1,6 +1,7 @@
 // サイト全体の点検：astro build のあとに dist/ の全ページを読み、人が気づきにくい問題を数える（外部には接続しない。npm run build:cf の最後に毎回動く）。
 //   orphan … 検索に出すのに、ほかのページの本文からリンクが無いページ
 //   broken … サイトの中の、行き先が無いリンク
+//   anchor … 目次など、同じページの中の、行き先が無いリンク（作品ページの短い目次 ShortToc は、無い項目を画面で自動で消すので数えない）
 //   empty  … 中身の無い作品へのリンク（本文の中）
 //   sitemap … サイトマップにあるのに、無い・noindex・転送のページ
 //   title  … 検索に出すページどうしの、同じ題名／題名・説明が無い
@@ -49,6 +50,7 @@ async function check() {
   const inbound = new Map();
   const broken = new Map();
   const emptyLinks = new Map();
+  const anchors = new Map();
   let ads = 0;
   for (const p of all) {
     if (!p.endsWith('.html')) continue;
@@ -64,6 +66,8 @@ async function check() {
       pending: main.includes('確認中'),
     });
     ads += (main.match(/rel="[^"]*sponsored/g) ?? []).length;
+    const lost = new Set([...html.replace(/<nav class="stoc"[\s\S]*?<\/nav>/g, '').matchAll(/<a\b[^>]*?\shref="#([^"]+)"/g)].map((m) => m[1]).filter((x) => !html.includes(`id="${x}"`)));
+    for (const x of lost) anchors.set(`#${x}`, [...(anchors.get(`#${x}`) ?? []), url]);
     for (const h of new Set(hrefs(html))) if (!there(h)) broken.set(h, [...(broken.get(h) ?? []), url]);
     for (const h of new Set(hrefs(main))) {
       if (h === url) continue;
@@ -82,6 +86,7 @@ async function check() {
   const open = [...pages].filter(([u, p]) => !p.moved && !p.noindex && u !== '/404.html');
   add('orphan', open.filter(([u]) => u !== '/' && !inbound.get(u)).map(([id]) => ({ id })));
   add('broken', [...broken].sort((a, b) => b[1].length - a[1].length).map(([id, from]) => ({ id, detail: `${from.length}ページから。例 ${from[0]}` })));
+  add('anchor', [...anchors].flatMap(([a, from]) => from.map((u) => ({ id: u + a }))));
   add('empty-link', [...emptyLinks].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, detail: `空の作品へのリンク${n}本` })));
   counts['empty-link-total'] = [...emptyLinks.values()].reduce((a, b) => a + b, 0);
   // 中身の無い作品まで検索の候補に戻ると、上の empty-link も数えられなくなるので、ここで気づく
