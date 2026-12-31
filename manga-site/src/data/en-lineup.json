@@ -346,6 +346,88 @@
    "works": {
     "Q85876636": {}
    }
+  },
+  {
+   "season": "2027-spring",
+   "service": "Netflix",
+   "region": "Worldwide",
+   "url": "https://about.netflix.com/en/news/fall-in-love-you-false-angels-anime-adaptation-arrives-april-2027-on-netflix",
+   "sources": [
+    {
+     "name": "Anime Corner (Netflix announcement)",
+     "url": "https://animecorner.me/mappas-fall-in-love-you-false-angels-anime-confirms-april-2027-netflix-release-reveals-christmas-visual/"
+    },
+    {
+     "name": "Furansu Japon (Netflix regions)",
+     "url": "https://furansujapon.com/en/spring-2027-anime/"
+    }
+   ],
+   "checkedAt": "2026-12-31",
+   "works": {
+    "Q124734890": {}
+   }
+  },
+  {
+   "season": "2027-spring",
+   "service": "Crunchyroll",
+   "region": "Worldwide except Japan and China",
+   "url": "https://www.crunchyroll.com/news/announcements/2026/8/1/shangri-la-frontier-season-3-eleceed-anime-stream-crunchyroll",
+   "sources": [
+    {
+     "name": "Red Reactions (Crunchyroll regions)",
+     "url": "https://redreactions.com/articles/eleceed-anime-april-2027-crunchyroll-english-trailer/"
+    },
+    {
+     "name": "Furansu Japon (Crunchyroll regions)",
+     "url": "https://furansujapon.com/en/spring-2027-anime/"
+    }
+   ],
+   "checkedAt": "2026-12-31",
+   "works": {
+    "Q109458954": {}
+   }
+  },
+  {
+   "season": "2027-spring",
+   "service": "Crunchyroll",
+   "region": "North America, Central America, South America, Europe, Africa, Oceania, the Middle East, CIS and India",
+   "url": "https://www.crunchyroll.com/news/announcements/2026/12/6/spy-x-family-season-4-i-got-a-cheat-skill-in-another-world-season-2-crunchyroll-stream",
+   "sources": [
+    {
+     "name": "Anime.com (Crunchyroll regions)",
+     "url": "https://www.anime.com/news/crunchyroll-2027-spy-x-family-season-4-tenkaichi-lineup"
+    },
+    {
+     "name": "Anitrendz (Crunchyroll announcement)",
+     "url": "https://anitrendz.net/news/2026/12/07/crunchyroll-licenses-spy-x-family-season-4-make-it-an-eternity-more-anime-for-2027-streaming/"
+    }
+   ],
+   "checkedAt": "2026-12-31",
+   "works": {
+    "Q109512199": {
+     "title": "Tenkaichi: The Greatest Warrior Under the Rising Sun"
+    }
+   }
+  },
+  {
+   "season": "2027-spring",
+   "service": "Crunchyroll",
+   "region": "North America, Central America, South America, Europe, Africa, Oceania, the Middle East and CIS",
+   "url": "https://www.crunchyroll.com/id/news/announcements/2026/10/8/berserk-of-gluttony-season-2-the-boxer-anime-crunchyroll-new-york-comic-con-2026-announcements",
+   "sources": [
+    {
+     "name": "AnimeTV (Crunchyroll regions)",
+     "url": "https://animetv-jp.net/crunchyroll-announces-new-anime-at-new-york-comic-con-2026/"
+    },
+    {
+     "name": "Anime Sunrise (April 2027 premiere)",
+     "url": "https://www.animesunrise.com/articles/berserk-of-gluttony-season-2-release-date-april-2027"
+    }
+   ],
+   "checkedAt": "2026-12-31",
+   "works": {
+    "Q114895912": {}
+   }
   }
  ]
 }
