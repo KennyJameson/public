@@ -1,0 +1,17 @@
+{
+ "title": "メイプルタウン物語（映画）",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT「メイプルタウン物語」劇場版（1986年）",
+   "url": "https://video.unext.jp/title/SID0091513"
+  },
+  {
+   "name": "U-NEXT「新メイプルタウン物語 パームタウン編」劇場版（1987年）",
+   "url": "https://video.unext.jp/title/SID0091516"
+  }
+ ]
+}

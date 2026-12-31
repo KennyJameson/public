@@ -1,0 +1,20 @@
+{
+ "title": "神様ドォルズ",
+ "checkedAt": "2026-12-31",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル（レンタル）"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「神様ドォルズ」",
+   "url": "https://video.unext.jp/title/SID0011019"
+  },
+  {
+   "name": "バンダイチャンネル「神様ドォルズ」",
+   "url": "https://www.b-ch.com/titles/3036/"
+  }
+ ]
+}

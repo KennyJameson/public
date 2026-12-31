@@ -15807,6 +15807,23 @@
      "channel": "TOHO animation チャンネル"
     }
    ]
+  },
+  "Q99884302": {
+   "checkedAt": "2026-12-31",
+   "videos": [
+    {
+     "id": "9F6_wyAQo_k",
+     "title": "プロモーション映像",
+     "channel": "mediafactory",
+     "date": "2011-06-14"
+    },
+    {
+     "id": "ns8MiLY58qo",
+     "title": "PV第1弾「ガールズサイド」",
+     "channel": "SundayGXch",
+     "date": "2011-05-13"
+    }
+   ]
   }
  }
 }
