@@ -1,0 +1,17 @@
+{
+ "title": "冒険王ビィト",
+ "checkedAt": "2027-01-01",
+ "services": {},
+ "none": true,
+ "note": "Prime Videoとdアニメストアは作品ページを直接確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT の検索結果（この作品のアニメは出ない）",
+   "url": "https://video.unext.jp/freeword/%E5%86%92%E9%99%BA%E7%8E%8B%E3%83%93%E3%82%A3%E3%83%88"
+  },
+  {
+   "name": "Filmarks（2026年12月時点の配信情報）",
+   "url": "https://filmarks.com/animes/2415/3083/vod"
+  }
+ ]
+}

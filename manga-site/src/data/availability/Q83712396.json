@@ -1,0 +1,18 @@
+{
+ "title": "GREAT PRETENDER",
+ "checkedAt": "2027-01-01",
+ "services": {
+  "unext": "見放題",
+  "netflix": "配信中"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0049159"
+  },
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp-en/title/81220435"
+  }
+ ]
+}
