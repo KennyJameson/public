@@ -292,11 +292,23 @@ import PvModal from '../components/PvModal.astro';
           list.hidden = false;
         };
         var hitsHtml = function () { return hits.map(function (w) { return '<li><a href="' + w.h + '">' + esc(w.t) + '<small>' + w.m + '</small></a></li>'; }).join(''); };
+        // 見つからなかった言葉と「準備中」の作品名を数える（入力が1.5秒止まった時か、検索を押した時に1回だけ）。足りない作品や別名を見つけるため
+        var missed = {}, timer;
+        var miss = function () {
+          var q = norm(input.value);
+          if (q.length < 2 || !data || (hits.length && !exactWait) || missed[q]) return;
+          missed[q] = 1;
+          if (window.gtag) gtag('event', 'search_none', { search_term: input.value.trim().slice(0, 40), transport_type: 'beacon' });
+        };
         input.addEventListener('focus', load, { once: true });
-        input.addEventListener('input', function () { load().then(render); });
+        input.addEventListener('input', function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () { load().then(miss); }, 1500);
+          load().then(render);
+        });
         form.addEventListener('submit', function (e) {
           e.preventDefault();
-          load().then(function () { render(); if (hits[0] && !exactWait) location.href = hits[0].h; });
+          load().then(function () { render(); miss(); if (hits[0] && !exactWait) location.href = hits[0].h; });
         });
         document.addEventListener('click', function (e) { if (!form.contains(e.target)) list.hidden = true; });
         });
