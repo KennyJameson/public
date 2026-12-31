@@ -23,6 +23,7 @@ import kanketsu from '../data/kanketsu.json';
 import subsc from '../data/subsc.json';
 import unsei from '../data/unsei-2027.json';
 import titleLength from '../data/title-length.json';
+import gyaku from '../data/gyaku-ninki.json';
 import kusuriya from '../data/kusuriya-naze.json';
 import freeManga from '../data/free-manga/2027-winter.json';
 
@@ -108,6 +109,9 @@ const buildCards = (): { id: string; card: OgCard }[] => {
   const [tl0, tl1] = [tl[0].mean, tl[tl.length - 1].mean];
   out.push({ id: 'anime-title-length', card: { kicker: `TVアニメ${titleLength.total.toLocaleString('ja-JP')}本を数えた`, title: `アニメの題名は60年で\n${(tl1 / tl0).toFixed(1)}倍の長さに`, chips: [{ text: `1960年代 ${tl0}文字`, tone: 'teal' }, { text: `いま ${tl1}文字`, tone: 'orange' }], date: checked('2026-12-25') } });
   out.push({ id: 'anime-kusuriya-naze', card: { kicker: '部数・ファン層・お金で調べた', title: '薬屋のひとりごとは\nなぜ流行った？', chips: [{ text: `40代以上の女性 ${kusuriya.fans[2].share}%`, tone: 'orange' }, { text: `ファン 月${kusuriya.fans[2].total}万人`, tone: 'teal' }], date: checked(kusuriya.checkedAt) } });
+  const gk = [...gyaku.works].sort((a, b) => a.en / a.ja - b.en / b.ja);
+  const [gj, go] = [gk[0], gk[gk.length - 1]];
+  out.push({ id: 'anime-gyaku-ninki', card: { kicker: `有名な${gyaku.works.length}作品の数字を比べた`, title: '日本と海外で\n人気が真逆のアニメ12選', chips: [{ text: `${gj.t} 日本で${(gj.ja / gj.en).toFixed(1)}倍`, tone: 'orange' }, { text: `${go.t} 海外で${(go.en / go.ja).toFixed(1)}倍`, tone: 'teal' }], date: checked(gyaku.checkedAt) } });
   out.push({ id: `free-manga-${freeManga.season}`, card: { kicker: '公式の漫画アプリで', title: '冬アニメの原作漫画\nいま無料で読める作品', chips: [{ text: '何話まで無料？', tone: 'orange' }, { text: 'いつまで？' }], date: checked(freeManga.checkedAt) } });
   return out;
 };
