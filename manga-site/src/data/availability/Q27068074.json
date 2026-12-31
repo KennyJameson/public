@@ -1,0 +1,30 @@
+{
+ "title": "Bloodivores",
+ "checkedAt": "2027-01-01",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "dアニメストア",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXTとdアニメストア以外は、Filmarksの2026年12月時点の情報で確かめています。",
+ "sources": [
+  {
+   "name": "U-NEXT「Bloodivores」の検索結果（この作品は出ない）",
+   "url": "https://www.video.unext.jp/freeword/Bloodivores"
+  },
+  {
+   "name": "dアニメストア「ブラッディヴォーレス」（現在公開されておりません）",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=21160"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年12月時点）",
+   "url": "https://filmarks.com/animes/432/1168/vod"
+  }
+ ]
+}
