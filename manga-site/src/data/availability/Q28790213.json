@@ -1,0 +1,20 @@
+{
+ "title": "月がきれい",
+ "checkedAt": "2027-01-01",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0029348"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/5604/001"
+  }
+ ]
+}
