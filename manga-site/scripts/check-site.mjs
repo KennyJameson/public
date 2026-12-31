@@ -1,7 +1,7 @@
 // サイト全体の点検：astro build のあとに dist/ の全ページを読み、人が気づきにくい問題を数える（外部には接続しない。npm run build:cf の最後に毎回動く）。
 //   orphan … 検索に出すのに、ほかのページの本文からリンクが無いページ
 //   broken … サイトの中の、行き先が無いリンク
-//   empty  … 紹介文も配信先も無い作品へのリンク（本文の中）と、サイト内検索の候補
+//   empty  … 中身の無い作品へのリンク（本文の中）
 //   sitemap … サイトマップにあるのに、無い・noindex・転送のページ
 //   title  … 検索に出すページどうしの、同じ題名／題名・説明が無い
 //   pending … 検索に出すページの「確認中」
@@ -13,7 +13,6 @@ import { join } from 'node:path';
 const DIST = 'dist';
 const SHOW = 40; // 1種類あたり、一覧に載せる数（数は counts に全部出る）
 const json = async (p, fb) => JSON.parse(await readFile(p, 'utf8').catch(() => JSON.stringify(fb)));
-const names = async (dir) => (await readdir(dir).catch(() => [])).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5));
 
 async function files(dir, out = []) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
@@ -24,15 +23,12 @@ async function files(dir, out = []) {
   return out;
 }
 
-/** 紹介文も配信先も無い作品のページ。トップ直下の /<slug>/ と、その中のアニメ・漫画のページ */
-async function emptyWorks() {
+/** 中身の無い作品の slug。検索の候補（search-index.json）は、中身のある作品にだけURLが入る（決まりは src/lib/franchise.ts の hasContent） */
+async function emptyWorks(search) {
   const { groups } = await json('src/data/catalog/franchises.json', { groups: [] });
   if (groups.length < 1000) throw new Error(`作品一覧が${groups.length}件しかない（ビルドの中で動かす）`);
-  const intro = new Set([...Object.keys((await json('src/data/intros.json', { works: {} })).works), ...(await names('src/data/intros'))]);
-  const vod = new Set([...Object.keys((await json('src/data/availability.json', { works: {} })).works), ...(await names('src/data/availability'))]);
-  const official = (await json('src/data/official.json', { works: {} })).works;
-  const streams = (id) => (official[id]?.seasons ?? []).some((s) => s.stream?.length);
-  return new Set(groups.filter((g) => g.slug !== 'jujutsu-kaisen' && !intro.has(g.key) && !(g.anime ?? []).some((id) => vod.has(id) || streams(id))).map((g) => g.slug));
+  const has = new Set(search.map((w) => w[2].split('/')[1]).filter(Boolean));
+  return new Set(groups.filter((g) => !has.has(g.slug)).map((g) => g.slug));
 }
 
 const mainOf = (h) => { const a = h.indexOf('<main'); const b = h.lastIndexOf('</main>'); return a < 0 ? h : h.slice(a, b < 0 ? undefined : b); };
@@ -44,7 +40,8 @@ async function check() {
   const redirects = (await readFile('public/_redirects', 'utf8').catch(() => '')).split('\n').map((l) => l.trim().split(/\s+/)[0]).filter((s) => s?.startsWith('/'));
   const moved = (u) => redirects.some((r) => r === u || (r.includes('*') || r.includes(':')) && new RegExp(`^${r.replace(/[.+?^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/:\w+/g, '[^/]+')}$`).test(u));
   const there = (u) => { const d = decodeURI(u); return exists.has(d) || exists.has(`${d.replace(/\/$/, '')}/index.html`) || exists.has(`${d}.html`) || moved(u); };
-  const empty = await emptyWorks();
+  const search = await json(join(DIST, 'search-index.json'), []);
+  const empty = await emptyWorks(search);
   const isEmpty = (u) => empty.has(u.split('/')[1]);
   const ok = (await json('src/data/site-check-ok.json', { ok: {} })).ok;
 
@@ -86,9 +83,9 @@ async function check() {
   add('orphan', open.filter(([u]) => u !== '/' && !inbound.get(u)).map(([id]) => ({ id })));
   add('broken', [...broken].sort((a, b) => b[1].length - a[1].length).map(([id, from]) => ({ id, detail: `${from.length}ページから。例 ${from[0]}` })));
   add('empty-link', [...emptyLinks].sort((a, b) => b[1] - a[1]).map(([id, n]) => ({ id, detail: `空の作品へのリンク${n}本` })));
-  const search = await json(join(DIST, 'search-index.json'), []);
   counts['empty-link-total'] = [...emptyLinks.values()].reduce((a, b) => a + b, 0);
-  counts['empty-search'] = search.filter((w) => isEmpty(w[2])).length;
+  // 中身の無い作品まで検索の候補に戻ると、上の empty-link も数えられなくなるので、ここで気づく
+  add('empty-search', empty.size ? [] : [{ id: '/search-index.json', detail: '全部の作品にURLが入っている' }]);
   const locs = [...(await readFile(join(DIST, 'sitemap.xml'), 'utf8')).matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]).pathname);
   add('sitemap', locs.flatMap((id) => { const p = pages.get(id); return !p ? [{ id, detail: 'ページが無い' }] : p.moved ? [{ id, detail: '転送' }] : p.noindex ? [{ id, detail: 'noindex' }] : []; }));
   const byTitle = Map.groupBy(open, ([, p]) => p.title);
@@ -97,7 +94,7 @@ async function check() {
     ...[...byTitle].filter(([t, l]) => t && l.length > 1).map(([t, l]) => ({ id: l[0][0], detail: `同じ題名が${l.length}ページ「${t}」 ${l.slice(1, 4).map(([u]) => u).join(' ')}` })),
   ]);
   add('pending', open.filter(([, p]) => p.pending).map(([id]) => ({ id })));
-  return { checkedAt: new Date().toISOString(), totals: { pages: pages.size, open: open.length, sitemap: locs.length, ads, search: search.length }, counts, items };
+  return { checkedAt: new Date().toISOString(), totals: { pages: pages.size, open: open.length, sitemap: locs.length, ads, search: search.filter((w) => w[2]).length, empty: empty.size }, counts, items };
 }
 
 try {

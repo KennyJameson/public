@@ -29,7 +29,7 @@ const lead = dvdOnly ? '主な配信サービスでは見つかりませんで�
   : !unknown ? '公式の情報で配信先を確認できたサービスです。'
   : noneAt ? `${Number(noneAt.slice(5, 7))}月${Number(noneAt.slice(8, 10))}日時点で、主な配信サービスでは配信を確認できませんでした。最新の状況は各サービスの公式ページで作品名を検索してください。`
   : groups.length ? '下のサービスでの配信は確認できていません。最新の状況は公式ページで作品名を検索してください。'
-  : 'この作品の配信状況は確認中です。各サービスの公式ページで作品名を検索してください。';
+  : '見られるかどうかは、各サービスの公式ページで作品名を検索すると確かめられます。';
 const list = dvdOnly ? [] : unknown
   ? Object.keys(vodInfo).filter((k) => vodInfo[k].affiliate && !confirmedOnly(k)).slice(0, 3).map((k) => ({ k, full: false }))
   : rows;

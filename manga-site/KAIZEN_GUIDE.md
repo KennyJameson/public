@@ -29,7 +29,7 @@
 3. 直す順：broken → sitemap → orphan → title → empty-search・empty-link。前の日に直して、まだ朝3時の公開を通っていない物は飛ばす。
    - 同じ原因の物は、ページを1つずつではなく、元の部品（src/components・src/lib）を1か所直す。
    - orphan：その作品のページか、関係のある一覧から、本文の中にリンクを付ける。
-   - empty-link・empty-search：中身が入った作品は自動で戻る形にする。担当のスレッドが直している間は触らない（log.tsv を見る）。
+   - empty-link・empty-search：12/31に入口を全部外した（franchise.ts の hasContent と middleware.ts。中身が入ると自動で戻る）ので、0が正しい。増えたら、新しく作った部品がリンクを出している。
    - pending（確認中）：数を見るだけ。中身は、配信先と最新刊を確かめる今の定期実行が入れる。ここで同じ調べ物をしない。
 4. 1つの直し＝1つのPR。それだけを戻せる形にする。
 
@@ -41,7 +41,7 @@
 4. 1週間に2回戻したら「伸ばす」を止めて報告する。「止めて」と言われたら、全部止める。
 
 ## 4. 毎週月曜：伸ばす・確かめる
-1. **読む**：log.tsv、problems.tsv、rules.md、`/mnt/project-files/report-page/data/`（検索の順位・人数・広告）、`/mnt/project-files/google-touroku/`（counts.tsv・nobiru.tsv）。GA4で7日間の `search_none`（検索の空振り。言葉は「検索キーワード」）、`page_not_found`、`affiliate_click` を読む。Chromeの使い方は report-page の GUIDE.md。Macがつながらなければ、次の日の同じ時刻に1回だけやり直す。
+1. **読む**：log.tsv、problems.tsv、rules.md、`/mnt/project-files/report-page/data/`（検索の順位・人数・広告）、`/mnt/project-files/google-touroku/`（counts.tsv・nobiru.tsv）。GA4で7日間の `search_none`（検索の空振りと、「準備中」と出た作品名。多い作品から紹介文と配信先を入れる。言葉は「検索キーワード」）、`page_not_found`、`affiliate_click` を読む。Chromeの使い方は report-page の GUIDE.md。Macがつながらなければ、次の日の同じ時刻に1回だけやり直す。
 2. **確かめる**：「判定する日」が来た直しを5節で判定する。悪ければ3節で戻す。
 3. **伸ばす**：2つまで選んで、その場で直す。同じページに、判定がまだの直しを重ねない。選ぶ順：
    1. 多くのお客さんが困っている物（空振りの言葉、行き止まり）

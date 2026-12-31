@@ -22,6 +22,7 @@ import VodBuyBox from './VodBuyBox.astro';
 import Timeline from './Timeline.astro';
 import Popularity from './Popularity.astro';
 import ShortToc from './ShortToc.astro';
+import { whereAnswerOf } from '../lib/where';
 import OfficialInfo from './OfficialInfo.astro';
 import AtxBox from './AtxBox.astro';
 import { atxOf } from '../lib/atx';
@@ -105,6 +106,11 @@ const description = head?.description ?? `${sh ? `${sh.name}は${sh.when}。` : 
 
 // 結論：すべての作品（期）を見放題で配信していて、無料体験があるサービス（上から2つ）
 const groups = vodGroupsOf(f);
+// 配信先を確認した作品だけを「どこで見れる？」に出す。1つも無ければ見出しごと出さない（「確認中」の欄は作らない。12/31 ケニーさん決定）
+const whereWorks = works.filter((w) => availability[w.id]);
+// もうすぐ始まる期など、公式の放送情報だけで配信先がわかっている作品は、その1行を出す
+const soonWhere = !rich && whereWorks.length === 0 ? whereAnswerOf(f) : null;
+const hasWhere = !!rich || whereWorks.length > 0 || !!soonWhere;
 const best = bestVodOf(f, vodOrder);
 
 // 原作漫画（Amazon）。Blu-ray・DVDのボタンは 12/19 に廃止（関連グッズ欄に置き換え）
@@ -132,6 +138,8 @@ const facts = [
   ['漫画', richF ? `全${richF.totalVolumes}巻（${richF.status}）` : vol ? `既刊${vol}巻` : null],
 ].filter(([, v]) => v) as [string, string][];
 const sequel = sequelOf(f);
+// 最新刊ページがある作品は、必ずここからリンクする（リンクの無いページを作らない）
+const latest = latestOf(f);
 const officials = works.map(officialOf).filter(Boolean);
 const hasOnair = officials.length > 0;
 const hasCast = officials.some((o) => (o!.cast?.length ?? 0) + (o!.staff?.length ?? 0) > 0);
@@ -147,6 +155,7 @@ const hasData = wt.total > 0 || timelineOf(f).length >= 2 || !!pageviewsOf(f);
 const withTabs = withManga;
 import WorkHead from './WorkHead.astro';
 import WorkTabs from './WorkTabs.astro';
+import { latestOf, latestHref, isCompleted, jpDate } from '../lib/latest';
 
 ---
 <Base
@@ -190,7 +199,7 @@ import WorkTabs from './WorkTabs.astro';
 
     <WatchOrder f={f} />
 
-    <div id="where">
+    <div id={hasWhere ? 'where' : undefined}>
       {rich ? (
         <AnimeWhere anime={rich.anime} title={T}>
       {(svcAll.length > 0 || svcSome.length > 0) && (
@@ -200,7 +209,7 @@ import WorkTabs from './WorkTabs.astro';
         </div>
       )}
         </AnimeWhere>
-      ) : (
+      ) : hasWhere && (
         <section class="section">
           <h2 class="section-title">『{T}』のアニメはどこで見れる？</h2>
       {(svcAll.length > 0 || svcSome.length > 0) && (
@@ -209,26 +218,26 @@ import WorkTabs from './WorkTabs.astro';
           {svcSome.length > 0 && <p><b>一部だけ見放題</b>{svcSome.map((k) => vodInfo[k].name).join('・')}</p>}
         </div>
       )}
+          {soonWhere && <p class="card">{soonWhere.lead}<strong>{soonWhere.services.join('・')}</strong>{soonWhere.more > 0 && `ほか${soonWhere.more}サービス`}{soonWhere.verb}です。公式の発表で確認しました。</p>}
           <div class="stack">
-            {works.map((w) => {
+            {whereWorks.map((w) => {
               const av = availability[w.id];
               return (
                 <div class="card stack">
                   <h3>{w.title}{works.some((x) => x !== w && x.title === w.title) && w.start && `（${w.start.slice(0, 4)}年）`}</h3>
                   {av?.none ? (
                     <p class="muted">{dateLabel(av.checkedAt)}時点で、主な配信サービス（{av.checked?.join('・') ?? 'U-NEXT・DMM TV・dアニメストア・Prime Video など'}）では配信を確認できませんでした。{av.note}{av.rental && <><br />{discas.name}の宅配レンタルでは、{av.rental.discs}の取り扱いがあります（<a href="#buy-anime">借り方を見る</a>）。</>}</p>
-                  ) : av ? (
+                  ) : (
                     <>
                       <VodRows groups={[{ label: w.title, status: av.services }]} showUnknown={false} title={w.title} />
                       <p class="muted">{dateLabel(av.checkedAt)}に公式ページで確認。{av.note}</p>
                     </>
-                  ) : (
-                    <p class="muted">配信状況は現在確認中です。確認でき次第掲載します。最新の配信状況は各サービスの公式ページでご確認ください。</p>
                   )}
                 </div>
               );
             })}
           </div>
+          {whereWorks.length > 0 && whereWorks.length < works.length && <p class="note">このシリーズのほかの{works.length - whereWorks.length}作品は、配信先をまだ載せていません。</p>}
         </section>
       )}
       <SeasonWhere f={f} />
@@ -272,6 +281,18 @@ import WorkTabs from './WorkTabs.astro';
       </div>
     )}
     {!rich && <SourceRange f={f} />}
+
+    {latest && (
+      <section class="section" id="latest">
+        <h2 class="section-title">『{T}』の最新刊</h2>
+        <a class="card latest-link" href={latestHref(f)}>
+          {latest.series.map((s) => (
+            <span class="latest-link-row">{latest.series.length > 1 && <span class="muted">{s.name}</span>}<strong>{s.latest.vol}巻</strong>（{jpDate(s.latest.date)}発売）</span>
+          ))}
+          <span class="latest-link-more">{latest.series.every(isCompleted) ? '最終巻の発売日を見る' : '発売日と次の巻の予定を見る'} ›</span>
+        </a>
+      </section>
+    )}
 
     {amazonItems.length > 0 && (
       <section class="section" id="amazon">

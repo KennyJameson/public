@@ -6,7 +6,6 @@ import { mangaFranchises, mangaHref, mangaWorkOf, kanaRows, rowOf, readingOf } f
 export function getStaticPaths() {
   return kanaRows
     .map((r) => ({ r, list: mangaFranchises.filter((f) => rowOf(f) === r.key) }))
-    .filter((x) => x.list.length)
     .map(({ r, list }) => ({ params: { row: r.key }, props: { r, list: list.sort((a, b) => readingOf(a).localeCompare(readingOf(b), 'ja')) } }));
 }
 const { r, list } = Astro.props as any;
