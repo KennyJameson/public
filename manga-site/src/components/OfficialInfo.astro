@@ -63,7 +63,6 @@ const people = items.find((x) => (x.o!.staff?.length ?? 0) > 0);
               <div class="svc-chips">{free.map((n) => <span>{n}</span>)}</div>
             </div>
           )}
-          {!av && <p class="muted">配信サービスは公式発表を確認中です。</p>}
           {cta && (
             <a class="btn btn-free" href={vodUrl(cta, f.title)} rel="sponsored nofollow noopener" target="_blank">{vodInfo[cta].name}で無料で見る（{vodInfo[cta].trial}）</a>
           )}
