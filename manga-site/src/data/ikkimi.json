@@ -741,6 +741,92 @@
      "url": "https://www.youtube.com/watch?v=y4TXWIqwNmE"
     }
    ]
+  },
+  {
+   "key": "muryou-2026-12",
+   "title": "学園戦記ムリョウ",
+   "episodes": "全26話",
+   "channel": "KING AMUSEMENT CREATIVE",
+   "channelUrl": "https://www.youtube.com/@KAC_official",
+   "videos": [
+    {
+     "id": "OfxXvVrNLA4",
+     "label": "第1〜13話"
+    },
+    {
+     "id": "m39XP_7qiIQ",
+     "label": "第14〜26話"
+    }
+   ],
+   "start": "2026-12-25T20:00:00+09:00",
+   "end": "2027-01-25T19:59:00+09:00",
+   "checkedAt": "2027-01-01",
+   "sources": [
+    {
+     "name": "YouTube 公式チャンネルの再生リスト（公開期間の案内）",
+     "url": "https://www.youtube.com/playlist?list=PLST79lIm0DtE"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=OfxXvVrNLA4"
+    }
+   ]
+  },
+  {
+   "key": "bodacious-space-pirates-2026-12",
+   "title": "モーレツ宇宙海賊",
+   "episodes": "全26話",
+   "channel": "KING AMUSEMENT CREATIVE",
+   "channelUrl": "https://www.youtube.com/@KAC_official",
+   "videos": [
+    {
+     "id": "GKGu28PwgV8",
+     "label": "第1〜13話"
+    },
+    {
+     "id": "tUk6KGFU69o",
+     "label": "第14〜26話"
+    }
+   ],
+   "start": "2026-12-25T20:00:00+09:00",
+   "end": "2027-01-25T19:59:00+09:00",
+   "checkedAt": "2027-01-01",
+   "sources": [
+    {
+     "name": "YouTube 公式チャンネルの再生リスト（公開期間の案内）",
+     "url": "https://www.youtube.com/playlist?list=PLST79lIm0DtE"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=GKGu28PwgV8"
+    }
+   ]
+  },
+  {
+   "key": "stellvia-2026-12",
+   "title": "宇宙のステルヴィア",
+   "episodes": "第1〜13話",
+   "channel": "KING AMUSEMENT CREATIVE",
+   "channelUrl": "https://www.youtube.com/@KAC_official",
+   "videos": [
+    {
+     "id": "OQYXrWvCYPo",
+     "label": "第1〜13話"
+    }
+   ],
+   "start": "2026-12-25T20:00:00+09:00",
+   "end": "2027-01-25T19:59:00+09:00",
+   "checkedAt": "2027-01-01",
+   "sources": [
+    {
+     "name": "YouTube 公式チャンネルの再生リスト（公開期間の案内）",
+     "url": "https://www.youtube.com/playlist?list=PLST79lIm0DtE"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=OQYXrWvCYPo"
+    }
+   ]
   }
  ],
  "_broadcasts": "無料の一挙放送（ABEMA・ニコニコ生放送など）。slots=放送の開始（日本時間）、airEnd=最後の放送が終わる目安、end=一覧から消す日時（放送後の無料期間が終わる日）、free=放送後の無料期間の説明（発表が無ければ「発表されていない」と書く）。手順は OFFICIAL_GUIDE.md §10。",
@@ -2377,6 +2463,34 @@
     {
      "name": "AppBank（2026年12月26日）",
      "url": "https://www.appbank.net/2026/12/26/entertainment/anime/3215876.php"
+    }
+   ]
+  },
+  {
+   "key": "hasunosora-movie-2027-01",
+   "title": "ラブライブ！蓮ノ空女学院スクールアイドルクラブ Bloom Garden Party",
+   "parts": "劇場版 全編",
+   "service": "ABEMA",
+   "channel": "ABEMA・ニコニコ生放送（蓮ノ空の公式YouTubeでも同じ時刻に公開）",
+   "slots": [
+    {
+     "start": "2027-01-02T19:00:00+09:00",
+     "label": "劇場版 全編（TOKYO MXの放送と同時）"
+    }
+   ],
+   "airEnd": "2027-01-02T20:30:00+09:00",
+   "end": "2027-01-02T20:30:00+09:00",
+   "free": "YouTubeはアーカイブが残りません。ABEMAとニコニコ生放送の、放送後の無料期間は発表されていません",
+   "url": "https://www.bnfw.co.jp/eye/articles/n30307/",
+   "checkedAt": "2027-01-01",
+   "sources": [
+    {
+     "name": "バンダイナムコフィルムワークス（放送・配信情報）",
+     "url": "https://www.bnfw.co.jp/eye/articles/n30307/"
+    },
+    {
+     "name": "電撃オンライン（YouTubeでの同時公開）",
+     "url": "https://dengekionline.com/article/202611/95492"
     }
    ]
   }
