@@ -1,0 +1,25 @@
+{
+ "title": "MEZZO -メゾ-",
+ "checkedAt": "2027-01-01",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年12月時点の情報で確かめています。dアニメストアとPrime Videoは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「MEZZO」の検索結果（アニメは出ない）",
+   "url": "https://www.video.unext.jp/freeword/MEZZO"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年12月時点）",
+   "url": "https://filmarks.com/animes/2604/3321/vod"
+  }
+ ]
+}

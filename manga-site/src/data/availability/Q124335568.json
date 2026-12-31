@@ -1,0 +1,25 @@
+{
+ "title": "ご近所物語",
+ "checkedAt": "2027-01-01",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年12月時点の情報で確かめています。dアニメストアとPrime Videoは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「ご近所物語」の検索結果（出るのはテレビ版だけ）",
+   "url": "https://www.video.unext.jp/freeword/%E3%81%94%E8%BF%91%E6%89%80%E7%89%A9%E8%AA%9E"
+  },
+  {
+   "name": "Filmarks（配信サービスの一覧・2026年12月時点）",
+   "url": "https://filmarks.com/movies/25168/vod"
+  }
+ ]
+}
