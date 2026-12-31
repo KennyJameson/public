@@ -1,0 +1,20 @@
+{
+ "title": "アルネの事件簿",
+ "checkedAt": "2027-01-01",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0252771"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/9511/"
+  }
+ ]
+}
