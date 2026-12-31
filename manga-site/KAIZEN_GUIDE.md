@@ -26,7 +26,7 @@
 ## 2. 毎朝：直す（1日15件まで。0件なら何もしないで終わる）
 1. `curl -s https://anime-net.com/data/site-check.json`。`checkedAt` が2日以上前か、読めなければ、そのことだけ報告して終わる。
 2. `node scripts/check-live.mjs /mnt/project-files/jiko-kaizen/last-check.json`。悪い所が出たら3節へ。無ければ、今の site-check.json を last-check.json に写す。
-3. 直す順：broken → sitemap → orphan → title → empty-search・empty-link。前の日に直して、まだ朝3時の公開を通っていない物は飛ばす。
+3. 直す順：broken → anchor（目次の行き先が無い）→ sitemap → orphan → title → empty-search・empty-link。前の日に直して、まだ朝3時の公開を通っていない物は飛ばす。
    - 同じ原因の物は、ページを1つずつではなく、元の部品（src/components・src/lib）を1か所直す。
    - orphan：その作品のページか、関係のある一覧から、本文の中にリンクを付ける。
    - empty-link・empty-search：12/31に入口を全部外した（franchise.ts の hasContent と middleware.ts。中身が入ると自動で戻る）ので、0が正しい。増えたら、新しく作った部品がリンクを出している。

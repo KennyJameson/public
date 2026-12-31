@@ -14,7 +14,6 @@ import BuyRoute from '../../components/BuyRoute.astro';
 import MangaValue from '../../components/MangaValue.astro';
 import Awards from '../../components/Awards.astro';
 import { officialOf } from '../../lib/official';
-import { sameStudioOf } from '../../lib/studios';
 import PvBlock from '../../components/PvBlock.astro';
 import { pvOf } from '../../lib/pv';
 import { timelineOf, authorWorksOf, pageviewsOf, watchTimeOf, buyRouteOf, valueOf, awardsOf } from '../../lib/extras';
@@ -92,7 +91,6 @@ const description = paragraphs[0]
 
 // 自動で作る独自コンテンツ（データがあるものだけ目次に出す）
 const extras = [
-  sameStudioOf(f).length > 0 && { id: 'studio', label: '同じ制作会社の作品' },
   watchTimeOf(f).total > 0 && { id: 'watchtime', label: 'アニメ全話の視聴時間' },
   buyRouteOf(f) && { id: 'buy', label: '全巻そろえるといくら？' },
   valueOf(f) && { id: 'value', label: '1時間あたりいくら？' },
