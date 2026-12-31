@@ -1,0 +1,17 @@
+{
+ "title": "ユーベルブラット",
+ "checkedAt": "2027-01-01",
+ "services": {
+  "prime": "独占配信"
+ },
+ "sources": [
+  {
+   "name": "アニメ公式サイト ONAIR",
+   "url": "https://ubel-blatt-anime.com/onair/"
+  },
+  {
+   "name": "Prime Video 作品ページ",
+   "url": "https://www.primevideo.com/-/ja/detail/0TRGLGKLJS99OYM9647IM6Y1N0"
+  }
+ ]
+}
