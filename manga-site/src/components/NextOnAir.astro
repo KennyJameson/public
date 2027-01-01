@@ -15,7 +15,7 @@ const cal = workCalendar(f);
 {list.length > 0 && (
   <section class="section" id="next-onair" data-onair-wrap hidden>
     {list.map((x) => (
-      <div class="onair" data-onair data-first={x.first} data-until={x.until} hidden>
+      <div class="onair" data-onair data-first={x.first} data-until={x.until} data-late={x.late} hidden>
         <p class="onair-label" data-onair-label>{x.label ? `${f.title} ${x.label}` : x.work}</p>
         <p class="onair-time" data-onair-time></p>
         <p class="onair-when"><span data-onair-date></span>{x.station && `（${x.station}）`}<br />{x.weekly}〜</p>
@@ -49,8 +49,11 @@ const cal = workCalendar(f);
         const d = Math.floor(left / 864e5), h = Math.floor(left / 36e5) % 24, m = Math.floor(left / 6e4) % 60;
         t.innerHTML = `${d ? `${d}<small>日</small>` : ''}${h}<small>時間</small>${m}<small>分</small>`;
       }
-      const j = new Date(next + 9 * 3600e3);
-      el.querySelector('[data-onair-date]')!.textContent = `${n === 1 && now < first ? '放送開始 ' : ''}${j.getUTCMonth() + 1}月${j.getUTCDate()}日（${DAY[j.getUTCDay()]}）${j.getUTCHours()}:${String(j.getUTCMinutes()).padStart(2, '0')}〜`;
+      // 深夜の番組は、上の「1月9日（土）放送開始」と同じ日付にする（1月10日 0:00 → 1月9日 24:00）
+      const late = el.dataset.late;
+      const j = new Date(next + (late ? -15 : 9) * 3600e3);
+      const time = late ?? `${j.getUTCHours()}:${String(j.getUTCMinutes()).padStart(2, '0')}`;
+      el.querySelector('[data-onair-date]')!.textContent = `${n === 1 && now < first ? '放送開始 ' : ''}${j.getUTCMonth() + 1}月${j.getUTCDate()}日（${DAY[j.getUTCDay()]}）${time}〜`;
     });
     wrap.hidden = shown === 0;
   }
