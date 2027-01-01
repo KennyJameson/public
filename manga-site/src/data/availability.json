@@ -327,7 +327,7 @@
    ]
   },
   "Q123893209": {
-   "checkedAt": "2026-12-18",
+   "checkedAt": "2027-01-01",
    "services": {
     "netflix": "独占配信"
    },
@@ -1657,16 +1657,35 @@
    ]
   },
   "Q136332630": {
-   "checkedAt": "2026-12-21",
+   "checkedAt": "2027-01-01",
    "services": {
     "abema": "配信（最速）",
-    "danime": "配信（最速）"
+    "danime": "配信（最速）",
+    "unext": "見放題",
+    "dmmtv": "見放題",
+    "lemino": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題"
    },
    "sources": [
     {
      "name": "TVアニメ「#ゾンビさがしてます」公式サイト ON AIR",
      "url": "https://zommasu.com/onair/"
     }
+   ],
+   "others": [
+    "アニメ放題",
+    "ニコニコチャンネル",
+    "FOD",
+    "AnimeFesta",
+    "バンダイチャンネル",
+    "TELASA",
+    "J:COM STREAM",
+    "milplus",
+    "HAPPY!動画",
+    "ビデオマーケット",
+    "music.jp",
+    "カンテレドーガ"
    ]
   },
   "Q137554653": {
@@ -3366,6 +3385,36 @@
     }
    ],
    "note": "第1期の配信先です。"
+  },
+  "new-anicomi-seishun-no-yarinaoshi": {
+   "checkedAt": "2027-01-01",
+   "services": {
+    "lemino": "見放題",
+    "prime": "見放題",
+    "danime": "見放題",
+    "dmmtv": "見放題",
+    "unext": "見放題"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメタイムズLite",
+    "dアニメストア ニコニコ支店",
+    "dアニメストア for Prime Video",
+    "FOD",
+    "FODチャンネル for Prime Video",
+    "AnimeFesta",
+    "アニメ放題",
+    "J:COM STREAM",
+    "TELASA",
+    "milplus",
+    "Renta!"
+   ],
+   "sources": [
+    {
+     "name": "アニコミ「青春のやり直しは異世界で」公式ページ（Renta!）",
+     "url": "https://renta.papy.co.jp/page/original/short/anicomi_seishun"
+    }
+   ]
   }
  }
 }
