@@ -15,6 +15,8 @@ export type OnAir = {
   weekly: string;
   /** 放送局（「日本テレビ系」など、最初の放送局だけ） */
   station: string | null;
+  /** 深夜の番組で、公式の放送開始日が暦の日付の前の日（1月9日24:00＝10日0:00）の時だけ、「24:00」「深夜0:26」。日付は前の日で出す */
+  late: string | null;
 };
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -43,14 +45,17 @@ export const seasonOnAir = (work: string, s: Season): OnAir | null => {
   const d0 = new Date(`${s.start}T00:00:00+09:00`);
   const dow = new Date(d0.getTime() + 9 * 3600e3).getUTCDay();
   let first: Date;
+  let late: string | null = null;
   if (dow === w.day) first = new Date(`${s.start}T${pad(w.h)}:${pad(w.m)}:00+09:00`);
-  else if ((dow + 1) % 7 === w.day) first = new Date(d0.getTime() + 24 * 3600e3 + (w.h * 60 + w.m) * 60e3);
-  else return null;
+  else if ((dow + 1) % 7 === w.day) {
+    first = new Date(d0.getTime() + 24 * 3600e3 + (w.h * 60 + w.m) * 60e3);
+    late = w.label.split(' ')[1];
+  } else return null;
   const until = s.end && /^\d{4}-\d{2}-\d{2}$/.test(s.end)
     ? new Date(`${s.end}T23:59:59+09:00`)
     : new Date(first.getTime() + 13 * 7 * 24 * 3600e3);
   const station = s.broadcast.slice(0, w.index).replace(/「[^」]*」|枠|全国\d+局(ネット)?|ほか|、.*$/g, '').trim() || null;
-  return { work, label: s.label ?? null, first: first.toISOString(), until: until.toISOString(), weekly: w.label, station };
+  return { work, label: s.label ?? null, first: first.toISOString(), until: until.toISOString(), weekly: w.label, station, late };
 };
 
 /** 作品（シリーズ）の放送予定・放送中のシーズン。古い順 */
