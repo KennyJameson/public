@@ -1,0 +1,16 @@
+{
+ "title": "陽あたり良好!",
+ "checkedAt": "2027-01-02",
+ "services": {},
+ "none": true,
+ "sources": [
+  {
+   "name": "U-NEXT 検索結果",
+   "url": "https://www.video.unext.jp/freeword/%E9%99%BD%E3%81%82%E3%81%9F%E3%82%8A%E8%89%AF%E5%A5%BD"
+  },
+  {
+   "name": "dアニメストア 作品ページ（現在公開されておりません）",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=25003"
+  }
+ ]
+}
