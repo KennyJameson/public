@@ -1,0 +1,21 @@
+{
+ "title": "リトルウィッチアカデミア",
+ "checkedAt": "2027-01-02",
+ "services": {},
+ "none": true,
+ "note": "Prime Videoは作品ページを直接確認できていません。",
+ "sources": [
+  {
+   "name": "Netflix 作品ページ（日本）",
+   "url": "https://www.netflix.com/jp-en/title/80079082"
+  },
+  {
+   "name": "U-NEXT 検索結果",
+   "url": "https://video.unext.jp/freeword/%E3%83%AA%E3%83%88%E3%83%AB%E3%82%A6%E3%82%A3%E3%83%83%E3%83%81%E3%82%A2%E3%82%AB%E3%83%87%E3%83%9F%E3%82%A2"
+  },
+  {
+   "name": "Filmarks（2026年12月時点の配信情報）",
+   "url": "https://filmarks.com/movies/53434/vod"
+  }
+ ]
+}

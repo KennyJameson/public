@@ -1,0 +1,13 @@
+{
+ "title": "リトルウィッチアカデミア",
+ "checkedAt": "2027-01-02",
+ "services": {
+  "netflix": "配信中"
+ },
+ "sources": [
+  {
+   "name": "Netflix 作品ページ（日本）",
+   "url": "https://www.netflix.com/jp-en/title/80156387"
+  }
+ ]
+}
