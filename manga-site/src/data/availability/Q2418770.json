@@ -1,0 +1,20 @@
+{
+ "title": "魔法のステージファンシーララ",
+ "checkedAt": "2027-01-02",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0002879"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ（見放題対象）",
+   "url": "https://www.b-ch.com/titles/3150/001"
+  }
+ ]
+}
