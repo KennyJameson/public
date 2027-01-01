@@ -1,17 +1,33 @@
 {
  "title": "めぞん一刻",
- "checkedAt": "2026-12-27",
+ "checkedAt": "2027-01-01",
  "services": {
+  "dmmtv": "見放題",
   "unext": "見放題"
  },
+ "others": [
+  "バンダイチャンネル"
+ ],
  "sources": [
   {
-   "name": "U-NEXT 作品ページ（第1シーズン）",
+   "name": "DMM TV「めぞん一刻」の見放題の検索結果",
+   "url": "https://tv.dmm.com/vod/list/?viewing_types=PREMIUM&keyword=%E3%82%81%E3%81%9E%E3%82%93%E4%B8%80%E5%88%BB"
+  },
+  {
+   "name": "U-NEXT「めぞん一刻 デジタルリマスター版 第1シーズン」",
    "url": "https://video.unext.jp/title/SID0017131"
   },
   {
-   "name": "U-NEXT 作品ページ（第2シーズン）",
+   "name": "U-NEXT「めぞん一刻 デジタルリマスター版 第2シーズン」",
    "url": "https://video.unext.jp/title/SID0017605"
+  },
+  {
+   "name": "バンダイチャンネル「めぞん一刻 第1シーズン」",
+   "url": "https://www.b-ch.com/titles/3892/"
+  },
+  {
+   "name": "バンダイチャンネル「めぞん一刻 第2シーズン」",
+   "url": "https://www.b-ch.com/titles/4215/"
   }
  ],
  "note": "「デジタルリマスター版」の第1・第2シーズンとして配信されています。"

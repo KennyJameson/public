@@ -1,29 +1,24 @@
 {
  "where": {
-  "h": "DMM TVとバンダイチャンネルで、全46話が見放題",
+  "h": "見放題はバンダイチャンネルだけ。第1話は無料",
   "body": [
-   "第1話は、バンダイチャンネルとサンライズの公式YouTubeで無料で見られます。",
-   "DMM TVには、前の作品『魔神英雄伝ワタル』も見放題であります。続けて見たい人はDMM TVが便利です。"
+   "全46話が見放題なのは、バンダイチャンネルだけです。",
+   "第1話は、バンダイチャンネルとサンライズの公式YouTubeで無料で見られます。"
   ],
   "rows": [
    {
     "name": "魔神英雄伝ワタル2",
     "sub": "1990年3月〜1991年3月・全46話",
     "flat": [
-     "DMM TV",
      "バンダイチャンネル"
     ],
-    "free": "第1話（バンダイチャンネル・公式YouTube）"
+    "free": "第1話（バンダイチャンネル・公式YouTube）",
+    "only": true
    }
   ],
-  "prime": "Filmarksの2026年11月時点の情報では、Prime Videoでは配信されていません。今回、Prime Videoの画面では確かめられていません。",
-  "btns": [
-   {
-    "k": "dmmtv",
-    "label": "全46話を"
-   }
-  ],
-  "note": "U-NEXTとdアニメストアには前の作品などがありますが、『ワタル2』は見つかりませんでした。Huluでも見つかりませんでした。"
+  "prime": "Filmarksの2026年12月時点の情報では、Prime Videoでは配信されていません。",
+  "btns": [],
+  "note": "DMM TVでは2026年12月29日には見放題でしたが、2027年1月1日には見つかりませんでした。U-NEXTとdアニメストアには前の作品などがありますが、『ワタル2』は見つかりませんでした。Huluでも見つかりませんでした。"
  },
  "sections": [
   {
@@ -152,7 +147,7 @@
  "faq": [
   {
    "q": "『魔神英雄伝ワタル2』はどこで見れる？",
-   "strong": "DMM TVとバンダイチャンネル",
+   "strong": "バンダイチャンネル",
    "after": "で、全46話が見放題です。",
    "href": "#where-season",
    "more": "配信先を見る"
@@ -167,10 +162,6 @@
  ],
  "sources": [
   {
-   "name": "DMM TV「魔神英雄伝ワタル」の見放題の検索結果",
-   "url": "https://tv.dmm.com/vod/list/?viewing_types=PREMIUM&keyword=%E9%AD%94%E7%A5%9E%E8%8B%B1%E9%9B%84%E4%BC%9D%E3%83%AF%E3%82%BF%E3%83%AB"
-  },
-  {
    "name": "バンダイチャンネル「魔神英雄伝ワタル2」",
    "url": "https://www.b-ch.com/titles/1999/"
   },
@@ -179,7 +170,7 @@
    "url": "https://www.youtube.com/watch?v=7w75dzq4Hug"
   },
   {
-   "name": "Filmarks「魔神英雄伝ワタル2」（2026年11月時点）",
+   "name": "Filmarks「魔神英雄伝ワタル2」（2026年12月時点）",
    "url": "https://filmarks.com/animes/855/624/vod"
   },
   {
@@ -191,5 +182,5 @@
    "url": "https://ja.wikipedia.org/wiki/魔神英雄伝ワタルシリーズ"
   }
  ],
- "checkedAt": "2026-12-29"
+ "checkedAt": "2027-01-01"
 }

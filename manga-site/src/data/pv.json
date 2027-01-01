@@ -16883,6 +16883,41 @@
      "channel": "アニプレックス チャンネル"
     }
    ]
+  },
+  "Q11636358": {
+   "checkedAt": "2027-01-01",
+   "videos": [
+    {
+     "id": "ZSIodoxZYz8",
+     "title": "第1話（本編）",
+     "channel": "サンライズ  SUNRISE Official "
+    }
+   ]
+  },
+  "Q16019901": {
+   "checkedAt": "2027-01-01",
+   "videos": [
+    {
+     "id": "STU-Y9AUu40",
+     "title": "第1話（本編）",
+     "channel": "サンリオキャラクターズ【公式】"
+    }
+   ]
+  },
+  "Q105613027": {
+   "checkedAt": "2027-01-01",
+   "videos": [
+    {
+     "id": "b5iS_9oQJlU",
+     "title": "PV第2弾",
+     "channel": "ぽにきゃん-Anime PONY CANYON"
+    },
+    {
+     "id": "u33fG3bKse4",
+     "title": "PV第1弾",
+     "channel": "ぽにきゃん-Anime PONY CANYON"
+    }
+   ]
   }
  }
 }
