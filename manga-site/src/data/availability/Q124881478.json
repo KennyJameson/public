@@ -1,0 +1,26 @@
+{
+ "title": "野球狂の詩",
+ "checkedAt": "2027-01-02",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "Prime Video",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年12月時点の情報で確かめています。dアニメストアは確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXTの検索結果（この作品は出ない）",
+   "url": "https://www.video.unext.jp/freeword/%E9%87%8E%E7%90%83%E7%8B%82%E3%81%AE%E8%A9%A9"
+  },
+  {
+   "name": "Filmarks 配信サービス一覧（2026年12月時点）",
+   "url": "https://filmarks.com/animes/5172/7091/vod"
+  }
+ ]
+}

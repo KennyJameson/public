@@ -1,0 +1,21 @@
+{
+ "title": "しまじろうのわお!",
+ "checkedAt": "2027-01-02",
+ "services": {
+  "unext": "配信中（一部の話）"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ（2018年・見放題）",
+   "url": "https://video.unext.jp/title/SID0050236"
+  },
+  {
+   "name": "U-NEXT 作品ページ（2021年・見放題）",
+   "url": "https://video.unext.jp/title/SID0090467"
+  },
+  {
+   "name": "U-NEXT 作品ページ（2024年・見放題）",
+   "url": "https://video.unext.jp/title/SID0311766"
+  }
+ ]
+}
