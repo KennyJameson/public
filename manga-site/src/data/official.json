@@ -1348,7 +1348,7 @@
      "text": "Netflixで2月に独占配信"
     }
    ],
-   "checkedAt": "2026-12-25",
+   "checkedAt": "2027-01-01",
    "sources": [
     {
      "name": "Netflix 公式ニュース",
@@ -1361,6 +1361,70 @@
     {
      "name": "WIT STUDIO 公式サイト",
      "url": "https://www.witstudio.co.jp/works/the-one-piece"
+    },
+    {
+     "name": "電撃オンライン（2026年12月・キャスト）",
+     "url": "https://dengekionline.com/article/202612/95982"
+    }
+   ],
+   "cast": [
+    {
+     "role": "モンキー・D・ルフィ",
+     "name": "田中真弓"
+    },
+    {
+     "role": "ロロノア・ゾロ",
+     "name": "中井和哉"
+    },
+    {
+     "role": "ナミ",
+     "name": "岡村明美"
+    },
+    {
+     "role": "ウソップ",
+     "name": "山口勝平"
+    },
+    {
+     "role": "サンジ",
+     "name": "平田広明"
+    },
+    {
+     "role": "シャンクス",
+     "name": "池田秀一"
+    },
+    {
+     "role": "コビー",
+     "name": "土井美加"
+    },
+    {
+     "role": "バギー",
+     "name": "千葉繁"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "尾田栄一郎"
+    },
+    {
+     "role": "監督",
+     "name": "肥塚正史"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "岸本卓"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "浅野恭司・本多孝敏"
+    },
+    {
+     "role": "音楽",
+     "name": "林ゆうき"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "WIT STUDIO"
     }
    ]
   },
@@ -4559,7 +4623,7 @@
      "text": "2027年のTVアニメ化が発表"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2027-01-01",
    "sources": [
     {
      "name": "TVアニメ「尾守つみきと奇日常。」公式サイト",
@@ -4616,7 +4680,7 @@
      "text": "2027年のTVアニメ化が発表"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2027-01-01",
    "sources": [
     {
      "name": "TVアニメ「ブラックナイトパレード」公式サイト",
@@ -6148,7 +6212,7 @@
      "name": "ランチBOX"
     }
    ],
-   "checkedAt": "2026-12-20",
+   "checkedAt": "2027-01-01",
    "sources": [
     {
      "name": "TVアニメ「報われなかった村人A」公式サイト",
@@ -6301,7 +6365,7 @@
      "url": "https://www.phileweb.com/news/hobby/202612/03/8769.html"
     }
    ],
-   "checkedAt": "2026-12-19"
+   "checkedAt": "2027-01-01"
   },
   "Q22341674": {
    "officialSite": "https://onepunchman-anime.net/",
@@ -6649,7 +6713,7 @@
      "url": "https://tempal-anime.net/staffcast/index.html"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q141745911": {
    "officialSite": "https://pandorobo-anime.com/",
@@ -6736,7 +6800,7 @@
      "url": "https://pandorobo-anime.com/"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q132916278": {
    "officialSite": "https://suikoden-anime.com/",
@@ -6848,6 +6912,10 @@
        "time": "24:00",
        "tag": "最速"
       }
+     ],
+     "free": [
+      "TVer",
+      "ニコニコ生放送"
      ]
     }
    ],
@@ -6921,7 +6989,7 @@
      "url": "https://zommasu.com/"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q137554653": {
    "officialSite": "https://www.bn-pictures.co.jp/keroro-anime/tv/",
@@ -6998,9 +7066,43 @@
     {
      "name": "TVアニメ「ケロロ軍曹☆」公式サイト 配信情報",
      "url": "https://www.bn-pictures.co.jp/keroro-anime/tv/streaming"
+    },
+    {
+     "name": "プレスリリース（PR TIMES、2026年9月14日・スタッフ）",
+     "url": "https://animeanime.jp/release/prtimes/20260914/312605.html"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01",
+   "staff": [
+    {
+     "role": "原作",
+     "name": "吉崎観音"
+    },
+    {
+     "role": "総監督",
+     "name": "近藤信宏"
+    },
+    {
+     "role": "監督",
+     "name": "佐野聡彦"
+    },
+    {
+     "role": "シリーズ構成",
+     "name": "竹内利光"
+    },
+    {
+     "role": "キャラクターデザイン",
+     "name": "中山初絵"
+    },
+    {
+     "role": "音楽",
+     "name": "沢田完"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "BN Pictures"
+    }
+   ]
   },
   "Q138745503": {
    "officialSite": "https://vertexforce.jp/",
@@ -7087,7 +7189,7 @@
      "url": "https://vertexforce.jp/"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q136498579": {
    "officialSite": "https://yowaki-max-anime.com/",
@@ -7180,7 +7282,7 @@
      "url": "https://yowaki-max-anime.com/"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q136735011": {
    "officialSite": "https://ojikawa.com/",
@@ -7264,7 +7366,7 @@
      "url": "https://ojikawa.com/"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q140008075": {
    "officialSite": "https://www.nhk-character.com/chara/marronnier/",
@@ -7357,7 +7459,7 @@
      "url": "https://anime.eiga.com/program/113199/"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q122794848": {
    "officialSite": "https://majieku.com/",
@@ -7462,7 +7564,7 @@
      "url": "https://anime.eiga.com/program/111710/"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q137821917": {
    "officialSite": "https://fxkurumi-info.com/",
@@ -7548,7 +7650,7 @@
      "url": "https://anime.eiga.com/program/113057/"
     }
    ],
-   "checkedAt": "2026-12-21"
+   "checkedAt": "2027-01-01"
   },
   "Q142247648": {
    "officialSite": "https://cf-vanguard.com/anime-ghost_meets_gal/",
@@ -8937,7 +9039,12 @@
       "YouTube",
       "ネットもテレ東",
       "TVer"
-     ]
+     ],
+     "label": "第1クール"
+    },
+    {
+     "label": "第2クール",
+     "broadcast": "放送決定（開始日は未発表）"
     }
    ],
    "cast": [
@@ -8984,11 +9091,21 @@
      "name": "アカツキメディアスタジオ"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2027-01-01",
    "sources": [
     {
      "name": "TVアニメ「タヌキとキツネ」公式サイト",
      "url": "https://tanukitsu-anime.jp/"
+    },
+    {
+     "name": "公式サイト NEWS（2026年12月22日）",
+     "url": "https://tanukitsu-anime.jp/news/20261222"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2026-12-22",
+     "text": "第2クールの放送が決定"
     }
    ]
   },
@@ -9069,7 +9186,7 @@
      "name": "ライデンフィルム・カヤックアニメーション"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2027-01-01",
    "sources": [
     {
      "name": "TVアニメ「獣王武神ダンデヴァイン」公式サイト",
@@ -9296,7 +9413,7 @@
      "text": "TVアニメ化が発表、アカリ役は青山吉能"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2027-01-01",
    "sources": [
     {
      "name": "TVアニメ「ラスボス少女アカリ」公式サイト",
@@ -10136,9 +10253,13 @@
     {
      "date": "2026-12-09",
      "text": "暴走列車編が3月26日に劇場公開、TVは2027年夏"
+    },
+    {
+     "date": "2026-12-28",
+     "text": "第1期を1月8日からTOKYO MXで放送、TVerで各話1週間無料"
     }
    ],
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2027-01-01",
    "sources": [
     {
      "name": "TVアニメ「ゴールデンカムイ」公式サイト NEWS",
@@ -10151,6 +10272,10 @@
     {
      "name": "電撃オンライン（白石由竹役の代役）",
      "url": "https://dengekionline.com/article/202612/96893"
+    },
+    {
+     "name": "公式サイト NEWS（2026年12月28日）",
+     "url": "https://www.kamuy-anime.com/news/index07250000.html"
     }
    ]
   },
@@ -21068,6 +21193,92 @@
     {
      "name": "電撃オンライン（2027年1月1日・第2期の放送時期）",
      "url": "https://dengekionline.com/article/202701/98854"
+    }
+   ]
+  },
+  "new-anicomi-seishun-no-yarinaoshi": {
+   "title": "アニコミ「青春のやり直しは異世界で」",
+   "en": "Anicomi Seishun no Yarinaoshi wa Isekai de",
+   "type": "TVアニメ",
+   "officialSite": "https://renta.papy.co.jp/page/original/short/anicomi_seishun",
+   "seasons": [
+    {
+     "start": "2027-01-03",
+     "broadcast": "TOKYO MX 毎週日曜25時20分",
+     "streamStart": "アニメタイムズ・Leminoで2027年1月3日（日）25時30分から見放題配信。ほかのサービスは1月7日（木）から順次配信",
+     "free": [
+      "TVer"
+     ],
+     "episodes": 13
+    }
+   ],
+   "cast": [
+    {
+     "role": "不破誠",
+     "name": "高塚智人"
+    },
+    {
+     "role": "タナトス",
+     "name": "木島隆一"
+    },
+    {
+     "role": "メタトロン",
+     "name": "江越彬紀"
+    },
+    {
+     "role": "ベルフェゴール",
+     "name": "堀金蒼平"
+    },
+    {
+     "role": "妖狐先輩",
+     "name": "中恵光城"
+    },
+    {
+     "role": "トウテツ",
+     "name": "松岡洋平"
+    },
+    {
+     "role": "理事長",
+     "name": "岡部悟"
+    },
+    {
+     "role": "ウリエル",
+     "name": "河西健吾"
+    }
+   ],
+   "staff": [
+    {
+     "role": "原作",
+     "name": "滝沢晴"
+    },
+    {
+     "role": "漫画原作",
+     "name": "太陽の太陽 MANGA SHOKUNIN STUDIO"
+    },
+    {
+     "role": "監督",
+     "name": "安藤圭汰"
+    },
+    {
+     "role": "アニメーション制作",
+     "name": "動楽"
+    }
+   ],
+   "updates": [
+    {
+     "date": "2027-01-01",
+     "text": "1月3日からTOKYO MXで放送、配信サービスも決定"
+    }
+   ],
+   "checkedAt": "2027-01-01",
+   "sources": [
+    {
+     "name": "アニコミ「青春のやり直しは異世界で」公式ページ（Renta!）",
+     "url": "https://renta.papy.co.jp/page/original/short/anicomi_seishun"
+    },
+    {
+     "name": "パピレス プレスリリース（PR TIMES、2026年11月26日）",
+     "url": "https://animeanime.jp/release/prtimes/20261126/329597.html"
     }
    ]
   }

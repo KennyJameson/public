@@ -2493,6 +2493,30 @@
      "url": "https://dengekionline.com/article/202611/95492"
     }
    ]
+  },
+  {
+   "key": "abema-keroro-2026-12",
+   "title": "ケロロ軍曹☆",
+   "parts": "第1話〜第12話",
+   "service": "ABEMA",
+   "channel": "ABEMAアニメ3チャンネル",
+   "slots": [
+    {
+     "start": "2026-12-26T16:30:00+09:00",
+     "label": "第1話〜第12話"
+    }
+   ],
+   "airEnd": "2026-12-26T22:28:00+09:00",
+   "end": "2027-01-02T22:28:00+09:00",
+   "free": "放送後1週間は無料で見られます",
+   "url": "https://abema.tv/channels/abema-anime-3/slots/B9Bpbi4FnYp5Jo",
+   "checkedAt": "2027-01-01",
+   "sources": [
+    {
+     "name": "TVアニメ「ケロロ軍曹☆」公式サイト（2026年12月19日）",
+     "url": "https://www.bn-pictures.co.jp/keroro-anime/tv/news/detail.html?id=29953"
+    }
+   ]
   }
  ]
 }
