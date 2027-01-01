@@ -1,0 +1,20 @@
+{
+ "title": "魔法先生ネギま!",
+ "checkedAt": "2027-01-02",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0002876"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ",
+   "url": "https://www.b-ch.com/titles/1332/"
+  }
+ ]
+}
