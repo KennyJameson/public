@@ -196,16 +196,17 @@
  ],
  "extraTitle": "TVアニメの話を作り直した映画",
  "latest": {
-  "title": "2026年の映画と、年末の配信に注意",
+  "title": "映画3本は、見放題が終わりました",
   "text": [
-   "2026年2月に映画『吉原大炎上』が公開されました。今はPrime Videoのレンタルなどで見られます。",
-   "DMM TVでは、映画『新訳紅桜篇』『完結篇』『THE FINAL』の見放題が、12月31日の23時59分までと表示されています。見たい人は年内にどうぞ。"
+   "映画『新訳紅桜篇』『完結篇』『THE FINAL』は、U-NEXT、DMM TV、dアニメストアの見放題から外れました。1月1日に確かめたところ、U-NEXTでは1本ずつお金を払って見られます。",
+   "TVアニメの367話と『THE SEMI-FINAL』は、DMM TVとdアニメストアの見放題に残っています。",
+   "2026年2月に公開された映画『吉原大炎上』も、見放題ではなく、1本ずつ払って見る形です。"
   ],
   "items": [
    {
-    "date": "2026/12/31",
-    "text": "DMM TVで映画3本の見放題が終わる予定",
-    "url": "https://tv.dmm.com/vod/detail/?season=eenh6ifwny4np3ckxw20ttth9"
+    "date": "2027/1/1",
+    "text": "U-NEXTの『銀魂 THE FINAL』は、1本ずつ払って見る形に",
+    "url": "https://video.unext.jp/title/SID0060628"
    },
    {
     "date": "2026/2/13",
@@ -352,10 +353,14 @@
    "url": "https://animeanime.jp/article/2026/08/28/102451.html"
   },
   {
-   "name": "DMM TV（映画の長さと見放題の終わり）",
-   "url": "https://tv.dmm.com/vod/detail/?season=eenh6ifwny4np3ckxw20ttth9"
+   "name": "U-NEXT（映画3本の配信）",
+   "url": "https://video.unext.jp/title/SID0060628"
+  },
+  {
+   "name": "DMM TV（TVアニメの配信）",
+   "url": "https://tv.dmm.com/vod/detail/?season=t031izqg6dvngjhbovkcye2ev"
   }
  ],
  "checkedAt": "2026-12-25",
- "updatedAt": "2026-12-25"
+ "updatedAt": "2027-01-01"
 }
