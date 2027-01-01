@@ -3415,6 +3415,40 @@
      "url": "https://renta.papy.co.jp/page/original/short/anicomi_seishun"
     }
    ]
+  },
+  "Q123564285": {
+   "checkedAt": "2027-01-02",
+   "services": {
+    "abema": "見放題",
+    "dmmtv": "見放題",
+    "danime": "見放題",
+    "netflix": "見放題",
+    "hulu": "見放題",
+    "prime": "見放題",
+    "unext": "見放題",
+    "lemino": "見放題"
+   },
+   "others": [
+    "アニメタイムズ",
+    "アニメ放題",
+    "abceed",
+    "FOD",
+    "J:COM STREAM",
+    "TELASA",
+    "ニコニコ",
+    "バンダイチャンネル",
+    "ふらっと動画",
+    "Pontaパス",
+    "milplus",
+    "WOWOWオンデマンド"
+   ],
+   "sources": [
+    {
+     "name": "TVアニメ「ダンダダン」公式サイト",
+     "url": "https://anime-dandadan.com/"
+    }
+   ],
+   "note": "第1期・第2期の配信先です。"
   }
  }
 }
