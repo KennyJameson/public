@@ -55,8 +55,8 @@
     }
    ],
    "start": "2026-12-04T21:00:00+09:00",
-   "end": "2027-01-04T20:59:00+09:00",
-   "checkedAt": "2026-12-19",
+   "end": "2027-01-04T19:59:00+09:00",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "電ファミニコゲーマー（2026年12月4日）",
@@ -113,6 +113,32 @@
     {
      "name": "YouTube 公式チャンネルの動画",
      "url": "https://www.youtube.com/watch?v=fEKlmsz9aPM"
+    }
+   ]
+  },
+  {
+   "key": "shaman-king-2001-17-32-2027-01",
+   "title": "シャーマンキング",
+   "episodes": "2001年版 第17話〜第32話",
+   "channel": "KING AMUSEMENT CREATIVE",
+   "channelUrl": "https://www.youtube.com/@KAC_official",
+   "videos": [
+    {
+     "id": "enJnlxiYRGA",
+     "label": "2001年版 第17話〜第32話"
+    }
+   ],
+   "start": "2027-01-01T20:00:00+09:00",
+   "end": "2027-01-29T19:59:00+09:00",
+   "checkedAt": "2027-01-02",
+   "sources": [
+    {
+     "name": "キングレコード（2026年12月）",
+     "url": "https://news.kingrecords.co.jp/2026/12/61302/"
+    },
+    {
+     "name": "YouTube 公式チャンネルの動画",
+     "url": "https://www.youtube.com/watch?v=enJnlxiYRGA"
     }
    ]
   },
@@ -743,6 +769,32 @@
    ]
   },
   {
+   "key": "dagwon-ova-2027-01",
+   "title": "勇者指令ダグオン",
+   "episodes": "OVA「水晶の瞳の少年」前編・後編",
+   "channel": "サンライズ SUNRISE Official",
+   "channelUrl": "https://www.youtube.com/@サンライズ",
+   "videos": [
+    {
+     "id": "bKVSsker4M8",
+     "label": "水晶の瞳の少年 前編・後編"
+    }
+   ],
+   "start": "2027-01-01T20:00:00+09:00",
+   "end": "2027-01-03T23:59:00+09:00",
+   "checkedAt": "2027-01-02",
+   "sources": [
+    {
+     "name": "ファミ通.com（サンライズの発表）",
+     "url": "https://www.famitsu.com/article/202612/97606"
+    },
+    {
+     "name": "YouTube サンライズ公式",
+     "url": "https://www.youtube.com/watch?v=bKVSsker4M8"
+    }
+   ]
+  },
+  {
    "key": "muryou-2026-12",
    "title": "学園戦記ムリョウ",
    "episodes": "全26話",
@@ -852,7 +904,7 @@
    "end": "2027-01-19T00:30:00+09:00",
    "free": "2027年1月18日（月）24時30分まで全話無料",
    "url": "https://abema.tv/video/title/172-61",
-   "checkedAt": "2026-12-29",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "ABEMA プレスリリース（PR TIMES）",
@@ -1172,7 +1224,7 @@
    "end": "2027-03-20T23:59:00+09:00",
    "free": "2027年3月20日まで全話無料",
    "url": "https://abema.tv/video/title/26-199",
-   "checkedAt": "2026-12-29",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "電ファミニコゲーマー（2026年12月23日・ABEMA発表）",
@@ -1981,7 +2033,7 @@
    "end": "2027-01-11T01:00:00+09:00",
    "free": "放送後1週間は無料で見られます",
    "url": "https://abema.tv/channels/abema-anime-2/slots/8coohhNBfwGLJ3",
-   "checkedAt": "2026-12-26",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "ABEMA プレスリリース（PR TIMES）",
@@ -2300,7 +2352,7 @@
    "end": "2027-01-06T10:00:00+09:00",
    "free": "放送後3日間は無料で見られます",
    "url": "https://abema.tv/channels/abema-anime/slots/8conNh2xtsdax7",
-   "checkedAt": "2026-12-29",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "ABEMA プレスリリース（PR TIMES）",
