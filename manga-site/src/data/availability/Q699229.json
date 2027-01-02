@@ -1,0 +1,20 @@
+{
+ "title": "私のあしながおじさん",
+ "checkedAt": "2027-01-03",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT「私のあしながおじさん」",
+   "url": "https://video.unext.jp/title/SID0002367"
+  },
+  {
+   "name": "バンダイチャンネル「私のあしながおじさん」",
+   "url": "https://www.b-ch.com/titles/2548/"
+  }
+ ]
+}
