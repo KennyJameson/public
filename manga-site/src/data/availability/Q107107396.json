@@ -1,13 +1,33 @@
 {
  "title": "マーメイドメロディー ぴちぴちピッチ",
- "checkedAt": "2026-12-31",
+ "checkedAt": "2027-01-02",
  "services": {
+  "dmmtv": "見放題",
   "unext": "見放題"
  },
+ "others": [
+  "バンダイチャンネル（1話ごとのレンタル）"
+ ],
  "sources": [
   {
-   "name": "U-NEXT「マーメイドメロディー ぴちぴちピッチ」",
+   "name": "DMM TV「ぴちぴちピッチ」",
+   "url": "https://tv.dmm.com/vod/detail/?season=qinevfmm4s2gq7bp7uvw7zhxg"
+  },
+  {
+   "name": "DMM TV「ぴちぴちピッチ ピュア」",
+   "url": "https://tv.dmm.com/vod/detail/?season=ua24psn6x2qq604f27i4w268t"
+  },
+  {
+   "name": "U-NEXT「ぴちぴちピッチ」",
    "url": "https://video.unext.jp/title/SID0100975"
+  },
+  {
+   "name": "U-NEXT「ぴちぴちピッチ ピュア」",
+   "url": "https://video.unext.jp/title/SID0100976"
+  },
+  {
+   "name": "バンダイチャンネル「ぴちぴちピッチ」",
+   "url": "https://www.b-ch.com/titles/8490/"
   }
  ]
 }

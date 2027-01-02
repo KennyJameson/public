@@ -1,13 +1,30 @@
 {
  "title": "超電磁マシーン ボルテスV",
- "checkedAt": "2027-01-01",
+ "checkedAt": "2027-01-02",
  "services": {
+  "dmmtv": "見放題",
   "unext": "見放題"
  },
+ "others": [
+  "バンダイチャンネル"
+ ],
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "DMM TV「超電磁マシーン ボルテスV」",
+   "url": "https://tv.dmm.com/vod/detail/?season=hyohnmjj1c89w83mqojeib1wb"
+  },
+  {
+   "name": "U-NEXT「超電磁マシーン ボルテスV」",
    "url": "https://video.unext.jp/title/SID0003088"
+  },
+  {
+   "name": "バンダイチャンネル「超電磁マシーン ボルテスV」",
+   "url": "https://www.b-ch.com/titles/2823/"
+  },
+  {
+   "name": "東映シアターオンライン「超電磁マシーン ボルテスV 第01話」",
+   "url": "https://www.youtube.com/watch?v=1hicChDeHxs"
   }
- ]
+ ],
+ "note": "第1・2話は、東映の公式YouTubeで無料です。"
 }

@@ -1,13 +1,31 @@
 {
  "title": "おぼっちゃまくん",
- "checkedAt": "2026-12-21",
+ "checkedAt": "2027-01-02",
  "services": {
-  "unext": "見放題"
+  "dmmtv": "見放題",
+  "unext": "見放題",
+  "abema": "見放題"
  },
+ "others": [
+  "アニメタイムズ"
+ ],
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "DMM TV「おぼっちゃまくん」",
+   "url": "https://tv.dmm.com/vod/detail/?season=9mdrmqoj7dcxb76gwia5xn6ew"
+  },
+  {
+   "name": "U-NEXT「おぼっちゃまくん」",
    "url": "https://video.unext.jp/title/SID0002504"
+  },
+  {
+   "name": "ABEMA「おぼっちゃまくん」",
+   "url": "https://abema.tv/video/title/35-4bmshgtggen"
+  },
+  {
+   "name": "Filmarks「おぼっちゃまくん」（2026年12月時点）",
+   "url": "https://filmarks.com/animes/3079/3892/vod"
   }
- ]
+ ],
+ "note": "第1話は、DMM TV・ABEMA・公式YouTubeで無料です。"
 }
