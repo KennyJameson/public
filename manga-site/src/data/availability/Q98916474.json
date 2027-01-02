@@ -1,0 +1,16 @@
+{
+ "title": "鉄のラインバレル",
+ "checkedAt": "2027-01-03",
+ "services": {},
+ "none": true,
+ "sources": [
+  {
+   "name": "dアニメストア 作品ページ",
+   "url": "https://animestore.docomo.ne.jp/animestore/ci_pc?workId=10209"
+  },
+  {
+   "name": "U-NEXT 検索ページ",
+   "url": "https://www.video.unext.jp/freeword/%E9%89%84%E3%81%AE%E3%83%A9%E3%82%A4%E3%83%B3%E3%83%90%E3%83%AC%E3%83%AB"
+  }
+ ]
+}
