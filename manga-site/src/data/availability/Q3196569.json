@@ -1,20 +1,35 @@
 {
  "title": "きらりん☆レボリューション",
- "checkedAt": "2026-12-29",
+ "checkedAt": "2027-01-02",
  "services": {
+  "dmmtv": "見放題",
   "unext": "見放題"
  },
  "others": [
-  "バンダイチャンネル"
+  "アニメタイムズ",
+  "バンダイチャンネル（1話ごとのレンタル）"
  ],
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "DMM TV「きらりん☆レボリューション」",
+   "url": "https://tv.dmm.com/vod/detail/?season=haybzuzurowr47dc7w1hxsbkk"
+  },
+  {
+   "name": "DMM TV「きらりん☆レボリューション STAGE3」",
+   "url": "https://tv.dmm.com/vod/detail/?season=mmbibhegw4tqpnzz004ekiscy"
+  },
+  {
+   "name": "U-NEXT「きらりん☆レボリューション」",
    "url": "https://video.unext.jp/title/SID0032911"
   },
   {
-   "name": "バンダイチャンネル 作品ページ",
+   "name": "バンダイチャンネル「きらりん☆レボリューション」",
    "url": "https://www.b-ch.com/titles/6646/"
+  },
+  {
+   "name": "Filmarks「きらりん☆レボリューション」（2026年12月時点）",
+   "url": "https://filmarks.com/animes/2130/2756/vod"
   }
- ]
+ ],
+ "note": "U-NEXTは102話まで。103話からの『STAGE3』の見放題は、DMM TVだけです。"
 }

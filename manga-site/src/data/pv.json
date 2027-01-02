@@ -18033,6 +18033,66 @@
      "channel": "GA文庫チャンネル"
     }
    ]
+  },
+  "Q141537815": {
+   "checkedAt": "2027-01-02",
+   "videos": [
+    {
+     "id": "iIREetrIJZE",
+     "title": "第1話（本編）",
+     "channel": "おぼっちゃまくん 公式チャンネル"
+    }
+   ]
+  },
+  "Q133285531": {
+   "checkedAt": "2027-01-02",
+   "videos": [
+    {
+     "id": "cQ7NJtS19yw",
+     "title": "第1話（本編）",
+     "channel": "ミニ四駆チャンネル【コロコロ×タミヤ公式】"
+    },
+    {
+     "id": "Hs1MZHKv07o",
+     "title": "WGP 第1話（本編）",
+     "channel": "ミニ四駆チャンネル【コロコロ×タミヤ公式】"
+    },
+    {
+     "id": "nSvVoVaRUE8",
+     "title": "MAX 第1話（本編）",
+     "channel": "ミニ四駆チャンネル【コロコロ×タミヤ公式】"
+    }
+   ]
+  },
+  "Q3196569": {
+   "checkedAt": "2027-01-02",
+   "videos": [
+    {
+     "id": "4pE1GHWGMy4",
+     "title": "第1話（本編）",
+     "channel": "ちゃおチャンネル【公式】CIAO"
+    },
+    {
+     "id": "2Iq7v2YSUkg",
+     "title": "第2話（本編）",
+     "channel": "ちゃおチャンネル【公式】CIAO"
+    }
+   ]
+  },
+  "Q2487098": {
+   "checkedAt": "2027-01-02",
+   "videos": [
+    {
+     "id": "1hicChDeHxs",
+     "title": "第1話（本編）",
+     "channel": "東映シアターオンライン"
+    },
+    {
+     "id": "pZAdcevuycI",
+     "title": "第2話（本編）",
+     "channel": "東映シアターオンライン"
+    }
+   ]
   }
  }
 }

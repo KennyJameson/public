@@ -1,13 +1,26 @@
 {
  "title": "爆走兄弟レッツ&ゴー!!",
- "checkedAt": "2026-12-27",
+ "checkedAt": "2027-01-02",
  "services": {
+  "dmmtv": "見放題",
   "unext": "見放題"
  },
+ "others": [
+  "バンダイチャンネル"
+ ],
  "sources": [
   {
-   "name": "U-NEXT 作品ページ",
+   "name": "DMM TV「爆走兄弟 レッツ&ゴー!!」",
+   "url": "https://tv.dmm.com/vod/detail/?season=jmcw8zg0mq06v5s2b0cag1361"
+  },
+  {
+   "name": "U-NEXT「爆走兄弟 レッツ&ゴー!!」",
    "url": "https://video.unext.jp/title/SID0002283"
+  },
+  {
+   "name": "バンダイチャンネル「爆走兄弟 レッツ&ゴー!!」",
+   "url": "https://www.b-ch.com/titles/3365/"
   }
- ]
+ ],
+ "note": "『MAX』の見放題は、U-NEXTとバンダイチャンネルです。"
 }
