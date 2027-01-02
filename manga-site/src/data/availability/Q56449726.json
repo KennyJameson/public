@@ -1,0 +1,20 @@
+{
+ "title": "まことちゃん",
+ "checkedAt": "2027-01-03",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0038636"
+  },
+  {
+   "name": "バンダイチャンネル「まことちゃん」",
+   "url": "https://www.b-ch.com/titles/6467/001"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "title": "毎日かあさん",
+ "checkedAt": "2027-01-03",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0003126"
+  }
+ ]
+}
