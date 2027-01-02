@@ -1,0 +1,25 @@
+{
+ "title": "幻魔大戦",
+ "checkedAt": "2027-01-03",
+ "services": {},
+ "none": true,
+ "checked": [
+  "U-NEXT",
+  "DMM TV",
+  "Lemino",
+  "ABEMA",
+  "Hulu",
+  "Netflix"
+ ],
+ "note": "U-NEXT以外は、Filmarksの2026年12月時点の情報で確かめています。Prime Videoとdアニメストアは作品ページを直接確認できていません。",
+ "sources": [
+  {
+   "name": "U-NEXT「幻魔大戦」の検索結果（1983年の映画は出ない。別作品「神話前夜の章」だけ）",
+   "url": "https://www.video.unext.jp/freeword/%E5%B9%BB%E9%AD%94%E5%A4%A7%E6%88%A6"
+  },
+  {
+   "name": "Filmarks 動画配信情報（2026年12月時点）",
+   "url": "https://filmarks.com/movies/32320/vod"
+  }
+ ]
+}
