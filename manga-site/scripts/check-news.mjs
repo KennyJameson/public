@@ -66,7 +66,8 @@ for (const f of files) {
   if (!str(v.title) || !str(v.channel)) err('video.title と video.channel（公式チャンネル名）が必要');
   }
   if (v.date !== undefined && !DATE.test(v.date)) err('video.date は YYYY-MM-DD');
-  if (!isRank && !TWEET.test(n.officialPost ?? '')) err('officialPost（公式Xの発表ポスト https://x.com/<id>/status/<数字>）が無い');
+  // 第1話のまとめだけは、公式Xのポストが無くてもよい（放送翌日は検索にまだ出ない。見つかったら感想と一緒に足す）
+  if (!isRank && !(n.tag === EP1 && n.officialPost === undefined) && !TWEET.test(n.officialPost ?? '')) err('officialPost（公式Xの発表ポスト https://x.com/<id>/status/<数字>）が無い');
   const xp = n.xPosts ?? [];
   if (!Array.isArray(xp) || xp.length > 6) err(`xPosts（Xの反応）は6件まで（今 ${Array.isArray(xp) ? xp.length : '?'}件）`);
   if (n.publishedAt !== undefined && (!PUBLISHED.test(n.publishedAt) || !(Date.parse(n.publishedAt) <= Date.now() + 3600 * 1000))) err('publishedAt は書いた日時（日本時間）YYYY-MM-DDTHH:MM+09:00。未来は不可');
