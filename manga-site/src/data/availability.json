@@ -36,12 +36,18 @@
    "note": "第3期の配信先です。"
   },
   "Q120490939": {
-   "checkedAt": "2026-12-29",
-   "services": {},
+   "checkedAt": "2027-01-02",
+   "services": {
+    "hulu": "レンタル"
+   },
    "sources": [
     {
      "name": "TVアニメ「ザ・ファブル」公式サイト",
      "url": "https://www.vap.co.jp/the-fable-anime/"
+    },
+    {
+     "name": "Hulu 2027年冬アニメ 初回配信日一覧",
+     "url": "https://news.hulu.jp/huluanime_2027w/"
     }
    ],
    "others": [
@@ -2422,9 +2428,10 @@
    ]
   },
   "Q138012703": {
-   "checkedAt": "2026-12-22",
+   "checkedAt": "2027-01-02",
    "services": {
-    "unext": "配信（先行）"
+    "unext": "配信（先行）",
+    "hulu": "配信"
    },
    "others": [
     "アニメタイムズ",
@@ -2434,6 +2441,10 @@
     {
      "name": "アニメ公式X（追加放送・配信情報）",
      "url": "https://x.com/asley_anime/status/2131313047293554733"
+    },
+    {
+     "name": "Hulu 2027年冬アニメ 初回配信日一覧",
+     "url": "https://news.hulu.jp/huluanime_2027w/"
     }
    ]
   },
@@ -2586,8 +2597,10 @@
    ]
   },
   "new-komadori-mofmof-parade": {
-   "checkedAt": "2026-12-29",
-   "services": {},
+   "checkedAt": "2027-01-02",
+   "services": {
+    "unext": "見放題"
+   },
    "others": [
     "YouTube（公式チャンネル）"
    ],
@@ -2595,6 +2608,10 @@
     {
      "name": "「こまどり モフモフパレード」公式サイト 放送・配信",
      "url": "https://mofmofparade.bn-ent.net/komamof/"
+    },
+    {
+     "name": "U-NEXT 2027年冬アニメの配信ラインナップ（2026年12月25日）",
+     "url": "https://www.unext.co.jp/ja/press-room/winter-anime-lineup-2026-12-25"
     }
    ]
   },
@@ -3202,26 +3219,41 @@
    ]
   },
   "Q135909068": {
-   "checkedAt": "2026-12-28",
+   "checkedAt": "2027-01-02",
    "services": {
-    "prime": "配信"
+    "prime": "配信",
+    "unext": "見放題"
    },
    "sources": [
     {
      "name": "ファミ通.com（Prime Video 2027年1月の配信予定の発表）",
      "url": "https://www.famitsu.com/article/202612/98492"
+    },
+    {
+     "name": "U-NEXT 2027年冬アニメの配信ラインナップ（2026年12月25日）",
+     "url": "https://www.unext.co.jp/ja/press-room/winter-anime-lineup-2026-12-25"
     }
    ]
   },
   "Q132879181": {
-   "checkedAt": "2026-12-28",
+   "checkedAt": "2027-01-02",
    "services": {
-    "prime": "配信"
+    "prime": "配信",
+    "unext": "見放題",
+    "hulu": "配信"
    },
    "sources": [
     {
      "name": "ファミ通.com（Prime Video 2027年1月の配信予定の発表）",
      "url": "https://www.famitsu.com/article/202612/98492"
+    },
+    {
+     "name": "U-NEXT 2027年冬アニメの配信ラインナップ（2026年12月25日）",
+     "url": "https://www.unext.co.jp/ja/press-room/winter-anime-lineup-2026-12-25"
+    },
+    {
+     "name": "Hulu 2027年冬アニメ 初回配信日一覧",
+     "url": "https://news.hulu.jp/huluanime_2027w/"
     }
    ]
   },
@@ -3449,6 +3481,46 @@
     }
    ],
    "note": "第1期・第2期の配信先です。"
+  },
+  "new-josemaru": {
+   "checkedAt": "2027-01-02",
+   "services": {},
+   "others": [
+    "J:COM STREAM"
+   ],
+   "sources": [
+    {
+     "name": "J:COM STREAM 2027冬アニメのラインアップ（プレスリリース）",
+     "url": "https://prtimes.com/main/html/rd/p/000001967.000007676.html"
+    }
+   ]
+  },
+  "new-momomo-ninimo": {
+   "checkedAt": "2027-01-02",
+   "services": {},
+   "others": [
+    "J:COM STREAM"
+   ],
+   "sources": [
+    {
+     "name": "J:COM STREAM 2027冬アニメのラインアップ（プレスリリース）",
+     "url": "https://prtimes.com/main/html/rd/p/000001967.000007676.html"
+    }
+   ]
+  },
+  "Q138501824": {
+   "checkedAt": "2027-01-02",
+   "services": {
+    "netflix": "配信"
+   },
+   "others": [],
+   "sources": [
+    {
+     "name": "ブシロードムーブ プレスリリース（2026年12月14日・アニメ！アニメ！掲載）",
+     "url": "https://animeanime.jp/release/prtimes/20261214/334048.html"
+    }
+   ],
+   "note": "2027年4月から配信予定。"
   }
  }
 }
