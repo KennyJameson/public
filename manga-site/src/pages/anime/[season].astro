@@ -72,6 +72,14 @@ const scopeOf = (r: SeasonRow) => (r.title !== r.work.title ? vodAllOf(r).scope 
     <h1>{isNow ? `今期アニメ（${label}）` : `${label}アニメ`}一覧{far ? `【発表済み${rows.length}作品】放送時期・続編まとめ` : `【全${rows.length}作品】配信サービス・放送日まとめ`}</h1>
     <p class="muted">{y}年{seasonMonths(q)}に始まる新作・続編を、{far ? '放送・公開時期の早い順に' : '公式サイトで確認した配信先つきで'}まとめました。毎日更新{checked ? `・最終確認 ${md(checked).replace(/（.）/, "")}` : ''}。</p>
 
+    {/* 一覧はスマホで約3画面下にあるので、最初の画面から直接行けるようにする */}
+    {!far && best && (
+      <div class="ss-jump">
+        <a class="btn btn-outline" href="#all">全{rows.length}作品の一覧</a>
+        {featured.length > 0 && <a class="btn btn-outline" href="#featured">人気順で見る</a>}
+      </div>
+    )}
+
     {!far && best && (
       <section class="section">
         <h2 class="section-title">{isNow ? '今期' : label}いちばん多く見られるのは</h2>
@@ -211,6 +219,8 @@ const scopeOf = (r: SeasonRow) => (r.title !== r.work.title ? vodAllOf(r).scope 
   .ss-best { font-size: 20px; font-weight: 700; margin: 0; }
   .ss-best em { font-style: normal; color: var(--accent-text); }
   .ss-answer .btn, .ss-wide { width: 100%; height: auto; min-height: 48px; white-space: normal; text-align: center; line-height: 1.4; padding: 8px 16px; }
+  .ss-jump { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: 12px; }
+  .ss-jump .btn { width: 100%; padding: 0 8px; }
   .ss-count { font-size: 14px; }
   .ss-crow { display: grid; grid-template-columns: 10em 1fr 3em; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
   .ss-bar { display: block; }
