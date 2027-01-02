@@ -317,7 +317,7 @@
      "label": "第2期",
      "start": "2027-01-09",
      "broadcast": "日本テレビ系 毎週土曜24時55分から順次全国放送",
-     "streamStart": "ディズニープラスで2027年1月10日（日）から独占見放題配信"
+     "streamStart": "ディズニープラスで2027年1月10日（日）から独占見放題配信。Huluは1月11日（月）12時からレンタル配信"
     }
    ],
    "cast": [
@@ -378,7 +378,7 @@
      "text": "第2期がディズニープラスで独占配信決定"
     }
    ],
-   "checkedAt": "2026-12-29",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "アニメ「ザ・ファブル」公式サイト",
@@ -387,6 +387,10 @@
     {
      "name": "ファミ通.com 2026年12月10日",
      "url": "https://www.famitsu.com/article/202612/96731"
+    },
+    {
+     "name": "Hulu 2027年冬アニメ 初回配信日一覧",
+     "url": "https://news.hulu.jp/huluanime_2027w/"
     }
    ]
   },
@@ -6088,7 +6092,8 @@
    "seasons": [
     {
      "start": "2027-01-11",
-     "broadcast": "テレ東 毎週月曜深夜1時30分、BS日テレ 毎週火曜23時30分（1月12日から）"
+     "broadcast": "テレ東 毎週月曜深夜1時30分、BS日テレ 毎週火曜23時30分（1月12日から）",
+     "streamStart": "U-NEXTは地上波の放送直後から、Huluは2027年1月17日（日）2時から配信"
     }
    ],
    "cast": [
@@ -6147,9 +6152,13 @@
     {
      "date": "2026-12-25",
      "text": "Prime Videoでの配信が決定"
+    },
+    {
+     "date": "2026-12-25",
+     "text": "U-NEXT・Huluでの配信が決定"
     }
    ],
-   "checkedAt": "2026-12-28",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "テレビ東京「2027年1月クールのテレ東アニメ」",
@@ -6162,6 +6171,14 @@
     {
      "name": "ファミ通.com（Prime Video 2027年1月の配信予定の発表）",
      "url": "https://www.famitsu.com/article/202612/98492"
+    },
+    {
+     "name": "U-NEXT 2027年冬アニメの配信ラインナップ（2026年12月25日）",
+     "url": "https://www.unext.co.jp/ja/press-room/winter-anime-lineup-2026-12-25"
+    },
+    {
+     "name": "Hulu 2027年冬アニメ 初回配信日一覧",
+     "url": "https://news.hulu.jp/huluanime_2027w/"
     }
    ]
   },
@@ -8552,7 +8569,7 @@
      "name": "Qzil.la"
     }
    ],
-   "checkedAt": "2027-01-01",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "アニメ「SEKIRO: NO DEFEAT」公式サイト ON AIR",
@@ -8569,6 +8586,10 @@
     {
      "name": "ファミ通.com（Prime Video 2027年1月の配信予定の発表）",
      "url": "https://www.famitsu.com/article/202612/98492"
+    },
+    {
+     "name": "U-NEXT 2027年冬アニメの配信ラインナップ（2026年12月25日）",
+     "url": "https://www.unext.co.jp/ja/press-room/winter-anime-lineup-2026-12-25"
     }
    ],
    "updates": [
@@ -8579,6 +8600,10 @@
     {
      "date": "2026-12-25",
      "text": "Prime Videoでの配信が決定"
+    },
+    {
+     "date": "2026-12-25",
+     "text": "U-NEXTでの配信が決定"
     }
    ]
   },
@@ -10581,7 +10606,7 @@
     {
      "start": "2027-01-09",
      "broadcast": "TOKYO MX 毎週土曜22時、BS朝日 1月10日から毎週日曜23時、AT-X 1月12日から毎週火曜22時30分ほか",
-     "streamStart": "アニメタイムズ・U-NEXT・アニメ放題で2027年1月3日（日）22時から先行配信（テレビ放送の6日前）。ほかのサービスは1月11日（月）22時以降に順次配信"
+     "streamStart": "アニメタイムズ・U-NEXT・アニメ放題で2027年1月3日（日）22時から先行配信（テレビ放送の6日前）。ほかのサービスは1月11日（月）22時以降に順次配信（Huluは1月11日22時から）"
     }
    ],
    "cast": [
@@ -10634,7 +10659,7 @@
      "text": "放送日と6日間の先行配信が決定"
     }
    ],
-   "checkedAt": "2026-12-29",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "アニメ公式X（追加放送・配信情報）",
@@ -10647,6 +10672,10 @@
     {
      "name": "コラボカフェ（放送・配信日時）",
      "url": "https://collabo-cafe.com/events/collabo/asley-anime-2027"
+    },
+    {
+     "name": "Hulu 2027年冬アニメ 初回配信日一覧",
+     "url": "https://news.hulu.jp/huluanime_2027w/"
     }
    ]
   },
@@ -11004,7 +11033,7 @@
      "text": "2027年のTVアニメ化と主演の潘めぐみが発表"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "TVアニメ「星旅少年」公式サイト",
@@ -11065,7 +11094,7 @@
      "text": "2027年のTVアニメ化が発表"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "TVアニメ「いじはじ」公式サイト",
@@ -11108,7 +11137,7 @@
      "text": "2027年の放送とメインスタッフが発表"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "TVアニメ「転生魔女は滅びを告げる」公式サイト",
@@ -11165,7 +11194,7 @@
      "text": "2027年のTVアニメ化とキャストが発表"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "TVアニメ「春の嵐とモンスター」公式サイト",
@@ -11223,7 +11252,7 @@
      "text": "2027年7月からの放送とキャストが発表"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "TVアニメ「高度に発達した医学は魔法と区別がつかない」公式サイト",
@@ -11513,7 +11542,7 @@
      "text": "主題歌がback numberに決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "「映画ドラえもん のび太の蒸気時間車」公式サイト",
@@ -11564,7 +11593,7 @@
      "name": "TOHO animation STUDIO"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "TVアニメ「ファントムバスターズ」公式サイト",
@@ -11718,7 +11747,7 @@
      "text": "2027年の放送が決定"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "TVアニメ「モンスターの肉を食っていたら王位に就いた件」公式サイト",
@@ -11749,7 +11778,7 @@
      "name": "CloverWorks"
     }
    ],
-   "checkedAt": "2026-12-23",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "映画「ポケモン：ワイルドカード」公式サイト",
@@ -12757,7 +12786,7 @@
      "text": "1月10日からの放送情報を掲載"
     }
    ],
-   "checkedAt": "2026-12-29",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "「こまどり モフモフパレード」公式サイト 放送・配信",
@@ -12766,6 +12795,10 @@
     {
      "name": "テレビ東京 番組ページ キャスト・スタッフ",
      "url": "https://www.tv-tokyo.co.jp/anime/mofmofparade/staff/"
+    },
+    {
+     "name": "U-NEXT 2027年冬アニメの配信ラインナップ（2026年12月25日）",
+     "url": "https://www.unext.co.jp/ja/press-room/winter-anime-lineup-2026-12-25"
     }
    ]
   },
@@ -12859,7 +12892,8 @@
    "seasons": [
     {
      "start": "2027-01-10",
-     "broadcast": "テレビ朝日「PicoAniTime」枠 毎週日曜10時"
+     "broadcast": "テレビ朝日「PicoAniTime」枠 毎週日曜10時",
+     "streamStart": "J:COM STREAMで2027年1月11日（月）から配信"
     }
    ],
    "cast": [
@@ -12900,7 +12934,7 @@
      "text": "1月10日からの放送情報を掲載"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "アニメ！アニメ！ 2027冬アニメ一覧（2026年12月17日）",
@@ -12909,6 +12943,10 @@
     {
      "name": "クランクイン！（放送時刻）",
      "url": "https://www.crank-in.net/news/189133"
+    },
+    {
+     "name": "J:COM STREAM 2027冬アニメのラインアップ（プレスリリース）",
+     "url": "https://prtimes.com/main/html/rd/p/000001967.000007676.html"
     }
    ]
   },
@@ -12920,7 +12958,8 @@
    "seasons": [
     {
      "start": "2027-01-10",
-     "broadcast": "テレビ朝日「PicoAniTime」枠 毎週日曜10時"
+     "broadcast": "テレビ朝日「PicoAniTime」枠 毎週日曜10時",
+     "streamStart": "J:COM STREAMで2027年1月11日（月）から配信"
     }
    ],
    "updates": [
@@ -12929,11 +12968,15 @@
      "text": "1月10日からの放送情報を掲載"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "プレスリリース（PR TIMES・アニメ！アニメ！掲載）",
      "url": "https://animeanime.jp/release/prtimes/20261122/328859.html"
+    },
+    {
+     "name": "J:COM STREAM 2027冬アニメのラインアップ（プレスリリース）",
+     "url": "https://prtimes.com/main/html/rd/p/000001967.000007676.html"
     }
    ]
   },
@@ -13101,8 +13144,12 @@
      "text": "2027年4月の放送と追加キャストが決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2027-01-02",
    "sources": [
+    {
+     "name": "TVアニメ「魔のものたちは企てる」公式サイト",
+     "url": "https://manomono-anime.com"
+    },
     {
      "name": "PASH! PLUS（放送時期・追加キャスト）",
      "url": "https://www.pashplus.jp/anime/508768/"
@@ -13111,7 +13158,8 @@
      "name": "KADOKAWA（アニメ化の発表・スタッフ）",
      "url": "https://www.kadokawa.co.jp/topics/13587/"
     }
-   ]
+   ],
+   "officialSite": "https://manomono-anime.com"
   },
   "Q138023781": {
    "officialSite": "https://sh-anime.shochiku.co.jp/chiifuyo-anime/",
@@ -13959,7 +14007,7 @@
      "name": "ソワネ"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "アニメ「ぬるめた」公式サイト",
@@ -14000,7 +14048,7 @@
      "name": "CA Soa"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "TVアニメ「戦奏教室」公式サイト",
@@ -14211,11 +14259,15 @@
      "text": "2027年4月の放送とキャストが決定"
     }
    ],
-   "checkedAt": "2026-12-24",
+   "checkedAt": "2027-01-02",
    "sources": [
     {
      "name": "アニメ！アニメ！（2026年12月14日・放送時期とキャスト）",
      "url": "https://animeanime.jp/article/2026/12/14/105633.html"
+    },
+    {
+     "name": "ブシロードムーブ プレスリリース（2026年12月14日・アニメ！アニメ！掲載）",
+     "url": "https://animeanime.jp/release/prtimes/20261214/334048.html"
     }
    ]
   },
