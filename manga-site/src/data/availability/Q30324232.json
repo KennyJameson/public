@@ -1,0 +1,13 @@
+{
+ "title": "アグレッシブ烈子",
+ "checkedAt": "2027-01-03",
+ "services": {
+  "netflix": "配信中"
+ },
+ "sources": [
+  {
+   "name": "Netflix 作品ページ",
+   "url": "https://www.netflix.com/jp/title/80198505"
+  }
+ ]
+}

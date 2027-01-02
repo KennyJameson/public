@@ -1,0 +1,20 @@
+{
+ "title": "さよなら私のクラマー",
+ "checkedAt": "2027-01-03",
+ "services": {
+  "unext": "見放題"
+ },
+ "others": [
+  "バンダイチャンネル"
+ ],
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ",
+   "url": "https://video.unext.jp/title/SID0056099"
+  },
+  {
+   "name": "バンダイチャンネル 作品ページ（見放題対象）",
+   "url": "https://www.b-ch.com/titles/7278/"
+  }
+ ]
+}
