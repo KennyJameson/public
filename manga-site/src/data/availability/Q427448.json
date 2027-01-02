@@ -1,0 +1,17 @@
+{
+ "title": "コレクター・ユイ",
+ "checkedAt": "2027-01-03",
+ "services": {
+  "unext": "見放題"
+ },
+ "sources": [
+  {
+   "name": "U-NEXT 作品ページ（第1シリーズ）",
+   "url": "https://video.unext.jp/title/SID0162519"
+  },
+  {
+   "name": "U-NEXT 作品ページ（第2シリーズ）",
+   "url": "https://video.unext.jp/title/SID0162520"
+  }
+ ]
+}
